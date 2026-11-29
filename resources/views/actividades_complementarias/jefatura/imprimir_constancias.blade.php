@@ -156,15 +156,12 @@
   $direccion=Session::get('ip');
 ?>
 
-<div id="mensaje_actividad" class="modal fade" tabindex="-1" role="dialog">
-  <div class="modal-dialog modal-sm" role="document">
-    <div class="modal-content">
-      <div class="modal-body text-warning">
-        <p style="font-weight: bold; color:#BA0000; text-align:center;">NO HAS SELECCIONADO DATOS A IMPRIMIR</p>
-      </div>
-    </div>
-  </div>
-</div>
+<x-panel.modal id="mensaje_actividad" titulo="Selecciona registros" tamano="sm" aria-label="Selecciona registros">
+    <p class="tw:text-sm">Selecciona al menos un registro para continuar.</p>
+    <x-slot:pie>
+        <x-panel.boton data-dismiss="modal">Entendido</x-panel.boton>
+    </x-slot:pie>
+</x-panel.modal>
 
 </main>
 
@@ -194,11 +191,6 @@ $(document).ready(function(){
         if(numero==0)
         {
             $('#mensaje_actividad').modal('show');
-            setTimeout(myFunction, 2000);
-
-            function myFunction(){
-                $('#mensaje_actividad').modal('hide');
-            }
         }
         else
         {

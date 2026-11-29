@@ -20,10 +20,10 @@ class LiberaActividadJefeController extends Controller
         $periodo = Session::get('periodo_actual');
 
         $liberacion_evaluacion_si = DB::select('Select DISTINCT actcomple_registro_alumnos.id_registro_alumno,gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno,
-                                        CONCAT(gnral_semestres.id_semestre,"0",gnral_grupos.id_grupo) grupo,ROUND(AVG(actcomple_evaluaciones.calificacion)) promedio,abreviaciones.titulo,gnral_personales.nombre docente,actividades_complementarias.creditos,gnral_carreras.nombre carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
+                                        gnral_grupos.grupo grupo,ROUND(AVG(actcomple_evaluaciones.calificacion)) promedio,abreviaciones.titulo,gnral_personales.nombre docente,actividades_complementarias.creditos,gnral_carreras.nombre carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
                                         actcomple_registros_coordinadores.no_evidencias,gnral_semestres.descripcion semestre
                                         from abreviaciones,abreviaciones_prof,actcomple_evaluaciones,gnral_periodos,gnral_alumnos,gnral_grupos,gnral_carreras,actividades_complementarias,actcomple_registros_coordinadores,actcomple_evidencias_alumno,gnral_periodo_carreras,gnral_semestres,actcomple_docente_actividad,actcomple_registro_alumnos,gnral_personales
-                                        where gnral_alumnos.grupo=gnral_grupos.id_grupo
+                                        where gnral_grupos.id_grupo=COALESCE((SELECT MIN(g.id_grupo) FROM gnral_grupos g WHERE g.grupo=gnral_alumnos.grupo),gnral_alumnos.grupo)
                                         and actividades_complementarias.id_actividad_comple=actcomple_docente_actividad.id_actividad_comple
                                         and actcomple_docente_actividad.id_docente_actividad=actcomple_registro_alumnos.id_docente_actividad
                                         and actcomple_docente_actividad.id_actividad_comple=actividades_complementarias.id_actividad_comple
@@ -43,17 +43,17 @@ class LiberaActividadJefeController extends Controller
                                         and gnral_alumnos.id_semestre=gnral_semestres.id_semestre
                                         and actcomple_evaluaciones.estado=0
                                         group by actcomple_registro_alumnos.id_registro_alumno,gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.amaterno,
-                                        gnral_alumnos.apaterno,gnral_semestres.id_semestre,gnral_grupos.id_grupo,gnral_personales.nombre, docente,actividades_complementarias.creditos,carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
+                                        gnral_alumnos.apaterno,gnral_semestres.id_semestre,gnral_grupos.grupo,gnral_personales.nombre, docente,actividades_complementarias.creditos,carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
                                         actcomple_registros_coordinadores.no_evidencias,semestre,abreviaciones.titulo
                                        ', [$periodo, $carrera, $periodo]);
 
         $liberacion_evaluacion_no = DB::select(' select * from (Select DISTINCT actcomple_evaluaciones.estado,actcomple_registro_alumnos.id_registro_alumno,gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno,
-                                        CONCAT(gnral_semestres.id_semestre,"0",gnral_grupos.id_grupo) grupo,ROUND(AVG(actcomple_evaluaciones.calificacion)) promedio,abreviaciones.titulo,gnral_personales.nombre docente,actividades_complementarias.creditos,gnral_carreras.nombre carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
+                                        gnral_grupos.grupo grupo,ROUND(AVG(actcomple_evaluaciones.calificacion)) promedio,abreviaciones.titulo,gnral_personales.nombre docente,actividades_complementarias.creditos,gnral_carreras.nombre carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
                                         actcomple_registros_coordinadores.no_evidencias,gnral_semestres.descripcion semestre
                                         from abreviaciones,abreviaciones_prof,actcomple_evaluaciones,gnral_periodos,gnral_alumnos,gnral_grupos,gnral_carreras,actividades_complementarias,actcomple_registros_coordinadores,actcomple_evidencias_alumno,gnral_periodo_carreras,gnral_semestres,actcomple_docente_actividad,actcomple_registro_alumnos,gnral_personales
                                         where
 
-                                        gnral_alumnos.grupo=gnral_grupos.id_grupo
+                                        gnral_grupos.id_grupo=COALESCE((SELECT MIN(g.id_grupo) FROM gnral_grupos g WHERE g.grupo=gnral_alumnos.grupo),gnral_alumnos.grupo)
                                         and actividades_complementarias.id_actividad_comple=actcomple_docente_actividad.id_actividad_comple
                                         and actcomple_docente_actividad.id_docente_actividad=actcomple_registro_alumnos.id_docente_actividad
                                         and actcomple_docente_actividad.id_actividad_comple=actividades_complementarias.id_actividad_comple
@@ -75,15 +75,15 @@ class LiberaActividadJefeController extends Controller
                                         and gnral_alumnos.id_semestre=gnral_semestres.id_semestre
                                         and actcomple_evaluaciones.estado=1
                                         group by actcomple_registro_alumnos.id_registro_alumno,gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.amaterno,
-                                        gnral_alumnos.apaterno,gnral_semestres.id_semestre,gnral_grupos.id_grupo,gnral_personales.nombre, docente,actividades_complementarias.creditos,carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
+                                        gnral_alumnos.apaterno,gnral_semestres.id_semestre,gnral_grupos.grupo,gnral_personales.nombre, docente,actividades_complementarias.creditos,carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
                                         actcomple_registros_coordinadores.no_evidencias,semestre,actcomple_evaluaciones.estado,abreviaciones.titulo) as resultado where resultado.promedio >69', [$periodo, $carrera, $periodo]);
 
 
         $promedio_cero = DB::select('Select DISTINCT actcomple_evaluaciones.estado,actcomple_registro_alumnos.id_registro_alumno,gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno,
-                                        CONCAT(gnral_semestres.id_semestre,"0",gnral_grupos.id_grupo) grupo,ROUND(AVG(actcomple_evaluaciones.calificacion)) promedio,abreviaciones.titulo,gnral_personales.nombre docente,actividades_complementarias.creditos,gnral_carreras.nombre carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
+                                        gnral_grupos.grupo grupo,ROUND(AVG(actcomple_evaluaciones.calificacion)) promedio,abreviaciones.titulo,gnral_personales.nombre docente,actividades_complementarias.creditos,gnral_carreras.nombre carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
                                         actcomple_registros_coordinadores.no_evidencias,gnral_semestres.descripcion semestre
                                         from abreviaciones,abreviaciones_prof,actcomple_evaluaciones,gnral_periodos,gnral_alumnos,gnral_grupos,gnral_carreras,actividades_complementarias,actcomple_registros_coordinadores,actcomple_evidencias_alumno,gnral_periodo_carreras,gnral_semestres,actcomple_docente_actividad,actcomple_registro_alumnos,gnral_personales
-                                        where gnral_alumnos.grupo=gnral_grupos.id_grupo
+                                        where gnral_grupos.id_grupo=COALESCE((SELECT MIN(g.id_grupo) FROM gnral_grupos g WHERE g.grupo=gnral_alumnos.grupo),gnral_alumnos.grupo)
                                         and actividades_complementarias.id_actividad_comple=actcomple_docente_actividad.id_actividad_comple
                                         and actcomple_docente_actividad.id_docente_actividad=actcomple_registro_alumnos.id_docente_actividad
                                         and actcomple_docente_actividad.id_actividad_comple=actividades_complementarias.id_actividad_comple
@@ -107,7 +107,7 @@ class LiberaActividadJefeController extends Controller
                                         and gnral_alumnos.id_semestre=gnral_semestres.id_semestre
                                         and actcomple_evaluaciones.estado=1
                                         group by actcomple_registro_alumnos.id_registro_alumno,gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.amaterno,
-                                        gnral_alumnos.apaterno,gnral_semestres.id_semestre,gnral_grupos.id_grupo,gnral_personales.nombre, docente,actividades_complementarias.creditos,carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
+                                        gnral_alumnos.apaterno,gnral_semestres.id_semestre,gnral_grupos.grupo,gnral_personales.nombre, docente,actividades_complementarias.creditos,carrera,actividades_complementarias.descripcion,actividades_complementarias.horas,
                                         actcomple_registros_coordinadores.no_evidencias,semestre,actcomple_evaluaciones.estado,abreviaciones.titulo', [$periodo, $carrera, $periodo]);
 
         return view('actividades_complementarias.jefatura.imprimir_constancias', compact('promedio_cero', 'liberacion_evaluacion_no', 'liberacion_evaluacion_si'));

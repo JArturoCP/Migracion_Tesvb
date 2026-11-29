@@ -282,6 +282,8 @@ public function updatePregunta(Request $request, $id_pregunta)
 
 public function deletePregunta($id_pregunta)
 {
+    DB::table('egel_preguntas')->where('id_pregunta', $id_pregunta)->delete();
+    return back()->with('success', 'Pregunta eliminada');
     DB::transaction(function () use ($id_pregunta) {
         // 1. Obtener los IDs de las respuestas asociadas a la pregunta
         $respuestasIds = DB::table('egel_respuestas')

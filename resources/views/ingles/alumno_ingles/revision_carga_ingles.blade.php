@@ -49,7 +49,19 @@
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
             <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
-                <x-panel.encabezado titulo="NIVEL: {{ $carga_academica->nivel }} GRUPO : {{$carga_academica->grupo }} @if($tip_c == 1) STATUS DEL NIVEL: {{$tipo_curso}} @endif FACILITADOR: {{ $profesor->nombre}} {{ $profesor->apellido_paterno}} {{ $profesor->apellido_materno }}" :migas="['Inglés' => null]" />
+                <x-panel.encabezado :titulo="'Nivel: '.$carga_academica->nivel.' · Grupo: '.$carga_academica->grupo" :migas="['Inglés' => null]" />
+                <dl class="tw:mb-4 tw:space-y-2 tw:text-sm">
+                    @if ($tip_c == 1)
+                        <div>
+                            <dt class="tw:inline tw:font-semibold">Estado del nivel</dt>
+                            <dd class="tw:inline">{{ $tipo_curso }}</dd>
+                        </div>
+                    @endif
+                    <div>
+                        <dt class="tw:inline tw:font-semibold">Facilitador</dt>
+                        <dd class="tw:inline">{{ $profesor->nombre }} {{ $profesor->apellido_paterno }} {{ $profesor->apellido_materno }}</dd>
+                    </div>
+                </dl>
             </div>
         </div>
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" id="consultar">

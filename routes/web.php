@@ -251,9 +251,15 @@ Route::middleware('auth')->group(function () {
 //Rutas Jefe de Division
     Route::resource('/docente_actividad', 'DocenteActividadJefeController');
     Route::get('/docente_nueva_actividad', function () {
-        $id_actividad = request()->query('id_actividad');
-        $categoriass = \App\ActividadesComplementarias::where('id_categoria', '=', $id_actividad)->get();
-        return Response::json($categoriass);
+        $categoria = filter_var(request()->query('id_actividad'), FILTER_VALIDATE_INT);
+        $actividades = \App\ActividadesComplementarias::query()
+            ->join('actcomple_jefaturas as jefatura', 'jefatura.id_jefatura', '=', 'actividades_complementarias.id_jefatura')
+            ->where('jefatura.id_carrera', session('carrera'))
+            ->where('actividades_complementarias.id_categoria', $categoria)
+            ->where('actividades_complementarias.estado', 1)
+            ->orderBy('actividades_complementarias.descripcion')
+            ->get(['actividades_complementarias.id_actividad_comple', 'actividades_complementarias.descripcion', 'actividades_complementarias.horas']);
+        return Response::json($actividades);
     });
     //rutas para analisis de reprobacion jefes
     Route::get('/analisis-reprobacion', 'AnalisisReprobacionController@index')

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CreditosComplementarios;
+
 //use Anouar\Fpdf\Fpdf;
 use Illuminate\Http\Request;
 use Codedge\Fpdf\Fpdf\Fpdf as FPDF;
@@ -140,13 +142,11 @@ class ConstanciaGeneral extends Controller
                                     and gnral_carreras.id_carrera= ?', [$carrera]);
         $carrera_nombre=($carreras->nombre);
 
-        $datos_consultas=DB::selectOne('select gnral_alumnos.cuenta, gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno, SUM(creditos_finales.creditos) creditos,ROUND(AVG(creditos_finales.promedio)) promedio
-                                    FROM gnral_alumnos,actcomple_registro_alumnos,creditos_finales,gnral_periodos
-                                    WHERE gnral_alumnos.cuenta=actcomple_registro_alumnos.cuenta
-                                    and gnral_periodos.id_periodo=actcomple_registro_alumnos.id_periodo
-                                    and actcomple_registro_alumnos.id_registro_alumno=creditos_finales.id_registro_alumno
-                                    and gnral_alumnos.id_alumno= ?
-                                    group by gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno', [$id_alumno]);
+        $datos_consultas = CreditosComplementarios::porAlumno()
+            ->where('alumno.id_alumno', $id_alumno)
+            ->where('alumno.id_carrera', $carrera)
+            ->first();
+        abort_unless($datos_consultas && $datos_consultas->creditos >= 5, 404);
         $cuenta=($datos_consultas->cuenta);
         $nombre=($datos_consultas->nombre);
         $ap=($datos_consultas->apaterno);

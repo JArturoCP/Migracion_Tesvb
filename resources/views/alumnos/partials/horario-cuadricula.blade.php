@@ -21,7 +21,7 @@
 </style>
 <section class="horario-documento" aria-label="Horario semanal del estudiante">
     <div class="horario-encabezado">
-        <img class="horario-logo" src="{{ asset('img/logos/tesvb.png') }}" alt="TESVB">
+        <img class="horario-logo" src="{{ asset(config('tesvb.logo')) }}" alt="TESVB">
         <h2>TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</h2>
         <p class="horario-grupo">GRUPO DEL ESTUDIANTE: {{ $alumno->grupo }}</p>
     </div>

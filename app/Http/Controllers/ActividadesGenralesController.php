@@ -3,8 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use App\RegistroAlumnos;
+use App\Services\CreditosComplementarios;
 use Session;
 
 class ActividadesGenralesController extends Controller
@@ -13,18 +12,11 @@ class ActividadesGenralesController extends Controller
     public function index()
     {
 
-        $carrera = Session::get('carrera');
-        //dd($carrera);
-        $periodo=Session::get('periodo_actual');
+        $cinco_creditos = CreditosComplementarios::porAlumno()
+            ->where('alumno.id_carrera', Session::get('carrera'))
+            ->orderBy('alumno.apaterno')
+            ->get();
 
-        $cinco_creditos=DB::select('select  gnral_alumnos.id_alumno, gnral_alumnos.cuenta, gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno, SUM(creditos_finales.creditos) creditos,ROUND(AVG(creditos_finales.promedio)) promedio
-                                    FROM gnral_alumnos,actcomple_registro_alumnos,creditos_finales,gnral_periodos
-                                    WHERE gnral_alumnos.cuenta=actcomple_registro_alumnos.cuenta
-                                    and gnral_periodos.id_periodo=actcomple_registro_alumnos.id_periodo
-                                    and actcomple_registro_alumnos.id_registro_alumno=creditos_finales.id_registro_alumno and gnral_alumnos.id_carrera= ?
-                                    group by gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno', [$carrera]);
-
-        //elimino la variable creditos_finales
         return view('actividades_complementarias.jefatura.constancia_general',compact('cinco_creditos'));
 
 

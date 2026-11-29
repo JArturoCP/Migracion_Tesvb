@@ -98,7 +98,10 @@
 ?>
 
 <x-panel.modal id="mensaje_actividad" titulo="Selecciona registros" tamano="sm" aria-label="Selecciona registros">
-    <p class="tw:text-sm tw:text-red-700 tw:dark:text-red-400" role="alert">NO HAS SELECCIONADO DATOS A LIBERAR</p>
+    <p class="tw:text-sm">Selecciona al menos una planeación para liberar.</p>
+    <x-slot:pie>
+        <x-panel.boton data-dismiss="modal">Entendido</x-panel.boton>
+    </x-slot:pie>
 </x-panel.modal>
 
 </main>
@@ -129,11 +132,6 @@ $(document).ready(function(){
         if(numero==0)
         {
             $('#mensaje_actividad').modal('show');
-            setTimeout(myFunction, 2000);
-
-            function myFunction(){
-                $('#mensaje_actividad').modal('hide');
-            }
         }
         else
         {
