@@ -1,54 +1,27 @@
-<!-- Modal -->
-<div  class="modal tw-modal-compat" :class="{mostrar:modal_agregar_libro}">
-    <div class="modal-dialog modal-lg">
-
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" @click="cerrarModal_agregar_libro();">&times;</button>
-                <h4 class="modal-title tw:text-center">Agregar libro</h4>
-            </div>
-            <div class="modal-body">
-                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-                        <div class="tw:mb-4">
-                            <label for="nombre_proyecto">Titulo<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
-                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="titulo" name="titulo" type="text" v-model="libro.titulo"  placeholder="Ingresa el titulo del libro"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                            <p v-if="libro.titulo == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
-                                Este campo es obligatorio
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-                        <div class="tw:mb-4">
-                            <label for="nombre_proyecto">Autor<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
-                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="autor" name="autor" type="text" v-model="libro.autor"  placeholder="Ingresa el autor del libro"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                            <p v-if="libro.autor == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
-                                Este campo es obligatorio
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-                        <div class="tw:mb-4">
-                            <label for="nombre_proyecto">Editorial<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
-                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="editorial" name="editorial" type="text" v-model="libro.editorial"  placeholder="Ingresa la editorial del libro"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                            <p v-if="libro.editorial == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
-                                Este campo es obligatorio
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="cerrarModal_agregar_libro();">Cerrar</button>
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="guardar_libro();" :disabled="estado_guardar_libro">Guardar</button>
-                </div>
-            </div>
+<x-panel.modal id="modal_agregar_libro" titulo="Agregar libro" aria-label="Agregar libro" estatico>
+    <div class="tw:space-y-4">
+        <div>
+            <x-panel.input etiqueta="Título" id="modal_agregar_libro-titulo" name="titulo"
+                v-model="libro.titulo" onkeyup="this.value = this.value.toUpperCase()"
+                required aria-describedby="modal_agregar_libro-titulo-error" />
+            <p id="modal_agregar_libro-titulo-error" v-if="libro.titulo == ''" class="tw:mt-1.5 tw:text-xs tw:text-red-600 tw:dark:text-red-400">Este campo es obligatorio</p>
         </div>
-
+        <div>
+            <x-panel.input etiqueta="Autor" id="modal_agregar_libro-autor" name="autor"
+                v-model="libro.autor" onkeyup="this.value = this.value.toUpperCase()"
+                required aria-describedby="modal_agregar_libro-autor-error" />
+            <p id="modal_agregar_libro-autor-error" v-if="libro.autor == ''" class="tw:mt-1.5 tw:text-xs tw:text-red-600 tw:dark:text-red-400">Este campo es obligatorio</p>
+        </div>
+        <div>
+            <x-panel.input etiqueta="Editorial" id="modal_agregar_libro-editorial" name="editorial"
+                v-model="libro.editorial" onkeyup="this.value = this.value.toUpperCase()"
+                required aria-describedby="modal_agregar_libro-editorial-error" />
+            <p id="modal_agregar_libro-editorial-error" v-if="libro.editorial == ''" class="tw:mt-1.5 tw:text-xs tw:text-red-600 tw:dark:text-red-400">Este campo es obligatorio</p>
+        </div>
     </div>
-</div>
+
+    <x-slot:pie>
+        <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
+        <x-panel.boton variante="primario" v-on:click="guardar_libro" v-bind:disabled="estado_guardar_libro">Guardar</x-panel.boton>
+    </x-slot:pie>
+</x-panel.modal>

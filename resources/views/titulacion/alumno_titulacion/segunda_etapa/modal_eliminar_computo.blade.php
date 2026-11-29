@@ -1,35 +1,26 @@
-<!-- Modal -->
-<div  class="modal tw-modal-compat" :class="{mostrar:modal_eliminar_computo}">
-    <div class="modal-dialog">
-
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" @click="cerrarModal_eliminar_computo();">&times;</button>
-                <h4 class="modal-title tw:text-center">Eliminar equipo y/o material didáctico</h4>
-            </div>
-            <div class="modal-body">
-                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-                        <h4>¿ Seguro que quieres eliminar el equipo y/o material didáctico ?</h4>
-                    </div>
-                </div>
-                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-                        <p><b>Nombre del equipo o material didáctico: </b> @{{ comp.nombre_equipo }}</p>
-                        <p><b>Descripción del equipo o material didáctico: </b> @{{ comp.descripcion }}</p>
-                        <p><b>Folio fiscal del equipo o material didáctico: </b> @{{ comp.folio_fiscal }}</p>
-                        <p><b>Nombre de la tienda del equipo o material didáctico: </b> @{{ comp.nombre_tienda }}</p>
-                    </div>
-                </div>
-
-
-                <div class="modal-footer">
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="cerrarModal_eliminar_computo();">Cerrar</button>
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="eliminacion_computo();" >Aceptar</button>
-                </div>
-            </div>
+<x-panel.modal id="modal_eliminar_computo" titulo="Eliminar equipo o material" aria-label="Eliminar equipo o material" estatico>
+    <p class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-200">¿Quieres eliminar este equipo o material de la donación?</p>
+    <dl class="tw:mt-4 tw:grid tw:gap-3 tw:rounded-lg tw:bg-gray-50 tw:p-4 tw:text-sm tw:dark:bg-white/5">
+        <div>
+            <dt class="tw:font-medium tw:text-gray-600 tw:dark:text-gray-300">Equipo o material</dt>
+            <dd class="tw:break-words tw:text-gray-900 tw:dark:text-white/90" v-text="comp.nombre_equipo"></dd>
         </div>
+        <div>
+            <dt class="tw:font-medium tw:text-gray-600 tw:dark:text-gray-300">Descripción</dt>
+            <dd class="tw:break-words tw:text-gray-900 tw:dark:text-white/90" v-text="comp.descripcion"></dd>
+        </div>
+        <div>
+            <dt class="tw:font-medium tw:text-gray-600 tw:dark:text-gray-300">Folio fiscal</dt>
+            <dd class="tw:break-words tw:text-gray-900 tw:dark:text-white/90" v-text="comp.folio_fiscal"></dd>
+        </div>
+        <div>
+            <dt class="tw:font-medium tw:text-gray-600 tw:dark:text-gray-300">Tienda</dt>
+            <dd class="tw:break-words tw:text-gray-900 tw:dark:text-white/90" v-text="comp.nombre_tienda"></dd>
+        </div>
+    </dl>
 
-    </div>
-</div>
+    <x-slot:pie>
+        <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
+        <x-panel.boton variante="peligro" v-on:click="eliminacion_computo" v-bind:disabled="estado_guardar_computo">Eliminar</x-panel.boton>
+    </x-slot:pie>
+</x-panel.modal>

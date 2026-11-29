@@ -30,6 +30,6 @@
 
     @if ($estado_archivo == 1)
         <x-panel.input :id="$prefijo.'-pdf'" type="file" name="file" etiqueta="PDF del proyecto"
-            accept="application/pdf" required />
+            accept="application/pdf" data-panel-archivo="pdf" required />
     @endif
 </div>

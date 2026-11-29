@@ -110,12 +110,14 @@ it('conserva los estados de datos personales y las consultas de proyectos por ca
         ->assertSee($base.'entrega-prueba.pdf')->assertDontSee('bootstrap.min.js', false);
 
     $this->get($base.'mostrar_datos_alumno_informacion/'.$registro(34))->assertOk()
+        ->assertSee('id="registrar-entrega-asesor"', false)->assertSee('id="registrar-entrega-revisor"', false)
         ->assertSee('name="presidente"', false)->assertSee('name="secretario"', false)
-        ->assertSee('type="file"', false)->assertSee('accept="application/pdf"', false);
+        ->assertSee('id="registrar-entrega-pdf"', false)->assertSee('data-panel-archivo="pdf"', false);
     $this->get($base.'mostrar_datos_alumno_informacion/'.$registro(38))->assertOk()->assertDontSee('type="file"', false);
     $this->get($base.'editar_reporte_titulacion/37')->assertOk()
+        ->assertSee('id="editar-entrega-asesor"', false)->assertSee('id="editar-entrega-revisor"', false)
         ->assertSee('value="'.$asesor.'" selected', false)->assertSee('value="'.$revisor.'" selected', false)
-        ->assertSee('name="file"', false);
+        ->assertSee('id="editar-entrega-pdf"', false);
     $this->get($base.'enviar_reporte_titulacion/37')->assertOk()
         ->assertSee('name="id_reg_dato_alum" value="'.$registro(37).'"', false)->assertSee('DEMO37');
 });

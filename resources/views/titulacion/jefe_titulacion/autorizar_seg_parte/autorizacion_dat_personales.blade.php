@@ -1,28 +1,8 @@
-<!-- Modal -->
-<div  class="modal tw-modal-compat" :class="{mostrar:modal_enviar_aurizacion}">
-    <div class="modal-dialog">
+<x-panel.modal id="modal_autorizar_datos_personales" titulo="Autorizar datos personales" aria-label="Autorizar datos personales" estatico>
+    <p class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-200">¿Confirmas la autorización de los datos personales del estudiante?</p>
 
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" @click="cerrarModal_autorizar();">&times;</button>
-                <h4 class="modal-title tw:text-center">Autorización</h4>
-            </div>
-            <div class="modal-body">
-
-                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-                        <h4>¿ Seguro que quieres autorizar los datos personales de titulación del estudiante ?</h4>
-                    </div>
-                </div>
-
-
-                <div class="modal-footer">
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="cerrarModal_autorizar();">Cerrar</button>
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="enviar_autorizacion();" :disabled="estado_guardar_autorizar">Aceptar</button>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
+    <x-slot:pie>
+        <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
+        <x-panel.boton variante="exito" v-on:click="enviar_autorizacion" v-bind:disabled="estado_guardar_autorizar">Autorizar datos</x-panel.boton>
+    </x-slot:pie>
+</x-panel.modal>

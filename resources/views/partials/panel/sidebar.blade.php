@@ -2049,7 +2049,7 @@
                             <li>
                                 <a href="#" @click.prevent="selected = (selected === 'm64' ? '' : 'm64')" class="tw:group tw:menu-item" :class="selected === 'm64' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m64">
 @include('partials.panel.iconos.grupo', ['clave' => 'm64'])
-<span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Datos Residencia Profesional</span>
+<span class="tw:menu-item-text tw:min-w-0 tw:flex-1 tw:pe-7 tw:whitespace-normal" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Datos Residencia Profesional</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm64'])
 </a>
                                 <div x-cloak x-show.important="$store.buscador.activo || selected === 'm64'" x-collapse>

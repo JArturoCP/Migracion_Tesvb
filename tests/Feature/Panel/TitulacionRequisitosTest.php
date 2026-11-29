@@ -73,3 +73,27 @@ it('muestra los expedientes de titulación en la pestaña que corresponde a su e
         ->assertSee($base.'documentacion_alumno/34')->assertSee('Ver PDF')
         ->assertDontSee('id="confirmar-revision-documento"', false)->assertDontSee('bootstrap.min.js', false);
 });
+
+it('muestra los dieciséis diálogos de requisitos del estudiante con formularios del panel', function () {
+    EscenariosPanel::crearEsquema();
+    $this->withoutVite();
+    $alumno = EscenariosPanel::preparar('alumno', ['reg_alum_ti' => true]);
+    $alumno->tipo_usuario = 1;
+    $this->actingAs($alumno);
+
+    $pagina = $this->get('/titulacion/documentacion_requisitos_titulacion')->assertOk()
+        ->assertSee('data-panel-contenido', false)->assertDontSee('class="modal tw-modal-compat"', false);
+
+    $documento = new DOMDocument;
+    $documento->loadHTML($pagina->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+    $xpath = new DOMXPath($documento);
+    $modales = '//*[@id="envio_doc"]//*[@data-panel-modal]';
+
+    expect($xpath->evaluate('count('.$modales.')'))->toBe(16.0)
+        ->and($xpath->evaluate('count('.$modales.'//input[@type="file" and @name="file" and @required and @accept="application/pdf"])'))->toBe(14.0)
+        ->and($xpath->evaluate('count('.$modales.'//button[@type="submit"])'))->toBe(16.0);
+
+    $pagina->assertSee("guardarDocumento(\$event, 'registrar_acta_nacimiento')", false)
+        ->assertSee('v-if="documentoOpcionTitulacion"', false)
+        ->assertSee('id="modal_enviar_correcciones"', false);
+});

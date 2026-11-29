@@ -1,26 +1,9 @@
-<!-- Modal -->
-<div  class="modal tw-modal-compat" :class="{mostrar:modal_enviar}" >
-    <div class="modal-dialog">
-
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="tw:px-6 tw:pt-6 tw:pr-14">
-                <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" @click="cerrarModal_enviar();">&times;</button>
-                <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" >Enviar requisitos de titulación</h4>
-            </div>
-            <div class="tw-modal-cuerpo">
-                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <div class="tw:w-full tw:px-2">
-                        <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300 tw:text-justify"  >¿ Seguro que quieres enviar tu documentación?</h5>
-                    </div>
-                </div>
-
-                <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:pb-2">
-                    <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" @click="cerrarModal_enviar();">Cerrar</button>
-                    <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" @click="guardar_enviar();" :disabled="estado_enviar">Enviar</button>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
+<x-panel.modal id="modal_enviar" titulo="Enviar requisitos de titulación" aria-label="Enviar requisitos de titulación" estatico sin-relleno>
+    <form v-on:submit.prevent="guardar_enviar($event)" novalidate>
+        <p class="tw-modal-cuerpo tw:text-sm tw:text-gray-700 tw:dark:text-gray-200">Envía tus documentos al Departamento de Titulación para su revisión.</p>
+        <x-panel.modal-pie>
+            <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
+            <x-panel.boton type="submit" v-bind:disabled="guardandoRequisito">Enviar documentación</x-panel.boton>
+        </x-panel.modal-pie>
+    </form>
+</x-panel.modal>
