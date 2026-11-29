@@ -238,3 +238,50 @@
 :where(.tw-modulo) [role="button"]:not(:disabled) {
   cursor: pointer;
 }
+
+/* ============================
+   Responsivo global (todas las pantallas del panel)
+   ============================ */
+/* Contenedor que agrega resources/js/panel/responsivo.js a las tablas sin desplazamiento propio. */
+.tw-modulo .tesvb-auto-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tw-modulo main,
+.tw-modulo .tw-pantalla,
+.tw-modulo [class*="col-"] {
+  min-width: 0;
+}
+.tw-modulo img,
+.tw-modulo video,
+.tw-modulo iframe,
+.tw-modulo embed,
+.tw-modulo object {
+  max-width: 100%;
+}
+.tw-modulo img {
+  height: auto;
+}
+@media (max-width: 767px) {
+  /* Anchos fijos en línea (style="width: 900px") que desbordan el celular; las tablas se desplazan aparte. */
+  .tw-modulo [style*="width"]:not(table):not(th):not(td):not(col):not(canvas):not(svg) {
+    max-width: 100%;
+  }
+  .tw-modulo input:not([type="checkbox"]):not([type="radio"]),
+  .tw-modulo select,
+  .tw-modulo textarea {
+    max-width: 100%;
+  }
+  /* Rejilla de Bootstrap con desfase (col-md-offset-*, ml-[25%]): sin margen en pantallas chicas. */
+  .tw-modulo [class*="col-md-offset-"],
+  .tw-modulo [class*="col-sm-offset-"],
+  .tw-modulo [class*="col-lg-offset-"] {
+    margin-left: 0;
+  }
+  .tw-modulo .tesvb-auto-scroll > table th,
+  .tw-modulo .tesvb-auto-scroll > table td {
+    word-break: normal;
+  }
+}
