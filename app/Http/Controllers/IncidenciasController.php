@@ -21,7 +21,7 @@ class IncidenciasController extends Controller
 
        $id_usuario = Session::get('usuario_alumno');
        $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-       $id_personal = $id_personal->id_personal;
+       $id_personal = $id_personal?->id_personal;
         $id_periodo = Session::get('periodotrabaja');
         $estado_profesor = DB::SelectOne('SELECT COUNT(gnral_personales.id_personal) contar
         from gnral_personales, gnral_horarios, gnral_periodo_carreras WHERE
@@ -48,7 +48,7 @@ class IncidenciasController extends Controller
                 FROM abreviaciones_prof, abreviaciones
                 where  abreviaciones_prof.id_abreviacion=abreviaciones.id_abreviacion
                 and id_personal= ?', [$id_personal]);
-            $titulo=$titulo->titulo;
+            $titulo=$titulo?->titulo;
 
             foreach($carreras as $carrera){
                 //
@@ -262,7 +262,7 @@ ORDER BY `nombre_evidencia` ASC');
  public function vista5(){
         $id_usuario = Session::get('usuario_alumno');
         $id_personal = DB::SelectOne('SELECT * FROM gnral_personales WHERE tipo_usuario= ?', [$id_usuario]);
-        $id_personal = $id_personal->id_personal;
+        $id_personal = $id_personal?->id_personal;
 //dd($id_personal);
 
 
@@ -286,7 +286,7 @@ return view('incidencias.validar_oficios', compact('solicitudes','id_personal'))
     public function vista6(){
         $id_usuario = Session::get('usuario_alumno');
         $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-        $id_personal = $id_personal->id_personal;
+        $id_personal = $id_personal?->id_personal;
 
         /*
         $histSol=DB::select('SELECT inc_solicitudes.*,inc_articulos.nombre_articulo, gnral_personales.nombre, abreviaciones.titulo,inc_evidencias.id_evid,
@@ -355,7 +355,7 @@ return view('incidencias.validar_oficios', compact('solicitudes','id_personal'))
     public function vista7(){
         $id_usuario = Session::get('usuario_alumno');
         $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-        $id_personal = $id_personal->id_personal;
+        $id_personal = $id_personal?->id_personal;
 
         $histEvi = DB:: table ('inc_evidencias')
         ->join ('inc_tipo_evidencia', 'inc_evidencias.id_tipo_evid','=','inc_tipo_evidencia.id_tipo_evid')
@@ -382,7 +382,7 @@ return view('incidencias.validar_oficios', compact('solicitudes','id_personal'))
     public function vista8(){
         $id_usuario = Session::get('usuario_alumno');
         $id_personal=DB::selectOne('SELECT * FROM `gnral_personales` WHERE `tipo_usuario` = ?', [$id_usuario]);
-        $id_personal=$id_personal->id_personal;
+        $id_personal=$id_personal?->id_personal;
 
         $eviden= DB::table('inc_evidencias')
         ->join('inc_solicitudes', 'inc_solicitudes.id_solicitud','=','inc_evidencias.id_solicitud')
@@ -466,7 +466,7 @@ return view('incidencias.validar_oficios', compact('solicitudes','id_personal'))
 
         $id_usuario = Session::get('usuario_alumno');
         $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-        $id_personal = $id_personal->id_personal;
+        $id_personal = $id_personal?->id_personal;
        // $arti=$request->input ('id_articulo');
        // $desd_fecha=$request->input('id_desd_fech');
        // $hast_fecha=$request->input('id_hast_fech');
@@ -1129,7 +1129,7 @@ public function modificar_evidencia($id_evid){
 public function consultar_jefes(){
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     $id_periodo = Session::get('periodotrabaja');
     $carreras = DB::Select('SELECT gnral_periodo_carreras.id_carrera
     from gnral_personales, gnral_horarios, gnral_periodo_carreras WHERE
@@ -1195,7 +1195,7 @@ public function validacion_historial(){
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
    // dd($id_personal);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     //dd($id_personal);
     $solicitudes = DB:: table ('inc_solicitudes')
     ->join('inc_articulos','inc_solicitudes.id_articulo','=','inc_articulos.id_articulo')
@@ -1220,7 +1220,7 @@ public function ver($id_oficio){
 public function validar_articulos($id_articulo){
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     $articulo=$id_articulo;
 
     $anio=DB::SelectOne('SELECT p.nombre, (YEAR(NOW())-p.fch_ingreso_tesvb ) as anios_tesvb
@@ -1286,7 +1286,7 @@ public function guardar_oficio(Request $request, $id_oficio)
 public function  notificaciones() {
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     $num=1;
     $noti=DB::selectOne('SELECT COUNT(id_jefe) as contador FROM inc_solicitudes WHERE inc_solicitudes.id_jefe= ? and inc_solicitudes.id_estado_solicitud= ?', [$id_personal, $num]);
 
@@ -1296,7 +1296,7 @@ public function  notificaciones() {
 public function  notificacionesacep() {
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     $num=2;
     $noti=DB::selectOne('SELECT COUNT(id_personal) as contador FROM inc_solicitudes
     WHERE inc_solicitudes.id_personal= ? and inc_solicitudes.id_estado_solicitud= ? and inc_solicitudes.arch_solicitud IS null', [$id_personal, $num]);
@@ -1322,7 +1322,7 @@ public function historial_oficios_autorizados(){
 
         $id_usuario = Session::get('usuario_alumno');
         $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-        $id_personal = $id_personal->id_personal;
+        $id_personal = $id_personal?->id_personal;
 
 
         $historial_oficios=DB::select('SELECT gnral_personales.id_personal, gnral_personales.nombre, inc_solicitudes.*, inc_articulos.*
@@ -1352,7 +1352,7 @@ public function historial_evidencias_conocimiento($id_personal){
     $id_usuario = Session::get('usuario_alumno');
     $id_personals = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
     // dd($id_personal);
-    $id_personals = $id_personals->id_personal;
+    $id_personals = $id_personals?->id_personal;
     $id_periodo = Session::get('periodotrabaja');
 
     $estado_jefe=DB::selectOne('SELECT COUNT(id_jefe_periodo)contar  FROM gnral_jefes_periodos
@@ -1410,7 +1410,7 @@ public function validar_oficios_dep_acad_finanzas(){
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
     // dd($id_personal);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     //dd($id_personal);
     $solicitudes = DB:: table ('inc_solicitudes')
         ->join('inc_articulos','inc_solicitudes.id_articulo','=','inc_articulos.id_articulo')
@@ -1427,7 +1427,7 @@ public function validacion_departamentos_historial(){
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
     // dd($id_personal);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     //dd($id_personal);
     $solicitudes = DB:: table ('inc_solicitudes')
         ->join('inc_articulos','inc_solicitudes.id_articulo','=','inc_articulos.id_articulo')
@@ -1444,7 +1444,7 @@ public function validar_oficios_direct_historial(){
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
     // dd($id_personal);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     //dd($id_personal);
     $solicitudes = DB:: table ('inc_solicitudes')
         ->join('inc_articulos','inc_solicitudes.id_articulo','=','inc_articulos.id_articulo')
@@ -1493,7 +1493,7 @@ public function historial_evid_personal(){
     $id_usuario = Session::get('usuario_alumno');
     $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
     // dd($id_personal);
-    $id_personal = $id_personal->id_personal;
+    $id_personal = $id_personal?->id_personal;
     $id_periodo = Session::get('periodotrabaja');
 
     $estado_jefe=DB::selectOne('SELECT COUNT(id_jefe_periodo)contar  FROM gnral_jefes_periodos

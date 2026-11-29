@@ -1,36 +1,34 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Titulación')
+@include('partials.panel.recursos_app', ['datepicker' => true])
 @section('content')
+<div class="tw-pantalla">
 
-    <main class="col-md-12">
+    <main class="tw:w-full tw:lg:w-full tw:px-2">
 
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h1 class="panel-title text-center">Enviar registro de jurado y fecha de titulación</h1>
-                    </div>
-                </div>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <x-panel.encabezado titulo="Enviar registro de jurado y fecha de titulación" :migas="['Titulación' => null]" />
             </div>
         </div>
 
         @if($estado == 0)
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="row">
-                                <h3 style="text-align: center">Consultar semana para titularme</h3>
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <h3 class="tw:text-center">Consultar semana para titularme</h3>
                             </div>
-            <div class="row">
-                <div class="col-md-4 col-md-offset-1">
-                    <div class="form-group">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-4/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4">
                         <label for="deparamento">Selecciona fecha inicial</label>
-                        <div class='input-group date' data-date-format="dd/mm/yyyy" id='fecha_inicial' >
-                            <input type='text' id="fecha_inicial1" class="form-control" required />
-                            <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar">
+                        <div class='date tw:flex tw:w-full tw:items-stretch' data-date-format="dd/mm/yyyy" id='fecha_inicial' >
+                            <input type='text' id="fecha_inicial1" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required />
+                            <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400">
+                                        <span class="fa fa-calendar">
                                      </span>
                                     </span>
                         </div>
@@ -38,11 +36,11 @@
                     </div>
 
                 </div>
-                <div class="col-md-3">
+                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
 
-                    <div id="siguiente" class="form-group"></div>
+                    <div id="siguiente" class="tw:mb-4"></div>
                 </div>
-                <div class="col-md-3">
+                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
 
                     <div id="boton" ></div>
                 </div>
@@ -121,4 +119,5 @@
         }
     </style>
 
+</div>
 @endsection

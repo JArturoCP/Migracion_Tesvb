@@ -243,8 +243,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('nueva_actividad', 'RegistrarActSubController');
     Route::post('nueva_categoria', 'RegistrarActSubController@categoria');
     Route::resource('/solicitud_alumnos', 'SolicitudAlumnosSubController');
-    Route::get('/edita_sub_aceptar/{arreglo}', 'SolicitudAlumnosSubController@modifica_jefe');
-    Route::get('/ed_sub/{arreglo}', 'SolicitudAlumnosSubController@modifica_jefe_no');
+    Route::post('/edita_sub_aceptar/{arreglo}', 'SolicitudAlumnosSubController@modifica_jefe');
+    Route::post('/ed_sub/{arreglo}', 'SolicitudAlumnosSubController@modifica_jefe_no');
     Route::resource('/datos_estadisticos', 'DatosEstadisticosSubController');
     Route::resource('/datos_historicos_graficos', 'DatosGraficosHistoricos');
     Route::get('/generar_excel', 'DatosGraficosHistoricos@excelAlumnosActividades');
@@ -275,7 +275,7 @@ Route::middleware('auth')->group(function () {
     //hasta aqui rutas de reprobacion
     Route::resource('/alumnos_actividades', 'SolicitudAlumnosJefeController');
     Route::resource('/libera_planeacion', 'LiberaPlaneacionJefeController');
-    Route::get('/edita_planeacion/{arreglo}', 'LiberaPlaneacionJefeController@planeacion_jefe');
+    Route::post('/edita_planeacion/{arreglo}', 'LiberaPlaneacionJefeController@planeacion_jefe');
 //Route::get('/planeacion_si/{arreglo}','LiberaPlaneacionJefeController@planeacion_jefe_si');
     Route::resource('/constancias', 'LiberaActividadJefeController')->only(['index']);
     Route::resource('/constancia_gen', 'ActividadesGenralesController');
@@ -287,15 +287,15 @@ Route::middleware('auth')->group(function () {
 /////////////RUTA PARA CAMBIAR PERIODO///////
     Route::get('/periodo/{id_periodo}', 'HomeController@recargaperiodo');
 //////////////////////////////////////777
-    Route::get('/constancias_si/{arreglo}', 'LiberaActividadJefeController@constancias_si');
+    Route::post('/constancias_si/{arreglo}', 'LiberaActividadJefeController@constancias_si');
 //Route::get('/constancias_no/{arreglo}','LiberaActividadJefeController@constancias_no');
     Route::resource('/datos_historicos', 'DatosHistoricosJefeController');
-    Route::get('/edita_jefe_aceptar/{arreglo}', 'SolicitudAlumnosJefeController@modifica_jefe');
+    Route::post('/edita_jefe_aceptar/{arreglo}', 'SolicitudAlumnosJefeController@modifica_jefe');
 //Route::get('/ed/{arreglo}','SolicitudAlumnosJefeController@modifica_jefe_no');
 //Rutas de Profesor
     Route::resource('/planeacion_actividad', 'PlaneaActividadProfController');
     Route::resource('/consulta_general', 'ConsultaGenralProfController');
-    Route::get('/insercion_datos/{arreglo}', 'ConsultaGenralProfController@datos');
+    Route::post('/insercion_datos/{arreglo}', 'ConsultaGenralProfController@datos');
 ///RUTA PARA ABRIR ARCHIVOS EN NAVEGADOR DEL PROFESOR/////
     Route::get('archivo_docente/{id_file}', function ($id_file) {
         $mensaje = 'El documento no se encuentra disponible. Contacte al líder o al administrador del sistema.';
@@ -346,7 +346,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/acta_materias/{id_alumno}/{turno}/{semestre}/{grupo}', 'Cal_pdf_acta_alumnoController@acta_materias');
 
     Route::resource('/desactivar', 'validacion_de_cargaController@desactivar');
-    Route::get('/activar', 'Buscar_alumnos@activar');
+    Route::post('/activar', 'Buscar_alumnos@activar');
     Route::get('/cuenta_alumno/{cuenta}', 'datos_alumno@buscarcuenta');
     Route::get('/periodo/{id_periodo}', 'HomeController@recargaperiodo');
     Route::resource('/datos_alumno', 'datos_alumno')->middlewareFor(['index', 'store'], \App\Http\Middleware\SoloAlumnos::class);
@@ -376,8 +376,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('/checar_carga', 'checar_cargaController')->only(['index', 'edit', 'update', 'destroy']);
     Route::resource('/checar_cargau', 'checar_cargaController')->only(['index', 'edit', 'update', 'destroy']);
     Route::resource('/checar', 'checar_cargaController')->only(['index', 'edit', 'update', 'destroy']);
-    Route::get('/enviar_carga/{id}', 'checar_cargaController@enviarcarga');
-    Route::get('/enviar_carga_jefe_division/{id}', 'checar_cargaController@enviarcargajefe');
+    Route::post('/enviar_carga/{id}', 'checar_cargaController@enviarcarga');
+    Route::post('/enviar_carga_jefe_division/{id}', 'checar_cargaController@enviarcargajefe');
     Route::get('/revicion_control_escolar/{id}', 'checar_cargaController@revicion');
 
     /////////////////////////
@@ -394,7 +394,7 @@ Route::middleware('auth')->group(function () {
         $municipios = \App\Municipios::where('id_estado', '=', $id_estado)->get();
         return Response::json($municipios);
     });
-    Route::get('/ajax/{arreglo}', 'checar_cargaController@insertarvarios');//{
+    Route::post('/ajax/{arreglo}', 'checar_cargaController@insertarvarios');//{
 
 
 
@@ -402,8 +402,8 @@ Route::middleware('auth')->group(function () {
 //////////////////////Evaluacion por parte del alumno////////////////
     Route::resource('/evaluacion_alumno', 'evaluacion_alumnoController');
 //insercion de preguntas
-    Route::get('/insertar/{arreglo}', 'evaluacion_alumnoController@insertar');
-    Route::get('/insertaralumno_materia/{arreglo}', 'evaluacion_alumnoController@insertaralumno_materia');
+    Route::post('/insertar/{arreglo}', 'evaluacion_alumnoController@insertar');
+    Route::post('/insertaralumno_materia/{arreglo}', 'evaluacion_alumnoController@insertaralumno_materia');
     //////////////////////////EVALUA/tutorias/reportecoordinador/tutorias_reportesemestralinstitucionalCION DOCENTE GUARDAR COMENTARIOS//////////////////////////////
     Route::post('/evaluacion_alumno/guardar_comentario','evaluacion_alumnoController@guardar_comentario');
     Route::resource('/comentarios_docentes', 'Eva_docentes_comentario')->only(['index']);
@@ -434,23 +434,23 @@ Route::middleware('auth')->group(function () {
     Route::resource('/generales/extra_clases', 'ExtraClaseController');
     Route::resource('/generales/aulas', 'AulaController');
     Route::resource('/generales/jefaturas', 'JefaturaController');
-    Route::get('/aulas/estados/{id}', 'AulaController@estado');
+    Route::post('/aulas/estados/{id}', 'AulaController@estado');
     Route::resource('/reticulass', 'ReticulaController')->only(['index', 'store', 'show', 'edit', 'update', 'destroy']);
-    Route::get('/reticulass_elimina/{id}', 'ReticulaController@destroy');
+    Route::post('/reticulass_elimina/{id}', 'ReticulaController@destroy');
     Route::post('/agregar_materias/', 'ReticulaController@store');
     Route::get('reticulasmo/{id}/edit', 'ReticulaController@edit');
     Route::get('ver/reticulas/{id}', 'ReticulaController@mostrar_reticulas');
     Route::get('ver/materias/directivo/{idc}/{idr}', 'ReticulaController@mostrar_reticulas_direc');
     Route::get('ver/reticulas/directivo/{id}', 'ReticulaController@mostrar_reticulasd');
-    Route::get('agrega/reticulas/{name}', 'ReticulaController@agrega_reticulas');
+    Route::post('agrega/reticulas/{name}', 'ReticulaController@agrega_reticulas');
     Route::resource('/docente', 'DocentesController')->only(['index', 'show', 'update', 'destroy']);
     Route::get('/docentes/modificar/', 'DocentesController@modificar_docentes');
     Route::resource('/docentes/create', 'DocentesAgController')->only(['index', 'store']);
     Route::delete('/docente/eliminar/{id}', 'DocentesController@eliminar');
-    Route::get('/docentes/perfiles/{perfil}', 'DocentesAgController@perfiles');
-    Route::get('/docentes/cargos/{cargo}/{abre}', 'DocentesAgController@cargos');
-    Route::get('/docentes/abreviaciones/{abrevia}', 'DocentesAgController@abreviaciones');
-    Route::get('/docentes/situaciones/{situacion}/{abre}', 'DocentesAgController@situaciones');
+    Route::post('/docentes/perfiles/{perfil}', 'DocentesAgController@perfiles');
+    Route::post('/docentes/cargos/{cargo}/{abre}', 'DocentesAgController@cargos');
+    Route::post('/docentes/abreviaciones/{abrevia}', 'DocentesAgController@abreviaciones');
+    Route::post('/docentes/situaciones/{situacion}/{abre}', 'DocentesAgController@situaciones');
     Route::get('/docentes/materias/{idprof}', 'MateriasPerfilController@index');
     Route::post('/agrega/materias_perfil', 'MateriasPerfilController@agrega_materias');
     Route::resource('/horarios/armar_horarios', 'ArmarHorariosController')->only(['index', 'store', 'edit', 'update', 'destroy']);
@@ -461,7 +461,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/pdf_aulas/{id_carrera}/{id_aula}', 'PdfHorariosController@aulas');
     Route::get('/pdf_grupos/{sem}/{grupo}/{carr}', 'PdfHorariosController@gruposs');
     Route::post('/crear_horarios', 'ArmarHorariosController@redireccionar');
-    Route::get('/agrega/act/{tipo}/{id}/{n}', 'ArmarHorariosController@agrega_actividad');
+    Route::post('/agrega/act/{tipo}/{id}/{n}', 'ArmarHorariosController@agrega_actividad');
     Route::resource('/plantilla/docentes', 'DocentesPlantillaController');
     Route::resource('/plantilla/ver', 'DocentesPlantillaVerController')->only(['index']);
     Route::get('/plantilla/datos/{id_carrera}/{id_cargo}', 'DocentesPlantillaVerController@show');
@@ -469,7 +469,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/graficas/{idp}/{idc}', 'DocentesPlantillaVerController@graficas');
     Route::get('/graficas_admin/{idp}/{idc}', 'DocentesPlantillaEduController@graficas');
     Route::resource('/plantilla/educativa', 'DocentesPlantillaEduController')->only(['index', 'edit', 'update', 'destroy']);
-    Route::get('/aprobar_act/{hr}/{act}', 'DocentesPlantillaEduController@aprobar');
+    Route::post('/aprobar_act/{hr}/{act}', 'DocentesPlantillaEduController@aprobar');
     Route::get('/p_educativa/datos/{carrera}/{cargo}', 'DocentesPlantillaEduController@show');
 //jefaturas
     Route::resource('/horarios/hrs_grupos/jefes', 'HrsGruposJController')->only(['index', 'store', 'show', 'edit', 'update', 'destroy']);
@@ -503,13 +503,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/pdf_plantilla/{cargo}', 'PdfHorariosController@plantilla');
     Route::post('/comprueba/creditos', 'ArmarHorariosController@comprobar_creditos');
     Route::get('/recarga_personal/{idcarrera}', 'HomeController@recargapersonal');
-    Route::get('/agregando/cantidad/{iddis}/{cant}', 'DistribucionController@agregar_cantidad');
-    Route::get('/cambiar/caso/{idh}/{caso}', 'RelacionController@agregar_caso');
+    Route::post('/agregando/cantidad/{iddis}/{cant}', 'DistribucionController@agregar_cantidad');
+    Route::post('/cambiar/caso/{idh}/{caso}', 'RelacionController@agregar_caso');
     Route::resource('/personales', 'Personales')->names('personales_lista');
     Route::resource('/persona', 'Personales');
     Route::resource('/personalesu', 'Personales');
     Route::get('/datos_academicos/{id}', 'DocentesController@editar');
-    Route::get('/modifica_datos/{c}/{hm}/{hmi}', 'DocentesController@actualizar');
+    Route::post('/modifica_datos/{c}/{hm}/{hmi}', 'DocentesController@actualizar');
 
     Route::resource('/formatos/horas_docentes', 'Hrs_docentesClasesController')->only(['index']);
     Route::get('/formatos/excel_horas_docentes/', 'Hrs_docentesClasesController@excel_horas_docentes');
@@ -557,9 +557,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/servicios_escolares/estadisticas/indice_reprobacion_semestre_materia/{id_carrera}/{id_semestre}', 'SEscolaresController@estadisticas_indice_reprobacion_sem');
 
     Route::get('/servicios_escolares/estadisticas/indice_reprobacion_semestre/{id_carrera}/{id_semestre}', 'SEscolaresController@estadisticas_indice_reprobacion_sem');
-    Route::get('/servicios_escolares/acciones/{id_docente}/{id_materia}/generar_periodo', 'SEscolaresController@generaPeriodo');
-    Route::get('/servicios_escolares/actualizaCalificacion', 'SEscolaresController@modificaCalificacion');
-    Route::get('/servicios_escolares/modificaCalificacionSumativa', 'SEscolaresController@modificaCalificacionSumativa');
+    Route::post('/servicios_escolares/acciones/{id_docente}/{id_materia}/generar_periodo', 'SEscolaresController@generaPeriodo');
+    Route::post('/servicios_escolares/actualizaCalificacion', 'SEscolaresController@modificaCalificacion');
+    Route::post('/servicios_escolares/modificaCalificacionSumativa', 'SEscolaresController@modificaCalificacionSumativa');
     Route::get('/generar_excel/acta_constitutiva/{id_profesor}/{id_materia}/{id_grupo}', 'Cali_actaController@acta_constituitiva');
     Route::get('/generar_excel/acta_constitutiva_sumativa/{id_profesor}/{id_materia}/{id_grupo}', 'Cali_actaController@acta_constituitiva_sumativa');
     //  Route::get('/generar_excel/acta_sumativa/{id_profesor}/{id_materia}/{id_grupo}', 'Cali_actaController@acta_sumativa');
@@ -571,8 +571,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/servicios_escolares/bitacora_periodos', 'SEscolaresController@bitacoraPeriodos');
     Route::get('/servicios_escolares/bitacora_evaluaciones', 'SEscolaresController@bitacoraEvaluaciones');
     Route::get('/servicios_escolares/bitacora_evaluaciones_sumativas', 'SEscolaresController@bitacoraEvaluaciones_sumativas');
-    Route::get('/servicios_escolares/genperiodoSumativas', 'SEscolaresController@genperiodoSumativas');
-    Route::get('/servicios_escolares/periodoSumativas/{id_periodo_sum}/modifica', 'SEscolaresController@modperiodoSumativas');
+    Route::post('/servicios_escolares/genperiodoSumativas', 'SEscolaresController@genperiodoSumativas');
+    Route::post('/servicios_escolares/periodoSumativas/{id_periodo_sum}/modifica', 'SEscolaresController@modperiodoSumativas');
 
     Route::get('/servicios_escolares/excel_datos', 'Datos_Generales_al_excelController@export');
     Route::get('/generar_excel/alumnos', 'Datos_Generales_al_excelController@exportAlumnos');
@@ -618,10 +618,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/servicios_escolares/especialidades/', 'Cal_historial_academicoController@especialidades');
     Route::get('/servicios_escolares/especialidades/carreras/{id_carrera}', 'Cal_historial_academicoController@especialidades_carrera');
     Route::get('/especialidades/modificar/{id_especialidad}', 'Cal_historial_academicoController@modificar_especialidad');
-    Route::get('/especialidades/modificacion_especialidad/{id_especialidad}/{especialidad}', 'Cal_historial_academicoController@modificacion_especialidad');
+    Route::post('/especialidades/modificacion_especialidad/{id_especialidad}/{especialidad}', 'Cal_historial_academicoController@modificacion_especialidad');
     Route::post('/registrar/especialidad/{id_carrera}', 'Cal_historial_academicoController@registrar_especialidad');
     Route::get('/plan/modificar/{id_plan}', 'Cal_historial_academicoController@modificar_plan');
-    Route::get('/plan/modificacion_plan/{id_plan}/{plan}', 'Cal_historial_academicoController@modificacion_plan');
+    Route::post('/plan/modificacion_plan/{id_plan}/{plan}', 'Cal_historial_academicoController@modificacion_plan');
     Route::post('/plan/registrar_plan/{id_carrera}', 'Cal_historial_academicoController@registrar_plan');
     Route::get('/servicios_escolares/registrar_semestre_alumnos/carrera', 'Cal_semestre_regController@reg_semestre_alumno_carrera');
     Route::get('/servicios_escolares/registrar_semestre_al/{id_carrera}', 'Cal_semestre_regController@registrar_semestre_al');
@@ -718,7 +718,7 @@ Route::middleware('auth')->group(function () {
     Route::put("riesgos/seguimiento/date_riesgo/{id}", 'RiSeguimientoController@updateDateRiesgo');
     Route::put("riesgos/seguimiento/date_oportunidad/{id}", 'RiSeguimientoController@updateDateOportunidad');
 //oficios de comision
-    Route::get('/notificaciones/redireccionar/validar', 'OficiosRegistrarcomisionadosController@rediccionamiento');
+    Route::post('/notificaciones/redireccionar/validar', 'OficiosRegistrarcomisionadosController@rediccionamiento');
     Route::get('/notificaciones/oficios', 'OcEvaluacionOficioController@notificaciones');
     Route::get('/mostrar_validacion', 'OcEvaluacionOficioController@mostrarvalidados');
     Route::get('/mostrar_validacion_personal', 'OcEvaluacionOficioController@mostrarvalidadospersonal');
@@ -753,16 +753,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/oficios/modificar/{id_oficio}', 'OficiosComisionController@modificaregistrados');
     Route::get('/oficios/modificar/oficio_aceptado/{id_oficio}', 'OficiosComisionController@modificaroficio_aceptado');
     Route::get('/oficios/comisionados/{id}', ['as' => 'personalcomisionado', 'uses' => 'OficiosComisionController@registrados']);
-    Route::get('/oficios/solicitudenviar/{id_oficio}', 'OcRegOficioController@envio');
-    Route::get('/oficios/modificar_oficio/comisionado/{id_oficio_comisionado}', 'OcRegOficioController@aceptar_modificacion');
+    Route::post('/oficios/solicitudenviar/{id_oficio}', 'OcRegOficioController@envio');
+    Route::post('/oficios/modificar_oficio/comisionado/{id_oficio_comisionado}', 'OcRegOficioController@aceptar_modificacion');
     Route::get('/oficios/registrosoficio', 'OcRegOficioController@index');
     Route::get('/oficios/historialoficios', 'OcRegOficioController@historialoficios');
     Route::get('/oficios/mostrar/{id_oficio}', 'OcRegOficioController@mostrar');
     Route::post('/oficios/comisionado/agregarcomisionados', 'OficiosRegistrarcomisionadosController@store');
-    Route::get('/oficios/aceptadosubdireccion/{id_oficio}', 'OcRegOficioController@aceptadosubdireccion');
-    Route::get('/oficios/rechazadosubdireccion/{id_oficio}', 'OcRegOficioController@rechazadosubdireccion');
-    Route::get('/oficios/aceptado/{id_oficio}', 'OcRegOficioController@aceptado');
-    Route::get('/oficios/rechazado/{id_oficio}', 'OcRegOficioController@rechazado');
+    Route::post('/oficios/aceptadosubdireccion/{id_oficio}', 'OcRegOficioController@aceptadosubdireccion');
+    Route::post('/oficios/rechazadosubdireccion/{id_oficio}', 'OcRegOficioController@rechazadosubdireccion');
+    Route::post('/oficios/aceptado/{id_oficio}', 'OcRegOficioController@aceptado');
+    Route::post('/oficios/rechazado/{id_oficio}', 'OcRegOficioController@rechazado');
     Route::get('pdfregistro/{id_oficio}', [
         'as' => 'pdfregistro',
         'uses' => 'PdfOficioController@index',
@@ -800,7 +800,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('/centro_computo/activar_armar_horarios', 'C_C_Controller')->only(['index']);
 ///
     Route::resource('sgc/programa', 'SgcProgramaController');///
-    Route::resource('sgc/procesoAgenda', 'SgcProcesoAgendaController');
+    // create guarda las relaciones proceso-agenda: solo POST.
+    Route::post('sgc/procesoAgenda/create', 'SgcProcesoAgendaController@create')->name('procesoAgenda.create');
+    Route::resource('sgc/procesoAgenda', 'SgcProcesoAgendaController')->except(['create']);
     Route::resource('sgc/auditorias', 'SgcAuditoriasController')->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);///
     Route::resource('sgc/asignaAudi', 'SgcAsignaAudiController');
     Route::resource('sgc/guarda_evento', 'SgcAgendaController');
@@ -819,12 +821,16 @@ Route::middleware('auth')->group(function () {
     Route::resource('sgc/reporte_programa', 'SgcReporteAuditoriaController');
     Route::get('sgc/print_reporte/{data}', 'SgcReporteAuditoriaController@show');///
 //Recursos Auditorias********************************************************************
-    Route::resource('auditorias/auditores', 'AudAuditoresController')->names('aud_auditores');
+    // edit guarda los roles de los auditores: solo POST.
+    Route::post('auditorias/auditores/{auditore}/edit', 'AudAuditoresController@edit')->name('aud_auditores.edit');
+    Route::resource('auditorias/auditores', 'AudAuditoresController')->names('aud_auditores')->except(['edit']);
     Route::resource('auditorias/programas', 'AudProgramasController');
     Route::resource('auditorias/print_page_job', 'AudPdfHojaController')->names('aud_print_page_job');
     Route::resource('auditorias/planes', 'AudAuditoriasController');
     Route::resource('auditorias/procesos_plan', 'AudAuditoriaProcesoController');
-    Route::resource('auditorias/auditores_asignados', 'AudAuditorAuditoriaController');
+    // show guarda los roles de los auditores asignados: solo POST.
+    Route::post('auditorias/auditores_asignados/{auditores_asignado}', 'AudAuditorAuditoriaController@show')->name('auditores_asignados.show');
+    Route::resource('auditorias/auditores_asignados', 'AudAuditorAuditoriaController')->except(['show']);
     Route::resource('auditorias/agenda', 'AudAgendaController');
     Route::resource('auditorias/informe', 'AudInformeController');
     Route::get('auditorias/printinforme/{id}/{aprueba}', 'AudPrintController@printInforme');
@@ -835,7 +841,9 @@ Route::middleware('auth')->group(function () {
     Route::post("auditorias/validar_programa/{id}", "AudProgramasController@statePrograma");
     Route::get('auditorias/validar/{id}/edit', 'AudValidarAgendaController@edit')->whereNumber('id');
     Route::resource('auditorias/evento', 'AudAgendaEventoController')->only(['index', 'create', 'store', 'show', 'edit', 'update']);
-    Route::resource('auditorias/procesos', 'AudProcesosController');
+    // edit guarda el sistema de cada proceso: solo POST.
+    Route::post('auditorias/procesos/{proceso}/edit', 'AudProcesosController@edit')->name('procesos.edit');
+    Route::resource('auditorias/procesos', 'AudProcesosController')->except(['edit']);
     Route::post("auditorias/procesos_unidad", 'AudProcesosController@addUnidad');
     Route::delete("auditorias/procesos_unidad/{id}", 'AudProcesosController@deleteUnidad');
 
@@ -854,7 +862,7 @@ Route::middleware('auth')->group(function () {
     Route::get('auditorias/printExcel/{id}/{aprueba}', 'AudPrintController@printProgramaExcel');
     Route::post('auditorias/add_observacion/{id}', 'AudAuditoriaProcesoController@addObs');
     Route::post('auditorias/edit_observacion/{id}', 'AudAuditoriaProcesoController@editObs');
-    Route::get('auditorias/delete_observacion/{id}', 'AudAuditoriaProcesoController@delObs');
+    Route::post('auditorias/delete_observacion/{id}', 'AudAuditoriaProcesoController@delObs');
     Route::get('auditorias/ver_disponibilidad/{id}', 'AudValidarAgendaController@disponibilidad');
     Route::get('auditorias/validar_hora/{id}', 'AudValidarAgendaController@hora');
     Route::get('auditorias/get_responsable_area/{id}', 'AudReporteController@getRespons');
@@ -937,7 +945,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/residencia/guardar_comentarios_justificacion/', 'Resi_revisar_anteproyectoController@guardar_comentarios_justificacion');
     Route::post('/residencia/guardar_comentarios_marcoteorico/', 'Resi_revisar_anteproyectoController@guardar_comentarios_marcoteorico');
     Route::post('/residencia/guardar_comentarios_cronograma/', 'Resi_revisar_anteproyectoController@guardar_comentarios_cronograma');
-    Route::get('/residencia/enviar_anteproyecto_alumno/{id_anteproyecto}/{id_profesor}', 'Resi_revisar_anteproyectoController@enviar_anteproyecto_alumno');
+    Route::post('/residencia/enviar_anteproyecto_alumno/{id_anteproyecto}/{id_profesor}', 'Resi_revisar_anteproyectoController@enviar_anteproyecto_alumno');
     Route::resource('/residencia/correcciones_anteproyecto', 'Resi_correcciones_anteproyectoControllorer')->only(['index']);
     Route::get('/residencia/anteproyecto/corregir_objetivos', 'Resi_correcciones_anteproyectoControllorer@corregir_objetivos');
     Route::get('/residencia/anteproyecto/corregir_alcances', 'Resi_correcciones_anteproyectoControllorer@corregir_alcances');
@@ -1105,8 +1113,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/ingles_horarios/horarios_ingles_niveles/{id_profesor}/{id_niveles}', 'In_armar_horarioinglesController@horario_ingles_niveles');
     Route::get('/ingles_horarios/ingles_niveles/', 'In_armar_horarioinglesController@ingles_niveles');
     Route::get('/ingles_horarios/profesor_horarios/{id_profesor}/{id_niveles}/{id_grupo}', 'In_armar_horarioinglesController@profesor_horarios');
-    Route::get('/ingles_horarios/agregar_horario_semana/{id_semana}/{id_grupo}/{id_profesor}/{id_niveles}', 'In_armar_horarioinglesController@agregar_horas');
-    Route::get('/ingles_horarios/eliminar_horario_semana/{id_registro_horario}/{id_grupo}/{id_profesor}/{id_niveles}', 'In_armar_horarioinglesController@eliminar_horario_semana');
+    Route::post('/ingles_horarios/agregar_horario_semana/{id_semana}/{id_grupo}/{id_profesor}/{id_niveles}', 'In_armar_horarioinglesController@agregar_horas');
+    Route::post('/ingles_horarios/eliminar_horario_semana/{id_registro_horario}/{id_grupo}/{id_profesor}/{id_niveles}', 'In_armar_horarioinglesController@eliminar_horario_semana');
     Route::get('/ingles_horarios/pdf_profesor_horarios/{id_profesor}', 'In_pdf_horarioinglesController@index');
 
     Route::get('/ingles_horarios/llenar_carga_academica/', 'In_carga_academicaController@index');
@@ -1114,11 +1122,11 @@ Route::middleware('auth')->group(function () {
     /*Route::get('/ingles_estadistica/estadisticas_genero/', 'In_carga_academicaController@estadisticas_genero');
     Route::get('/ingles_estadistica/excelestadisticas_genero/', 'In_carga_academicaController@excelestadisticas_genero');*/
     Route::post('/ingles_horarios/guardar_iniciar_carga_academica/', 'In_carga_academicaController@guardar_iniciar_carga_academica');
-    Route::get('/ingles_horarios/enviar_carga_academica_ingles/{id_nivel}/{id_grupo}/{id_tipo_curso}', 'In_carga_academicaController@enviar_carga_academica_ingles');
+    Route::post('/ingles_horarios/enviar_carga_academica_ingles/{id_nivel}/{id_grupo}/{id_tipo_curso}', 'In_carga_academicaController@enviar_carga_academica_ingles');
     Route::get('/ingles_horarios/revision_carga_academica/', 'In_carga_academicaController@revision_carga_academica');
     Route::get('/ingles_horarios/carga_academica_niveles/{id_niveles}', 'In_carga_academicaController@carga_academica_niveles');
     Route::get('/ingles_horarios/carga_academica_grupo/{id_hrs_niveles_grupo}', 'In_carga_academicaController@carga_academica_grupo');
-    Route::get('/ingles_horarios/seleccionar_grupo_carga/{id_hrs_niveles_grupo}/{numero}', 'In_carga_academicaController@seleccionar_grupo_carga');
+    Route::post('/ingles_horarios/seleccionar_grupo_carga/{id_hrs_niveles_grupo}/{numero}', 'In_carga_academicaController@seleccionar_grupo_carga');
 
     /*
     {{-- ========================================================= --}}
@@ -1202,8 +1210,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/ingles/desactivar_grupos/', 'In_validar_gruposController@index');
     Route::get('/ingles/profesores/desactivar_grupos_profesor/{id_profesores}', 'In_validar_gruposController@desactivar_grupos_profesor');
-    Route::get('/ingles/profesores/desactivar_grupo_prof/{id_nivel}/{id_grupo}', 'In_validar_gruposController@desactivar_grupo_prof');
-    Route::get('/ingles/profesores/activar_grupo_prof/{id_nivel}/{id_grupo}', 'In_validar_gruposController@activar_grupo_prof');
+    Route::post('/ingles/profesores/desactivar_grupo_prof/{id_nivel}/{id_grupo}', 'In_validar_gruposController@desactivar_grupo_prof');
+    Route::post('/ingles/profesores/activar_grupo_prof/{id_nivel}/{id_grupo}', 'In_validar_gruposController@activar_grupo_prof');
     Route::get('/ingles/profesores/agregar_usuarios_grupo_prof/{id_nivel}/{id_grupo}', 'In_validar_gruposController@agregar_usuarios_grupo_prof');
     Route::get('/ingles/consultar_usuarios_grupo_prof/{id_nivel}/{id_grupo}/{id_carrera}/{id_semestre}/{id_grupos_carrera}', 'In_validar_gruposController@consultar_usuarios_grupo_prof');
     Route::get('/ingles/profesores/datos_usuario_ingles/{id_alumno}/{id_nivel}/{id_grupo}', 'In_validar_gruposController@datos_usuario_ingles');
@@ -1234,14 +1242,14 @@ Route::middleware('auth')->group(function () {
     ///////////////////*****************************************//////////////////////////////////////////////////
 /// ///////////////////Beca de estimulo********////
     Route::resource('/beca_estimulo', 'Beca_SolicitudController')->only(['index']);
-    Route::get('/beca_estimulo/enviar_solicitud/{id_alumno}/{descuento_estimulo}/{promedio}/{id_semestre}', 'Beca_SolicitudController@enviar_estimulo');
+    Route::post('/beca_estimulo/enviar_solicitud/{id_alumno}/{descuento_estimulo}/{promedio}/{id_semestre}', 'Beca_SolicitudController@enviar_estimulo');
     Route::get('/beca_estimulo/escolares/autorizar', 'Beca_SolicitudController@escolares_autorizar');
-    Route::get('/beca_estimulo/escolares/verificar_beca/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca');
-    Route::get('/beca_estimulo/escolares/verificar_beca_profesionales/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca_profesionales');
+    Route::post('/beca_estimulo/escolares/verificar_beca/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca');
+    Route::post('/beca_estimulo/escolares/verificar_beca_profesionales/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca_profesionales');
     Route::get('/beca_estimulo/academico/autorizar', 'Beca_SolicitudController@autorizar_academico');
     Route::get('/beca_estimulo/academico_solicitud/{id_autorizar}', 'Beca_pdf_SolicitudBecaController@index');
     Route::post('/beca_estimulo/vulnerabilidad_registrar', 'Beca_vulnerabilidadController@index');
-    Route::get('/beca_estimulo/escolares/auto_verificar', 'Beca_SolicitudController@auto_verificar_beca');
+    Route::post('/beca_estimulo/escolares/auto_verificar', 'Beca_SolicitudController@auto_verificar_beca');
 ///////////////////////******computo***//////////
     Route::resource('/computo/calificar', 'Computo_calificarController')->only(['index']);
     Route::get('/computo/calificacion_al/{id_carga}', 'Computo_calificarController@calificacion_al');
@@ -1284,7 +1292,7 @@ Route::middleware('auth')->group(function () {
 /// **********solicitud de adeudo
     Route::resource('/solicitud_adeudo', 'Solicitud_adeudoController')->only(['index']);
     Route::get('/solicitud_alumno_adeudo/{id_carrera}', 'Solicitud_adeudoController@ver_alumnos_reg');
-    Route::get('/registrar_alumno_adeudo/{id_carrera}/{id_alumno}/{comentario}', 'Solicitud_adeudoController@registrar_alumno_adeudo');
+    Route::post('/registrar_alumno_adeudo/{id_carrera}/{id_alumno}/{comentario}', 'Solicitud_adeudoController@registrar_alumno_adeudo');
     Route::post('/eliminar_alumno_adeudo/{id_carrera}/', 'Solicitud_adeudoController@eliminar_alumno_adeudo');
     Route::get('/constancia_adeudo/', 'Solicitud_adeudoController@carrera_costancia');
     Route::get('/constancia_alumno_editar/{id_adeudo_departamento}', 'Solicitud_adeudoController@constancia_alumno_editar');
@@ -1296,7 +1304,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/constancia_titulacion_noadeudo/{id_alumno}', 'Solicitud_adeudo_titulacionController@index');
     Route::get('/ver_carrera_encuestas_adeudo/', 'Solicitud_adeudoController@ver_carrera_encuestas_adeudo');
     Route::get('/encuestas_adeudo/ver_alumnos_encuestas_adeudo/{id_carrera}', 'Solicitud_adeudoController@ver_alumnos_encuestas_adeudo');
-    Route::get('/encuestas_adeudo/enviar_datos_encuesta/{id_carrera}/{id_alumno}', 'Solicitud_adeudoController@enviar_datos_encuesta');
+    Route::post('/encuestas_adeudo/enviar_datos_encuesta/{id_carrera}/{id_alumno}', 'Solicitud_adeudoController@enviar_datos_encuesta');
     Route::post('/encuestas_adeudo/eliminar_datos_encuesta/{id_carrera}/', 'Solicitud_adeudoController@eliminar_datos_encuesta');
     Route::get('/servicios_escolares/baja/verificar-adeudo/{id_alumno}', 'Solicitud_Baja_Pdf_Controller@verificarAdeudo');
     Route::get('/servicios_escolares/baja/imprimir/{id_alumno}/{id}/{tipo}', 'Solicitud_Baja_Pdf_Controller@imprimir');
@@ -1420,7 +1428,7 @@ Route::middleware('auth')->group(function () {
     ///TUTORES
     Route::Resource('/tutorias/asignatuvista', 'Tutorias_AsignaTuController')->only(['index']);
     Route::Resource('/tutorias/asignatutores', 'Tutorias_AsignaTutorController');
-    Route::get('/tutorias/asignatutores/{id}/destroy', [
+    Route::post('/tutorias/asignatutores/{id}/destroy', [
         'uses' => 'Tutorias_AsignaTutorController@destroy',
         'as' => 'asignatutores.destroy_get'
     ]);
@@ -1665,8 +1673,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/ambiental/guardar_validacion_doc12/{id_documentacion_encar}', 'Amb_jefe_ambientalController@guardar_validacion_doc12');
     Route::post('/ambiental/guardar_validacion_doc13/{id_documentacion_encar}', 'Amb_jefe_ambientalController@guardar_validacion_doc13');
     Route::post('/ambiental/guardar_validacion_doc14/{id_documentacion_encar}', 'Amb_jefe_ambientalController@guardar_validacion_doc14');
-    Route::get('/ambiental/enviar_correciones_documentacion/{id_documentacion_encar}', 'Amb_jefe_ambientalController@enviar_correciones_documentacion');
-    Route::get('/ambiental/enviar_aceptacion_documentacion/{id_documentacion_encar}', 'Amb_jefe_ambientalController@enviar_aceptacion_documentacion');
+    Route::post('/ambiental/enviar_correciones_documentacion/{id_documentacion_encar}', 'Amb_jefe_ambientalController@enviar_correciones_documentacion');
+    Route::post('/ambiental/enviar_aceptacion_documentacion/{id_documentacion_encar}', 'Amb_jefe_ambientalController@enviar_aceptacion_documentacion');
     Route::get('/ambiental/ver_proc_ambiental/{id_periodo}', 'Amb_jefe_ambientalController@ver_proc_ambiental');
     Route::get('/ambiental/datos_periodo/{id_periodo}', 'Amb_jefe_ambientalController@datos_periodos');
     Route::get('/ambiental/buscar_encargados_procedimientos/{id_periodo}', 'Amb_jefe_ambientalController@buscar_encargados_procedimientos');
@@ -1751,9 +1759,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/titulacion/guardar_validar_13/{id_requisitos}', 'Ti_autorizar_doc_departamentoController@guardar_validar_13');
     Route::post('/titulacion/guardar_validar_14/{id_requisitos}', 'Ti_autorizar_doc_departamentoController@guardar_validar_14');
 
-    Route::get('/requisitos/enviar_correcciones_alumno/{id_requisitos}', 'Ti_autorizar_doc_departamentoController@enviar_correcciones_alumno');
+    Route::post('/requisitos/enviar_correcciones_alumno/{id_requisitos}', 'Ti_autorizar_doc_departamentoController@enviar_correcciones_alumno');
     Route::post('/titulacion/enviar_doc_correcciones/{id_requisitos}', 'Ti_autorizar_doc_departamentoController@enviar_doc_correcciones');
-    Route::get('/requisitos/enviar_autorizacion_documentacion/{id_requisitos}', 'Ti_autorizar_doc_departamentoController@enviar_autorizacion_documentacion');
+    Route::post('/requisitos/enviar_autorizacion_documentacion/{id_requisitos}', 'Ti_autorizar_doc_departamentoController@enviar_autorizacion_documentacion');
     Route::post('/titulacion/modificar_correo_alumno/{id_requisitos}/{correo_electronico}', 'Ti_autorizar_doc_departamentoController@modificar_correo_alumno');
     Route::get('/titulacion/ver_documentacion_autorizada/{id_alumno}', 'Ti_autorizar_doc_departamentoController@ver_documentacion_autorizada');
     Route::get('/titulacion/ver_documentacion_autorizada_alumno/{id_alumno}/', 'Ti_registro_alumnosController@ver_documentacion_autorizada_alumno');
@@ -1793,8 +1801,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/titulacion/autorizar_datos_personales/', 'Ti_autorizar_dat_personalesController@index');
     Route::get('/titulacion/carrera_alum_reg_datos/{id_carrera}', 'Ti_autorizar_dat_personalesController@carrera_alum_reg_datos');
     Route::get('/titulacion/revisar_datos_generales/{id_alumno}', 'Ti_autorizar_dat_personalesController@revisar_datos_generales');
-    Route::get('/titulacion/enviar_modificaciones/{id_reg_dato_alum}/{comentario_modificacion}', 'Ti_autorizar_dat_personalesController@enviar_modificaciones');
-    Route::get('/titulacion/enviar_autorizacion/{id_reg_dato_alum}', 'Ti_autorizar_dat_personalesController@enviar_autorizacion');
+    Route::post('/titulacion/enviar_modificaciones/{id_reg_dato_alum}/{comentario_modificacion}', 'Ti_autorizar_dat_personalesController@enviar_modificaciones');
+    Route::post('/titulacion/enviar_autorizacion/{id_reg_dato_alum}', 'Ti_autorizar_dat_personalesController@enviar_autorizacion');
     Route::get('/titulacion/documento_titulacion_autorizado/', 'Ti_autorizar_dat_personalesController@documento_titulacion_autorizado');
     Route::get('/titulacion/documento_titulacion_autorizado/', 'Ti_autorizar_dat_personalesController@documento_titulacion_autorizado');
 
@@ -2014,8 +2022,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/tutorias/evaluacion_tutor/estado/', 'Tu_Eva_CordinadorInstitucionalController@estado');
 
-    Route::get('/tutorias/evaluacion_tutor/estado/activa/', 'Tu_Eva_CordinadorInstitucionalController@activa');
-    Route::get('/tutorias/evaluacion_tutor/estado/desactiva/', 'Tu_Eva_CordinadorInstitucionalController@desactiva');
+    Route::post('/tutorias/evaluacion_tutor/estado/activa/', 'Tu_Eva_CordinadorInstitucionalController@activa');
+    Route::post('/tutorias/evaluacion_tutor/estado/desactiva/', 'Tu_Eva_CordinadorInstitucionalController@desactiva');
     /////////Evaluacion por parte del jefe
 
     Route::get('/tutoras_evaluacion/resultado_tutorias_jefe/carreras','Tu_Eva_JefeController@carreras_eva');
@@ -2363,12 +2371,12 @@ Route::middleware('auth')->group(function () {
     Route::get('pdfregistroincidencia_acade_finan/{id_solicitud}', ['as' => 'pdfregistroincidencia_acade_finan', 'uses' => 'PdfSolicitudIncidenciaContratoController@index3',]);
     Route::get('pdfregistroincidencia4/{id_solicitud}', ['as' => 'pdfregistroincidencia4', 'uses' => 'PdfSolicitudIncidenciaContratoController@index4',]);
     Route::get('pdfreportes/', ['as' => 'pdfreportes', 'uses' => 'reporte_quincenalController@index',]);
-    Route::get('/incidencias/historial_docentesSo/oficio/aceptado/{id_solicitud}', 'IncidenciasController@aceptadojefe');
-    Route::get('/incidencias/validacion_acad_finanzas/aceptado/{id_solicitud}', 'IncidenciasController@aceptado_acad_finanzas');
-    Route::get('/incidencias/historial_director/aceptado/{id_solicitud}', 'IncidenciasController@aceptadodirector');
-    Route::get('/incidencias/historial_docentesSo/oficio/rechazado/{id_solicitud}', 'IncidenciasController@rechazadojefe');
-    Route::get('/incidencias/validacion_acad_finanzas/rechazado/{id_solicitud}', 'IncidenciasController@rechazado_acad_finanzas');
-    Route::get('/incidencias/historial_docentesSo/oficio/enviar/{id_solicitud}', 'IncidenciasController@enviadojefe');
+    Route::post('/incidencias/historial_docentesSo/oficio/aceptado/{id_solicitud}', 'IncidenciasController@aceptadojefe');
+    Route::post('/incidencias/validacion_acad_finanzas/aceptado/{id_solicitud}', 'IncidenciasController@aceptado_acad_finanzas');
+    Route::post('/incidencias/historial_director/aceptado/{id_solicitud}', 'IncidenciasController@aceptadodirector');
+    Route::post('/incidencias/historial_docentesSo/oficio/rechazado/{id_solicitud}', 'IncidenciasController@rechazadojefe');
+    Route::post('/incidencias/validacion_acad_finanzas/rechazado/{id_solicitud}', 'IncidenciasController@rechazado_acad_finanzas');
+    Route::post('/incidencias/historial_docentesSo/oficio/enviar/{id_solicitud}', 'IncidenciasController@enviadojefe');
     Route::get('/oficios/ver/{id_oficio}', 'IncidenciasController@ver');
     Route::get('/incidencias/cargar_oficio/{id_oficio}', 'IncidenciasController@vista2oficio');
     Route::get('/incidencias/cargar_evidencia/{id_evid}', 'IncidenciasController@vista2');
@@ -2378,7 +2386,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/incidencias/cargar_evidencia_tipo_fecha/{id_tipo_evid}/{tipo_fecha}', 'IncidenciasController@cargar_evidencia_tipo_fecha');
     Route::post('/incidencias/guardar_evidencia_fecha_solicita/{id_tipo_evid}/{tipo_fecha}', 'IncidenciasController@guardar_evidencia_fecha_solicita');
     Route::post('/incidencias/guardar_evid_fecha_solicita2/{id_tipo_evid}/{tipo_fecha}', 'IncidenciasController@guardar_evid_fecha_solicita2');
-    Route::get('/incidencias/enviar_evidencia_fecha/{id__evid}', 'IncidenciasController@enviar_evidencia_fecha');
+    Route::post('/incidencias/enviar_evidencia_fecha/{id__evid}', 'IncidenciasController@enviar_evidencia_fecha');
     Route::post('/incidencias/eliminar_evidencia/{id__evid}', 'IncidenciasController@eliminar_evidencia');
     route::get('/incidencias/editar_evidencia2/{id_evid}', 'IncidenciasController@editar_evidencia2');
 
@@ -2404,8 +2412,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/incidencias/historial_evid_personal', 'IncidenciasController@historial_evid_personal');
 
-    Route::get('/incidencias/validar_evid_autorizar/{id_evid}', 'IncidenciasController@validar_evid_autorizar');
-    Route::get('/incidencias/validar_evid_rechazar/{id_evid}', 'IncidenciasController@validar_evid_rechazar');
+    Route::post('/incidencias/validar_evid_autorizar/{id_evid}', 'IncidenciasController@validar_evid_autorizar');
+    Route::post('/incidencias/validar_evid_rechazar/{id_evid}', 'IncidenciasController@validar_evid_rechazar');
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///---------------------SISTEMA DE INVENTARIO PARA EL DEPARTAMENTO DE RECURSOS MATERIALES----------------------
     //***********************************************************************************************************//
@@ -2522,7 +2530,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/encuestas_satisfaccion/agregar_periodo_year_residencia/', 'Enc_servicioController@agregar_periodo_year_residencia');
     Route::post('/encuestas_satisfaccion/guardar_periodo_year_residencia/', 'Enc_servicioController@guardar_periodo_year_residencia');
-    Route::get('/encuestas_satisfaccion/guardar_periodo_year_residencia/', 'Enc_servicioController@guardar_periodo_year_residencia');
     Route::get('/encuestas_satisfaccion/termino_encuesta_residencia/{id_periodo_residencia}', 'Enc_servicioController@termino_encuesta_residencia');
     Route::post('/encuestas_satisfaccion/guardar_termino_encuesta_residencia', 'Enc_servicioController@guardar_termino_encuesta_residencia');
     Route::get('/encuestas_satisfaccion/termino_encuesta_residencia/{id_periodo_residencia}', 'Enc_servicioController@termino_encuesta_residencia');
@@ -2633,7 +2640,7 @@ Route::middleware('auth')->group(function () {
 //********************************************************************************************************
 //****************************** ENVIAR CARGA ************************************************************//
 //********************************************************************************************************
-    Route::get('/duales/enviar_carga/{id}','Dual_Checar_Carga_Academica_Alumno@enviarcarga');
+    Route::post('/duales/enviar_carga/{id}','Dual_Checar_Carga_Academica_Alumno@enviarcarga');
 //********************************************************************************************************
 //****************************** IMPRIMIR ****************************************************************//
 //********************************************************************************************************
@@ -2674,7 +2681,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('/servicios_escolares/duales/checar_carga_academica', 'Serv_Esc_Dual_Checar_Carga_Academica_AlumnoController')->only(['index', 'edit', 'update', 'destroy'])->names('se_duales.checar_carga_academica');
     Route::get('/servicios_escolares/duales/revision_control_escolar/{id_alumno}', 'Serv_Esc_Dual_Checar_Carga_Academica_AlumnoController@revision_carga');
     Route::resource('/servicios_escolares/duales/validacion_de_carga', 'Serv_Esc_Dual_Validar_Carga_Academica_AlumnoController')->names('se_duales.validacion_de_carga');
-    Route::get('/servicios_escolares/duales/enviar_carga/{id}', 'Serv_Esc_Dual_Checar_Carga_Academica_AlumnoController@enviarcarga');
+    Route::post('/servicios_escolares/duales/enviar_carga/{id}', 'Serv_Esc_Dual_Checar_Carga_Academica_AlumnoController@enviarcarga');
 
     //***********REPORTE EVIDENCIAS**************************************//
     Route::resource('auditorias/reporteevidencias', 'AudReporteEvidenciaController');
@@ -2800,7 +2807,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/examen/store','Egel_ExamenController@store')->name('admin.examen.store');
     Route::get('/admin/examen/edit/{id_examen_egel}','Egel_ExamenController@edit')->name('admin.examen.edit');
     Route::post('/admin/examen/update/{id_examen_egel}','Egel_ExamenController@update')->name('admin.examen.update');
-    Route::get('/admin/examen/delete/{id_examen_egel}','Egel_ExamenController@destroy')->name('admin.examen.delete');
+    Route::post('/admin/examen/delete/{id_examen_egel}','Egel_ExamenController@destroy')->name('admin.examen.delete');
     Route::get('/admin/examen/rapido/{id_examen_egel}','Egel_ExamenController@formRapido')->name('admin.examen.rapido');
     // GUARDAR MASIVO
     Route::post('/admin/examen/rapido','Egel_ExamenController@guardarRapido')->name('admin.examen.guardarRapido');
@@ -2809,12 +2816,12 @@ Route::middleware('auth')->group(function () {
     // Rutas para Preguntas
     Route::get('/admin/pregunta/edit/{id_pregunta}', 'Egel_ExamenController@editPregunta')->name('admin.pregunta.edit');
     Route::post('/admin/pregunta/update/{id_pregunta}', 'Egel_ExamenController@updatePregunta')->name('admin.pregunta.update');
-    Route::get('/admin/pregunta/delete/{id_pregunta}', 'Egel_ExamenController@deletePregunta')->name('admin.pregunta.delete');
+    Route::post('/admin/pregunta/delete/{id_pregunta}', 'Egel_ExamenController@deletePregunta')->name('admin.pregunta.delete');
 
     // Rutas para Respuestas
     Route::get('/admin/respuesta/edit/{id_respuesta}', 'Egel_ExamenController@editRespuesta')->name('admin.respuesta.edit');
     Route::post('/admin/respuesta/update/{id_respuesta}', 'Egel_ExamenController@updateRespuesta')->name('admin.respuesta.update');
-    Route::get('/admin/respuesta/delete/{id_respuesta}/{id_examen_egel}', 'Egel_ExamenController@deleteRespuesta')->name('admin.respuesta.delete');
+    Route::post('/admin/respuesta/delete/{id_respuesta}/{id_examen_egel}', 'Egel_ExamenController@deleteRespuesta')->name('admin.respuesta.delete');
 
     // Periodos EGEL
     Route::get('/admin/periodos', 'Egel_periodosController@index')->name('admin.periodos.index');
@@ -2866,7 +2873,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/examen_general/store','Examen_GnralCController@store')->name('admin.examen_general.store');
     Route::get('/admin/examen_general/edit/{id_examen_egel}','Examen_GnralCController@edit')->name('admin.examen_general.edit');
     Route::post('/admin/examen_general/update/{id_examen_egel}','Examen_GnralCController@update')->name('admin.examen_general.update');
-    Route::get('/admin/examen_general/delete/{id_examen_egel}','Examen_GnralCController@destroy')->name('admin.examen_general.delete');
+    Route::post('/admin/examen_general/delete/{id_examen_egel}','Examen_GnralCController@destroy')->name('admin.examen_general.delete');
     Route::get('/admin/examen_general/rapido/{id_examen_egel}','Examen_GnralCController@formRapido')->name('admin.examen_general.rapido');
 
     /*
@@ -2881,12 +2888,12 @@ Route::middleware('auth')->group(function () {
     // Rutas para Preguntas
     Route::get('/admin/examen_general/pregunta/edit/{id_pregunta}', 'Examen_GnralCController@editPregunta')->name('admin.examen_general.pregunta.edit');
     Route::post('/admin/examen_general/pregunta/update/{id_pregunta}', 'Examen_GnralCController@updatePregunta')->name('admin.examen_general.pregunta.update');
-    Route::get('/admin/examen_general/pregunta/delete/{id_pregunta}', 'Examen_GnralCController@deletePregunta')->name('admin.examen_general.pregunta.delete');
+    Route::post('/admin/examen_general/pregunta/delete/{id_pregunta}', 'Examen_GnralCController@deletePregunta')->name('admin.examen_general.pregunta.delete');
 
     // Rutas para Respuestas
     Route::get('/admin/examen_general/respuesta/edit/{id_respuesta}', 'Examen_GnralCController@editRespuesta')->name('admin.examen_general.respuesta.edit');
     Route::post('/admin/examen_general/respuesta/update/{id_respuesta}', 'Examen_GnralCController@updateRespuesta')->name('admin.examen_general.respuesta.update');
-    Route::get('/admin/examen_general/respuesta/delete/{id_respuesta}/{id_examen_egel}', 'Examen_GnralCController@deleteRespuesta')->name('admin.examen_general.respuesta.delete');
+    Route::post('/admin/examen_general/respuesta/delete/{id_respuesta}/{id_examen_egel}', 'Examen_GnralCController@deleteRespuesta')->name('admin.examen_general.respuesta.delete');
 
     /*
     |--------------------------------------------------------------------------

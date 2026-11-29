@@ -92,7 +92,7 @@ ORDER BY gnral_alumnos.apaterno,gnral_alumnos.amaterno,gnral_alumnos.nombre  ASC
         foreach ($materias as $materia) {
             $calificada=DB::selectOne('SELECT count(id_calificar_sumativas) contar_sumativas FROM `gnral_calificar_sumativas`
            WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` = ?', [$materia->id_materia, $materia->grupo, $id_periodo]);
-            $calificada=$calificada->contar_sumativas;
+            $calificada=$calificada?->contar_sumativas;
 
 
 
@@ -171,13 +171,13 @@ ORDER BY gnral_alumnos.apaterno,gnral_alumnos.amaterno,gnral_alumnos.nombre  ASC
 
 
                           $materia_promedio = DB::selectOne('SELECT SUM(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and calificacion >=70', [$inscrito->id_carga_academica]);
-                          $materia_promedio = $materia_promedio->suma;
+                          $materia_promedio = $materia_promedio?->suma;
 
                           $contar_unidades_pasadas = DB::selectOne('SELECT count(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and calificacion >=70', [$inscrito->id_carga_academica]);
-                          $contar_unidades_pasadas = $contar_unidades_pasadas->suma;
+                          $contar_unidades_pasadas = $contar_unidades_pasadas?->suma;
 
                           $contar_unidades_sumativas = DB::selectOne('SELECT count(calificacion) num FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and esc=1', [$inscrito->id_carga_academica]);
-                          $contar_unidades_sumativas = $contar_unidades_sumativas->num;
+                          $contar_unidades_sumativas = $contar_unidades_sumativas?->num;
 
                           if ($contar_unidades_pasadas == $materiass['unidades']) {
                               if ($materia_promedio == 0) {

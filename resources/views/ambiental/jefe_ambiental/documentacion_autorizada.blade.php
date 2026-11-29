@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Ambiental')
-@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true])
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true, 'datatables' => true])
 @section('content')
 <div class="tw-pantalla">
     <div id="autorizar_doc" x-ignore>
@@ -75,7 +75,7 @@
                 async documentacion_enviada() {
                     //llamar datos al controlador
                     const resultado=await axios.get('/ambiental/ver_documentacion_autorizada/');
-                    this.encargados=resultado.data;
+                    TesvbDataTables.actualizarVue(this, function () { this.encargados=resultado.data; });
 
                     //aqui se guarda el arreglo que traemos
                 },

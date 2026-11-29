@@ -65,7 +65,7 @@ class Tutorias_PanelAlumnoController extends Controller
         $id_usuario = Session::get('usuario_alumno');
         $alumno=DB::selectOne('SELECT * FROM `gnral_alumnos` WHERE `id_usuario` = ? ', [$id_usuario]);
         $estado_contar=DB::selectOne('SELECT count(id_alumno)contar from exp_generales where id_alumno = ?', [$alumno->id_alumno]);
-        $estado_contar=$estado_contar->contar;
+        $estado_contar=$estado_contar?->contar;
         if($estado_contar == 0){
 
             return  view('tutorias.alumnos.incio_registro');

@@ -28,8 +28,18 @@ function renderIngles(string $layout): string
 it('sin sesión el layout de Inglés produce el mismo HTML que antes', function () {
     $normalizar = fn ($h) => trim(preg_replace('/\s+/', ' ', $h));
 
-    expect($normalizar(renderIngles('ingles.inicio_ingles.layout_ingles')))
-        ->toBe($normalizar(renderIngles('antes::ingles.inicio_ingles.layout_ingles')));
+    // Lo único nuevo es lo que se añadió a propósito al <head> de todas las pantallas: favicon,
+    // tipografía (layouts/tipografia) y la carga diferida de Flatpickr (layouts/fechas).
+    $nuevo = $normalizar(renderIngles('ingles.inicio_ingles.layout_ingles'));
+    $sinAgregados = preg_replace([
+        '#\s*<link rel="icon"[^>]*>#',
+        '#\s*<!-- Tipografía accesible.*?tesvb-typography\.css[^>]*>#su',
+        '#\s*<template id="tesvb-fechas-recursos">.*?</template>\s*<script>.*?</script>#s',
+    ], '', $nuevo);
+
+    expect($nuevo)->toContain('tesvb-typography.css')
+        ->toContain('id="tesvb-fechas-recursos"')
+        ->and($sinAgregados)->toBe($normalizar(renderIngles('antes::ingles.inicio_ingles.layout_ingles')));
 });
 
 it('con sesión muestra Inglés dentro del marco con los mismos recursos y contenido', function () {

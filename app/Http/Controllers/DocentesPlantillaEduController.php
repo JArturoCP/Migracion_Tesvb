@@ -39,7 +39,7 @@ class DocentesPlantillaEduController extends Controller
         $numero_periodos=count($periodos);
 
         $nombre=DB::selectOne('select gnral_personales.nombre from gnral_personales where id_personal= ?', [$id_docente]);
-        $nombre=($nombre->nombre);
+        $nombre=$nombre?->nombre;
 
         $arregloclase="[";
         $arregloextra="[";
@@ -201,7 +201,7 @@ class DocentesPlantillaEduController extends Controller
     {
         $id_periodo=Session::get('periodotrabaja');
         $nombre=DB::selectOne('select gnral_personales.nombre from gnral_personales where gnral_personales.id_personal= ?', [$id_profesor]);
-        $nombre=($nombre->nombre);
+        $nombre=$nombre?->nombre;
 
         $semanas=DB::select('select * FROM hrs_semanas ORDER by hora,id_semana');
         $ver_horario=1;

@@ -1,154 +1,118 @@
-@extends('sgoe.inicio')
-@section('title', 'SGOE')
+@extends('layouts.panel')
+@section('title', 'Documentación del SGOE')
+@include('partials.panel.recursos_app', ['datatables' => true])
 @section('content')
+@php
+    // Los procedimientos con clave numérica no se publican (igual que antes).
+    $procedimientos = collect($pro_ver)->reject(fn ($p) => is_numeric($p->clave));
+    $enlaceDocumento = 'tw:inline-flex tw:items-center tw:gap-1.5 tw:rounded-lg tw:px-2.5 tw:py-1 tw:text-sm tw:font-medium tw:text-brand-500 tw:hover:bg-brand-50 tw:hover:text-brand-600 tw:dark:text-brand-400 tw:dark:hover:bg-brand-500/15';
+    $iconoDocumento = '<svg class="tw:fill-current" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>';
+@endphp
+<div class="tw-pantalla" data-sgoe-documentacion>
+    <x-panel.encabezado titulo="Documentación del SGOE" :migas="['SGOE' => url('/sgoe/inicio')]" />
+    @include('sgoe.menu_sgoe')
 
+    <x-panel.tarjeta titulo="Documentos autorizados"
+        subtitulo="Consulta los procedimientos, formatos y la lista maestra vigentes del sistema de gestión.">
+        <x-panel.pestanas :items="[
+            ['etiqueta' => 'Procedimientos', 'destino' => '#uno', 'activa' => true],
+            ['etiqueta' => 'Formatos', 'destino' => '#dos'],
+            ['etiqueta' => 'Lista maestra', 'destino' => '#tres'],
+        ]" />
 
-
-    <main>
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h3 class="panel-title text-center">Documentación del SGOE</h3>
-                    </div>
-                </div>
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane active" id="uno">
+                @if ($procedimientos->isEmpty())
+                    <x-panel.vacio titulo="Sin procedimientos" mensaje="Aún no hay procedimientos publicados." />
+                @else
+                    <x-panel.tabla id="autorizar_escolares" compacta desplazable="Procedimientos del SGOE">
+                        <thead>
+                            <tr>
+                                <th scope="col">Clave</th>
+                                <th scope="col">Nombre del procedimiento</th>
+                                <th scope="col">Archivo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($procedimientos as $proce_ver)
+                                <tr>
+                                    <td class="tw:whitespace-nowrap tw:font-medium">{{ $proce_ver->clave }}</td>
+                                    <td>{{ $proce_ver->des_proceso }}</td>
+                                    <td>
+                                        @if ($proce_ver->url == '')
+                                            <x-panel.badge tono="error">No hay documento</x-panel.badge>
+                                        @else
+                                            <a class="{{ $enlaceDocumento }}" target="_blank" rel="noopener" href="{{ asset($proce_ver->url) }}">{!! $iconoDocumento !!} Ver</a>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </x-panel.tabla>
+                @endif
             </div>
 
-            <div class="row col-md-11 col-md-offset-1">
-
-
-
-                <!-- Nav tabs -->
-                <ul class="nav nav-tabs" role="tablist">
-                    <li role="presentation" class="active"><a href="#uno" aria-controls="home" role="tab" data-toggle="tab">Procedimientos</a></li>
-                    <li role="presentation"><a href="#dos" aria-controls="dos" role="tab" data-toggle="tab">Formatos</a></li>
-                    <li role="presentation"><a href="#tres" aria-controls="tres" role="tab" data-toggle="tab">Lista Maestra</a></li>
-                  </ul>
-
-                <!-- Tab panes -->
-                <div class="tab-content ">
-                    <div role="tabpanel" class="tab-pane active" id="uno">
-
-                        <div class=" col-md-9 col-md-offset-1">
-
-                            </br></br></br>
-
-                            <table class="table table-bordered " Style="background: white;" id="autorizar_escolares">
-                                <thead>
+            <div role="tabpanel" class="tab-pane" id="dos">
+                @if (count($for_ver) === 0)
+                    <x-panel.vacio titulo="Sin formatos" mensaje="Aún no hay formatos publicados." />
+                @else
+                    <x-panel.tabla id="rechazados_escolares" compacta desplazable="Formatos del SGOE">
+                        <thead>
+                            <tr>
+                                <th scope="col">Clave</th>
+                                <th scope="col">Nombre del formato</th>
+                                <th scope="col">Archivo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($for_ver as $forma_ver)
                                 <tr>
-                                    <th>CLAVE</th>
-                                    <th>NOMBRE DEL PROCEDIMIENTO</th>
-                                    <th>ARCHIVO</th>
+                                    <td class="tw:whitespace-nowrap tw:font-medium">{{ $forma_ver->clave }}</td>
+                                    <td>{{ $forma_ver->des_formato }}</td>
+                                    <td>
+                                        @if ($forma_ver->url == '')
+                                            <x-panel.badge tono="error">No hay documento</x-panel.badge>
+                                        @else
+                                            <a class="{{ $enlaceDocumento }}" target="_blank" rel="noopener" href="{{ asset($forma_ver->url) }}">{!! $iconoDocumento !!} Ver</a>
+                                        @endif
+                                    </td>
                                 </tr>
-                                </thead>
-                                <tbody>
-
-                                @foreach($pro_ver as $proce_ver)
-                                    @if(is_numeric($proce_ver->clave) )
-                                    @else
-                                    <tr>
-
-                                        <?php   $clave=$proce_ver->clave; ?>
-                                        <?php   $des_proceso=$proce_ver->des_proceso; ?>
-
-                                        <td>{{ $proce_ver->clave }} </td>
-                                        <td>{{ $proce_ver->des_proceso }} </td>
-                                            @if($proce_ver->url == "")
-                                                <td style="background: #953b39">No hay documento</td>
-                                            @else
-                                                <?php
-                                                $extension = strtolower(pathinfo($proce_ver->url, PATHINFO_EXTENSION));
-                                                ?>
-                                                <td><a target="_blank" href={{asset($proce_ver->url)}}>Ver</a>
-                                            @endif
-                                                    @endif
-                                        </td> </tr>
-                                @endforeach
-
-
-                                </tbody>
-                            </table>
-
-                        </div>
-                    </div>
-
-                    <div role="tabpanel" class="tab-pane" id="dos">
-                        <div class=" col-md-9 col-md-offset-1">
-
-                            </br></br></br>
-
-                            <table class="table table-bordered " Style="background: white;" id="rechazados_escolares">
-                                <thead>
-                                <tr>
-                                    <th>CLAVE</th>
-                                    <th>NOMBRE DEL FORMATO</th>
-                                    <th>ARCHIVO</th>
-
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <?php  $for_ver=DB::select('SELECT * FROM `ri_formatos` ORDER BY `ri_formatos`.`clave` ASC;');?>
-                                @foreach($for_ver as $forma_ver)
-
-                                    <tr>
-
-                                        <?php   $clave=$forma_ver->clave; ?>
-                                        <?php   $des_formato=$forma_ver->des_formato; ?>
-
-                                        <td>{{ $forma_ver->clave }} </td>
-                                        <td>{{ $forma_ver->des_formato }} </td>
-                                            @if($forma_ver->url == "")
-                                                <td style="background: #953b39">No hay documento</td>
-                                            @else
-                                                <?php
-                                                $extension = strtolower(pathinfo($forma_ver->url, PATHINFO_EXTENSION));
-                                                ?>
-                                        <td><a target="_blank" href={{asset($forma_ver->url)}}>Ver</a></td>
-                                            @endif
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-
-                    <div role="tabpanel" class="tab-pane" id="tres">
-                        <div class=" col-md-9 col-md-offset-1">
-
-                            </br></br></br>
-
-                            <table class="table table-bordered " Style="background: white;" id="rechazados_escolares">
-                                <thead>
-                                <tr>
-                                    <th>NOMBRE DEL FORMATO</th>
-                                    <th>ARCHIVO</th>
-
-                                </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Lista Maestra de Documentos Autorizados</td>
-                                        <td><a target="_blank" href="http://177.244.44.86/SGOE/lista_sgoe.pdf">Ver</a></td>
-
-                                    </tr>
-                               </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                </div>
+                            @endforeach
+                        </tbody>
+                    </x-panel.tabla>
+                @endif
             </div>
 
+            <div role="tabpanel" class="tab-pane" id="tres">
+                <x-panel.tabla id="lista_maestra_sgoe" compacta>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nombre del documento</th>
+                            <th scope="col">Archivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lista Maestra de Documentos Autorizados</td>
+                            <td><a class="{{ $enlaceDocumento }}" target="_blank" rel="noopener" href="http://177.244.44.86/SGOE/lista_sgoe.pdf">{!! $iconoDocumento !!} Ver</a></td>
+                        </tr>
+                    </tbody>
+                </x-panel.tabla>
+            </div>
         </div>
+    </x-panel.tarjeta>
 
-    </main>
     <script type="text/javascript">
-        $(document).ready(function() {
-            $('#autorizar_escolares').DataTable(  );
+        $(document).ready(function () {
+            $('#autorizar_escolares').DataTable();
+            $('#rechazados_escolares').DataTable();
 
-            $('#rechazados_escolares').DataTable(  );
+            // /sgoe/documentacion#dos abre directamente la pestaña (enlaces del inicio del SGOE).
+            var pestana = window.location.hash;
+            if (/^#(uno|dos|tres)$/.test(pestana)) {
+                $('[data-sgoe-documentacion] a[href="' + pestana + '"]').tab('show');
+            }
         });
-
     </script>
+</div>
 @endsection

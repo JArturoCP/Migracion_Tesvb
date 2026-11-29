@@ -175,13 +175,13 @@ class Dual_Concentrado_Alumnos_Materias extends Controller
 
 
                     $materia_promedio = DB::selectOne('SELECT SUM(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and calificacion >=70', [$inscrito->id_carga_academica]);
-                    $materia_promedio = $materia_promedio->suma;
+                    $materia_promedio = $materia_promedio?->suma;
 
                     $contar_unidades_pasadas = DB::selectOne('SELECT count(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and calificacion >=70', [$inscrito->id_carga_academica]);
-                    $contar_unidades_pasadas = $contar_unidades_pasadas->suma;
+                    $contar_unidades_pasadas = $contar_unidades_pasadas?->suma;
 
                     $contar_unidades_sumativas = DB::selectOne('SELECT count(calificacion) num FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and esc=1', [$inscrito->id_carga_academica]);
-                    $contar_unidades_sumativas = $contar_unidades_sumativas->num;
+                    $contar_unidades_sumativas = $contar_unidades_sumativas?->num;
                     if ($contar_unidades_pasadas == $materiass['unidades']) {
                         if ($materia_promedio == 0) {
                             $promedio = 0;

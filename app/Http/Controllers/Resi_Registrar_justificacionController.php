@@ -17,7 +17,7 @@ class Resi_Registrar_justificacionController extends Controller
 
         $sin_justificacion=DB::selectOne('SELECT count(resi_justificacion.id_justificacion) numero from resi_justificacion WHERE resi_justificacion.id_anteproyecto= ?', [$anteproyecto->id_anteproyecto]);
 
-        $sin_justificacion=$sin_justificacion->numero;
+        $sin_justificacion=$sin_justificacion?->numero;
         if($sin_justificacion ==0){
             $justificacion=" ";
 
@@ -31,7 +31,7 @@ class Resi_Registrar_justificacionController extends Controller
 
         }
         $enviado_anteproyecto=DB::selectOne('select resi_anteproyecto.estado_enviado proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $enviado_anteproyecto=$enviado_anteproyecto->proy;
+        $enviado_anteproyecto=$enviado_anteproyecto?->proy;
         return view('residencia.partials.justificacion',compact('sin_justificacion','justificacion','enviado_anteproyecto'));
     }
     public function store(Request $request){

@@ -25,7 +25,7 @@ class carga_academicaController extends Controller
 
         $estado_periodo=DB::selectOne('SELECT count(id_periodo)periodo FROM `gnral_periodos`
          WHERE `id_periodo` = ? AND `estado` = 1', [$periodo]);
-        $estado_periodo=$estado_periodo->periodo;
+        $estado_periodo=$estado_periodo?->periodo;
         if($estado_periodo == 0)
         {
 
@@ -48,10 +48,10 @@ class carga_academicaController extends Controller
             if ($des == null) {
                 $des = 0;
             } else {
-                $des = $des->estado_validacion;
+                $des = $des?->estado_validacion;
             }
             $carre = DB::selectOne('select gnral_carreras.nombre from gnral_carreras where gnral_carreras.id_carrera= ?', [$carrera]);
-            $carre = $carre->nombre;
+            $carre = $carre?->nombre;
             $activar_periodo_carga = DB::selectOne('SELECT * FROM eva_validacion_carga WHERE id_validacion_carga=1');
 
 
@@ -310,7 +310,7 @@ class carga_academicaController extends Controller
 //dd($materias9);
             $adeudo_departamento=DB::selectOne('SELECT COUNT(id_adeudo_departamento)adeudo
                         FROM adeudo_departamento WHERE id_alumno = ? ', [$id_alu]);
-            $adeudo_departamento=$adeudo_departamento->adeudo;
+            $adeudo_departamento=$adeudo_departamento?->adeudo;
 
 
             if( $adeudo_departamento ==0){
@@ -437,11 +437,11 @@ class carga_academicaController extends Controller
 
      $carrera = Session::get('carrera');
      $carre=DB::selectOne('select gnral_carreras.nombre from gnral_carreras where gnral_carreras.id_carrera= ?', [$carrera]);
-     $carre=$carre->nombre;
+     $carre=$carre?->nombre;
      $id_reticula=$reti;
      $nom_reticula=DB::selectOne('select gnral_reticulas.clave from gnral_reticulas
                             where gnral_reticulas.id_reticula= ?', [$id_reticula]);
-     $nom_reticula=$nom_reticula->clave;
+     $nom_reticula=$nom_reticula?->clave;
 
 
      $reticulas=DB::select('select gnral_reticulas.id_reticula, gnral_reticulas.clave from gnral_reticulas
@@ -465,7 +465,7 @@ class carga_academicaController extends Controller
         $id_alu=DB::selectOne('select gnral_alumnos.id_alumno
                                 from gnral_alumnos
                                 where gnral_alumnos.cuenta=?', [(string) ($usuario)]);
-        $id_alu=($id_alu->id_alumno);
+        $id_alu=$id_alu?->id_alumno;
 
         $des=DB::selectOne('select eva_validacion_de_cargas.estado_validacion
                             from eva_validacion_de_cargas
@@ -474,7 +474,7 @@ class carga_academicaController extends Controller
         if($des == null){
             $des=0;
         }else {
-            $des = $des->estado_validacion;
+            $des = $des?->estado_validacion;
         }
         $activar_periodo_carga=DB::selectOne('SELECT * FROM eva_validacion_carga WHERE id_validacion_carga=1');
         $status_per=1;

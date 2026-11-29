@@ -14,7 +14,7 @@ class Resi_mostrarcomentariosController extends Controller
         $comentario_portada=DB::selectOne('SELECT count(resi_comentarios_portada.id_comentario_portada) comentario_portada
 from resi_comentarios_portada where id_anteproyecto= ?
 and resi_comentarios_portada.numero_evaluacion= ?', [$id_anteproyecto, $numero_evaluacion]);
-        $comentario_portada=$comentario_portada->comentario_portada;
+        $comentario_portada=$comentario_portada?->comentario_portada;
         $comentarios_profesores=DB::select('SELECT resi_comentarios_portada.*,gnral_personales.nombre
 FROM resi_comentarios_portada,gnral_personales
 WHERE gnral_personales.id_personal=resi_comentarios_portada.id_profesor
@@ -28,7 +28,7 @@ and resi_comentarios_portada.numero_evaluacion= ?', [$id_anteproyecto, $numero_e
 from resi_comentarios_objetivos where id_anteproyecto= ?
 and resi_comentarios_objetivos.numero_evaluacion= ?', [$id_anteproyecto, $numero_evaluacion]);
 
-        $comentario_objetivos=$comentario_objetivos->comentario_objetivos;
+        $comentario_objetivos=$comentario_objetivos?->comentario_objetivos;
 
         $comentarios_profesores_objetivos=DB::select('SELECT resi_comentarios_objetivos.*,gnral_personales.nombre
 FROM resi_comentarios_objetivos,gnral_personales
@@ -44,7 +44,7 @@ and resi_comentarios_objetivos.numero_evaluacion= ?', [$id_anteproyecto, $numero
         $comentario_alcances=DB::selectOne('SELECT count(resi_comentarios_alcances.id_comentario_alcances) comentario_alcances
 from resi_comentarios_alcances where id_anteproyecto= ?
 and resi_comentarios_alcances.numero_evaluacion= ?', [$id_anteproyecto, $numero_evaluacion]);
-        $comentario_alcances=$comentario_alcances->comentario_alcances;
+        $comentario_alcances=$comentario_alcances?->comentario_alcances;
 
         $comentarios_profesores_alcances=DB::select('SELECT resi_comentarios_alcances.*,gnral_personales.nombre
 FROM resi_comentarios_alcances,gnral_personales
@@ -59,7 +59,7 @@ and resi_comentarios_alcances.numero_evaluacion= ?', [$id_anteproyecto, $numero_
         $numero_evaluacion=$id_revision;
         $comentario_justificacion=DB::selectOne('SELECT count(resi_comentarios_justificacion.id_comentario_justificacion) comentario_justificacion
 from resi_comentarios_justificacion where id_anteproyecto= ?  and resi_comentarios_justificacion.numero_evaluacion= ?', [$id_anteproyecto, $numero_evaluacion]);
-        $comentario_justificacion=$comentario_justificacion->comentario_justificacion;
+        $comentario_justificacion=$comentario_justificacion?->comentario_justificacion;
 
         $comentarios_profesores_justificacion=DB::select('SELECT resi_comentarios_justificacion.*,gnral_personales.nombre
  FROM resi_comentarios_justificacion,gnral_personales
@@ -75,7 +75,7 @@ from resi_comentarios_justificacion where id_anteproyecto= ?  and resi_comentari
         $comentario_marcoteorico=DB::selectOne('SELECT count(resi_comentarios_marcoteorico.id_comentario_marcoteorico) comentario_marcoteorico
 from resi_comentarios_marcoteorico where id_anteproyecto= ? and
 resi_comentarios_marcoteorico.numero_evaluacion= ?', [$id_anteproyecto, $numero_evaluacion]);
-        $comentario_marcoteorico=$comentario_marcoteorico->comentario_marcoteorico;
+        $comentario_marcoteorico=$comentario_marcoteorico?->comentario_marcoteorico;
 
         $comentarios_profesores_marcoteorico=DB::select('SELECT resi_comentarios_marcoteorico.*,gnral_personales.nombre
 FROM resi_comentarios_marcoteorico,gnral_personales
@@ -91,7 +91,7 @@ WHERE gnral_personales.id_personal=resi_comentarios_marcoteorico.id_profesor
         $comentario_cronograma=DB::selectOne('SELECT count(resi_comentarios_cronograma.id_comentario_cronograma) comentario_cronograma
 from resi_comentarios_cronograma where id_anteproyecto= ?
 and resi_comentarios_cronograma.numero_evaluacion= ?', [$id_anteproyecto, $numero_evaluacion]);
-      $comentario_cronograma=$comentario_cronograma->comentario_cronograma;
+      $comentario_cronograma=$comentario_cronograma?->comentario_cronograma;
 
         $comentarios_profesores_cronograma=DB::select('SELECT resi_comentarios_cronograma.*,gnral_personales.nombre
 FROM resi_comentarios_cronograma,gnral_personales WHERE gnral_personales.id_personal=resi_comentarios_cronograma.id_profesor

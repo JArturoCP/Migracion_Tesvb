@@ -48,7 +48,7 @@
                     if ($marcados.length > 0)
                     {
                          var direccion="{{$direccion}}";
-                              window.location.href = "/ajax/"+arreglo;
+                              TesvbPost.ir("/ajax/"+arreglo);
                           // TNotify.alert("SELECCIONADOS " +$marcados.length);
                          }
                         else {

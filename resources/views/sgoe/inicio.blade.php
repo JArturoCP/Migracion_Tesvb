@@ -1,157 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    @include('partials.favicon')
+@extends('layouts.panel')
+@section('title', 'SGOE')
+@include('partials.panel.recursos_app')
+@section('content')
+@php
+    // Accesos del menú anterior del SGOE (menu_sgoe: "Documentación"), uno por pestaña.
+    $secciones = [
+        ['titulo' => 'Procedimientos', 'texto' => 'Procedimientos autorizados con su clave y documento.', 'destino' => '#uno',
+            'icono' => '<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM8 12v2h8v-2H8Zm0 4v2h8v-2H8Z"/>'],
+        ['titulo' => 'Formatos', 'texto' => 'Formatos vigentes para descargar y llenar.', 'destino' => '#dos',
+            'icono' => '<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v4h14V5H5Zm0 6v8h6v-8H5Zm8 0v8h6v-8h-6Z"/>'],
+        ['titulo' => 'Lista maestra', 'texto' => 'Lista maestra de documentos autorizados (PDF).', 'destino' => '#tres',
+            'icono' => '<path d="M4 5h2v2H4V5Zm4 0h12v2H8V5ZM4 11h2v2H4v-2Zm4 0h12v2H8v-2Zm-4 6h2v2H4v-2Zm4 0h12v2H8v-2Z"/>'],
+    ];
+@endphp
+<div class="tw-pantalla" data-sgoe-inicio>
+    <x-panel.encabezado titulo="SGOE" />
+    @include('sgoe.menu_sgoe')
 
-    <script src="/js/jquery.min.js"></script>
-
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js" integrity="sha384-vhJnz1OVIdLktyixHY4Uk3OHEwdQqPppqYR8+5mjsauETgLOcEynD9oPHhhz18Nw" crossorigin="anonymous"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <!-- Datepicker Files -->
-    <link rel="stylesheet" href="{{asset('datepicker/css/bootstrap-datepicker.css')}}">
-    <link rel="stylesheet" href="{{asset('datepicker/css/bootstrap-datepicker.standalone.css')}}">
-    <link rel="stylesheet" href="{{asset('css/dataTables.bootstrap.min.css')}}">
-    <link rel="stylesheet" href="{{ asset('css/tesvb-datatables.css') }}?v={{ filemtime(public_path('css/tesvb-datatables.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/tesvb-responsivo.css') }}?v={{ filemtime(public_path('css/tesvb-responsivo.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/sweetalert2.min.css') }}?v=11.26.25">
-    <link href="{{ asset('open-iconic-master/font/css/open-iconic-bootstrap.css') }}" rel="stylesheet" >
-
-    <script type="application/javascript" src="/js/jquery-ui.js"></script>
-
-
-
-
-    <script type="application/javascript" src="/js/tooltip.js"></script>
-
-
-
-
-    <script src="{{asset('datepicker/js/bootstrap-datepicker.js')}}"></script>
-
-    <!-- Languaje -->
-
-    <script src="{{asset('datepicker/locales/bootstrap-datepicker.es.min.js')}}"></script>
-
-    <!-- filtros para color picker -->
-    <script src="/js/bootstrap-colorpicker.js"></script>
-
-    <!-- switch toggle -->
-    <script src="/js/bootstrap-toggle.js"></script>
-    <link href="/css/bootstrap-toggle.css" rel="stylesheet">
-    <link href="/css/timepicker.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="/css/themes/default.css">
-    <link rel="stylesheet" href="/css/themes/default.time.css">
-
-    {{--sweet alert--}}
-
-
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <title>@yield('title')</title>
-    <!-- Styles -->
-    <link href="/css/app.css" rel="stylesheet">
-    <link href="/css/bootstrap-colorpicker.css" rel="stylesheet">
-    <link href="/css/jquery.timepicker.css" rel="stylesheet">
-
-
-    {{--    <link rel="stylesheet" href="/css/jquery-ui.js">--}}
-
-
-<!-- Scripts -->
-    <script>
-        window.Laravel = <?php echo json_encode([
-            'csrfToken' => csrf_token(),
-        ]); ?>
-    </script>
-    {{--
-   <script src="/js/app.js"></script>
---}}
-    {{--    <script src="/js/jquery.timepicker.js"></script>--}}
-    <script src="/js/validate.min.js"></script>
-    <script src="/js/jquery.dataTables.min.js"></script>
-    <script src="/js/accent-neutralise.js"></script>
-    <script src="/js/dataTables.fixedHeader.min.js"></script>
-    <script src="/js/jquery.blockUI.js"></script>
-    <script src="/js/dataTables.bootstrap.min.js"></script>
-    <script src="{{ asset('js/tesvb-datatables.js') }}?v={{ filemtime(public_path('js/tesvb-datatables.js')) }}"></script>
-    <script src="/js/highcharts.js"></script>
-    <script src="/js/modules/exporting.js"></script>
-    <script src="{{ asset('js/sweetalert2.min.js') }}?v=11.26.25"></script>
-    <script type="text/javascript">
-        $('#nav').affix({
-            offset: {
-                top: $('header').height()
-            }
-        });
-
-        $('#sidebar').affix({
-            offset: {
-                top: 200
-            }
-        });
-
-
-    </script>
-
-
-    {{--///////////////////////////////////////////////////////////--}}
-
-
-
-
-    <script src="/js/picker.js"></script>
-    <script src="/js/picker.time.js"></script>
-    <script src="/js/legacy.js"></script>
-
-    <!-- Notificaciones TESVB (reemplazo de alert/confirm/prompt) -->
-    <script src="{{ asset('js/tesvb-notify.js') }}?v={{ filemtime(public_path('js/tesvb-notify.js')) }}"></script>
-    @include('layouts.tipografia')
-    @include('partials.panel.tema_estudiantil')
-</head>
-
-<body >
-
-
-@section('header')
-    @include('partials.head')
-@show
-
-
-
-@section('menu')
-    @if (Auth::guest())
-        @include('partials.menu_register')
-    @else
-        @include('sgoe.menu_sgoe')
-
-    @endif
-@show
-
-
-@section('part_modal_periodos')
-    @if (!Auth::guest())
-        @include('partials.periodos')
-    @endif
-@show
-
-<div class="tesvb-contenido" data-tema-estudiantil="bootstrap">
-@yield('content')
+    <div class="tw:grid tw:grid-cols-1 tw:gap-4 tw:md:grid-cols-3">
+        @foreach ($secciones as $seccion)
+            <a href="{{ url('/sgoe/documentacion') . $seccion['destino'] }}" data-panel-metrica
+               class="tw:group tw:flex tw:items-start tw:gap-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:p-5 tw:transition tw:hover:border-brand-300 tw:hover:shadow-theme-sm tw:focus-visible:outline-2 tw:focus-visible:outline-brand-500 tw:dark:border-gray-800 tw:dark:bg-white/[0.03] tw:dark:hover:border-brand-500/40">
+                <span class="tw:flex tw:size-11 tw:shrink-0 tw:items-center tw:justify-center tw:rounded-xl tw:bg-brand-50 tw:text-brand-500 tw:dark:bg-brand-500/15 tw:dark:text-brand-400" aria-hidden="true">
+                    <svg class="tw:fill-current" width="22" height="22" viewBox="0 0 24 24">{!! $seccion['icono'] !!}</svg>
+                </span>
+                <span>
+                    <span class="tw:block tw:text-base tw:font-medium tw:text-gray-800 tw:group-hover:text-brand-500 tw:dark:text-white/90">{{ $seccion['titulo'] }}</span>
+                    <span class="tw:mt-1 tw:block tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">{{ $seccion['texto'] }}</span>
+                </span>
+            </a>
+        @endforeach
+    </div>
 </div>
-
-@section('footer')
-    @include('partials.footer')
-@show
-
-<!-- Scripts -->
-
-
-
-</body>
-</html>
+@endsection

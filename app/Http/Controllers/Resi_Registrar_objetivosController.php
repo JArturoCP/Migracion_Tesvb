@@ -18,7 +18,7 @@ class Resi_Registrar_objetivosController extends Controller
 
         $sin_objetivos=DB::selectOne('SELECT count(resi_objetivos.id_objetivos) numero from resi_objetivos WHERE resi_objetivos.id_anteproyecto= ?', [$anteproyecto->id_anteproyecto]);
 
-        $sin_objetivos=$sin_objetivos->numero;
+        $sin_objetivos=$sin_objetivos?->numero;
         if($sin_objetivos ==0){
             $objetivo_general=" ";
             $objetivo_especifico=" ";
@@ -32,7 +32,7 @@ class Resi_Registrar_objetivosController extends Controller
 
         }
         $enviado_anteproyecto=DB::selectOne('select resi_anteproyecto.estado_enviado proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $enviado_anteproyecto=$enviado_anteproyecto->proy;
+        $enviado_anteproyecto=$enviado_anteproyecto?->proy;
         return view('residencia.partials.objetivos',compact('anteproyecto','sin_objetivos','objetivo_general','objetivo_especifico','enviado_anteproyecto'));
     }
     public function store(Request $request){

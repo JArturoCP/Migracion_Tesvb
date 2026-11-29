@@ -1,27 +1,25 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Inicio')
+@include('partials.panel.recursos_app', ['datatables' => true])
 @section('content')
+<div class="tw-pantalla">
 
 
 
     <main>
 
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h3 class="panel-title text-center">Solicitud de desempeño escolar</h3>
-                    </div>
-                </div>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <x-panel.encabezado titulo="Solicitud de desempeño escolar" :migas="['Beca estímulo' => null]" />
             </div>
 
-            <div class="row col-md-11 col-md-offset-1">
+            <div class="tw:w-full tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-11/12 tw:lg:ml-[8.3333%] tw:px-2">
 
 
 
                 <!-- Nav tabs -->
-                <ul class="nav nav-tabs" role="tablist">
+                <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800" role="tablist">
                     <li role="presentation" class="active"><a href="#uno" aria-controls="home" role="tab" data-toggle="tab">Autorizar </a></li>
                       <li role="presentation"><a href="#cuatro" aria-controls="dos" role="tab" data-toggle="tab">Rechazados </a></li>
                     <li role="presentation"><a href="#cinco" aria-controls="dos" role="tab" data-toggle="tab">Autorizados </a></li>
@@ -32,10 +30,10 @@
                 </ul>
 
                 <!-- Tab panes -->
-                <div class="tab-content ">
+                <div class="tab-content">
                     <div role="tabpanel" class="tab-pane active" id="uno">
 
-                        <div class=" col-md-10 col-md-offset-1">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
 
                             </br></br></br>
                             <?php
@@ -43,7 +41,8 @@
                             ;
 
                             ?>
-                            <table class="table table-bordered " Style="background: white;" id="autorizar_escolares">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="autorizar_escolares">
                                 <thead>
                                 <tr>
                                     <th>ESTADO DEL ESTUDIANTE</th>
@@ -70,6 +69,8 @@
                                             <th style="background: #fbb450">CONDICIÓN DE DISCAPACIDAD</th>
                                         @elseif($autorizar_profesionales->id_estado == 1)
                                             <th style="background: #e4d354">MADRE DE FAMILIA</th>
+                                        @else
+                                            <th></th>
                                         @endif
                                         <th>{{$autorizar_profesionales->cuenta}}</th>
                                         <td>{{$autorizar_profesionales->nombre}} {{$autorizar_profesionales->apaterno}} {{$autorizar_profesionales->amaterno}}</td>
@@ -81,12 +82,12 @@
                                         @if($unidad == 5)
                                         <td >
 
-                                            <a  onclick="window.location=('{{ url('/beca_estimulo/escolares/verificar_beca_profesionales/'.$autorizar_profesionales->id_autorizar.'/1' ) }}')" class="btn btn-info btn-sm"><span class="glyphicon glyphicon-ok-sign "  aria-hidden="true"></span>Autorizar</a>
+                                            <a  onclick="TesvbPost.ir('{{ url('/beca_estimulo/escolares/verificar_beca_profesionales/'.$autorizar_profesionales->id_autorizar.'/1' ) }}')" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"><span class="fa fa-check-circle"  aria-hidden="true"></span>Autorizar</a>
 
                                         </td>
                                         <td >
 
-                                            <a onclick="window.location=('{{ url('/beca_estimulo/escolares/verificar_beca_profesionales/'.$autorizar_profesionales->id_autorizar.'/2' ) }}')" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove-sig"  aria-hidden="true"></span>Rechazar</a>
+                                            <a onclick="TesvbPost.ir('{{ url('/beca_estimulo/escolares/verificar_beca_profesionales/'.$autorizar_profesionales->id_autorizar.'/2' ) }}')" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"><span class="fa fa-times-circle"  aria-hidden="true"></span>Rechazar</a>
 
                                         </td>
                                             @endif
@@ -97,6 +98,7 @@
 
                                 </tbody>
                             </table>
+</div>
 
 
 
@@ -110,11 +112,12 @@
                     </div>
 
                     <div role="tabpanel" class="tab-pane" id="cuatro">
-                        <div class=" col-md-10 col-md-offset-1">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
 
                             </br></br></br>
 
-                            <table class="table table-bordered " Style="background: white;" id="rechazados_profesionales">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="rechazados_profesionales">
                                 <thead>
                                 <tr>
                                     <th>ESTADO DEL ESTUDIANTE</th>
@@ -138,6 +141,8 @@
                                             <th style="background: #fbb450">CONDICIÓN DE DISCAPACIDAD</th>
                                         @elseif($rechazados_profesionales->id_estado == 1)
                                             <th style="background: #e4d354">MADRE DE FAMILIA</th>
+                                        @else
+                                            <th></th>
                                         @endif
                                         <th>{{$rechazados_profesionales->cuenta}}</th>
                                         <td>{{$rechazados_profesionales->nombre}} {{$rechazados_profesionales->apaterno}} {{$rechazados_profesionales->amaterno}}</td>
@@ -155,19 +160,21 @@
 
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
                     <div role="tabpanel" class="tab-pane" id="cinco">
-                        <div class=" col-md-10 col-md-offset-1">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                             </br></br>
-                            <p>   <a href="/solicitud/exportar_beca_cincuenta" class="btn btn-success tooltip-options link" data-toggle="tooltip" data-placement="top" title="Exportar a excel"><span class="oi oi-pencil"></span>Exportar a excel del 50 % de descuento</a>
-                                <a href="/solicitud/exportar_beca_cien" class="btn btn-success tooltip-options link" data-toggle="tooltip" data-placement="top" title="Exportar a excel"><span class="oi oi-pencil"></span>Exportar a excel del 100% de descuento</a>
+                            <p>   <a href="/solicitud/exportar_beca_cincuenta" class="tooltip-options link tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" data-placement="top" title="Exportar a excel"><span class="oi oi-pencil"></span>Exportar a excel del 50 % de descuento</a>
+                                <a href="/solicitud/exportar_beca_cien" class="tooltip-options link tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" data-placement="top" title="Exportar a excel"><span class="oi oi-pencil"></span>Exportar a excel del 100% de descuento</a>
 
                             </p>
 
                             </br></br>
 
-                            <table class="table table-bordered " Style="background: white;" id="autorizados_profesionales">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="autorizados_profesionales">
                                 <thead>
                                 <tr>
                                     <th>ESTADO DEL ESTUDIANTE</th>
@@ -192,6 +199,8 @@
                                             <th style="background: #fbb450">CONDICIÓN DE DISCAPACIDAD</th>
                                         @elseif($autorizados_profesionales->id_estado == 1)
                                             <th style="background: #e4d354">MADRE DE FAMILIA</th>
+                                        @else
+                                            <th></th>
                                         @endif
                                         <th>{{$autorizados_profesionales->cuenta}}</th>
                                         <td>{{$autorizados_profesionales->nombre}} {{$autorizados_profesionales->apaterno}} {{$autorizados_profesionales->amaterno}}</td>
@@ -200,7 +209,7 @@
                                         <td>{{$autorizados_profesionales->descuento}}</td>
                                         <td>{{$autorizados_profesionales->promedio}}</td>
                                         <td>{{$autorizados_profesionales->semestre}}</td>
-                                        <td> <button type="button" class="btn btn-primary center" onclick="window.open('{{ url('/beca_estimulo/academico_solicitud/'.$autorizados_profesionales->id_autorizar ) }}')">Imprimir</button></td>
+                                        <td> <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{ url('/beca_estimulo/academico_solicitud/'.$autorizados_profesionales->id_autorizar ) }}')">Imprimir</button></td>
 
 
 
@@ -211,13 +220,15 @@
 
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
                     <div role="tabpanel" class="tab-pane" id="seis">
-                        <div class=" col-md-6 col-md-offset-3">
+                        <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
 
 <p><br><br></p>
-                            <table class="table table-bordered " Style="background: white;" id="">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="">
                                 <thead>
                                 <tr>
                                     <th>ESTADO DEL ESTUDIANTE</th>
@@ -243,6 +254,7 @@
                                     </tr>
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
 
@@ -268,4 +280,5 @@
         });
 
     </script>
+</div>
 @endsection

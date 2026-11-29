@@ -1,5 +1,7 @@
-@extends('layouts.app')
+@extends('layouts.panel')
+@include('partials.panel.recursos_app')
 @section('content')
+<div class="tw-pantalla">
     <style>
         .sidepanel  {
             width: 0;
@@ -72,4 +74,5 @@
         }
     </script>
 
+</div>
 @endsection

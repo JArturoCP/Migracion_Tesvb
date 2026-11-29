@@ -74,7 +74,7 @@ class Tutorias_inicioController extends Controller
               //dd($tutorasignado);
 
               $estado_contar=DB::selectOne('SELECT count(id_alumno)contar from exp_generales where id_alumno = ?', [$alumno->id_alumno]);
-              $estado_contar=$estado_contar->contar;
+              $estado_contar=$estado_contar?->contar;
               if($estado_contar == 0){
 
                   return  view('tutorias.alumnos.incio_registro');

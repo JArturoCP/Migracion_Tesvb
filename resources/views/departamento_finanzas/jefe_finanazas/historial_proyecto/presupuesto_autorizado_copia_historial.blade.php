@@ -83,25 +83,6 @@
                         <th class="tw:text-right">{{number_format($total_noviembre, 2, '.', ',') }}</th>
                         <th class="tw:text-right">{{number_format($total_diciembre, 2, '.', ',') }}</th>
                     </tr>
-                    <tr>
-
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-                        <td class="tw:text-right"></td>
-
-                    </tr>
                     @foreach($array_partidas as $partida)
                         <tr>
 

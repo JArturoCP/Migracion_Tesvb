@@ -159,7 +159,7 @@ $(document).ready(function(){
                 j++;
             }
 
-            window.location.href=direccion+"/edita_sub_aceptar/"+arreglo;
+            TesvbPost.ir(direccion+"/edita_sub_aceptar/"+arreglo);
         }
     });
 
@@ -184,7 +184,7 @@ $(document).ready(function(){
             j++;
         }
 
-        window.location.href=direccion+"/ed_sub/"+arreglo;
+        TesvbPost.ir(direccion+"/ed_sub/"+arreglo);
     });
 
     $('#paginacion').DataTable();

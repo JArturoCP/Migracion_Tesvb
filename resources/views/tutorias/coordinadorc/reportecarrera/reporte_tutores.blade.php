@@ -1,17 +1,20 @@
-@extends('tutorias.app_tutorias')
+@extends('layouts.panel')
+@include('tutorias.partials.recursos_panel', ['graficas' => true])
 @section('content')
-<div class="row">
-             <div class="col-3 offset-3"> <h3>Reporte semestral</h3></div>       
+<div class="tw-pantalla">
+<div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+             <div class="tw:w-3/12 tw:ml-[25%] tw:px-2"> <h3>Reporte semestral</h3></div>       
 </div>
-<div class="row">
-    <div class="col-3 offset-3">
-    <button type="button" class="btn-primary center" onclick="window.open
+<div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+    <div class="tw:w-3/12 tw:ml-[25%] tw:px-2">
+    <button type="button" class="tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center" onclick="window.open
     ('{{url('/tutorias/reportecoordinador/tutorias_reportesemestralcarrera/'.$id_asigna_coordinador)}}')">Imprimir</button>
     </div>       
 </div>
-<div class="row">
-<div class="col-10 offset-1">
-<table class="table table-bordered">
+<div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+<div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2">
+<div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
     <thead>
       <tr>
         <th>No.</th>
@@ -28,10 +31,10 @@
         <td>{{ $tutores['grupo']}}</td>
         @if($tutores['estado_observacion'] == 1)
         <td> <botton title="agregar observacion" id="{{$tutores['id_asigna_generacion']}}" 
-        class="btn btn-primary agregar_observacion">agregar </botton>
+        class="agregar_observacion tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">agregar </botton>
         @elseif($tutores['estado_observacion'] == 2)
         <td><botton title="editar_observacion" id="{{$tutores['id_asigna_generacion']}}" 
-        class="btn btn-primary editar_observacion">editar </botton>
+        class="editar_observacion tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">editar </botton>
         </td>
         @endif
       </tr>
@@ -39,20 +42,16 @@
     </tbody>
   </table>
 </div>
+</div>
 
 <!-- Modal -->
-<div class="modal fade" id="modal_agregar_observacion" tabindex="-1" role="dialog" 
-aria-labelledby="exampleModalLongTitle" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle">Agregar Observación</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
-          <span aria-hidden="true">&times;</span>
-        </button>
+<x-panel.modal id="modal_agregar_observacion" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="exampleModalLongTitle">
+      <div class="tw:px-6 tw:pt-6 tw:pr-14">
+        <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="exampleModalLongTitle">Agregar Observación</h5>
+        
       </div>
-      <div class="modal-body">
-        <form id="form_agregar_observacion" class="form" action="{{url("/tutorias/reportecoordinador/guardar_observacion")}}" role ="from" method="POST">
+      <div class="tw-modal-cuerpo">
+        <form id="form_agregar_observacion" class="" action="{{url("/tutorias/reportecoordinador/guardar_observacion")}}" role ="from" method="POST">
         {{csrf_field()}}
         <input type="hidden" id="id_asigna_gen" name="id_asigna_gen" value="">
         <div class = "row"> 
@@ -60,9 +59,9 @@ aria-labelledby="exampleModalLongTitle" aria-hidden="true">
           <div align="center">
                         <h5>Tutorias</h5>
                       </div>
-        <div class="form-group">
+        <div class="tw:mb-4">
           <label>Agregar Observación</label>
-          <textarea class="form-control" id="observacion" name="observacion" rows="3" 
+          <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" id="observacion" name="observacion" rows="3" 
           onkeyup="javascript::this.values=this.value.toUpperCase();" required></textarea>
           <small>Las observaciones deben contener un máximo de 38 caracteres.</small>
         </div>  
@@ -70,38 +69,33 @@ aria-labelledby="exampleModalLongTitle" aria-hidden="true">
         </div>
         </form>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-        <button type="button" id="guardar_observacion" class="btn btn-primary">Guardar</button>
+      <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+        <button type="button" id="guardar_observacion" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
       </div>
-    </div>
-  </div>
-</div>
+    
+  
+</x-panel.modal>
 
 <!-- Modal -->
-<div class="modal fade" id="modal_mod_observacion" tabindex="-1" role="dialog" 
-aria-labelledby="exampleModalLongTitle" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle">Editar Observación</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
-          <span aria-hidden="true">&times;</span>
-        </button>
+<x-panel.modal id="modal_mod_observacion" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="exampleModalLongTitle">
+      <div class="tw:px-6 tw:pt-6 tw:pr-14">
+        <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="exampleModalLongTitle">Editar Observación</h5>
+        
       </div>
-      <div class="modal-body">
+      <div class="tw-modal-cuerpo">
         <div id="contenedor_mod_observacion">
 
         </div>
 
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-        <button type="button" id="guardar_mod_observacion" class="btn btn-primary">Guardar</button>
+      <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+        <button type="button" id="guardar_mod_observacion" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
       </div>
-    </div>
-  </div>
-</div>
+    
+  
+</x-panel.modal>
 
 
 <script>
@@ -146,4 +140,5 @@ $(document).ready(function(){
 
 
 </script>
+</div>
 @endsection

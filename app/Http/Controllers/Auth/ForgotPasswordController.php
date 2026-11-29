@@ -28,5 +28,7 @@ class ForgotPasswordController extends Controller
     public function __construct()
     {
         $this->middleware('guest');
+        // Cada solicitud manda un correo: máximo 5 por minuto (por IP); el broker además limita por correo.
+        $this->middleware('throttle:5,1')->only('sendResetLinkEmail');
     }
 }

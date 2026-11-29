@@ -165,7 +165,7 @@ $(".link").tooltip({html:true});
             }
             else
             {
-              window.location.href='/agregando/cantidad/'+iddistribucion+'/'+cantidad;
+              TesvbPost.ir('/agregando/cantidad/'+iddistribucion+'/'+cantidad);
               $.unblockUI();
             }
       }   

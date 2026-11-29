@@ -198,10 +198,10 @@
                     ]);
 
                     if (Number(registro.id_tipo_donacion) === 1) {
-                        this.libros = await consultar('/titulacion/ver_libros/' + registro.id_reg_dato_alum);
+                        TesvbDataTables.actualizarVue(this, function () { this.libros = await consultar('/titulacion/ver_libros/' + registro.id_reg_dato_alum); });
                     }
                     if (Number(registro.id_tipo_donacion) === 2) {
-                        this.equipo = await consultar('/titulacion/ver_material_computo/' + registro.id_reg_dato_alum);
+                        TesvbDataTables.actualizarVue(this, function () { this.equipo = await consultar('/titulacion/ver_material_computo/' + registro.id_reg_dato_alum); });
                     }
 
                     this.docu = registro;

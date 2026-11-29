@@ -72,7 +72,9 @@ it('llega a /inicio a través de la pantalla intermedia', function (string $emai
         expect(strtolower($r))->not->toContain('bootstrap')->not->toContain('jquery');
     }
 
-    $this->get('/inicio')->assertOk()->assertViewIs('panel.inicio');
+    // El alumno tiene su propio dashboard (HomeController2); los demás roles, el inicio del panel.
+    $vista = str_starts_with($email, 'alumno') ? 'panel.dashboard.estudiante.inicio' : 'panel.inicio';
+    $this->get('/inicio')->assertOk()->assertViewIs($vista);
 })->with('cuentas_inicio');
 
 it('el profesor de inglés sigue yendo a /ingles', function () {

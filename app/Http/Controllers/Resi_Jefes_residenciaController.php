@@ -16,7 +16,7 @@ class Resi_Jefes_residenciaController extends Controller
 
         $id_periodo_carrera=DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND
             id_carrera= ?', [$id_periodo, $id_carrera]);
-        $id_periodo_carrera=($id_periodo_carrera->id_periodo_carrera);
+        $id_periodo_carrera=$id_periodo_carrera?->id_periodo_carrera;
        $plantillas = DB::select('select gnral_personales.id_personal,gnral_personales.nombre
 FROM gnral_personales, gnral_horarios WHERE gnral_horarios.id_periodo_carrera= ?
 AND gnral_horarios.id_personal=gnral_personales.id_personal AND gnral_personales.id_personal
@@ -24,7 +24,7 @@ NOT IN (select resi_revisores.id_profesor
 FROM resi_revisores WHERE resi_revisores.id_carrera= ? and resi_revisores.id_periodo= ?)', [$id_periodo_carrera, $id_carrera, $id_periodo]);
        $revisores=DB::select('SELECT * FROM resi_revisores,gnral_personales WHERE gnral_personales.id_personal=resi_revisores.id_profesor and  resi_revisores.id_carrera = ? AND resi_revisores.id_periodo = ? ', [$id_carrera, $id_periodo]);
        $contar_revisores=DB::selectOne('SELECT COUNT(resi_revisores.id_revisores) contar_revisores FROM resi_revisores WHERE id_carrera = ?  AND id_periodo = ?', [$id_carrera, $id_periodo]);
-       $contar_revisores=$contar_revisores->contar_revisores;
+       $contar_revisores=$contar_revisores?->contar_revisores;
        if($contar_revisores == 3){
            $maximorev=1;
        }
@@ -65,7 +65,7 @@ return back();
         $id_periodo = Session::get('periodo_actual');
         $id_carrera = Session::get('carrera');
 $contar_academia=DB::selectOne('SELECT count(resi_academia.id_academia) academia FROM resi_academia WHERE id_carrera = ?', [$id_carrera]);
-$contar_academia=$contar_academia->academia;
+$contar_academia=$contar_academia?->academia;
 if($contar_academia==2)
 {
     $maximo_academia=1;
@@ -75,7 +75,7 @@ else{
 }
         $id_periodo_carrera=DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND
             id_carrera= ?', [$id_periodo, $id_carrera]);
-        $id_periodo_carrera=($id_periodo_carrera->id_periodo_carrera);
+        $id_periodo_carrera=$id_periodo_carrera?->id_periodo_carrera;
         $plantillas = DB::select('select gnral_personales.id_personal,gnral_personales.nombre
 FROM gnral_personales, gnral_horarios WHERE gnral_horarios.id_periodo_carrera= ?
 AND gnral_horarios.id_personal=gnral_personales.id_personal', [$id_periodo_carrera]);
@@ -106,7 +106,7 @@ and resi_academia.id_carrera= ?', [$id_carrera]);
         $id_carrera = Session::get('carrera');
         $id_periodo_carrera=DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND
             id_carrera= ?', [$id_periodo, $id_carrera]);
-        $id_periodo_carrera=($id_periodo_carrera->id_periodo_carrera);
+        $id_periodo_carrera=$id_periodo_carrera?->id_periodo_carrera;
         $plantillas = DB::select('select gnral_personales.id_personal,gnral_personales.nombre
 FROM gnral_personales, gnral_horarios WHERE gnral_horarios.id_periodo_carrera= ?
 AND gnral_horarios.id_personal=gnral_personales.id_personal', [$id_periodo_carrera]);
@@ -232,7 +232,7 @@ FROM resi_anteproyecto,resi_proyecto,gnral_alumnos,resi_asesores,gnral_personale
     }
     public function residentes_alumno($id_anteproyecto){
         $asignadas = DB::selectOne('SELECT MAX(semana) semana FROM resi_rubro_aplicacion WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $asignadas=$asignadas->semana;
+        $asignadas=$asignadas?->semana;
         $semanas_asignadas=DB::select('SELECT resi_cronograma.*,resi_promedio_rubros.promedio FROM
  resi_cronograma,resi_promedio_rubros WHERE resi_cronograma.id_cronograma=resi_promedio_rubros.id_cronograma
  and resi_promedio_rubros.id_anteproyecto= ?
@@ -326,9 +326,9 @@ ORDER BY `resi_cronograma`.`no_semana` ASC', [$id_anteproyecto]);
         }
         $semanas = array_merge($array_periodos, $array_peri);
         $ultima=DB::selectOne('SELECT MAX(resi_cronograma.no_semana) semana FROM resi_cronograma WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $ultima=$ultima->semana;
+        $ultima=$ultima?->semana;
         $proyecto_calificado=DB::selectOne('SELECT max(id_semana)semana FROM `resi_promedio_rubros` WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $proyecto_calificado=$proyecto_calificado->semana;
+        $proyecto_calificado=$proyecto_calificado?->semana;
         if($ultima== $proyecto_calificado){
             $terminado_proyecto=1;
         }else{
@@ -343,7 +343,7 @@ ORDER BY `resi_cronograma`.`no_semana` ASC', [$id_anteproyecto]);
         else{
             $promedio_final=1;
             $promedio_residencia=DB::selectOne('SELECT *FROM `resi_promedio_general_residencia` WHERE `id_anteproyecto` = ?', [$id_anteproyecto] );
-            $promedio_residencia=$promedio_residencia->promedio_general;
+            $promedio_residencia=$promedio_residencia?->promedio_general;
         }
         $alumno_anteproyecto=DB::selectOne('SELECT gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno from gnral_alumnos,resi_anteproyecto where gnral_alumnos.id_alumno=resi_anteproyecto.id_alumno and resi_anteproyecto.id_anteproyecto= ?', [$id_anteproyecto]);
         $nombre_alumno=$alumno_anteproyecto->cuenta." ".$alumno_anteproyecto->nombre." ".$alumno_anteproyecto->apaterno." ".$alumno_anteproyecto->amaterno;

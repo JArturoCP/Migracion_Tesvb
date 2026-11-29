@@ -1,6 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Canalización por reprobación')
+@include('partials.panel.recursos_app')
 @section('content')
+<div class="tw-pantalla">
     <style>
         .cr-semaforo-verde { background: #dff0d8 !important; }
         .cr-semaforo-amarillo { background: #fcf8e3 !important; }
@@ -16,28 +18,24 @@
         .cr-panel-title { font-weight: bold; }
     </style>
 
-    <div class="row">
-        <div class="col-md-10 col-xs-12 col-md-offset-1">
-            <div class="panel panel-info">
-                <div class="panel-heading">
-                    <h3 class="panel-title text-center">CANALIZACIÓN POR REPROBACIÓN</h3>
-                </div>
-            </div>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+            <x-panel.encabezado titulo="CANALIZACIÓN POR REPROBACIÓN" :migas="['Canalización' => null]" />
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-10 col-xs-12 col-md-offset-1">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
             @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
+                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:dark:bg-green-500/15 tw:text-green-800 tw:dark:text-green-300">{{ session('success') }}</div>
             @endif
 
             @if(session('error'))
-                <div class="alert alert-danger">{{ session('error') }}</div>
+                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">{{ session('error') }}</div>
             @endif
 
             @if($errors->any())
-                <div class="alert alert-danger">
+                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                     <strong>Revisa la información:</strong>
                     <ul>
                         @foreach($errors->all() as $error)
@@ -50,9 +48,9 @@
     </div>
 
     @if(!$contexto['permitido'])
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="alert alert-danger text-center">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">
                     <h4>No se puede mostrar el módulo</h4>
                     <p>{{ $contexto['mensaje'] }}</p>
                 </div>
@@ -81,23 +79,23 @@
             }
         @endphp
 
-        <div class="row">
-            <div class="col-md-10 col-xs-12 col-md-offset-1">
-                <div class="panel panel-default">
-                    <div class="panel-heading">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
                         <strong>Datos del tutor</strong>
                     </div>
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-4">
+                    <div class="tw:p-5 tw:sm:p-6">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <strong>Tutor:</strong><br>
                                 {{ $contexto['personal']->nombre }}
                             </div>
-                            <div class="col-md-4">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <strong>Periodo académico vigente:</strong><br>
                                 {{ $contexto['periodo']->periodo }}
                             </div>
-                            <div class="col-md-4">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <strong>Carrera(s) / Grupo(s):</strong><br>
                                 {{ $contexto['periodo']->carreras }}<br>
                                 <small>Grupo tutoría: {{ $contexto['periodo']->grupos }}</small>
@@ -108,77 +106,78 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-10 col-xs-12 col-md-offset-1">
-                <div class="panel panel-default">
-                    <div class="panel-heading">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
                         <strong>Estudiantes asignados al tutor con unidades reprobadas</strong>
                     </div>
-                    <div class="panel-body">
+                    <div class="tw:p-5 tw:sm:p-6">
                         <p>
                             <span class="cr-badge cr-badge-verde">Verde: 1 asignatura</span>
                             <span class="cr-badge cr-badge-amarillo">Amarillo: 2 asignaturas</span>
                             <span class="cr-badge cr-badge-rojo">Rojo: más de 2 asignaturas</span>
                         </p>
 
-                        <div class="alert alert-info">
+                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">
                             Este módulo registra la canalización inicial del estudiante desde la pantalla principal. La canalización se enviará siempre a Pedagogía general y la fecha se guarda automáticamente al canalizar.
                         </div>
 
                         @if($causasReprobacion->isEmpty() || !$areaPedagogiaCanalizacion)
-                            <div class="alert alert-warning">
+                            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800">
                                 Faltan causas de reprobación activas o el área Pedagogía general no existe en el catálogo. El sistema también requiere un área activa de Tutoría/Tutorías como origen.
                             </div>
                         @endif
 
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-striped table-hover cr-table-small">
+                        <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="cr-table-small tw-tabla tw-tabla-bordes tw-tabla-rayas">
                                 <thead>
-                                <tr style="background:#dddddd;color:black;">
-                                    <th class="text-center">No. cuenta</th>
-                                    <th class="text-center">Estudiante</th>
-                                    <th class="text-center">Carrera</th>
-                                    <th class="text-center">Grupo tutoría</th>
-                                    <th class="text-center">Asignaturas reprobadas</th>
-                                    <th class="text-center">Detalle de reprobación</th>
-                                    <th class="text-center">Semáforo</th>
-                                    <th class="text-center">Estado</th>
-                                    <th class="text-center">Acción</th>
+                                <tr class="tw:text-gray-800 tw:dark:text-white/90" style="background: #dddddd">
+                                    <th class="tw:text-center">No. cuenta</th>
+                                    <th class="tw:text-center">Estudiante</th>
+                                    <th class="tw:text-center">Carrera</th>
+                                    <th class="tw:text-center">Grupo tutoría</th>
+                                    <th class="tw:text-center">Asignaturas reprobadas</th>
+                                    <th class="tw:text-center">Detalle de reprobación</th>
+                                    <th class="tw:text-center">Semáforo</th>
+                                    <th class="tw:text-center">Estado</th>
+                                    <th class="tw:text-center">Acción</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 @forelse($alumnos as $alumno)
                                     <tr class="cr-semaforo-{{ $alumno->semaforo }}">
-                                        <td class="text-center">{{ $alumno->cuenta }}</td>
+                                        <td class="tw:text-center">{{ $alumno->cuenta }}</td>
                                         <td class="cr-text-wrap">
                                             <strong>{{ $alumno->alumno }}</strong>
                                         </td>
                                         <td class="cr-text-wrap">{{ $alumno->carrera }}</td>
-                                        <td class="text-center">{{ $alumno->grupo_tutoria }}</td>
-                                        <td class="text-center">
+                                        <td class="tw:text-center">{{ $alumno->grupo_tutoria }}</td>
+                                        <td class="tw:text-center">
                                             <strong>{{ $alumno->asignaturas_reprobadas }}</strong><br>
                                             <small>{{ $alumno->asignaturas }}</small>
                                         </td>
                                         <td class="cr-text-wrap">{{ $alumno->detalle_reprobacion }}</td>
-                                        <td class="text-center">
+                                        <td class="tw:text-center">
                                             <span class="cr-badge cr-badge-{{ $alumno->semaforo }}">
                                                 {{ strtoupper($alumno->semaforo) }}
                                             </span>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="tw:text-center">
                                             @if((int)$alumno->canalizaciones_periodo > 0)
-                                                <span class="label label-info">Canalizado</span><br>
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-600">Canalizado</span><br>
                                                 <small>
                                                     Última área: {{ $alumno->ultima_area_destino }}<br>
                                                     Fecha: {{ $alumno->fecha_ultima_canalizacion }}
                                                 </small>
                                             @else
-                                                <span class="label label-default">Sin canalizar</span>
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300">Sin canalizar</span>
                                             @endif
                                         </td>
-                                        <td class="text-center">
+                                        <td class="tw:text-center">
                                             <button type="button"
-                                                    class="btn btn-primary btn-sm"
+                                                    class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                                     data-id-periodo="{{ $alumno->id_periodo }}"
                                                     data-id-carrera="{{ $alumno->id_carrera }}"
                                                     data-id-alumno="{{ $alumno->id_alumno }}"
@@ -193,46 +192,43 @@
                                                     data-semaforo="{{ e($alumno->semaforo) }}"
                                                     onclick="abrirModalCanalizacion(this)"
                                                     {{ $causasReprobacion->isEmpty() || !$areaPedagogiaCanalizacion ? 'disabled' : '' }}>
-                                                <span class="glyphicon glyphicon-share-alt"></span> Canalizar
+                                                <span class="fa fa-share"></span> Canalizar
                                             </button>
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="9" class="text-center">
+                                        <td colspan="9" class="tw:text-center">
                                             No hay estudiantes asignados al tutor con unidades reprobadas en el periodo académico vigente.
                                         </td>
                                     </tr>
                                 @endforelse
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="modal fade" id="modalCanalizacion" tabindex="-1" role="dialog" aria-labelledby="modalCanalizacionLabel">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
+        <x-panel.modal id="modalCanalizacion" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="modalCanalizacionLabel">
                     <form method="POST" action="{{ route('canalizacion_reprobacion_principal.guardar') }}">
                         {{ csrf_field() }}
 
-                        <div class="modal-header bg-info">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                            <h4 class="modal-title text-center" id="modalCanalizacionLabel">Canalizar estudiante</h4>
+                        <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                            
+                            <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="modalCanalizacionLabel">Canalizar estudiante</h4>
                         </div>
 
-                        <div class="modal-body">
+                        <div class="tw-modal-cuerpo">
                             <input type="hidden" name="id_periodo" id="modal_id_periodo">
                             <input type="hidden" name="id_carrera" id="modal_id_carrera">
                             <input type="hidden" name="id_alumno" id="modal_id_alumno">
                             <input type="hidden" name="id_asigna_generacion" id="modal_id_asigna_generacion">
                             <input type="hidden" name="id_asigna_tutor" id="modal_id_asigna_tutor">
 
-                            <div class="alert alert-warning">
+                            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800">
                                 <strong id="modal_alumno"></strong><br>
                                 Cuenta: <span id="modal_cuenta"></span><br>
                                 Carrera: <span id="modal_carrera"></span><br>
@@ -240,19 +236,19 @@
                                 Semáforo: <span id="modal_semaforo"></span>
                             </div>
 
-                            <div class="form-group">
+                            <div class="tw:mb-4">
                                 <label>Asignaturas reprobadas</label>
-                                <div class="well well-sm" id="modal_asignaturas"></div>
+                                <div class="well-sm tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:p-5" id="modal_asignaturas"></div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="tw:mb-4">
                                 <label>Detalle de reprobación</label>
-                                <div class="well well-sm" id="modal_detalle"></div>
+                                <div class="well-sm tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:p-5" id="modal_detalle"></div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="tw:mb-4">
                                 <label>Causa de reprobación</label>
-                                <select name="id_causa_reprobacion" id="modal_id_causa_reprobacion" class="form-control" required>
+                                <select name="id_causa_reprobacion" id="modal_id_causa_reprobacion" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required>
                                     <option value="">Seleccione una causa</option>
                                     @foreach($causasReprobacion as $causa)
                                         @php
@@ -267,10 +263,10 @@
                                 </select>
                             </div>
 
-                            <div class="form-group">
+                            <div class="tw:mb-4">
                                 <label>Área de canalización</label>
                                 <input type="hidden" name="id_area_destino" id="modal_id_area_destino" value="{{ $areaPedagogiaCanalizacion ? $areaPedagogiaCanalizacion->id_area_atencion : '' }}">
-                                <select id="modal_id_area_destino_visual" class="form-control" disabled>
+                                <select id="modal_id_area_destino_visual" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" disabled>
                                     @if($areaPedagogiaCanalizacion)
                                         <option value="{{ $areaPedagogiaCanalizacion->id_area_atencion }}" selected>
                                             {{ $areaPedagogiaCanalizacion->nombre }}
@@ -279,24 +275,24 @@
                                         <option value="" selected>Pedagogía general no disponible</option>
                                     @endif
                                 </select>
-                                <p class="help-block">La canalización inicial desde tutoría se envía exclusivamente a Pedagogía general.</p>
+                                <p class="tw:mt-1 tw:block tw:text-xs tw:text-gray-500 tw:dark:text-gray-400">La canalización inicial desde tutoría se envía exclusivamente a Pedagogía general.</p>
                             </div>
 
-                            <div class="alert alert-info">
+                            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">
                                 Al guardar, el sistema registrará automáticamente la fecha y hora de canalización. No se capturan observaciones ni seguimiento en este módulo.
                             </div>
                         </div>
 
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                            <button type="submit" class="btn btn-primary">
-                                <span class="glyphicon glyphicon-floppy-disk"></span> Guardar canalización
+                        <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+                                <span class="fa fa-floppy-o"></span> Guardar canalización
                             </button>
                         </div>
                     </form>
-                </div>
-            </div>
-        </div>
+                
+            
+        </x-panel.modal>
 
         <script type="text/javascript">
             function abrirModalCanalizacion(btn) {
@@ -324,4 +320,5 @@
             }
         </script>
     @endif
+</div>
 @endsection

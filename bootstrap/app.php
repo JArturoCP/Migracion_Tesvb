@@ -27,7 +27,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Los identificadores (id, id_*) de rutas y formularios deben ser enteros.
+        $middleware->appendToGroup('web', \App\Http\Middleware\ValidarIdsEnteros::class);
+        // Las rutas GET que modifican datos solo se atienden desde el propio sistema.
+        $middleware->appendToGroup('web', \App\Http\Middleware\ProtegerGetQueEscribe::class);
+        $middleware->appendToGroup('api', \App\Http\Middleware\ValidarIdsEnteros::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -29,21 +29,7 @@
 
                     </tr>
                     </thead>
-                    <tbody>
-
-                    @foreach($usuario_no_reg as $usuario)
-                        <tr>
-                            <td>{{ $usuario['email'] }}</td>
-                            @if($usuario['info_ok'] == 0)
-                                  <td>Sin datos</td>
-                            @else
-                                <td>Con datos</td>
-                            @endif
-
-                            <td><button class="iduser tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" id="{{ $usuario['id'] }}">Eliminar</button></td>
-                        </tr>
-                    @endforeach
-                    </tbody>
+                    <tbody></tbody>
                 </table>
 </div>
             </div>
@@ -56,19 +42,7 @@
                         <th>Estado de registro terminado</th>
                     </tr>
                     </thead>
-                    <tbody>
-
-                    @foreach($usuario_reg as $usuar)
-                        <tr>
-                            <td>{{ $usuar['email'] }}</td>
-                            @if($usuar['info_ok'] == 0)
-                                <td>Sin datos</td>
-                            @else
-                                <td>Con datos</td>
-                            @endif
-                        </tr>
-                    @endforeach
-                    </tbody>
+                    <tbody></tbody>
                 </table>
 </div>
             </div>
@@ -114,8 +88,24 @@
 
     <script>
         $(document).ready(function() {
-            $('#tabla').DataTable();
-            $('#tabla_reg').DataTable();
+            // Página por página desde el servidor (mismo URL, ?tabla=…).
+            var servidor = function (tabla) {
+                return { url: @json(url()->current()), data: function (d) { d.tabla = tabla; } };
+            };
+            $('#tabla').DataTable({
+                serverSide: true, processing: true, ajax: servidor('sin_registro'),
+                columns: [
+                    { data: 'email' },
+                    { data: 'estado' },
+                    { data: 'id', orderable: false, searchable: false, render: function (id) {
+                        return $('<button type="button">').addClass(@json('iduser tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap')).attr('id', id).text('Eliminar').prop('outerHTML');
+                    } }
+                ]
+            });
+            $('#tabla_reg').DataTable({
+                serverSide: true, processing: true, ajax: servidor('registrados'),
+                columns: [{ data: 'email' }, { data: 'estado' }]
+            });
             $("#tabla").on('click','.iduser',function() {
                 var id = $(this).attr('id');
                 $.get("/centro_computo/eliminar_user_sin_reg/"+id,function (request) {

@@ -30,12 +30,6 @@ class RegRiesgoController extends Controller
        // dd( redirect()->back()->getTargetUrl() );
         $this->middleware('auth');
 
-        $this->id_unidad_admin=Session()->has('id_unidad_admin')?Session()->has('id_unidad_admin'):false;
-
-        if(!$this->id_unidad_admin)
-            return back();
-        else        $this->id_unidad_admin=session::get('id_unidad_admin');
-
         $this->detalle_riesgo=new GetRegistroRiesgo();
         $this->estrategia=new RegRiesgo();
     }
@@ -48,7 +42,7 @@ class RegRiesgoController extends Controller
         $seleccion_riesgo=riseleccion::all();
         $tipos_factor=ritipo_f::all();
         $clasificaciones_factor=ri_clasif_factor::all();
-        $datos_registro_riesgo=$this->detalle_riesgo->getRegRiesgo($id_reg_riesgo, $this->id_unidad_admin);
+        $datos_registro_riesgo=$this->detalle_riesgo->getRegRiesgo($id_reg_riesgo, Session::get('id_unidad_admin'));
         $tipos_evas=ri_tipo_eva::all();
         $ri_estrategia=riEstrategia::all();
 

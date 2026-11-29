@@ -69,5 +69,32 @@
 
     @stack('scripts')
     @yield('scripts')
+    {{-- Tablas: si la pantalla tiene tablas y no cargó DataTables (recursos_app con datatables), después de la
+         carga se traen jQuery (si falta), DataTables y public/js/tesvb-datatables.js, que las convierte. --}}
+    <script>
+        (function () {
+            var hecho = false;
+            function cargarTablas() {
+                if (hecho) { return; }
+                hecho = true;
+                if (window.TesvbDataTables || !document.querySelector('[data-panel-contenido] table')) { return; }
+                var pendientes = [];
+                if (!window.jQuery) { pendientes.push('/js/jquery.min.js'); }
+                if (!(window.jQuery && jQuery.fn.dataTable)) { pendientes.push(@json(asset('vendor/datatables/1.13.6/jquery.dataTables.min.js')), '/js/accent-neutralise.js'); }
+                pendientes.push(@json(asset('js/tesvb-datatables.js') . '?v=' . filemtime(public_path('js/tesvb-datatables.js'))));
+                (function siguiente() {
+                    var src = pendientes.shift();
+                    if (!src) { return; }
+                    var s = document.createElement('script');
+                    s.src = src;
+                    s.onload = siguiente;
+                    document.head.appendChild(s);
+                })();
+            }
+            // Después de la carga; si algún recurso nunca termina, 2 s después de DOMContentLoaded.
+            window.addEventListener('load', cargarTablas);
+            document.addEventListener('DOMContentLoaded', function () { setTimeout(cargarTablas, 2000); });
+        })();
+    </script>
 </body>
 </html>

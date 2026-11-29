@@ -96,7 +96,7 @@ class DocentesController extends Controller
 
     //$datos_docente=(json_encode($datos_docente,JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE));
    // dd($datos_docente);
-            return view('docentes.mostrar_docentes',compact('reticulas'))->with('docentesss',$datos_docente);
+            return view('docentes.mostrar_docentes',compact('reticulas','docentes'))->with('docentesss',$datos_docente);
         }
         else
         {

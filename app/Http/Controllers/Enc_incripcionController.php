@@ -143,7 +143,7 @@ public function enviar_encuesta_estudiante_titulacion(){
     Session::put('historial_enc_t',0);
         $year =  date("Y");
         $total_periodos=DB::selectOne('SELECT count(id_periodo_titulacion) contar from enc_periodo_titulacion where year= ?', [$year]);
-        $total_periodos=$total_periodos->contar;
+        $total_periodos=$total_periodos?->contar;
 
        $periodos= DB::select('SELECT * FROM enc_periodo_titulacion WHERE  year = ?', [$year]);
 
@@ -1253,7 +1253,7 @@ public function carrera_enc_incripcion(){
     public function menu_historial_titulacion_year($year){
         Session::put('historial_enc_t',1);
         $total_periodos=DB::selectOne('SELECT count(id_periodo_titulacion) contar from enc_periodo_titulacion where year= ?', [$year]);
-        $total_periodos=$total_periodos->contar;
+        $total_periodos=$total_periodos?->contar;
 
         $periodos= DB::select('SELECT * FROM enc_periodo_titulacion WHERE  year = ?', [$year]);
 

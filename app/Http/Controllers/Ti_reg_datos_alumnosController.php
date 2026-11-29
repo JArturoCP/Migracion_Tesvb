@@ -18,7 +18,7 @@ class Ti_reg_datos_alumnosController extends Controller
     }
     public function estado_reg_personales($id_alumno){
         $contar=DB::selectOne('SELECT count(id_reg_dato_alum) contar from ti_reg_datos_alum WHERE id_alumno= ?', [$id_alumno]);
-        $contar=$contar->contar;
+        $contar=$contar?->contar;
         return $contar;
     }
     public function datos_personales($id_alumno){
@@ -423,12 +423,12 @@ where ti_reg_datos_alum.id_jefe_division=gnral_personales.id_personal and ti_reg
     }
     public function contar_libros($id_reg_dato_alum){
         $contar_libro=DB::selectOne('SELECT COUNT(id_titulo_libro)contar  FROM `ti_titulos_libros` WHERE `id_reg_dato_alumno` = ?', [$id_reg_dato_alum]);
-        $contar_libro=$contar_libro->contar;
+        $contar_libro=$contar_libro?->contar;
         return $contar_libro;
     }
     public function contar_computo($id_reg_dato_alum){
         $contar_computo=DB::selectOne('SELECT COUNT(id_equipo_computo)contar  FROM `ti_equipos_computo` WHERE `id_reg_dato_alum` = ?', [$id_reg_dato_alum]);
-        $contar_computo=$contar_computo->contar;
+        $contar_computo=$contar_computo?->contar;
         return $contar_computo;
     }
     public function enviar_datos_alumno(Request $request,$id_reg_dato_alum){

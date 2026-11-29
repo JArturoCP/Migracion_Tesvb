@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Ambiental')
-@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true])
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true, 'datatables' => true])
 @section('content')
 <div class="tw-pantalla">
     <div id="reg_proc" x-ignore>
@@ -89,7 +89,7 @@
                     //llamar datos al controlador
 
                     const resultado=await axios.get('/ambiental/buscar_encargados_procedimientos/{{$id_periodo}}');
-                    this.procedimientos=resultado.data;
+                    TesvbDataTables.actualizarVue(this, function () { this.procedimientos=resultado.data; });
 
 
                     const periodo = await axios.get('/ambiental/datos_periodo/{{$id_periodo}}');

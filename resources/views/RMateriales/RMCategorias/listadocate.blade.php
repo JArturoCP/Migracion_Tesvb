@@ -1,18 +1,17 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Categorías')
+@include('partials.panel.recursos_app')
 @section('content')
+<div class="tw-pantalla">
     <main class="main">
-        <div class="container">
-            <div class="panel panel-info">
-                <div class="panel-heading center-block">
-                    <h2 class="panel-title text-center">Categorias del TESVB</h2>
-                </div>
-            </div>
+        <div class="tw:w-full">
+            <x-panel.encabezado titulo="Categorias del TESVB" :migas="['Recursos materiales' => null]" />
                 <div>
                     @if($categorias->isEmpty())
-                        <div style="text-align: center; background-color: lightgoldenrodyellow">No hay Categorias</div><br>
+                        <div class="tw:text-center tw:bg-amber-50 tw:dark:bg-amber-500/15">No hay Categorias</div><br>
                     @else
-                        <table class="table table-bordered table-striped table-sm" style="background-color: lightyellow">
+                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes tw-tabla-rayas tw-tabla-compacta">
                             <thead>
                             <tr>
                                 <th>No.de Registro</th>
@@ -36,6 +35,7 @@
                                     @endforeach
                             </tbody>
                         </table>
+</div>
                             {{$categorias->links()}}<!--para la paginacion-->
                     @endif
                 </div>
@@ -43,4 +43,5 @@
     </main>
 
 
+</div>
 @endsection

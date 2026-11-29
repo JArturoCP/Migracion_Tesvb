@@ -39,7 +39,7 @@ class Pres_aut_revisionController extends Controller
            from pres_aut_solicitudes_partidas, pres_partida_pres WHERE pres_aut_solicitudes_partidas.id_partida_pres = pres_partida_pres.id_partida_pres
            and pres_aut_solicitudes_partidas.id_solicitud = ?', [$id_solicitud]);
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
         if($estado_solicitud == 0){
             $estado_solicitud =0;
             $documentos=0;
@@ -223,7 +223,7 @@ class Pres_aut_revisionController extends Controller
            and pres_aut_solicitudes_partidas.id_solicitud = ?', [$id_solicitud]);
 
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
         if($estado_solicitud == 0){
             $estado_solicitud =0;
             $documentos=0;
@@ -406,7 +406,7 @@ class Pres_aut_revisionController extends Controller
 
 
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
 
         if($estado_solicitud == 0){
             $estado_solicitud =0;

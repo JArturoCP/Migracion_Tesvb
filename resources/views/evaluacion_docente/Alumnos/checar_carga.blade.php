@@ -1409,7 +1409,7 @@ $escolar = session()->has('escolar') ? session()->has('escolar') : false;
             <div class="tw:text-center">
 
                 <button type="button" class="tw:w-full tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
-                    onclick="window.location='{{ url('/enviar_carga_jefe_division/'.$id_alu) }}'" title="Enviar">
+                    onclick="TesvbPost.ir('{{ url('/enviar_carga_jefe_division/'.$id_alu) }}')" title="Enviar">
 
                     Enviar al jefe de división
 
@@ -1430,7 +1430,7 @@ $escolar = session()->has('escolar') ? session()->has('escolar') : false;
             <div class="tw:text-center">
 
                 <button type="button" class="tw:w-full tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
-                    onclick="window.location='{{ url('/enviar_carga/'.$id_alu) }}'" title="Enviar">
+                    onclick="TesvbPost.ir('{{ url('/enviar_carga/'.$id_alu) }}')" title="Enviar">
 
                     Enviar
 

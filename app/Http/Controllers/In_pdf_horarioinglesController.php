@@ -89,7 +89,7 @@ class In_pdf_horarioinglesController extends Controller
 
         //
         $total_horas=DB::selectOne('SELECT count(in_hrs_horas_profesor.id_semana)total FROM in_hrs_horas_profesor where id_profesor= ? and id_periodo= ?', [$id_profesor, $periodo_ingles]);
-        $total_horas=$total_horas->total;
+        $total_horas=$total_horas?->total;
         $horario_profesores=DB::select('SELECT in_hrs_horas_profesor.id_semana FROM in_hrs_horas_profesor where id_profesor= ? and id_periodo= ?', [$id_profesor, $periodo_ingles]);
        $nombre_profesor=DB::selectOne('SELECT * FROM in_profesores_ingles WHERE id_profesores = ? ', [$id_profesor]);
        $nombre_profesor=$nombre_profesor->nombre.' '.$nombre_profesor->apellido_paterno.' '.$nombre_profesor->apellido_materno;

@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Ambiental')
-@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true])
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true, 'datatables' => true])
 @section('content')
 <div class="tw-pantalla">
 
@@ -94,7 +94,7 @@
                     }else {
                         this.respuestas == 1;
                         const resultado = await axios.get('/ambiental/ver_documentacion_encargado/');
-                        this.encargados = resultado.data;
+                        TesvbDataTables.actualizarVue(this, function () { this.encargados = resultado.data; });
                     }
 
 

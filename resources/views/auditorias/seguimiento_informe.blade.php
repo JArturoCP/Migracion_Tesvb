@@ -265,9 +265,13 @@
                                         @if($auditoria->asignado)
 
                                             {{--<h4 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:text-green-800">Proceso terminado, fecha limite de atención: {{ \Carbon\Carbon::parse($auditoria->updated_at)->addDays($registro->dias)->format('d-m-Y')}}</h4>--}}
+                                            @isset($registro)
                                             <h4 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:text-green-800">
                                                 Proceso terminado, tiene {{ $registro->dias }} día(s) hábil(es). Fecha límite: {{ \Carbon\Carbon::parse($registro->updated_at)->addWeekdays($registro->dias)->format('d/m/Y') }}
                                             </h4>
+                                            @else
+                                            <h4 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:text-green-800">Proceso terminado.</h4>
+                                            @endisset
 
                                         @else
                                             <h4 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:text-red-700">Asignar todos los responsables</h4>
@@ -401,7 +405,7 @@
             return count;
         }
 
-        document.getElementById('enviar_informe').addEventListener('click', function(e) {
+        document.getElementById('enviar_informe')?.addEventListener('click', function(e) {
             e.preventDefault(); // Detener el envío del formulario
 
             const fechaInput = document.getElementById('numero_dias').value;
@@ -460,7 +464,7 @@
             return count;
         }
  @if($auditoria->asignado)
-        document.getElementById('enviar_informe_editar').addEventListener('click', function(e) {
+        document.getElementById('enviar_informe_editar')?.addEventListener('click', function(e) {
             e.preventDefault(); // Detener el envío del formulario
 
             const fechaInput = document.getElementById('numero_dias').value;

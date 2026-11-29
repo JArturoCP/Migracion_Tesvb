@@ -1,6 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Análisis de reprobación')
+@include('partials.panel.recursos_app')
 @section('content')
+<div class="tw-pantalla">
     <style>
         .ar-semaforo-sin_riesgo { background: #f9f9f9 !important; }
         .ar-semaforo-verde { background: #dff0d8 !important; }
@@ -14,26 +16,22 @@
         .ar-table-small td, .ar-table-small th { font-size: 12px; vertical-align: middle !important; }
     </style>
 
-    <div class="row">
-        <div class="col-md-10 col-xs-12 col-md-offset-1">
-            <div class="panel panel-info">
-                <div class="panel-heading">
-                    <h3 class="panel-title text-center">ANÁLISIS DE REPROBACIÓN</h3>
-                </div>
-            </div>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+            <x-panel.encabezado titulo="ANÁLISIS DE REPROBACIÓN" :migas="['Análisis de reprobación' => null]" />
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-10 col-xs-12 col-md-offset-1">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
             @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
+                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:dark:bg-green-500/15 tw:text-green-800 tw:dark:text-green-300">{{ session('success') }}</div>
             @endif
             @if(session('error'))
-                <div class="alert alert-danger">{{ session('error') }}</div>
+                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">{{ session('error') }}</div>
             @endif
             @if($errors->any())
-                <div class="alert alert-danger">
+                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                     <strong>Revisa la información:</strong>
                     <ul>
                         @foreach($errors->all() as $error)
@@ -46,25 +44,25 @@
     </div>
 
     @if(!$contexto['permitido'])
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="alert alert-danger text-center">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">
                     <h4>No se puede mostrar el módulo</h4>
                     <p>{{ $contexto['mensaje'] }}</p>
                 </div>
             </div>
         </div>
     @else
-        <div class="row">
-            <div class="col-md-10 col-xs-12 col-md-offset-1">
-                <div class="panel panel-default">
-                    <div class="panel-heading"><strong>Filtros</strong></div>
-                    <div class="panel-body">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4"><strong>Filtros</strong></div>
+                    <div class="tw:p-5 tw:sm:p-6">
                         <form method="GET" action="{{ route('j_carrera.analisis_reprobacion.index') }}">
-                            <div class="row">
-                                <div class="col-md-3">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>Periodo</label>
-                                    <select name="id_periodo" class="form-control" onchange="this.form.submit()">
+                                    <select name="id_periodo" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" onchange="this.form.submit()">
                                         @foreach($periodos as $periodo)
                                             <option value="{{ $periodo->id_periodo }}" {{ (int)$filtros['id_periodo'] === (int)$periodo->id_periodo ? 'selected' : '' }}>
                                                 {{ $periodo->periodo }}
@@ -72,9 +70,9 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>Programa educativo</label>
-                                    <select name="id_carrera" class="form-control" onchange="this.form.submit()">
+                                    <select name="id_carrera" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" onchange="this.form.submit()">
                                         @foreach($carreras as $carrera)
                                             <option value="{{ $carrera->id_carrera }}" {{ (int)$filtros['id_carrera'] === (int)$carrera->id_carrera ? 'selected' : '' }}>
                                                 {{ $carrera->carrera }}
@@ -82,9 +80,9 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>Asignatura</label>
-                                    <select name="id_materia" class="form-control" onchange="this.form.submit()">
+                                    <select name="id_materia" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" onchange="this.form.submit()">
                                         <option value="">Todas</option>
                                         @foreach($materias->unique('id_materia') as $materia)
                                             <option value="{{ $materia->id_materia }}" {{ (int)$filtros['id_materia'] === (int)$materia->id_materia ? 'selected' : '' }}>
@@ -93,9 +91,9 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>Grupo</label>
-                                    <select name="grupo" class="form-control" onchange="this.form.submit()">
+                                    <select name="grupo" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" onchange="this.form.submit()">
                                         <option value="">Todos</option>
                                             <?php $materiasParaGrupo = $filtros['id_materia'] ? $materias->where('id_materia', $filtros['id_materia']) : $materias; ?>
                                         @foreach($materiasParaGrupo->unique('grupo') as $materiaGrupo)
@@ -106,10 +104,10 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="row" style="margin-top:15px;">
-                                <div class="col-md-3">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 15px">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>Unidad</label>
-                                    <select name="id_unidad" class="form-control">
+                                    <select name="id_unidad" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11">
                                         <option value="">Todas</option>
                                         @foreach($unidades as $unidad)
                                             <option value="{{ $unidad->id_unidad }}" {{ (int)$filtros['id_unidad'] === (int)$unidad->id_unidad ? 'selected' : '' }}>
@@ -118,11 +116,11 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-5" style="margin-top:24px;">
-                                    <button type="submit" class="btn btn-primary">
-                                        <span class="glyphicon glyphicon-search"></span> Consultar
+                                <div class="tw:w-full tw:lg:w-5/12 tw:px-2" style="margin-top: 24px">
+                                    <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+                                        <span class="fa fa-search"></span> Consultar
                                     </button>
-                                    <a href="{{ route('j_carrera.analisis_reprobacion.index') }}" class="btn btn-default">Limpiar</a>
+                                    <a href="{{ route('j_carrera.analisis_reprobacion.index') }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Limpiar</a>
                                 </div>
                             </div>
                         </form>
@@ -131,23 +129,24 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-10 col-xs-12 col-md-offset-1">
-                <div class="panel panel-default">
-                    <div class="panel-heading"><strong>Resumen por asignatura</strong></div>
-                    <div class="panel-body">
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-striped table-hover ar-table-small">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4"><strong>Resumen por asignatura</strong></div>
+                    <div class="tw:p-5 tw:sm:p-6">
+                        <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="ar-table-small tw-tabla tw-tabla-bordes tw-tabla-rayas">
                                 <thead>
-                                <tr style="background:#dddddd;color:black;">
-                                    <th class="text-center">Asignatura</th>
-                                    <th class="text-center">Grupo</th>
-                                    <th class="text-center">Docente</th>
-                                    <th class="text-center">Inscritos</th>
-                                    <th class="text-center">Reprobados</th>
-                                    <th class="text-center">% Reprobación</th>
-                                    <th class="text-center">Gráfica</th>
-                                    <th class="text-center">Corte</th>
+                                <tr class="tw:text-gray-800 tw:dark:text-white/90" style="background: #dddddd">
+                                    <th class="tw:text-center">Asignatura</th>
+                                    <th class="tw:text-center">Grupo</th>
+                                    <th class="tw:text-center">Docente</th>
+                                    <th class="tw:text-center">Inscritos</th>
+                                    <th class="tw:text-center">Reprobados</th>
+                                    <th class="tw:text-center">% Reprobación</th>
+                                    <th class="tw:text-center">Gráfica</th>
+                                    <th class="tw:text-center">Corte</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -160,19 +159,19 @@
                                         ?>
                                     <tr>
                                         <td><strong>{{ $resumen->materia }}</strong><br><small>{{ $resumen->clave }}</small></td>
-                                        <td class="text-center">{{ $resumen->grupo }}</td>
+                                        <td class="tw:text-center">{{ $resumen->grupo }}</td>
                                         <td>{{ $resumen->docentes ?: 'Sin docente identificado' }}</td>
-                                        <td class="text-center">{{ $resumen->total_inscritos }}</td>
-                                        <td class="text-center">{{ $resumen->total_reprobados }}</td>
-                                        <td class="text-center"><span class="label {{ $clasePorcentaje }}">{{ number_format($porcentaje, 2) }}%</span></td>
-                                        <td class="text-center">
-                                            <button type="button" class="btn btn-info btn-sm" onclick="cargarGrafica({{ $resumen->id_materia }}, '{{ addslashes($resumen->materia) }}', {{ (int)$resumen->grupo }})">
-                                                <span class="glyphicon glyphicon-stats"></span>
+                                        <td class="tw:text-center">{{ $resumen->total_inscritos }}</td>
+                                        <td class="tw:text-center">{{ $resumen->total_reprobados }}</td>
+                                        <td class="tw:text-center"><span class="{{ $clasePorcentaje }} tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium">{{ number_format($porcentaje, 2) }}%</span></td>
+                                        <td class="tw:text-center">
+                                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" onclick="cargarGrafica({{ $resumen->id_materia }}, '{{ addslashes($resumen->materia) }}', {{ (int)$resumen->grupo }})">
+                                                <span class="fa fa-bar-chart"></span>
                                             </button>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="tw:text-center">
                                             @if($filtros['id_materia'] && $filtros['grupo'])
-                                                <form method="POST" action="{{ route('j_carrera.analisis_reprobacion.corte') }}" style="display:inline;">
+                                                <form method="POST" action="{{ route('j_carrera.analisis_reprobacion.corte') }}" style="display: inline">
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="id_periodo" value="{{ $filtros['id_periodo'] }}">
                                                     <input type="hidden" name="id_carrera" value="{{ $filtros['id_carrera'] }}">
@@ -180,8 +179,8 @@
                                                     <input type="hidden" name="grupo" value="{{ $resumen->grupo }}">
                                                     <input type="hidden" name="id_unidad" value="{{ $filtros['id_unidad'] ?: 0 }}">
                                                     <input type="hidden" name="id_personal_docente" value="{{ $docenteId }}">
-                                                    <button type="submit" class="btn btn-success btn-sm" title="Guardar corte histórico">
-                                                        <span class="glyphicon glyphicon-floppy-disk"></span>
+                                                    <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" title="Guardar corte histórico">
+                                                        <span class="fa fa-floppy-o"></span>
                                                     </button>
                                                 </form>
                                             @else
@@ -190,25 +189,26 @@
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="8" class="text-center">No hay información para los filtros seleccionados.</td></tr>
+                                    <tr><td colspan="8" class="tw:text-center">No hay información para los filtros seleccionados.</td></tr>
                                 @endforelse
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-10 col-xs-12 col-md-offset-1">
-                <div class="panel panel-default">
-                    <div class="panel-heading">
-                        <div class="row">
-                            <div class="col-md-8 col-xs-12">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:lg:w-8/12 tw:w-full tw:px-2">
                                 <strong>Estudiantes con unidades o asignaturas reprobadas</strong>
                             </div>
-                            <div class="col-md-4 col-xs-12 text-right">
+                            <div class="tw:lg:w-4/12 tw:w-full tw:text-right tw:px-2">
                                 @php
                                     $parametrosExcel = array(
                                         'id_periodo' => (int) ($filtros['id_periodo'] ?? 0),
@@ -228,15 +228,15 @@
                                     }
                                 @endphp
                                 <a href="{{ route('j_carrera.analisis_reprobacion.exportar_reprobados', $parametrosExcel) }}"
-                                   class="btn btn-success btn-sm"
+                                   class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                    title="Descargar información de estudiantes reprobados en Excel">
-                                    <span class="glyphicon glyphicon-download-alt"></span>
+                                    <span class="fa fa-download"></span>
                                     Descargar Excel
                                 </a>
                             </div>
                         </div>
                     </div>
-                    <div class="panel-body">
+                    <div class="tw:p-5 tw:sm:p-6">
                         <p>
                             <span class="ar-badge ar-badge-verde">Verde: 1 asignatura</span>
                             <span class="ar-badge ar-badge-amarillo">Amarillo: 2 asignaturas</span>
@@ -247,18 +247,19 @@
                             $alumnosRiesgoAgrupados = $alumnosRiesgo->groupBy('id_alumno');
                         @endphp
 
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-striped table-hover ar-table-small">
+                        <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="ar-table-small tw-tabla tw-tabla-bordes tw-tabla-rayas">
                                 <thead>
-                                <tr style="background:#dddddd;color:black;">
-                                    <th class="text-center">No. Cuenta</th>
-                                    <th class="text-center">Estudiante</th>
-                                    <th class="text-center">Asignatura</th>
-                                    <th class="text-center">Grupo</th>
-                                    <th class="text-center">Unidad</th>
-                                    <th class="text-center">Calificación</th>
-                                    <th class="text-center">No. asignaturas reprobadas</th>
-                                    <th class="text-center">Semáforo</th>
+                                <tr class="tw:text-gray-800 tw:dark:text-white/90" style="background: #dddddd">
+                                    <th class="tw:text-center">No. Cuenta</th>
+                                    <th class="tw:text-center">Estudiante</th>
+                                    <th class="tw:text-center">Asignatura</th>
+                                    <th class="tw:text-center">Grupo</th>
+                                    <th class="tw:text-center">Unidad</th>
+                                    <th class="tw:text-center">Calificación</th>
+                                    <th class="tw:text-center">No. asignaturas reprobadas</th>
+                                    <th class="tw:text-center">Semáforo</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -290,7 +291,7 @@
                                         @foreach($filasAsignatura as $alumno)
                                             <tr class="ar-semaforo-{{ $alumnoPrincipal->semaforo }}">
                                                 @if($primeraFilaAlumno)
-                                                    <td class="text-center" rowspan="{{ $rowspanAlumno }}">
+                                                    <td class="tw:text-center" rowspan="{{ $rowspanAlumno }}">
                                                         {{ $alumnoPrincipal->cuenta }}
                                                     </td>
 
@@ -300,7 +301,7 @@
                                                         @if($alumnoPrincipal->semaforo === 'amarillo' || $alumnoPrincipal->semaforo === 'rojo')
                                                             <br><br>
                                                             <button type="button"
-                                                                    class="btn btn-primary btn-xs"
+                                                                    class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs"
                                                                     data-id-alumno="{{ $alumnoPrincipal->id_alumno }}"
                                                                     data-estudiante="{{ e($alumnoPrincipal->estudiante) }}"
                                                                     data-semaforo="{{ e($alumnoPrincipal->semaforo) }}"
@@ -317,7 +318,7 @@
                                                             @if($alumnoPrincipal->id_ar_estrategia)
                                                                 <br>
                                                                 <button type="button"
-                                                                        class="btn btn-info btn-xs"
+                                                                        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs"
                                                                         style="margin-top:5px;"
                                                                         data-estudiante="{{ e($alumnoPrincipal->estudiante) }}"
                                                                         data-semaforo="{{ e($alumnoPrincipal->semaforo) }}"
@@ -346,18 +347,18 @@
                                                         <br>
                                                         <small>Semestre: {{ $asignaturaPrincipal->id_semestre }}</small>
                                                     </td>
-                                                    <td class="text-center" rowspan="{{ $rowspanAsignatura }}">{{ $asignaturaPrincipal->grupo }}</td>
+                                                    <td class="tw:text-center" rowspan="{{ $rowspanAsignatura }}">{{ $asignaturaPrincipal->grupo }}</td>
                                                 @endif
 
-                                                <td class="text-center">{{ $alumno->id_unidad }}</td>
-                                                <td class="text-center"><strong>{{ $alumno->calificacion }}</strong></td>
+                                                <td class="tw:text-center">{{ $alumno->id_unidad }}</td>
+                                                <td class="tw:text-center"><strong>{{ $alumno->calificacion }}</strong></td>
 
                                                 @if($primeraFilaAlumno)
-                                                    <td class="text-center" rowspan="{{ $rowspanAlumno }}">
+                                                    <td class="tw:text-center" rowspan="{{ $rowspanAlumno }}">
                                                         {{ $alumnoPrincipal->materias_reprobadas }}
                                                     </td>
 
-                                                    <td class="text-center" rowspan="{{ $rowspanAlumno }}">
+                                                    <td class="tw:text-center" rowspan="{{ $rowspanAlumno }}">
                                                         <span class="ar-badge ar-badge-{{ $alumnoPrincipal->semaforo }}">
                                                             {{ strtoupper($alumnoPrincipal->semaforo) }}
                                                         </span>
@@ -374,121 +375,116 @@
 
                                 @empty
                                     <tr>
-                                        <td colspan="8" class="text-center">No hay estudiantes reprobados en los filtros seleccionados.</td>
+                                        <td colspan="8" class="tw:text-center">No hay estudiantes reprobados en los filtros seleccionados.</td>
                                     </tr>
                                 @endforelse
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="modal fade" id="modalGraficaReprobacion" tabindex="-1" role="dialog" aria-labelledby="modalGraficaLabel">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content">
-                    <div class="modal-header bg-info">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                        <h4 class="modal-title text-center" id="modalGraficaLabel">Comparativo histórico</h4>
+        <x-panel.modal id="modalGraficaReprobacion" tamano="lg" sin-relleno clase-cerrar="close" aria-labelledby="modalGraficaLabel">
+                    <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                        
+                        <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="modalGraficaLabel">Comparativo histórico</h4>
                     </div>
-                    <div class="modal-body"><div id="contenedorGraficaReprobacion"><div class="text-center">Cargando...</div></div></div>
-                    <div class="modal-footer"><button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button></div>
-                </div>
-            </div>
-        </div>
+                    <div class="tw-modal-cuerpo"><div id="contenedorGraficaReprobacion"><div class="tw:text-center">Cargando...</div></div></div>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6"><button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button></div>
+                
+            
+        </x-panel.modal>
 
-        <div class="modal fade" id="modalEstrategiaReprobacion" tabindex="-1" role="dialog" aria-labelledby="modalEstrategiaLabel">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
+        <x-panel.modal id="modalEstrategiaReprobacion" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="modalEstrategiaLabel">
                     <form method="POST" action="{{ route('j_carrera.analisis_reprobacion.estrategia') }}" enctype="multipart/form-data">
                         {{ csrf_field() }}
-                        <div class="modal-header bg-info">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                            <h4 class="modal-title text-center" id="modalEstrategiaLabel">Estrategia de seguimiento</h4>
+                        <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                            
+                            <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="modalEstrategiaLabel">Estrategia de seguimiento</h4>
                         </div>
-                        <div class="modal-body">
+                        <div class="tw-modal-cuerpo">
                             <input type="hidden" name="id_periodo" value="{{ $filtros['id_periodo'] }}">
                             <input type="hidden" name="id_carrera" value="{{ $filtros['id_carrera'] }}">
                             <input type="hidden" name="id_alumno" id="modal_id_alumno">
 
-                            <div class="alert alert-warning">
+                            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800">
                                 <strong id="modal_nombre_estudiante"></strong><br>
                                 Semáforo: <span id="modal_semaforo"></span> — Asignaturas reprobadas: <span id="modal_materias"></span>
                             </div>
 
-                            <div class="form-group">
+                            <div class="tw:mb-4">
                                 <label>Estrategia para disminuir la reprobación</label>
-                                <textarea name="estrategia" id="modal_estrategia" class="form-control" rows="4" required>{{ old('estrategia') }}</textarea>
+                                <textarea name="estrategia" id="modal_estrategia" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="4" required>{{ old('estrategia') }}</textarea>
                             </div>
 
-                            <div class="form-group">
+                            <div class="tw:mb-4">
                                 <label>Seguimiento / observaciones</label>
-                                <textarea name="seguimiento" id="modal_seguimiento" class="form-control" rows="3">{{ old('seguimiento') }}</textarea>
+                                <textarea name="seguimiento" id="modal_seguimiento" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="3">{{ old('seguimiento') }}</textarea>
                             </div>
 
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
+                                    <div class="tw:mb-4">
                                         <label>Fecha compromiso</label>
-                                        <input type="date" name="fecha_compromiso" id="modal_fecha_compromiso" class="form-control" value="{{ old('fecha_compromiso') }}">
+                                        <input type="date" name="fecha_compromiso" id="modal_fecha_compromiso" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" value="{{ old('fecha_compromiso') }}">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
+                                <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
+                                    <div class="tw:mb-4">
                                         <label>Fecha de seguimiento</label>
-                                        <input type="date" name="fecha_seguimiento" id="modal_fecha_seguimiento" class="form-control" value="{{ old('fecha_seguimiento') }}">
+                                        <input type="date" name="fecha_seguimiento" id="modal_fecha_seguimiento" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" value="{{ old('fecha_seguimiento') }}">
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="tw:mb-4">
                                 <label>Responsable</label>
-                                <input type="text" name="responsable_texto" id="modal_responsable" class="form-control" value="{{ old('responsable_texto') }}" placeholder="Nombre del responsable del seguimiento">
+                                <input type="text" name="responsable_texto" id="modal_responsable" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" value="{{ old('responsable_texto') }}" placeholder="Nombre del responsable del seguimiento">
                             </div>
 
-                            <div class="form-group">
+                            <div class="tw:mb-4">
                                 <label>Archivo de evidencia</label>
-                                <input type="file" name="evidencia" id="modal_evidencia" class="form-control">
+                                <input type="file" name="evidencia" id="modal_evidencia" class="tw:h-11 tw:w-full tw:overflow-hidden tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:text-sm tw:text-gray-500 tw:dark:text-gray-400 tw:shadow-theme-xs tw:file:mr-5 tw:file:border-0 tw:file:border-r tw:file:border-solid tw:file:border-gray-200 tw:file:bg-gray-50 tw:file:py-3 tw:file:pr-3 tw:file:pl-3.5 tw:file:text-sm tw:file:text-gray-700 tw:hover:file:bg-gray-100 tw:focus:outline-hidden">
                                 <small>Formatos permitidos: PDF, JPG, PNG, DOC, DOCX. Tamaño máximo: 10 MB. Al actualizar, puedes conservar la evidencia anterior.</small>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                            <button type="submit" class="btn btn-primary">Guardar seguimiento</button>
+                        <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar seguimiento</button>
                         </div>
                     </form>
-                </div>
-            </div>
-        </div>
+                
+            
+        </x-panel.modal>
 
-        <div class="modal fade" id="modalVerSeguimiento" tabindex="-1" role="dialog" aria-labelledby="modalVerSeguimientoLabel">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="modal-header bg-info">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                        <h4 class="modal-title text-center" id="modalVerSeguimientoLabel">Seguimiento del estudiante</h4>
+        <x-panel.modal id="modalVerSeguimiento" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="modalVerSeguimientoLabel">
+                    <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                        
+                        <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="modalVerSeguimientoLabel">Seguimiento del estudiante</h4>
                     </div>
-                    <div class="modal-body">
-                        <div class="alert alert-warning">
+                    <div class="tw-modal-cuerpo">
+                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800">
                             <strong id="ver_estudiante"></strong><br>
                             Semáforo: <span id="ver_semaforo"></span><br>
                             Asignaturas reprobadas: <span id="ver_materias"></span><br>
                             Estado: <span id="ver_estado"></span>
                         </div>
-                        <div class="form-group"><label>Estrategia registrada</label><div class="well well-sm" id="ver_estrategia"></div></div>
-                        <div class="form-group"><label>Seguimiento / observaciones</label><div class="well well-sm" id="ver_seguimiento"></div></div>
-                        <div class="row">
-                            <div class="col-md-6"><label>Fecha compromiso</label><div class="well well-sm" id="ver_fecha_compromiso"></div></div>
-                            <div class="col-md-6"><label>Fecha seguimiento</label><div class="well well-sm" id="ver_fecha_seguimiento"></div></div>
+                        <div class="tw:mb-4"><label>Estrategia registrada</label><div class="well-sm tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:p-5" id="ver_estrategia"></div></div>
+                        <div class="tw:mb-4"><label>Seguimiento / observaciones</label><div class="well-sm tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:p-5" id="ver_seguimiento"></div></div>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-6/12 tw:px-2"><label>Fecha compromiso</label><div class="well-sm tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:p-5" id="ver_fecha_compromiso"></div></div>
+                            <div class="tw:w-full tw:lg:w-6/12 tw:px-2"><label>Fecha seguimiento</label><div class="well-sm tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:p-5" id="ver_fecha_seguimiento"></div></div>
                         </div>
-                        <div class="form-group"><label>Responsable</label><div class="well well-sm" id="ver_responsable"></div></div>
-                        <div class="form-group"><label>Evidencia</label><div id="ver_evidencia"></div></div>
+                        <div class="tw:mb-4"><label>Responsable</label><div class="well-sm tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:p-5" id="ver_responsable"></div></div>
+                        <div class="tw:mb-4"><label>Evidencia</label><div id="ver_evidencia"></div></div>
                     </div>
-                    <div class="modal-footer"><button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button></div>
-                </div>
-            </div>
-        </div>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6"><button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button></div>
+                
+            
+        </x-panel.modal>
 
         <script type="text/javascript">
             function escaparHtml(texto) {
@@ -580,4 +576,5 @@
             }
         </script>
     @endif
+</div>
 @endsection

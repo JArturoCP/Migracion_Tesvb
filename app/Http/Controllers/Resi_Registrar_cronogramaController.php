@@ -13,7 +13,7 @@ class Resi_Registrar_cronogramaController extends Controller
         $datosalumno=DB::selectOne('select * FROM gnral_alumnos WHERE id_usuario= ?', [$id_usuario]);
         $alumno=$datosalumno->id_alumno;
         $anteproyecto=DB::selectOne('SELECT resi_anteproyecto.id_anteproyecto FROM resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $anteproyecto=$anteproyecto->id_anteproyecto;
+        $anteproyecto=$anteproyecto?->id_anteproyecto;
 
        // if ($periodo%2==0){
             //par
@@ -115,7 +115,7 @@ class Resi_Registrar_cronogramaController extends Controller
 
       //  }*/
         $enviado_anteproyecto=DB::selectOne('select resi_anteproyecto.estado_enviado proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $enviado_anteproyecto=$enviado_anteproyecto->proy;
+        $enviado_anteproyecto=$enviado_anteproyecto?->proy;
 
         return view('residencia.partials.cronograma',compact('semanas','enviado_anteproyecto'));
     }

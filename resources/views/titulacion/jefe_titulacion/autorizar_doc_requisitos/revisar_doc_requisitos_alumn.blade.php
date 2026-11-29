@@ -2052,7 +2052,7 @@
           Enviar_correcciones() {
               if (this.guarda_envio_correccion) { return; }
               this.guarda_envio_correccion = true;
-              window.location.assign('/requisitos/enviar_correcciones_alumno/'+this.docu.id_requisitos);
+              TesvbPost.ir('/requisitos/enviar_correcciones_alumno/'+this.docu.id_requisitos);
           },
           abrirModalautorizar_Doc() {
               PanelModal.abrir('confirmar-autorizacion-documentacion', document.activeElement);
@@ -2060,7 +2060,7 @@
           Enviar_aceptacion() {
               if (this.guarda_envio_correccion) { return; }
               this.guarda_envio_correccion = true;
-              window.location.assign('/requisitos/enviar_autorizacion_documentacion/'+this.docu.id_requisitos);
+              TesvbPost.ir('/requisitos/enviar_autorizacion_documentacion/'+this.docu.id_requisitos);
           },
       },
       //funciones para cuando se cargue la vista

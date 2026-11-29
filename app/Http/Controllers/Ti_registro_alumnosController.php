@@ -401,7 +401,7 @@ ORDER BY `ti_preparatatoria`.`preparatoria`  ASC ');
     }
     public  function status_certi_ingles($id_alumno){
         $estado_certi_in= DB::selectOne('SELECT COUNT(id_alumno) contar FROM in_certificado_acreditacion WHERE id_alumno= ? and  enviado = 1', [$id_alumno]);
-        $estado_certi_in=$estado_certi_in->contar;
+        $estado_certi_in=$estado_certi_in?->contar;
         $array_certificado=array();
         if($estado_certi_in == 0){
             $dat_cert['id_certificado_acreditacion'] =0;

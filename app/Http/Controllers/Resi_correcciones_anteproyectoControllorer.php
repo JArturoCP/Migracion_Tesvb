@@ -33,7 +33,7 @@ class Resi_correcciones_anteproyectoControllorer extends Controller
                 $tipo_proyecto=DB::select('SELECT * FROM resi_tipo_proyecto WHERE id_tipo_proyecto=2');
                 //  dd($portada->id_anteproyecto);
                 $contar_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ? ', [$portada->id_anteproyecto]);
-                $contar_evaluacion=$contar_evaluacion->numero_evaluacion;
+                $contar_evaluacion=$contar_evaluacion?->numero_evaluacion;
                 $comentarios_portada=DB::select('SELECT resi_comentarios_portada.*,gnral_personales.nombre,resi_estado_evaluacion.descripcion
                 FROM resi_comentarios_portada,gnral_personales,resi_estado_evaluacion WHERE resi_comentarios_portada.id_anteproyecto = ?
                 AND resi_comentarios_portada.id_profesor=gnral_personales.id_personal AND resi_comentarios_portada.id_estado_evaluacion=resi_estado_evaluacion.id_estado_evaluacion
@@ -122,9 +122,9 @@ public function guardar_correciones_portada(Request $request)
         $datosalumno=DB::selectOne('select * FROM gnral_alumnos WHERE id_usuario= ?', [$id_usuario]);
         $alumno=$datosalumno->id_alumno;
         $anteproyecto=DB::selectOne('SELECT resi_anteproyecto.id_anteproyecto FROM resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $anteproyecto=$anteproyecto->id_anteproyecto;
+        $anteproyecto=$anteproyecto?->id_anteproyecto;
         $contar_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ? ', [$anteproyecto]);
-        $contar_evaluacion=$contar_evaluacion->numero_evaluacion;
+        $contar_evaluacion=$contar_evaluacion?->numero_evaluacion;
         $objetivos=DB::selectOne('SELECT * FROM resi_objetivos WHERE id_anteproyecto = ?', [$anteproyecto]);
         $comentarios_objetivos=DB::select('SELECT resi_comentarios_objetivos.*,gnral_personales.nombre,resi_estado_evaluacion.descripcion
         FROM resi_comentarios_objetivos,gnral_personales,resi_estado_evaluacion
@@ -212,9 +212,9 @@ public function guardar_correciones_objetivos(Request $request)
         $datosalumno=DB::selectOne('select * FROM gnral_alumnos WHERE id_usuario= ?', [$id_usuario]);
         $alumno=$datosalumno->id_alumno;
         $anteproyecto=DB::selectOne('SELECT resi_anteproyecto.id_anteproyecto FROM resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $anteproyecto=$anteproyecto->id_anteproyecto;
+        $anteproyecto=$anteproyecto?->id_anteproyecto;
         $contar_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ? ', [$anteproyecto]);
-        $contar_evaluacion=$contar_evaluacion->numero_evaluacion;
+        $contar_evaluacion=$contar_evaluacion?->numero_evaluacion;
         $alcances=DB::selectOne('SELECT * FROM resi_alcances WHERE id_anteproyecto = ?', [$anteproyecto]);
         $comentarios_alcances=DB::select('SELECT resi_comentarios_alcances.*,gnral_personales.nombre,resi_estado_evaluacion.descripcion
         FROM resi_comentarios_alcances,gnral_personales,resi_estado_evaluacion WHERE resi_comentarios_alcances.id_anteproyecto = ?
@@ -299,9 +299,9 @@ public function guardar_correciones_alcances(Request $request)
         $datosalumno=DB::selectOne('select * FROM gnral_alumnos WHERE id_usuario= ?', [$id_usuario]);
         $alumno=$datosalumno->id_alumno;
         $anteproyecto=DB::selectOne('SELECT resi_anteproyecto.id_anteproyecto FROM resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $anteproyecto=$anteproyecto->id_anteproyecto;
+        $anteproyecto=$anteproyecto?->id_anteproyecto;
         $contar_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ? ', [$anteproyecto]);
-        $contar_evaluacion=$contar_evaluacion->numero_evaluacion;
+        $contar_evaluacion=$contar_evaluacion?->numero_evaluacion;
         $justificacion=DB::selectOne('SELECT * FROM resi_justificacion WHERE id_anteproyecto = ?', [$anteproyecto]);
         $comentarios_justificacion=DB::select('SELECT resi_comentarios_justificacion.*,gnral_personales.nombre,resi_estado_evaluacion.descripcion
 FROM resi_comentarios_justificacion,gnral_personales,resi_estado_evaluacion
@@ -386,9 +386,9 @@ return back();
         $datosalumno=DB::selectOne('select * FROM gnral_alumnos WHERE id_usuario= ?', [$id_usuario]);
         $alumno=$datosalumno->id_alumno;
         $anteproyecto=DB::selectOne('SELECT resi_anteproyecto.id_anteproyecto FROM resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $anteproyecto=$anteproyecto->id_anteproyecto;
+        $anteproyecto=$anteproyecto?->id_anteproyecto;
         $contar_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ? ', [$anteproyecto]);
-        $contar_evaluacion=$contar_evaluacion->numero_evaluacion;
+        $contar_evaluacion=$contar_evaluacion?->numero_evaluacion;
         $marco_teorico=DB::selectOne('SELECT * FROM resi_marco_teorico WHERE id_anteproyecto = ?', [$anteproyecto]);
         $comentarios_marco_teorico=DB::select('SELECT resi_comentarios_marcoteorico.*,gnral_personales.nombre,resi_estado_evaluacion.descripcion
 FROM resi_comentarios_marcoteorico,gnral_personales,resi_estado_evaluacion
@@ -473,9 +473,9 @@ public function guardar_correciones_marco_teorico(Request $request)
         $datosalumno=DB::selectOne('select * FROM gnral_alumnos WHERE id_usuario= ?', [$id_usuario]);
         $alumno=$datosalumno->id_alumno;
         $anteproyecto=DB::selectOne('SELECT resi_anteproyecto.id_anteproyecto FROM resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $anteproyecto=$anteproyecto->id_anteproyecto;
+        $anteproyecto=$anteproyecto?->id_anteproyecto;
         $contar_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ? ', [$anteproyecto]);
-        $contar_evaluacion=$contar_evaluacion->numero_evaluacion;
+        $contar_evaluacion=$contar_evaluacion?->numero_evaluacion;
         $cronograma=DB::select('SELECT * FROM resi_cronograma WHERE id_anteproyecto = ? ORDER BY resi_cronograma.no_semana ASC', [$anteproyecto]);
         $comentarios_cronograma=DB::select('SELECT resi_comentarios_cronograma.*,gnral_personales.nombre,resi_estado_evaluacion.descripcion
 FROM resi_comentarios_cronograma,gnral_personales,resi_estado_evaluacion

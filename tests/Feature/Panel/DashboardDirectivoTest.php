@@ -185,8 +185,9 @@ it('los demás roles no ven el dashboard del directivo', function (string $rol, 
 
     $html = $this->get('/inicio')->assertOk()->getContent();
 
-    expect($html)->not->toContain('data-panel-dashboard')
-        ->not->toContain('data-grafica=');
+    // Cada rol tiene su propio dashboard (data-panel-dashboard="<rol>"); el del directivo no aparece.
+    expect($html)->not->toContain('data-panel-dashboard="directivo"')
+        ->not->toContain('No fue posible obtener los indicadores del periodo.');
 })->with([
     'alumno' => ['alumno', ['semestre' => 3]],
     'docente' => ['docente', []],

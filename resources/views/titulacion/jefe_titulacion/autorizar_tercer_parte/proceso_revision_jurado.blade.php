@@ -1,30 +1,28 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Titulación')
+@include('partials.panel.recursos_app', ['datatables' => true])
 @section('content')
+<div class="tw-pantalla">
     <main>
-        <div class="row">
-            <div class="col-md-10 col-xs-10 col-md-offset-1">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                 <p>
-                    <span class="glyphicon glyphicon-arrow-right"></span>
+                    <span class="fa fa-arrow-right"></span>
                     <a href="{{url("/titulacion/autorizar_jurado_estudiantes")}}">Programas de Estudios</a>
-                    <span class="glyphicon glyphicon-chevron-right"></span>
+                    <span class="fa fa-chevron-right"></span>
                     <span>Autorización de Jurado de titulación </span>
 
                 </p>
                 <br>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h3 class="panel-title text-center">Autorización de Jurado de titulación <br> ({{ $carrera->nombre }})</h3>
-                    </div>
-                </div>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <x-panel.encabezado titulo="Autorización de Jurado de titulación ({{ $carrera->nombre }})" :migas="['Titulación' => null]" />
             </div>
 
-            <div class="row col-md-11 col-md-offset-1">
-                <ul class="nav nav-tabs">
+            <div class="tw:w-full tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-11/12 tw:lg:ml-[8.3333%] tw:px-2">
+                <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800">
                     <li class="active"><a href="#">Autorizar jurado de titulación</a>
                     </li>
                     <li>
@@ -39,13 +37,14 @@
 
                 </ul>
 
-                <div class="tab-content ">
+                <div class="tab-content">
                     <div role="tabpanel" class="tab-pane active" id="uno">
 
-                        <div class=" col-md-12 ">
+                        <div class="tw:w-full tw:lg:w-full tw:px-2">
                             <br>
 
-                            <table class="table table-bordered " Style="background: white;" id="tabla_revicion">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="tabla_revicion">
                                 <thead>
                                 <tr>
                                     <th>No. CUENTA</th>
@@ -70,12 +69,12 @@
                                         <td>{{$alumno->telefono}}</td>
                                         @if($alumno->id_estado_enviado == 1)
                                             <td>
-                                                <a class="btn btn-primary" href="{{asset('/titulacion/revisar_jurado_estudiante/'.$alumno->id_alumno)}}" >Autorizar</a>
+                                                <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="{{asset('/titulacion/revisar_jurado_estudiante/'.$alumno->id_alumno)}}" >Autorizar</a>
                                             </td>
                                         @endif
                                         @if($alumno->id_estado_enviado == 3)
                                             <td>
-                                                <a class="btn btn-primary" href="{{asset('/titulacion/revisar_jurado_estudiante/'.$alumno->id_alumno)}}" >Autorizar modificación</a>
+                                                <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="{{asset('/titulacion/revisar_jurado_estudiante/'.$alumno->id_alumno)}}" >Autorizar modificación</a>
                                             </td>
                                         @endif
 
@@ -83,6 +82,7 @@
                                 @endforeach
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
 
@@ -104,4 +104,5 @@
 
     </main>
 
+</div>
 @endsection

@@ -413,7 +413,7 @@ WHERE `id_carrera` = ? AND `id_periodo` = ? ', [$carrera->id_carrera, $id_period
         $pdf->Cell(12, 4, utf8_decode($tut_grupal[0]->tutoria_grupal), 1, 0, "C");
        // dd($tutor);
         $contar=DB::selectOne('SELECT count(id_repcarrera) contar FROM rep_carrera WHERE observaciones!= \'\' AND id_asigna_generacion = ?', [$tutor->id_asigna_generacion]);
-        $contar=$contar->contar;
+        $contar=$contar?->contar;
         if($contar==0){
           $pdf->Cell(18, 4,  utf8_decode("") , 1, 1, "C");
         }else{
@@ -447,7 +447,7 @@ WHERE `id_carrera` = ? AND `id_periodo` = ? ', [$carrera->id_carrera, $id_period
 
    foreach($tutores as $tutor){
      $contar=DB::selectOne('SELECT count(id_repcarrera) contar FROM rep_carrera WHERE observaciones!= \'\' AND id_asigna_generacion = ?', [$tutor->id_asigna_generacion]);
-        $contar=$contar->contar;
+        $contar=$contar?->contar;
      if($contar == 0){
           //$pdf->Cell(190, 5,utf8_decode("Nota ".$i++),0, 1, "L");
      }else{

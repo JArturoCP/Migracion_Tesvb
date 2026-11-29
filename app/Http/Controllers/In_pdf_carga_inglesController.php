@@ -91,13 +91,13 @@ class In_pdf_carga_inglesController extends Controller
         $horario_profesores=DB::select('SELECT * FROM in_hrs_horas_profesor WHERE id_grupo = ?
          AND id_nivel = ? AND id_periodo = ?', [$id_grupo, $id_nivel, $periodo_ingles]);
         $grupo=DB::selectOne('SELECT * FROM `in_grupo_ingles` WHERE `id_grupo_ingles` = ?', [$id_grupo]);
-        $grupo=$grupo->descripcion;
+        $grupo=$grupo?->descripcion;
 
 
         //dd($horario_profesores);
         $id_profesor=DB::selectOne('SELECT * FROM `in_hrs_ingles_profesor` WHERE `id_grupo` = ?
         AND `id_nivel` = ? AND `id_periodo` = ? ORDER BY `id_grupo` ASC', [$id_grupo, $id_nivel, $periodo_ingles]);
-        $id_profesor=$id_profesor->id_profesor;
+        $id_profesor=$id_profesor?->id_profesor;
         $nombre_profesor=DB::selectOne('SELECT * FROM in_profesores_ingles WHERE id_profesores = ? ', [$id_profesor]);
         $nombre_profesor=$nombre_profesor->nombre.' '.$nombre_profesor->apellido_paterno.' '.$nombre_profesor->apellido_materno;
 

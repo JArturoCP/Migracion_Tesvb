@@ -1,35 +1,32 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Titulacion')
+@include('partials.panel.recursos_app')
 @section('content')
-    <div class="row">
-        <div class="col-md-10 col-xs-10 col-md-offset-1">
+<div class="tw-pantalla">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:lg:w-10/12 tw:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
             <p>
-                <span class="glyphicon glyphicon-arrow-right"></span>
+                <span class="fa fa-arrow-right"></span>
                 <a href="{{url("/titulacion/registro_titulados_carrera/$registro1->id_carrera")}}">Ver titulados liberados </a>
-                <span class="glyphicon glyphicon-chevron-right"></span>
+                <span class="fa fa-chevron-right"></span>
                 <span>Datos del estudiante titulado</span>
 
             </p>
             <br>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-10  col-md-offset-1">
-            <div class="panel panel-info">
-                <div class="panel-heading">
-                    <h3 class="panel-title text-center">Datos del estudiante titulado</h3>
-                </div>
-
-            </div>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+            <x-panel.encabezado titulo="Datos del estudiante titulado" :migas="['Titulación' => null]" />
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-10 col-md-offset-1">
-            <div class="panel panel-default">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p style="text-align: center;"><b>DATOS DE REGISTRO PARA TITULACIÓN DEL ESTUDIANTE</b></p>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:p-5 tw:sm:p-6">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-full tw:px-2">
+                            <p class="tw:text-center"><b>DATOS DE REGISTRO PARA TITULACIÓN DEL ESTUDIANTE</b></p>
                             <p><b>NO. CUENTA:</b>  {{ $registro1->no_cuenta }}</p>
                             <p><b>NOMBRE DEL ESTUDIANTE: </b>   {{ $registro1->nombre_al }} {{ $registro1->apaterno }} {{ $registro1->amaterno }}</p>
                             <p><b>FECHA DE REGISTRO PARA TITULACIÓN: </b>  {{ $registro1->fecha_registro }}</p>
@@ -47,23 +44,23 @@
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-10 col-md-offset-1">
-            <div class="panel panel-default">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p style="text-align: center;"><b>DOCUMENTACIÓN DE REQUISITOS PARA TITULACIÓN DEL ESTUDIANTE</b></p>
-                            <p><b>Oficio de requisitos para trámite de titulación: </b>   <a  target="_blank"  href="/titulacion/pdf_requisitos_tramite_titulacion/{{$documentacion_requisitos->id_alumno   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:p-5 tw:sm:p-6">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-full tw:px-2">
+                            <p class="tw:text-center"><b>DOCUMENTACIÓN DE REQUISITOS PARA TITULACIÓN DEL ESTUDIANTE</b></p>
+                            <p><b>Oficio de requisitos para trámite de titulación: </b>   <a  target="_blank"  href="/titulacion/pdf_requisitos_tramite_titulacion/{{$documentacion_requisitos->id_alumno   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
 
-                            <p><b>Acta de nacimiento:</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_acta_nac   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Curp:</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_curp   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Certificado de preparatoria legalizado (Documento legalizado y escaneado por los dos lados):</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_certificado_prep   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Certificado del TESVB (Documento escaneado por los dos lados):</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_certificado_tesvb   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Constancia de liberación del Servicio Social:</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_constancia_ss   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Constancia de Acreditación del Idioma Ingles:</b>   <a  target="_blank" href="/certificado_ingles/{{$certificado_ingles->pdf_certificado   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Acta de nacimiento:</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_acta_nac   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Curp:</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_curp   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Certificado de preparatoria legalizado (Documento legalizado y escaneado por los dos lados):</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_certificado_prep   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Certificado del TESVB (Documento escaneado por los dos lados):</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_certificado_tesvb   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Constancia de liberación del Servicio Social:</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_constancia_ss   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Constancia de Acreditación del Idioma Ingles:</b>   <a  target="_blank" href="/certificado_ingles/{{$certificado_ingles->pdf_certificado   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
                             @if($estado_egel == 1)
-                            <p><b>Reporte individual de resultados del EGEL (ceneval) :</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_reporte_result_egel   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Reporte individual de resultados del EGEL (ceneval) :</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_reporte_result_egel   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
                             @endif
                             <p>Opcion de titulación:
                                     @if($documentacion_requisitos->id_opcion_titulacion == 1)
@@ -90,15 +87,15 @@
                                     <b>VII. Otros : Modalidad dual</b> Constancia de estudios en el programa dual
                                         @endif
                                 @if($documentacion_requisitos->id_opcion_titulacion != 8)
-                                 <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_opcion_titulacion   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                 <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_opcion_titulacion   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                               @endif
                             </p>
-                            <p><b>Constancia de No Adeudo:</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_constancia_adeudo   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Pago de registro de título profesional de licenciatura con timbre holograma: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_titulo   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Pago de constancia de no adeudo: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_contancia   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Pago de derecho de titulación: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_derecho_ti   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Pago de integrantes a jurado: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_integrante_jurado   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
-                            <p><b>Pago por concepto de autenticación de títulos profesionales diplomas o grados académicos electrónicos, para escuelas estatales oficiales o particulares incorporadas de: licenciatura o posgrado, por cada uno.: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_concepto_autenticacion   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Constancia de No Adeudo:</b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_constancia_adeudo   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Pago de registro de título profesional de licenciatura con timbre holograma: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_titulo   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Pago de constancia de no adeudo: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_contancia   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Pago de derecho de titulación: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_derecho_ti   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Pago de integrantes a jurado: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_integrante_jurado   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
+                            <p><b>Pago por concepto de autenticación de títulos profesionales diplomas o grados académicos electrónicos, para escuelas estatales oficiales o particulares incorporadas de: licenciatura o posgrado, por cada uno.: </b>   <a  target="_blank" href="/titulacion/{{$documentacion_requisitos->pdf_pago_concepto_autenticacion   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a></p>
 
                         </div>
 
@@ -107,13 +104,13 @@
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-10 col-md-offset-1">
-            <div class="panel panel-default">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p style="text-align: center;"><b>DATOS PERSONALES DEL ESTUDIANTE</b></p>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:p-5 tw:sm:p-6">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-full tw:px-2">
+                            <p class="tw:text-center"><b>DATOS PERSONALES DEL ESTUDIANTE</b></p>
                             <p><b>Correo electronico: </b>  {{ $datos_personales->correo_electronico }}</p>
                             <p><b>Fecha de emisión del certificado: </b>  {{ $datos_personales->fecha_emision_certificado }}</p>
                             <p><b>Fecha de registro del trámite de titulación: </b>  {{ $datos_personales->fecha_reg_tramite_titulacion }}</p>
@@ -139,7 +136,7 @@
                             <p><b>Fecha de ingreso a la preparatoria o bachillerato que estudiaste: </b>  {{ $datos_personales->fecha_ingreso_preparatoria }}</p>
                             <p><b>Fecha de egreso a la preparatoria o bachillerato que estudiaste: </b>  {{ $datos_personales->fecha_egreso_preparatoria }}</p>
                             <p><b>Mención honorifica: </b> @if($datos_personales->mencion_honorifica == 2) SIN MENCIÓN HONORIFICA @else CON MENCIÓN HONORIFICA @endif</p>
-                            <p style="text-align: center;"><b>DOMICILIO DEL ESTUDIANTE </b></p>
+                            <p class="tw:text-center"><b>DOMICILIO DEL ESTUDIANTE </b></p>
                             <p><b>Calle: </b>  {{ $datos_personales->calle_domicilio }}</p>
                             <p><b>Número: </b>  {{ $datos_personales->numero_domicilio }}</p>
                             <p><b>Colonia o comunidad: </b>  {{ $datos_personales->colonia_domicilio }}</p>
@@ -147,11 +144,12 @@
                             <p><b>Entidad Federativa: </b>  ESTADO DE {{ $datos_personales->nombre_estado }}</p>
 
                         </div>
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                                 @if($datos_personales->id_tipo_donacion == 1)
-                                    <p style="text-align: center;"><b>DONACIÓN DE LIBROS</b></p>
-                                    <table class="table table-bordered">
+                                    <p class="tw:text-center"><b>DONACIÓN DE LIBROS</b></p>
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                         <thead>
                                         <tr>
                                             <th>TITULO</th>
@@ -170,9 +168,11 @@
 
                                         </tbody>
                                     </table>
+</div>
                                 @elseif($datos_personales->id_tipo_donacion == 2)
-                                    <p style="text-align: center;"><b>DONACIÓN DE EQUIPO DE COMPUTO</b></p>
-                                    <table class="table table-bordered">
+                                    <p class="tw:text-center"><b>DONACIÓN DE EQUIPO DE COMPUTO</b></p>
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                         <thead>
                                             <tr>
                                                 <th>NOMBRE DEL EQUIPO</th>
@@ -193,6 +193,7 @@
 
                                         </tbody>
                                     </table>
+</div>
 
                                 @endif
 
@@ -204,13 +205,13 @@
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-10 col-md-offset-1">
-            <div class="panel panel-default">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p style="text-align: center;"><b>DATOS DEL JURADO DEL ESTUDIANTE</b></p>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:p-5 tw:sm:p-6">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-full tw:px-2">
+                            <p class="tw:text-center"><b>DATOS DEL JURADO DEL ESTUDIANTE</b></p>
                             <p><b>Nombre de la sala: </b>{{ $datos_jurado->nombre_sala }} </p>
                             <p><b>Fecha de titulación: </b>{{ $datos_jurado->fecha_titulacion }} </p>
                             <p><b>Hora de titulación: </b>{{ $hora->hora }} </p>
@@ -219,9 +220,10 @@
 
                     </div>
 
-                    <div class="row">
-                        <div class="col-md-10 col-md-offset-1">
-                                    <table class="table table-bordered">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                         <thead>
                                         <tr>
                                             <th>Jurado</th>
@@ -248,11 +250,13 @@
                                         </tr>
                                         </tbody>
                                     </table>
+</div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-10 col-md-offset-1">
-                                    <table class="table table-bordered">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                         <thead>
                                         <tr>
                                             <th>Nombre del documento </th>
@@ -265,7 +269,7 @@
                                                 <td>
                                                     Fecha del oficio: <b>{{ $datos_jurado->fecha_oficio_noti_jurado_jefe }}</b> <br>
                                                     Número de oficio: <b>{{ $datos_jurado->oficio_noti_jurado_jefe }}</b> <br>
-                                                    <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/pdf_oficio_notificacion_jefe/'.$datos_jurado->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
+                                                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/pdf_oficio_notificacion_jefe/'.$datos_jurado->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
                                                 </td>
                                         </tr>
                                         <tr>
@@ -273,13 +277,13 @@
                                                 <td>
                                                     Fecha del oficio: <b>{{ $datos_jurado->fecha_oficio_noti_jurado_estudiante }}</b> <br>
                                                     Número de oficio: <b>{{ $datos_jurado->oficio_noti_jurado_estudiante }}</b> <br>
-                                                    <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/pdf_oficio_notificacion_estudiante/'.$datos_jurado->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
+                                                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/pdf_oficio_notificacion_estudiante/'.$datos_jurado->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
                                                 </td>
                                         </tr>
                                         <tr>
                                             <td>Carta de compromiso</td>
                                             <td>
-                                                <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/pdf_carta_compromiso/'.$datos_jurado->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
+                                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/pdf_carta_compromiso/'.$datos_jurado->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
                                             </td>
                                         </tr>
                                         @if($datos_personales->mencion_honorifica == 2)
@@ -289,26 +293,27 @@
                                                     <td>
                                                         Fecha del oficio: <b>{{ $datos_jurado->fecha_mencion_honorifica }}</b> <br>
                                                         Número de oficio: <b>{{ $datos_jurado->mencion_honorifica }}</b> <br>
-                                                        <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/pdf_mencion_honorifica/'.$datos_jurado->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
+                                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/pdf_mencion_honorifica/'.$datos_jurado->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
                                                     </td>
                                             </tr>
                                             @endif
 
                                         </tbody>
                                     </table>
+</div>
                         </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    <div class="row">
-        <div class="col-md-10 col-md-offset-1">
-            <div class="panel panel-default">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p style="text-align: center;"><b>DATOS DEL ESTUDIANTE REGISTRADOS POR EL DEPARTAMENTO DE TITULACIÓN</b></p>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:p-5 tw:sm:p-6">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-full tw:px-2">
+                            <p class="tw:text-center"><b>DATOS DEL ESTUDIANTE REGISTRADOS POR EL DEPARTAMENTO DE TITULACIÓN</b></p>
                             <p><b>CLAVE DE LA CARRERA:</b>  {{ $datos_reg_dep->clave }}</p>
                             <p><b>GENERO DEL ESTUDIANTE: </b>   {{ $datos_reg_dep->genero }}</p>
                             <p><b>SEXO DEL ESTUDIANTE: </b>  {{ $datos_reg_dep->sexo }}</p>
@@ -334,10 +339,11 @@
                         </div>
 
                     </div>
-                    <div class="row">
-                        <div class="col-md-10">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:px-2">
                             <p><br></p>
-                            <table class="table table-bordered">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                 <thead>
                                 <tr>
                                     <th>Nombre del documento</th>
@@ -348,42 +354,43 @@
                                 <tbody>
                                 <tr>
                                     <td>Acta de titulación profesional</td>
-                                    <td> <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/descargar_acta_titulacion/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
+                                    <td> <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/descargar_acta_titulacion/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
 
 
 
                                 </tr>
                                 <tr>
                                     <td>Oficios de recursos</td>
-                                    <td> <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/descargar_oficio_recursos/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
+                                    <td> <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/descargar_oficio_recursos/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
 
 
                                 </tr>
                                 <tr>
                                     <td>Acta de extensión de examen profesional</td>
-                                    <td> <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/descargar_acta_extención_examen/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
+                                    <td> <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/descargar_acta_extención_examen/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
 
                                 </tr>
                                 <tr>
                                     <td>Certificación de antecedentes académicos</td>
-                                    <td> <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/descargar_certificado_antecedentes/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
+                                    <td> <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/descargar_certificado_antecedentes/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
 
                                 </tr>
 
                                 <tr>
                                     <td>Certificado</td>
-                                    <td> <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/descargar_certificado/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
+                                    <td> <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/descargar_certificado/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
 
                                 </tr>
                                 @if($datos_reg_dep->mencion_honorifica == 1)
                                     <tr>
                                         <td>Acta de mención honorifica</td>
-                                        <td> <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/descargar_acta_mencion_honoriica/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
+                                        <td> <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/descargar_acta_mencion_honoriica/'.$datos_reg_dep->id_alumno )}}')">Imprimir</button></td>
 
                                     </tr>
                                 @endif
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
 
@@ -396,4 +403,5 @@
 
 
 
+</div>
 @endsection

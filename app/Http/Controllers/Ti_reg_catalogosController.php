@@ -13,7 +13,7 @@ class Ti_reg_catalogosController extends Controller
     public function reg_catalogo_tomos_titulo(){
         $catalogos=DB::select('SELECT * FROM `ti_reg_domo_titulos`');
         $estado_activo=DB::selectOne('SELECT count(id_reg_domo) contar FROM ti_reg_domo_titulos where id_estado_tomo = 1');
-        $estado_activo=$estado_activo->contar;
+        $estado_activo=$estado_activo?->contar;
         return view('titulacion.jefe_titulacion.catalogos_titulacion.reg_domo_titulacion',compact('catalogos','estado_activo'));
     }
     public function guardar_domo_titulacion(Request $request){

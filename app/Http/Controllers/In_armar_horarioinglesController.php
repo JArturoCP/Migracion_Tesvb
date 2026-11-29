@@ -38,12 +38,12 @@ and in_plantilla_periodo.id_periodo= ?', [$periodo_ingles]);
          // dd($id_profesor,$id_niveles,$id_grupo);
         $periodo_ingles=Session::get('periodo_ingles');
         $registro=DB::selectOne('SELECT count(in_hrs_ingles_profesor.id_hrs_ingles_profesor) prof from in_hrs_ingles_profesor where id_profesor= ? and id_nivel= ? and id_grupo= ? and id_periodo= ?', [$id_profesor, $id_niveles, $id_grupo, $periodo_ingles]);
-        $registro=$registro->prof;
+        $registro=$registro?->prof;
        // dd($registro);
         if($registro ==0)
         {
             $registro_prof=DB::selectOne('SELECT count(in_hrs_ingles_profesor.id_hrs_ingles_profesor) profes from in_hrs_ingles_profesor where id_nivel= ? and id_grupo= ? and id_periodo= ?', [$id_niveles, $id_grupo, $periodo_ingles]);
-            $registro_prof=$registro_prof->profes;
+            $registro_prof=$registro_prof?->profes;
             //dd($registro_prof);
             if($registro_prof ==0){
                 $nombress=0;
@@ -147,15 +147,15 @@ in_niveles_ingles.descripcion nivel,in_hrs_horas_profesor.id_hrs_horas_profesor,
         //dd($disponible_grupo);
 
         $maximo_horas=DB::selectOne('SELECT COUNT(in_hrs_horas_profesor.id_hrs_horas_profesor) contar_horas FROM in_hrs_horas_profesor WHERE id_grupo= ? and id_nivel= ? and in_hrs_horas_profesor.id_periodo= ?', [$id_grupo, $id_niveles, $periodo_ingles]);
-        $maximo_horas=$maximo_horas->contar_horas;
+        $maximo_horas=$maximo_horas?->contar_horas;
 
 
 //horas del profesor
         $horas_profesor=DB::selectOne('SELECT * FROM in_profesores_ingles WHERE id_profesores = ?', [$id_profesor]);
-        $horas_profesor=$horas_profesor->horas_maximas;
+        $horas_profesor=$horas_profesor?->horas_maximas;
         $horas_maximas_profesor=DB::selectOne('SELECT count(in_hrs_horas_profesor.id_hrs_horas_profesor) horas
 from in_hrs_horas_profesor WHERE in_hrs_horas_profesor.id_profesor= ? and in_hrs_horas_profesor.id_periodo= ?', [$id_profesor, $periodo_ingles]);
-        $horas_maximas_profesor=$horas_maximas_profesor->horas;
+        $horas_maximas_profesor=$horas_maximas_profesor?->horas;
         if($horas_profesor == $horas_maximas_profesor){
             $horas_max_prof=1;
         }

@@ -11,7 +11,7 @@ class Enc_mantenimientoController extends Controller
         Session::put('historial_enc_c',0);
         $year =  date("Y");
         $total_periodos=DB::selectOne('SELECT count(id_periodo_mantenimiento)contar from enc_periodo_mantenimiento where year = ?', [$year]);
-        $total_periodos=$total_periodos->contar;
+        $total_periodos=$total_periodos?->contar;
         //  dd($total_periodos);
 
         $periodos= DB::select('SELECT *from enc_periodo_mantenimiento where year= ?', [$year]);
@@ -236,7 +236,7 @@ class Enc_mantenimientoController extends Controller
     public function menu_historial_mantenimiento_year($year){
 
         $total_periodos=DB::selectOne('SELECT count(id_periodo_mantenimiento)contar from enc_periodo_mantenimiento where year = ?', [$year]);
-        $total_periodos=$total_periodos->contar;
+        $total_periodos=$total_periodos?->contar;
         //  dd($total_periodos);
 
         $periodos= DB::select('SELECT *from enc_periodo_mantenimiento where year= ?', [$year]);

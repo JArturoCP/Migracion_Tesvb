@@ -129,6 +129,16 @@
   width: 100%;
   overflow-x: auto;
 }
+/* Tablas anchas: se desplazan en horizontal en vez de apretar las columnas hasta partir claves y fechas. */
+.tw-modulo .tesvb-dt-scroll > table.dataTable > thead > tr > th {
+  white-space: nowrap;
+}
+.tw-modulo .tesvb-dt-scroll > table.dataTable > tbody > tr > td {
+  min-width: 6.5rem;
+}
+.tw-modulo .tesvb-dt-scroll > table.dataTable > tbody > tr > td:has(> :is(input[type='checkbox'], input[type='radio']):only-child) {
+  min-width: 0;
+}
 /* Encabezados ordenables: flechas propias (sin las imágenes de la integración con Bootstrap). */
 .tw-modulo table.dataTable thead th.sorting,
 .tw-modulo table.dataTable thead th.sorting_asc,

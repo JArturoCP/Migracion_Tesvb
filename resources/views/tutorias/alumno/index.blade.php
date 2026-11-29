@@ -1,107 +1,109 @@
-@extends('tutorias.app_tutorias')
+@extends('layouts.panel')
+@include('tutorias.partials.recursos_panel', ['graficas' => true])
 @section('content')
-    <div class="container" id="alumnoP">
-        <div class="row justify-content-center">
-            <div class="col-md-11">
-                <div class="card">
-                    <div class="card-header text-center" style="background: #ffffcc">Estudiantes</div>
-                        <div class="card-body">
-                            <ul class="nav nav-tabs" id="myTab" role="tablist">
-                                <li class="nav-item">
-                                  <a class="nav-link active" id="generacion-tab" data-toggle="tab" href="#generacion" role="tab"  aria-controls="generacion" aria-selected="false">Generaciones</a>
+<div class="tw-pantalla">
+    <div class="tw:w-full" id="alumnoP" x-ignore>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:justify-center">
+            <div class="tw:w-full tw:md:w-11/12 tw:px-2">
+                <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:text-center" style="background: #ffffcc">Estudiantes</div>
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800" id="myTab" role="tablist">
+                                <li class="">
+                                  <a class="active tw-pestana" id="generacion-tab" data-toggle="tab" href="#generacion" role="tab"  aria-controls="generacion" aria-selected="false">Generaciones</a>
                                 </li>
                             </ul>
                             <div class="tab-content" id="myTabContent">
-                                <div class="tab-pane fade pt-4 show active" id="generacion" role="tabpanel" aria-labelledby="generacion-tab">
-                                    <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
-                                        <li class="nav-item" v-for="gen in generacion">
-                                            <a class="nav-link border m-1" @click="borrarAlumno(gen.generacion)" :id="'pills-'+gen.generacion+'-tab'" data-toggle="pill" :href="'#pills-'+gen.generacion" role="tab" :aria-controls="'pills-'+gen.generacion" aria-selected="true">@{{ gen.generacion }}</a>
+                                <div class="tab-pane fade show active tw:pt-6" id="generacion" role="tabpanel" aria-labelledby="generacion-tab">
+                                    <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800 tw:mb-4" id="pills-tab" role="tablist">
+                                        <li class="" v-for="gen in generacion">
+                                            <a class="tw-pestana tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:m-1" @click="borrarAlumno(gen.generacion)" :id="'pills-'+gen.generacion+'-tab'" data-toggle="pill" :href="'#pills-'+gen.generacion" role="tab" :aria-controls="'pills-'+gen.generacion" aria-selected="true">@{{ gen.generacion }}</a>
                                         </li>
                                     </ul>
                                     <div class="tab-content" id="pills-tabContent">
-                                        <div class="tab-pane fade " v-for="gen in generacion" :id="'pills-'+gen.generacion" role="tabpanel" :aria-labelledby="'pills-'+gen.generacion+'-tab'">
-                                            <div class="row border-bottom">
-                                                <div class="col-12">
-                                                    <div class="row pb-3 pl-3">
-                                                        <button type="button" class="btn btn-outline-success" @click="confirma(gen)"> <i class="fas fa-plus"></i> Crear grupo</button>
+                                        <div class="tab-pane fade" v-for="gen in generacion" :id="'pills-'+gen.generacion" role="tabpanel" :aria-labelledby="'pills-'+gen.generacion+'-tab'">
+                                            <div class="border-bottom tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                <div class="tw:w-full tw:px-2">
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pb-4 tw:pl-4">
+                                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-green-700 tw:dark:text-green-400 tw:ring-1 tw:ring-green-300 tw:ring-inset tw:hover:bg-green-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="confirma(gen)"> <i class="fas fa-plus"></i> Crear grupo</button>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <ul class="nav nav-pills mb-3" id="grupo-tab" role="tablist">
-                                                <li class="nav-item">
-                                                    <a class="nav-link border m-1" @click="getAlumnosGeneracion(gen.generacion)" id="pills-generalgen-tab" data-toggle="pill" href="#generalgen" role="tab" aria-controls="'pills-generalgen" >General</a>
+                                            <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800 tw:mb-4" id="grupo-tab" role="tablist">
+                                                <li class="">
+                                                    <a class="tw-pestana tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:m-1" @click="getAlumnosGeneracion(gen.generacion)" id="pills-generalgen-tab" data-toggle="pill" href="#generalgen" role="tab" aria-controls="'pills-generalgen" >General</a>
                                                 </li>
-                                                <li class="nav-item btn-group" v-for="grupo in gen.grupos">
-                                                    <a class="nav-link border m-1 "  @click="getAlumnosGrupo(grupo.id_asigna_generacion)" :id="'pills-'+grupo.id_asigna_generacion+'-tab'" data-toggle="pill" :href="'#pills-'+grupo.id_asigna_generacion" role="tab" :aria-controls="'pills-'+grupo.id_asigna_generacion">Grupo @{{ grupo.grupo }}</a>
-                                                    <a href="#"><i class="fas text-danger fa-times h4 pt-3" data-toggle="tooltip" data-placement="bottom" title="Eliminar Grupo" @click="ConfirmaBorrar(grupo)"></i></a>
+                                                <li class="tw:inline-flex tw:gap-2" v-for="grupo in gen.grupos">
+                                                    <a class="tw-pestana tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:m-1"  @click="getAlumnosGrupo(grupo.id_asigna_generacion)" :id="'pills-'+grupo.id_asigna_generacion+'-tab'" data-toggle="pill" :href="'#pills-'+grupo.id_asigna_generacion" role="tab" :aria-controls="'pills-'+grupo.id_asigna_generacion">Grupo @{{ grupo.grupo }}</a>
+                                                    <a href="#"><i class="fas fa-times h4 tw:text-red-600 tw:dark:text-red-400 tw:pt-4" data-toggle="tooltip" data-placement="bottom" title="Eliminar Grupo" @click="ConfirmaBorrar(grupo)"></i></a>
                                                 </li>
                                             </ul>
-                                            <div class="row border-bottom-1" >
-                                                <div class="col-12">
-                                                    <div class="row pb-3 pl-3">
+                                            <div class="border-bottom-1 tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" >
+                                                <div class="tw:w-full tw:px-2">
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pb-4 tw:pl-4">
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="tab-content" id="grupo-tabContent">
-                                                <div class="row">
-                                                    <div class="col-7 pb-3" v-if="(alumno.length>0)">
+                                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                    <div class="tw:w-7/12 tw:pb-4 tw:px-2" v-if="(alumno.length>0)">
                                                         <form id="search">
-                                                            <div class="input-group">
-                                                                <div class="input-group-prepend">
-                                                                    <span class="input-group-text" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
+                                                            <div class="tw:flex tw:w-full tw:items-stretch">
+                                                                <div class="tw:flex">
+                                                                    <span class="tw:inline-flex tw:h-full tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
                                                                 </div>
-                                                                <input class="form-control" name="query" v-model="searchQuery" placeholder="Buscar">
+                                                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="query" v-model="searchQuery" placeholder="Buscar">
                                                             </div>
                                                         </form>
                                                         <br>
-                                                        <div class="row">
-                                                            <div class="col-md-4">
+                                                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                            <div class="tw:w-full tw:md:w-4/12 tw:px-2">
                                                                 <label class="form-checkbox" v-if="clicgrupo" v-if="alumno.length>1">
                                                                     <input type="checkbox" v-model="selectAllE" @click="seleccionar_todosE">
-                                                                    <i class="form-icon text-primary"> Seleccionar todo</i>
+                                                                    <i class="form-icon tw:text-brand-500"> Seleccionar todo</i>
                                                                 </label>
                                                             </div>
-                                                            <div class="col-md-1">
-                                                                <button  type="button" @click="EliminaAlumnoE()" class="btn btn-outline-danger" v-if="alumno.length>0 && seleccionadosE.length>0">Eliminar</button>
+                                                            <div class="tw:w-full tw:md:w-1/12 tw:px-2">
+                                                                <button  type="button" @click="EliminaAlumnoE()" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-red-600 tw:dark:text-red-400 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-if="alumno.length>0 && seleccionadosE.length>0">Eliminar</button>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-3 " v-bind:class="[alumno.length==0? 'offset-9': 'offset-2']" v-if="clicgrupo">
-                                                        <button type="button" class="btn btn-outline-success" @click="Agregar()"> <i class="fas fa-plus"></i> Asignar estudiantes</button>
+                                                    <div class="tw:w-3/12 tw:px-2" v-bind:class="[alumno.length==0? 'offset-9': 'offset-2']" v-if="clicgrupo">
+                                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-green-700 tw:dark:text-green-400 tw:ring-1 tw:ring-green-300 tw:ring-inset tw:hover:bg-green-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="Agregar()"> <i class="fas fa-plus"></i> Asignar estudiantes</button>
                                                     </div>
                                                 </div>
-                                                <div class="row" v-if="(alumno.length>0)">
-                                                    <div class="col-12">
+                                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-if="(alumno.length>0)">
+                                                    <div class="tw:w-full tw:px-2">
                                                         <div class="tableFixHead" id="LISTA">
-                                                            <data-table class=" col-12 table table-sm" :data="alumno" :columns-to-display="gridColumns" :filter-key="searchQuery">
+                                                            <data-table class="tw:w-full tw-tabla tw-tabla-compacta tw:px-2" :data="alumno" :columns-to-display="gridColumns" :filter-key="searchQuery">
                                                                 <template v-if="clicgrupo" slot=" " slot-scope="alu">
                                                                     <input type="checkbox" :value="alu.entry.id_alumno" v-model="seleccionadosE">
                                                                     <i class="form-icon"></i>
                                                                 </template>
                                                                 <template slot="Cuenta" slot-scope="alu">
-                                                                    <div class="font-weight-bold pt-2">@{{alu.entry.cuenta}}</div>
+                                                                    <div class="tw:font-semibold tw:pt-2">@{{alu.entry.cuenta}}</div>
                                                                 </template>
                                                                 <template slot="Nombre" slot-scope="alu">
-                                                                    <div class="pt-2">@{{ alu.entry.apaterno }} @{{ alu.entry.amaterno}} @{{ alu.entry.nombre }}</div>
+                                                                    <div class="tw:pt-2">@{{ alu.entry.apaterno }} @{{ alu.entry.amaterno}} @{{ alu.entry.nombre }}</div>
                                                                 </template>
                                                                 <template slot="Acción" slot-scope="alu">
-                                                                    <div v-if="clicgrupo"><button class="btn btn-outline-danger" @click="ConfirmaAlumno(alu.entry)"><i class="fas fa-times" data-toggle="tooltip" data-placement="bottom" title="Eliminar"></i></button></div>
+                                                                    <div v-if="clicgrupo"><button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-red-600 tw:dark:text-red-400 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="ConfirmaAlumno(alu.entry)"><i class="fas fa-times" data-toggle="tooltip" data-placement="bottom" title="Eliminar"></i></button></div>
                                                                 </template>
                                                                <template v-if="clicgeneracion" slot="Revalidación" slot-scope="alu">
-                                                                    <a v-if="alu.entry.revalidacion==0" @click="confirmaRevalidacion(alu.entry)" class="pt-2 cursorM"><i class="fas fa-toggle-off text-secondary h1" data-toggle="tooltip" data-placement="bottom" title="Desactivado"></i></a>
-                                                                    <a v-if="alu.entry.revalidacion==1" @click="quitaRevalidacion(alu.entry)" class="pt-2 cursorM"><i class="fas fa-toggle-on text-secondary h1" data-toggle="tooltip" data-placement="bottom" title="Activo"></i></a>
+                                                                    <a v-if="alu.entry.revalidacion==0" @click="confirmaRevalidacion(alu.entry)" class="cursorM tw:pt-2"><i class="fas fa-toggle-off h1 tw:text-gray-500 tw:dark:text-gray-400" data-toggle="tooltip" data-placement="bottom" title="Desactivado"></i></a>
+                                                                    <a v-if="alu.entry.revalidacion==1" @click="quitaRevalidacion(alu.entry)" class="cursorM tw:pt-2"><i class="fas fa-toggle-on h1 tw:text-gray-500 tw:dark:text-gray-400" data-toggle="tooltip" data-placement="bottom" title="Activo"></i></a>
                                                                 </template>
                                                                 <template slot="nodata">
-                                                                    <div class=" alert font-weight-bold alert-danger text-center">Ningún dato encontrado</div>
+                                                                    <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:font-semibold tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">Ningún dato encontrado</div>
                                                                 </template>
                                                             </data-table>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row pt-3" v-if="alumno.length==0 && clicgrupo==true">
-                                                <div class="col-12 border-danger">
-                                                    <h5 class="font-weight-bold text-center alert alert-danger">No existen estudiantes asignados al grupo</h5>
+                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4" v-if="alumno.length==0 && clicgrupo==true">
+                                                <div class="border-danger tw:w-full tw:px-2">
+                                                    <h5 class="tw:font-semibold tw:text-center tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">No existen estudiantes asignados al grupo</h5>
                                                 </div>
                                             </div>
                                         </div>
@@ -337,6 +339,7 @@
         });
 
     </script>
+</div>
 @endsection
 
 

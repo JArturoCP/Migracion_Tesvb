@@ -88,7 +88,7 @@ class Dual_Carga_Academica_Alumno extends Controller
         }
         //dd($datos_reticulas);
         $estado_periodo=DB::selectOne('SELECT count(id_periodo)contar FROM gnral_periodos WHERE estado = 1 and id_periodo= ?', [$id_periodo]);
-        $estado_periodo=$estado_periodo->contar;
+        $estado_periodo=$estado_periodo?->contar;
 
         return view('duales.llenar_carga_academica_dual', compact('plantillas','materias_alumnos_duales','estado_periodo'))->with('reticulas', $datos_reticulas);
     }

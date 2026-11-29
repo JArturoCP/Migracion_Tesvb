@@ -50,12 +50,12 @@ ti_fecha_jurado_alumn.id_alumno = ti_datos_alumno_reg_dep.id_alumno and
 
     if($mencion_honorifica == 1){
         $contar_reg_mencion=DB::selectOne('SELECT COUNT(id_mencion_honorifica)contar from ti_mencion_honorifica where id_alumno = ?', [$id_alumno]);
-        $contar_reg_mencion=$contar_reg_mencion->contar;
+        $contar_reg_mencion=$contar_reg_mencion?->contar;
         if($contar_reg_mencion == 0){
             $max_libro=DB::selectOne('SELECT max(libro_registro) maximo_libro_mencion from ti_mencion_honorifica');
-            $max_libro=$max_libro->maximo_libro_mencion;
+            $max_libro=$max_libro?->maximo_libro_mencion;
             $max_num_reg=DB::selectOne('SELECT MAX(no_registro) numero_reg FROM ti_mencion_honorifica WHERE libro_registro = ?', [$max_libro]);
-            $max_num_reg=$max_num_reg->numero_reg;
+            $max_num_reg=$max_num_reg?->numero_reg;
 
             if($max_num_reg == 100 ){
                 $numero_mencion_honorifica=1;
@@ -71,18 +71,18 @@ ti_fecha_jurado_alumn.id_alumno = ti_datos_alumno_reg_dep.id_alumno and
     }
 
     $registro_titulo=DB::selectOne('SELECT COUNT(id_datos_alumno_reg_dep) contar FROM ti_datos_alumno_reg_dep where id_alumno = ?', [$id_alumno]);
-    $registro_titulo=$registro_titulo->contar;
+    $registro_titulo=$registro_titulo?->contar;
     if($registro_titulo > 0){
         $max_libro=DB::selectOne('SELECT MAX(numero_libro_titulo) numero_max FROM ti_datos_alumno_reg_dep');
-        $max_libro=$max_libro->numero_max;
+        $max_libro=$max_libro?->numero_max;
 
         $max_numero = DB::selectOne('SELECT max(numero_foja_titulo) max_num_foja from ti_datos_alumno_reg_dep where numero_libro_titulo = ?', [$max_libro]);
-        $max_numero=$max_numero->max_num_foja;
+        $max_numero=$max_numero?->max_num_foja;
 
         if($max_numero == 100){
             $contar_foja=DB::selectOne('SELECT COUNT(numero_foja_titulo) contar_foja
 FROM ti_datos_alumno_reg_dep where numero_foja_titulo = ? and numero_libro_titulo = ?', [$max_numero, $max_libro]);
-            $contar_foja=$contar_foja->contar_foja;
+            $contar_foja=$contar_foja?->contar_foja;
             if($contar_foja == 10){
                 $numero_foja_titulo=1;
                 $numero_libro_titulo= $max_libro+1;
@@ -94,7 +94,7 @@ FROM ti_datos_alumno_reg_dep where numero_foja_titulo = ? and numero_libro_titul
         }else{
             $contar_foja=DB::selectOne('SELECT COUNT(numero_foja_titulo) contar_foja
 FROM ti_datos_alumno_reg_dep where numero_foja_titulo = ? and numero_libro_titulo = ?', [$max_numero, $max_libro]);
-            $contar_foja=$contar_foja->contar_foja;
+            $contar_foja=$contar_foja?->contar_foja;
             if($contar_foja == 10){
                 $numero_foja_titulo=$max_numero+1;
                 $numero_libro_titulo=$max_libro;
@@ -110,7 +110,7 @@ FROM ti_datos_alumno_reg_dep where numero_foja_titulo = ? and numero_libro_titul
     }
 
     $registro_acta= DB::selectOne('SELECT count(id_acta_titulacion) contar from ti_acta_titulaciones where id_alumno = ?', [$id_alumno]);
-    $registro_acta =$registro_acta->contar;
+    $registro_acta =$registro_acta?->contar;
 
 
     if($registro_acta == 0){
@@ -118,10 +118,10 @@ FROM ti_datos_alumno_reg_dep where numero_foja_titulo = ? and numero_libro_titul
         $num_acta=$num_acta->numero_acta+1;
 
         $num_libro_acta=DB::selectOne('SELECT MAX(numero_libro_acta_titulacion) num_libro_acta FROM ti_acta_titulaciones');
-        $num_libro_acta=$num_libro_acta->num_libro_acta;
+        $num_libro_acta=$num_libro_acta?->num_libro_acta;
 
         $num_foja_acta =DB::selectOne('SELECT MAX(foja_acta_titulacion) num_foja_acta FROM ti_acta_titulaciones where numero_libro_acta_titulacion = ?', [$num_libro_acta]);
-        $num_foja_acta=$num_foja_acta->num_foja_acta;
+        $num_foja_acta=$num_foja_acta?->num_foja_acta;
 
         if($num_foja_acta == 100){
             $numero_libro_acta_titulacion=$num_libro_acta+1;
@@ -325,7 +325,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias = ti_horarios_dias.id_horarios_dias
         $estado_reg=DB::selectOne('SELECT COUNT(id_datos_alumno_reg_dep)contar
 FROM ti_datos_alumno_reg_dep where id_alumno = ? and id_autorizacion = 3', [$id_alumno]);
 
-        $estado_reg=$estado_reg->contar;
+        $estado_reg=$estado_reg?->contar;
         if($estado_reg == 0){
             $estado_folio_titulo=0;
             $estado_reg_datos=0;
@@ -380,12 +380,12 @@ ti_datos_alumno_reg_dep.id_tipo_titulo = ti_tipo_titulo_obtenido.id_tipo_titulo 
             if($mencion_honorifica == 1 and $datos_alumnos->id_decision ==3 ){
                 $estado_mencion_honorifica=1;
                 $contar_reg_mencion=DB::selectOne('SELECT COUNT(id_mencion_honorifica)contar from ti_mencion_honorifica where id_alumno = ?', [$id_alumno]);
-                $contar_reg_mencion=$contar_reg_mencion->contar;
+                $contar_reg_mencion=$contar_reg_mencion?->contar;
                 if($contar_reg_mencion == 0){
                     $max_libro=DB::selectOne('SELECT max(libro_registro) maximo_libro_mencion from ti_mencion_honorifica');
-                    $max_libro=$max_libro->maximo_libro_mencion;
+                    $max_libro=$max_libro?->maximo_libro_mencion;
                     $max_num_reg=DB::selectOne('SELECT MAX(no_registro) numero_reg FROM ti_mencion_honorifica WHERE libro_registro = ?', [$max_libro]);
-                    $max_num_reg=$max_num_reg->numero_reg;
+                    $max_num_reg=$max_num_reg?->numero_reg;
 
                     if($max_num_reg == 100 ){
                         $numero_mencion_honorifica=1;

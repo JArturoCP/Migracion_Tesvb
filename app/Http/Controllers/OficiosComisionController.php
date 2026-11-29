@@ -209,7 +209,7 @@ class OficiosComisionController extends Controller
     public function  editar($id_oficio){
         //editar oficio
         $conaut= DB::selectOne('SELECT COUNT(oc_oficio_personal.id_oficio_personal) personal from oc_oficio_personal where  oc_oficio_personal.id_oficio= ?', [$id_oficio]);
-        $conaut=$conaut->personal;
+        $conaut=$conaut?->personal;
         $oficio= DB::selectOne('SELECT * FROM oc_oficio WHERE  oc_oficio.id_oficio= ?', [$id_oficio]);
         $lugares = Oc_lugar::all();
         if ($conaut>0){
@@ -376,7 +376,7 @@ return back();
         $id_usuario = Session::get('usuario_alumno');
         $estados = Estados::all();
         $encontrado= DB::selectOne('SELECT oc_oficio.id_oficio,1 numero FROM oc_oficio,oc_oficio_personal WHERE oc_oficio_personal.id_oficio=oc_oficio.id_oficio AND oc_oficio.id_oficio= ? UNION Select oc_oficio.id_oficio,0 numero from oc_oficio where oc_oficio.id_oficio= ? and not exists (select oc_oficio_personal.id_oficio from oc_oficio_personal where oc_oficio.id_oficio = oc_oficio_personal.id_oficio)', [$id_oficio, $id_oficio]);
-        $encontrado=$encontrado->numero;
+        $encontrado=$encontrado?->numero;
         $dependencias_r=DB::selectOne('SELECT count(oc_depend_domicilio.id_depend_domicilio) dependenciasr  FROM oc_depend_domicilio WHERE oc_depend_domicilio.id_oficio = ?', [$id_oficio]);
 
     $solicitudes=DB::selectOne('SELECT oc_oficio.id_oficio,oc_oficio.desc_comision,
@@ -399,7 +399,7 @@ return back();
                 $fecha_salida = $oficios->fecha_salida;
                 $fecha_regreso = $oficios->fecha_regreso;
                 $departamento = DB::selectOne('select gnral_unidad_personal.id_unidad_persona from gnral_unidad_personal,gnral_personales WHERE gnral_personales.id_personal=gnral_unidad_personal.id_personal and gnral_personales.tipo_usuario= ?', [$id_usuario]);
-                $departamento = $departamento->id_unidad_persona;
+                $departamento = $departamento?->id_unidad_persona;
                 //$id_periodo_carrera = DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo=' . $id_periodo . ' AND id_carrera=' . $id_carrera . '');
                 $id_periodo_carrera = DB::selectOne('SELECT id_periodo_carrera FROM gnral_periodo_carreras WHERE id_periodo = ? AND (id_carrera = ? OR id_carrera = 17)',[$id_periodo, $id_carrera]);
 
@@ -438,11 +438,11 @@ return back();
 
             } elseif ($num->num == 1) {
                 $departamento = DB::selectOne('select gnral_unidad_personal.id_unidad_persona from gnral_unidad_personal,gnral_personales WHERE gnral_personales.id_personal=gnral_unidad_personal.id_personal and gnral_personales.tipo_usuario= ?', [$id_usuario]);
-                $departamento = $departamento->id_unidad_persona;
+                $departamento = $departamento?->id_unidad_persona;
                 $fecha_salida = $oficios->fecha_salida;
                 $fecha_regreso = $oficios->fecha_regreso;
                 $adscripto = DB::selectOne(' SELECT COUNT(adscripcion_personal.id_personal) numero FROM adscripcion_personal,oc_oficio_personal WHERE adscripcion_personal.id_personal=oc_oficio_personal.id_personal and oc_oficio_personal.id_oficio= ? and adscripcion_personal.id_unidad_persona= ?', [$id_oficio, $departamento]);
-                $adscripto = $adscripto->numero;
+                $adscripto = $adscripto?->numero;
                 if ($adscripto == 1) {
                     $personales = DB::select('SELECT gnral_personales.id_personal,gnral_personales.nombre
                      FROM gnral_personales,adscripcion_personal,gnral_cargos
@@ -486,9 +486,9 @@ return back();
                 }
             } else {
                 $departamento = DB::selectOne('select gnral_unidad_personal.id_unidad_persona from gnral_unidad_personal,gnral_personales WHERE gnral_personales.id_personal=gnral_unidad_personal.id_personal and gnral_personales.tipo_usuario= ?', [$id_usuario]);
-                $departamento = $departamento->id_unidad_persona;
+                $departamento = $departamento?->id_unidad_persona;
                 $adscripto = DB::selectOne(' SELECT COUNT(adscripcion_personal.id_personal) numero FROM adscripcion_personal,oc_oficio_personal WHERE adscripcion_personal.id_personal=oc_oficio_personal.id_personal and oc_oficio_personal.id_oficio= ? and adscripcion_personal.id_unidad_persona= ?', [$id_oficio, $departamento]);
-                $adscripto = $adscripto->numero;
+                $adscripto = $adscripto?->numero;
                 if ($adscripto == 0) {
                     $fecha_salida = $oficios->fecha_salida;
                     $fecha_regreso = $oficios->fecha_regreso;
@@ -519,7 +519,7 @@ return back();
 
                 } else {
                     $departamento = DB::selectOne('select gnral_unidad_personal.id_unidad_persona from gnral_unidad_personal,gnral_personales WHERE gnral_personales.id_personal=gnral_unidad_personal.id_personal and gnral_personales.tipo_usuario= ?', [$id_usuario]);
-                    $departamento = $departamento->id_unidad_persona;
+                    $departamento = $departamento?->id_unidad_persona;
                     $fecha_salida = $oficios->fecha_salida;
                     $fecha_regreso = $oficios->fecha_regreso;
                     $personales = DB::select('SELECT gnral_personales.id_personal,gnral_personales.nombre
@@ -544,7 +544,7 @@ return back();
                 WHERE gnral_unidad_personal.id_unidad_admin=gnral_unidad_administrativa.id_unidad_admin
                 and gnral_unidad_personal.id_personal=gnral_personales.id_personal
                 and gnral_personales.tipo_usuario= ?', [$id_usuario]);
-            $unidad = $unidad->id_unidad_persona;
+            $unidad = $unidad?->id_unidad_persona;
             $fecha_salida = $oficios->fecha_salida;
             $fecha_regreso = $oficios->fecha_regreso;
             if($unidad == 17)
@@ -782,7 +782,7 @@ else {
         $ofic=DB::selectOne('SELECT * FROM oc_oficio_personal WHERE id_oficio_personal = ? ORDER BY id_oficio DESC', [$id_oficio_personal]);
        $id_oficio=$ofic->id_oficio;
         $encontrado= DB::selectOne('SELECT oc_oficio.id_oficio,1 numero FROM oc_oficio,oc_oficio_personal WHERE oc_oficio_personal.id_oficio=oc_oficio.id_oficio AND oc_oficio.id_oficio= ? UNION Select oc_oficio.id_oficio,0 numero from oc_oficio where oc_oficio.id_oficio= ? and not exists (select oc_oficio_personal.id_oficio from oc_oficio_personal where oc_oficio.id_oficio = oc_oficio_personal.id_oficio)', [$id_oficio, $id_oficio]);
-        $encontrado=$encontrado->numero;
+        $encontrado=$encontrado?->numero;
         $dependencias_r=DB::selectOne('SELECT count(oc_depend_domicilio.id_depend_domicilio) dependenciasr  FROM oc_depend_domicilio WHERE oc_depend_domicilio.id_oficio = ?', [$id_oficio]);
         $solicitudes=DB::selectOne('SELECT oc_oficio.id_oficio,oc_oficio.desc_comision,
     oc_oficio.fecha_salida,oc_oficio.fecha_regreso,oc_oficio.hora_s,oc_oficio.hora_r

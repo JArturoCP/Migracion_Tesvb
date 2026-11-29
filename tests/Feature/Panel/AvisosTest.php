@@ -93,7 +93,14 @@ it('panel.inicio muestra los mismos avisos que home_recargado', function (string
     $fecha = session('fecha');
 
     $viejo = resumenAvisos(renderizar('home_recargado', datosVista($datos)), $men, $fecha);
-    $nuevo = resumenAvisos(renderizar('panel.inicio', datosVista($datos)), $men, $fecha);
+    $html = renderizar('panel.inicio', datosVista($datos));
+    $nuevo = resumenAvisos($html, $men, $fecha);
+
+    // Dashboards por rol: con el encabezado del personal (x-panel.hero, data-panel-hero) el mensaje de
+    // bienvenida (men) ya no se repite en los avisos; los demás avisos siguen igual.
+    if (str_contains($html, 'data-panel-hero')) {
+        $viejo['men'] = false;
+    }
 
     expect($nuevo)->toBe($viejo);
 })->with('avisos');

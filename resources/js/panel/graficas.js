@@ -6,14 +6,16 @@
 
 const esOscuro = () => document.documentElement.classList.contains('dark') || document.body.classList.contains('dark');
 const fuente = 'var(--tesvb-font-family)';
+// Animación corta; se desactiva si el sistema pide reducir movimiento.
+const animaciones = { enabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches, speed: 450, animateGradually: { enabled: true, delay: 60 }, dynamicAnimation: { enabled: true, speed: 300 } };
 
 // Números: "1,234"; con datos.moneda (dashboard de Finanzas): pesos MXN ("$1,234.00", o sin centavos en ejes y etiquetas).
 const numero = (val) => Number(val).toLocaleString('es-MX');
 const pesos = (val, decimales = 2) => Number(val).toLocaleString('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: decimales, maximumFractionDigits: decimales });
 
 const opcionesBarras = ({ serie, categorias, valores, moneda }) => ({
-    colors: ['#465FFF'],
-    chart: { fontFamily: fuente, type: 'bar', height: 200, toolbar: { show: false } },
+    colors: ['#8F1D32'],
+    chart: { fontFamily: fuente, animations: animaciones, type: 'bar', height: 200, toolbar: { show: false } },
     plotOptions: {
         bar: { horizontal: false, columnWidth: '38%', borderRadius: 8, borderRadiusApplication: 'around', dataLabels: { position: 'top' } },
     },
@@ -35,7 +37,7 @@ const opcionesBarras = ({ serie, categorias, valores, moneda }) => ({
     legend: { show: false },
     yaxis: { min: 0, max: Math.max(...valores) * 1.15 || 1, tickAmount: 4, labels: { show: false } },
     grid: {
-        borderColor: esOscuro() ? '#1E2640' : '#F3F4F6',
+        borderColor: esOscuro() ? '#2A2A2E' : '#F3F4F6',
         strokeDashArray: 0,
         padding: { left: -10, right: 0 },
         yaxis: { lines: { show: true } },
@@ -45,7 +47,7 @@ const opcionesBarras = ({ serie, categorias, valores, moneda }) => ({
         type: 'gradient',
         gradient: {
             type: 'vertical', shadeIntensity: 1, opacityFrom: 1, opacityTo: 1, stops: [0, 100],
-            colorStops: [{ offset: 0, color: '#7592FF', opacity: 1 }, { offset: 100, color: '#465FFF', opacity: 1 }],
+            colorStops: [{ offset: 0, color: '#C25A6D', opacity: 1 }, { offset: 100, color: '#8F1D32', opacity: 1 }],
         },
     },
     tooltip: { x: { show: true }, y: { formatter: (val) => (moneda ? pesos(val) : numero(val)) } },
@@ -53,14 +55,14 @@ const opcionesBarras = ({ serie, categorias, valores, moneda }) => ({
 
 const opcionesRadial = ({ valor, etiqueta }) => ({
     series: [valor],
-    colors: ['#9CB9FF'],
-    chart: { fontFamily: fuente, type: 'radialBar', height: 330, sparkline: { enabled: true } },
+    colors: ['#DC9AA6'],
+    chart: { fontFamily: fuente, animations: animaciones, type: 'radialBar', height: 330, sparkline: { enabled: true } },
     plotOptions: {
         radialBar: {
             startAngle: -90,
             endAngle: 90,
             hollow: { size: '80%' },
-            track: { background: esOscuro() ? '#1C243D' : '#E8EAEE', strokeWidth: '100%', margin: 5 },
+            track: { background: esOscuro() ? '#27272A' : '#E8EAEE', strokeWidth: '100%', margin: 5 },
             dataLabels: {
                 name: { show: false },
                 value: {
@@ -74,22 +76,22 @@ const opcionesRadial = ({ valor, etiqueta }) => ({
     fill: {
         type: 'gradient',
         gradient: {
-            shade: 'light', type: 'horizontal', shadeIntensity: 0.5, gradientToColors: ['#465FFF'],
+            shade: 'light', type: 'horizontal', shadeIntensity: 0.5, gradientToColors: ['#8F1D32'],
             inverseColors: false, opacityFrom: 1, opacityTo: 1, stops: [0, 100],
-            colorStops: [{ offset: 0, color: '#9CB9FF', opacity: 1 }, { offset: 100, color: '#465FFF', opacity: 1 }],
+            colorStops: [{ offset: 0, color: '#DC9AA6', opacity: 1 }, { offset: 100, color: '#8F1D32', opacity: 1 }],
         },
     },
     stroke: { lineCap: 'round' },
     labels: [etiqueta],
 });
 
-const coloresLinea = ['#465FFF', '#9CB9FF'];
+const coloresLinea = ['#8F1D32', '#DC9AA6'];
 
 const seriesLinea = (datos, pestana) => {
     const series = pestana === 'general' ? datos.series : datos.series.filter((s) => s.clave === pestana);
     return {
         series: series.map((s) => ({ name: s.nombre, data: s.valores })),
-        colors: series.map((s) => coloresLinea[datos.series.indexOf(s)] ?? '#465FFF'),
+        colors: series.map((s) => coloresLinea[datos.series.indexOf(s)] ?? '#8F1D32'),
     };
 };
 
@@ -99,12 +101,12 @@ const opcionesLinea = (datos, pestana = 'general') => {
         series,
         colors,
         legend: { show: false },
-        chart: { fontFamily: fuente, height: 310, type: 'area', toolbar: { show: false } },
+        chart: { fontFamily: fuente, animations: animaciones, height: 310, type: 'area', toolbar: { show: false } },
         fill: { type: 'gradient', gradient: { opacityFrom: 0.55, opacityTo: 0 } },
         stroke: { curve: 'straight', width: series.map(() => 2) },
         markers: { size: 0, strokeColors: '#fff', strokeWidth: 2, hover: { size: 6 } },
         grid: {
-            borderColor: esOscuro() ? '#1E2640' : '#F3F4F6',
+            borderColor: esOscuro() ? '#2A2A2E' : '#F3F4F6',
             strokeDashArray: 0,
             xaxis: { lines: { show: false } },
             yaxis: { lines: { show: true } },
@@ -122,7 +124,7 @@ const opcionesLinea = (datos, pestana = 'general') => {
                         if (v === undefined || v === null) return '';
                         return `<div class="tw:flex tw:items-center tw:justify-between tw:gap-3">
                             <div class="tw:flex tw:items-center tw:gap-1.5">
-                                <span class="tw:size-1.5 tw:rounded-full tw:shrink-0" style="background-color: ${w.config.colors[i] || '#465FFF'}"></span>
+                                <span class="tw:size-1.5 tw:rounded-full tw:shrink-0" style="background-color: ${w.config.colors[i] || '#8F1D32'}"></span>
                                 <span class="tw:text-xs tw:text-gray-800 tw:dark:text-white/90">${s.name}</span>
                                 <span class="tw:text-xs tw:font-medium tw:text-gray-400 tw:dark:text-gray-500">:</span>
                             </div>
@@ -156,8 +158,8 @@ const opcionesLinea = (datos, pestana = 'general') => {
 const opcionesDona = ({ etiquetas, valores }) => ({
     series: valores,
     labels: etiquetas,
-    colors: ['#465FFF', esOscuro() ? '#7592FF' : '#C2D6FF', '#F59E0B', '#22C55E'],
-    chart: { fontFamily: fuente, type: 'donut', height: 260 },
+    colors: ['#8F1D32', esOscuro() ? '#C25A6D' : '#ECC7CE', '#F59E0B', '#22C55E'],
+    chart: { fontFamily: fuente, animations: animaciones, type: 'donut', height: 260 },
     legend: { show: false },
     stroke: { colors: [esOscuro() ? '#101828' : '#FFFFFF'], width: 2 },
     dataLabels: { enabled: false },

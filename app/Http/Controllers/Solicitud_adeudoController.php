@@ -150,7 +150,7 @@ ORDER BY gnral_alumnos.apaterno ASC,gnral_alumnos.amaterno ASC,gnral_alumnos.nom
     {
         $adeudo_departamento = DB::selectOne('SELECT COUNT(id_adeudo_departamento)adeudo
                         FROM adeudo_departamento WHERE id_alumno = ? ', [$id_alumno]);
-        $adeudo_departamento = $adeudo_departamento->adeudo;
+        $adeudo_departamento = $adeudo_departamento?->adeudo;
 
         if ($adeudo_departamento == 0) {
             $adeudo = 0;
@@ -201,7 +201,7 @@ ORDER BY gnral_alumnos.apaterno ASC,gnral_alumnos.amaterno ASC,gnral_alumnos.nom
         $nombre_alum="NÚMERO DE CUENTA".mb_strtoupper($alumno[0]->cuenta,'utf-8')." NOMBRE: ".mb_strtoupper($alumno[0]->apaterno,'utf-8')." ".mb_strtoupper($alumno[0]->amaterno,'utf-8')." ".mb_strtoupper($alumno[0]->nombre,'utf-8');
         $adeudo_encuesta = DB::selectOne('SELECT COUNT(id_adeudo_constancia) contar
                                 from adeudo_constancia_departamento where id_alumno= ?', [$id_alumno]);
-        $adeudo_encuesta=$adeudo_encuesta->contar;
+        $adeudo_encuesta=$adeudo_encuesta?->contar;
         if($adeudo_encuesta == 0){
             $adeudo_encuesta=0;
 
@@ -221,7 +221,7 @@ ORDER BY gnral_alumnos.apaterno ASC,gnral_alumnos.amaterno ASC,gnral_alumnos.nom
 
         $adeudo_departamento = DB::selectOne('SELECT COUNT(id_adeudo_departamento)adeudo
                         FROM adeudo_departamento WHERE id_alumno = ? ', [$id_alumno]);
-        $adeudo_departamento = $adeudo_departamento->adeudo;
+        $adeudo_departamento = $adeudo_departamento?->adeudo;
 
         if ($adeudo_departamento == 0) {
             $adeudo = 0;

@@ -204,7 +204,7 @@ class Beca_SolicitudController extends Controller
             WHERE id_periodo = ?
               AND ? BETWEEN fecha_inicial AND fecha_final
         ', [(string) ($id_periodo), (string) ($fecha_hoy)]);
-        $periodo_beca = $periodo_beca->estado;
+        $periodo_beca = $periodo_beca?->estado;
         $semestres    = DB::select("select * from gnral_semestres");
 
         $id_usuario  = Session::get('usuario_alumno');
@@ -226,7 +226,7 @@ class Beca_SolicitudController extends Controller
               AND id_periodo = ?
               AND estado_validacion in (2,8,9)
         ', [$id_alumno, $id_periodo]);
-        $alta_carga = $alta_carga->validacion;
+        $alta_carga = $alta_carga?->validacion;
 
         if ($alta_carga == 0) {
             $alta_carga = 0;
@@ -252,7 +252,7 @@ class Beca_SolicitudController extends Controller
                 WHERE id_alumno = ?
                   AND id_periodo = ?
             ', [$id_alumno, $id_periodo]);
-            $estado_beca = $estado_beca->autorizar;
+            $estado_beca = $estado_beca?->autorizar;
 
             if ($estado_beca == 0) {
                 $estado_estimulo = 1;
@@ -330,7 +330,7 @@ class Beca_SolicitudController extends Controller
                                 $array_calificaciones = [];
                                 $calificaciones = DB::select('SELECT * FROM cal_evaluaciones WHERE id_carga_academica = ? ORDER BY cal_evaluaciones.id_unidad', [$dat_alumno->id_carga_academica]);
                                 $contar_evaluaciones = DB::selectOne('SELECT count(id_evaluacion) contar FROM cal_evaluaciones WHERE id_carga_academica = ? ORDER BY cal_evaluaciones.id_unidad', [$dat_alumno->id_carga_academica]);
-                                $contar_evaluaciones = $contar_evaluaciones->contar;
+                                $contar_evaluaciones = $contar_evaluaciones?->contar;
                                 $calificaciones != null ? $unidades_evaluadas = 0 : $unidades_evaluadas = 1;
                                 foreach ($calificaciones as $calificacion) {
                                     $dat_calificaciones['id_evaluacion'] = $calificacion->id_evaluacion;
@@ -372,7 +372,7 @@ class Beca_SolicitudController extends Controller
                             $array_calificaciones = [];
                             $calificaciones = DB::select('SELECT * FROM cal_evaluaciones WHERE id_carga_academica = ? ORDER BY cal_evaluaciones.id_unidad', [$dat_alumno->id_carga_academica]);
                             $contar_evaluaciones = DB::selectOne('SELECT count(id_evaluacion) contar FROM cal_evaluaciones WHERE id_carga_academica = ? ORDER BY cal_evaluaciones.id_unidad', [$dat_alumno->id_carga_academica]);
-                            $contar_evaluaciones = $contar_evaluaciones->contar;
+                            $contar_evaluaciones = $contar_evaluaciones?->contar;
                             $calificaciones != null ? $unidades_evaluadas = 0 : $unidades_evaluadas = 1;
                             foreach ($calificaciones as $calificacion) {
                                 $dat_calificaciones['id_evaluacion'] = $calificacion->id_evaluacion;

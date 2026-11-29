@@ -69,12 +69,12 @@
                   <td>
                   <x-panel.badge tono="info">En espera subdirección...</x-panel.badge>
                   </td>
+                  <td></td>
                   @endif
                   @if($alumno->liberacion == 2)
                   <td>
                   <x-panel.badge tono="exito">Aprobado</x-panel.badge>
                   </td>
-                  <td></td>
                   <td></td>
                   @endif
               </tr>

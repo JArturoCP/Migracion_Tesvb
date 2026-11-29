@@ -114,7 +114,7 @@ class Tutorias_PdfReporteSemestralController extends Controller
 WHERE `id_carrera` = ? AND `id_periodo` = ? ', [$carrera[0]->id_carrera, $id_periodo]);
        $cargo=DB::selectOne('SELECT gnral_unidad_administrativa.jefe_descripcion  FROM gnral_unidad_personal,gnral_unidad_administrativa WHERE gnral_unidad_personal.id_personal = ?
                                                                                                               and gnral_unidad_personal.id_unidad_admin=gnral_unidad_administrativa.id_unidad_admin', [$jefe_periodo->id_personal]);
-        $cargo=$cargo->jefe_descripcion;
+        $cargo=$cargo?->jefe_descripcion;
         $consulta=DB::select('SELECT reporte_tutor.*
                               FROM exp_asigna_tutor,exp_asigna_generacion,exp_asigna_alumnos,gnral_alumnos,exp_generales,exp_generacion,
                                    reporte_tutor

@@ -1,17 +1,19 @@
-@extends('layouts.app')
+@extends('layouts.panel')
+@include('partials.panel.recursos_app')
 @section('content')
+<div class="tw-pantalla">
 
-    <div class="row">
-        <div class="col-md-8  col-md-offset-2">
-            <div class="panel panel-info">
-                <div class="panel-heading">
-                    <h3 class="panel-title text-center">Autorizacion de registrar jurado  <br>(PROGRAMA DE ESTUDIO)</h3>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:text-center">Autorizacion de registrar jurado  <br>(PROGRAMA DE ESTUDIO)</h3>
                 </div>
-                <div class="panel-body">
-                    <div class="col-md-6 col-md-offset-3">
-                        <ul class="nav nav-pills nav-stacked" style="background-color:white;border: 2px solid black; border-radius: 7px; padding-right: 0px">
+                <div class="tw:p-5 tw:sm:p-6">
+                    <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
+                        <ul class="nav-stacked tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]" style="border: 2px solid black; border-radius: 7px">
                             @foreach($carreras as $carrera)
-                                <li style="margin-top: 0px"><a style="border-bottom: 2px solid black;" data-toggle="pill" onclick="window.location='{{ url('/titulacion/validacion_agregar_jurado/alumnos/'.$carrera->id_carrera ) }}'" href="" >{{  $carrera->nombre }}</a></li>
+                                <li><a data-toggle="pill" onclick="window.location='{{ url('/titulacion/validacion_agregar_jurado/alumnos/'.$carrera->id_carrera ) }}'" href=""  style="border-bottom: 2px solid black">{{  $carrera->nombre }}</a></li>
                             @endforeach
                         </ul>
                     </div>
@@ -21,4 +23,5 @@
     </div>
 
 
+</div>
 @endsection

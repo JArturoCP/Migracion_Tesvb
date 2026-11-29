@@ -391,7 +391,7 @@ class In_carga_academicaController extends Controller
         else {
 
             $alumno = DB::selectOne('SELECT *FROM gnral_alumnos WHERE id_usuario = ?', [$id_usuario]);
-            $alumno = $alumno->id_alumno;
+            $alumno = $alumno?->id_alumno;
 
             $registrado = DB::table('in_carga_academica_ingles')
                 ->where('in_carga_academica_ingles.id_periodo_ingles', '=', $periodo_ingles)
@@ -502,7 +502,7 @@ FROM in_hrs_horas_profesor,in_profesores_ingles WHERE in_profesores_ingles.id_pr
 and in_hrs_horas_profesor.id_grupo = ? AND in_hrs_horas_profesor.id_nivel = ? AND in_hrs_horas_profesor.id_periodo = ? ORDER BY in_hrs_horas_profesor.id_semana ASC', [$id_grupo, $id_nivel, $id_periodo]);
         ;
         $niv=DB::selectOne('SELECT * FROM `in_niveles_ingles` WHERE `id_niveles_ingles` = ?', [$id_nivel]);
-        $niv=$niv->descripcion;
+        $niv=$niv?->descripcion;
         foreach ($profesores_horario as $profesor_hor)
         {
             $array_labor['id_semana']= $profesor_hor->id_semana;

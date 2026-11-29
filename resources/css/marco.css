@@ -106,6 +106,17 @@
 @source "../views/ambiental";
 @source "../views/sgc";
 @source "../views/ipomex";
+@source "../views/alumnos";
+@source "../views/analisis_reprobacion";
+@source "../views/areas_atencion";
+@source "../views/beca_estimulo";
+@source "../views/canalizacion_reprobacion_principal";
+@source "../views/desarrollo_academico";
+@source "../views/encuesta_tutorias";
+@source "../views/ingles";
+@source "../views/sgoe";
+@source "../views/titulacion";
+@source "../views/tutorias";
 @source "../views/vendor/pagination/panel.blade.php";
 @source "../js/panel";
 
@@ -147,17 +158,19 @@
   --color-white: #ffffff;
   --color-black: #101828;
 
-  --color-brand-50: rgba(236, 243, 255, 1);
-  --color-brand-100: rgba(221, 233, 255, 1);
-  --color-brand-200: rgba(194, 214, 255, 1);
-  --color-brand-300: rgba(156, 185, 255, 1);
-  --color-brand-400: rgba(117, 146, 255, 1);
-  --color-brand-500: rgba(70, 95, 255, 1);
-  --color-brand-600: rgba(54, 65, 245, 1);
-  --color-brand-700: rgba(42, 49, 216, 1);
-  --color-brand-800: rgba(37, 45, 174, 1);
-  --color-brand-900: rgba(38, 46, 137, 1);
-  --color-brand-950: rgba(22, 25, 80, 1);
+  /* Marca: guinda institucional del login (public/css/tesvb-login.css). Para alumnos con carrera
+     identificada, partials/panel/tema_estudiantil la sustituye por el color de su carrera. */
+  --color-brand-50: #fbf3f4;
+  --color-brand-100: #f5e3e6;
+  --color-brand-200: #ecc7ce;
+  --color-brand-300: #dc9aa6;
+  --color-brand-400: #c25a6d;
+  --color-brand-500: #8f1d32;
+  --color-brand-600: #6d1424;
+  --color-brand-700: #5a1020;
+  --color-brand-800: #480d1a;
+  --color-brand-900: #3a0b16;
+  --color-brand-950: #22050c;
 
   --shadow-theme-md:
     0px 4px 8px -2px rgba(16, 24, 40, 0.1),
@@ -173,7 +186,7 @@
     0px 20px 24px -4px rgba(16, 24, 40, 0.08),
     0px 8px 8px -4px rgba(16, 24, 40, 0.03);
   --shadow-datepicker: -5px 0 0 #262d3c, 5px 0 0 #262d3c;
-  --shadow-focus-ring: 0px 0px 0px 4px rgba(70, 95, 255, 0.12);
+  --shadow-focus-ring: 0px 0px 0px 4px rgba(143, 29, 50, 0.12);
   --shadow-slider-navigation:
     0px 1px 2px 0px rgba(16, 24, 40, 0.1), 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
   --shadow-tooltip:

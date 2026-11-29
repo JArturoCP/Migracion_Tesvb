@@ -904,7 +904,7 @@ class Pres_aut_agregar_presuController extends Controller
         if($suma_presupuesto_dato == null){
             $suma_presupuesto_dato = 0;
         }else{
-            $suma_presupuesto_dato = $suma_presupuesto_dato->suma;
+            $suma_presupuesto_dato = $suma_presupuesto_dato?->suma;
         }
 
         if($id_mes == 1){
@@ -1074,7 +1074,7 @@ class Pres_aut_agregar_presuController extends Controller
         if($suma_presupuesto_dato == null){
             $suma_presupuesto_dato = 0;
         }else{
-            $suma_presupuesto_dato = $suma_presupuesto_dato->suma;
+            $suma_presupuesto_dato = $suma_presupuesto_dato?->suma;
         }
 
         if($presupuesto == null){

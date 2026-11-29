@@ -590,7 +590,7 @@ where gnral_alumnos.id_escuela_procedencia=gnral_escuela_procedencia.id_escuela_
         set_time_limit( 0); // 5 minutos
 
         $carr=DB::selectOne('SELECT * FROM `gnral_carreras` WHERE `id_carrera` = ?', [$id_carrera]);
-        $carr=$carr->nombre;
+        $carr=$carr?->nombre;
         ob_end_clean();
         ob_start();
 
@@ -925,7 +925,7 @@ ORDER BY gnral_alumnos.apaterno,gnral_alumnos.amaterno,gnral_alumnos.nombre  ASC
         Session::put('promedio_id_semestre',$id_semestre);
 
         $carr=DB::selectOne('SELECT * FROM `gnral_carreras` WHERE `id_carrera` = ?', [$id_carrera]);
-        $carr=$carr->nombre;
+        $carr=$carr?->nombre;
         $nombre_p= Session::get('nombre_periodo');
 
         return Excel::download(new Con_promedio_periodo_alExport($id_carrera,$id_semestre), 'PROMEDIO_'.$carr.'_SEMESTRE_'.$id_semestre.'_'.$nombre_p.'.xlsx');

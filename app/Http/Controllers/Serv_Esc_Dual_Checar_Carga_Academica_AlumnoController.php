@@ -26,7 +26,7 @@ class Serv_Esc_Dual_Checar_Carga_Academica_AlumnoController extends Controller
         $id_alu=DB::selectOne('SELECT gnral_alumnos.id_alumno FROM gnral_alumnos WHERE gnral_alumnos.cuenta= ?', [$usuario]);
         //dd($id_alu);
         //
-        $id_alu=($id_alu->id_alumno);
+        $id_alu=$id_alu?->id_alumno;
         //dd($id_alu);
         $usuario=1;
         $des=DB::selectOne('SELECT eva_validacion_de_cargas.descripcion FROM eva_validacion_de_cargas WHERE eva_validacion_de_cargas.id_alumno= ?
@@ -115,7 +115,7 @@ class Serv_Esc_Dual_Checar_Carga_Academica_AlumnoController extends Controller
             AND eva_status_materia.id_status_materia=1
             AND gnral_periodos.id_periodo= ?
             AND eva_carga_academica.id_alumno= ?', [$periodo, $id_alu]);
-            //$especial=$especial->curso;
+            //$especial=$especial?->curso;
             if ($suma > 38) {
                 $creditoss = 1;
             } else if ($suma < 0) {
@@ -224,7 +224,7 @@ class Serv_Esc_Dual_Checar_Carga_Academica_AlumnoController extends Controller
 
         $adeudo_departamento=DB::selectOne('SELECT COUNT(id_adeudo_departamento)adeudo
                         FROM adeudo_departamento WHERE id_alumno = ? ', [$alumno]);
-        $adeudo_departamento=$adeudo_departamento->adeudo;
+        $adeudo_departamento=$adeudo_departamento?->adeudo;
         if( $adeudo_departamento ==0){
             $adeudo=0;
             $departamento_carrera="";
@@ -268,7 +268,7 @@ class Serv_Esc_Dual_Checar_Carga_Academica_AlumnoController extends Controller
             }
         }
         $estado_sem_act=DB::selectOne('SELECT count(id_semestres_al)contar FROM eva_semestre_alumno WHERE id_alumno= ?', [$alumno]);
-        $estado_sem_act=$estado_sem_act->contar;
+        $estado_sem_act=$estado_sem_act?->contar;
         $periodos=DB::select('SELECT *FROM gnral_periodos WHERE id_periodo >= 13  ORDER BY id_periodo ASC');
         $semestres=DB::select('SELECT * FROM `gnral_semestres` ORDER BY `gnral_semestres`.`id_semestre` ASC ');
         $datos_actu=DB::selectOne('SELECT gnral_semestres.descripcion semestre,gnral_periodos.periodo,

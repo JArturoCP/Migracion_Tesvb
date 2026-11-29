@@ -1,18 +1,16 @@
-<div class="modal fade" id="quitarevalidacion" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header alert alert-danger">
-                <h5 class="modal-title text-center" id="exampleModalLabel">Revalidación</h5>
+<x-panel.modal id="quitarevalidacion" tamano="md" sin-relleno aria-labelledby="exampleModalLabel">
+            <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="exampleModalLabel">Revalidación</h5>
             </div>
-            <div class="modal-body">
-                <h4 class="text-center">Al eliminar la revalidación del estudiante se elimina: <p class="font-weight-bold">* Grupo asignado de tutorias</p></h4>
-                <h4 class="text-center">¿ Seguro que desea eliminar la revalidación a  <b class="h3 font-weight-bold"> @{{ nombrealumno }}
+            <div class="tw-modal-cuerpo">
+                <h4 class="tw:text-center">Al eliminar la revalidación del estudiante se elimina: <p class="tw:font-semibold">* Grupo asignado de tutorias</p></h4>
+                <h4 class="tw:text-center">¿ Seguro que desea eliminar la revalidación a  <b class="h3 tw:font-semibold"> @{{ nombrealumno }}
                     </b>?</h4>
             </div>
-            <div class="modal-footer">
-                <button type="button" @click="revalidaNO()" data-dismiss="modal" class="btn btn-outline-primary">Confirmar</button>
-                <button type="button" class="btn btn-outline-danger" data-dismiss="modal">Cancelar</button>
+            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                <button type="button" @click="revalidaNO()" data-dismiss="modal" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Confirmar</button>
+                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-red-600 tw:dark:text-red-400 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
             </div>
-        </div>
-    </div>
-</div>
+        
+    
+</x-panel.modal>

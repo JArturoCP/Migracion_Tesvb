@@ -64,7 +64,7 @@ class Dual_Validar_Carga_Academica_Alumno extends Controller
           AND gnral_alumnos.id_carrera=gnral_carreras.id_carrera and gnral_alumnos.id_semestre = gnral_semestres.id_semestre', [$periodo]);
 
         $activar=DB::selectOne('select eva_activa_evaluacion.estado from eva_activa_evaluacion where eva_activa_evaluacion.id=2');
-        $activar=$activar->estado;
+        $activar=$activar?->estado;
         $activar_periodo_carga=DB::selectOne('SELECT * FROM eva_validacion_carga WHERE id_validacion_carga=1');
 
         return view('evaluacion_docente.Admin.validacion_de_carga',
@@ -567,7 +567,7 @@ class Dual_Validar_Carga_Academica_Alumno extends Controller
          }else{
              $estado_residencia=1;
              $residencia=DB::selectOne('SELECT count(id_cal_residencia) residencia FROM cal_residencia WHERE id_alumno= ?', [$id_alumno]);
-             $residencia=$residencia->residencia;
+             $residencia=$residencia?->residencia;
              if($residencia == 0){
                  $calificacion_residencia=0;
                  $promedio_residencia=0;

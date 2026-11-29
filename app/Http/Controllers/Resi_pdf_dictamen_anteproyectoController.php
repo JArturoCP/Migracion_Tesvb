@@ -129,7 +129,7 @@ WHERE resi_proyecto.id_proyecto=resi_anteproyecto.id_proyecto and resi_anteproye
        // dd($datosalumno);
        $id_carrera=$datosalumno->id_carrera;
        $carrera=DB::selectOne('SELECT * FROM gnral_carreras WHERE id_carrera = ?', [$id_carrera]);
-        $carrera=$carrera->nombre;
+        $carrera=$carrera?->nombre;
 
         $pdf=new PDF_Resi_pdf_dictamen_anteproyectoController($orientation='P',$unit='mm',$format='Letter');
 
@@ -298,9 +298,9 @@ WHERE resi_proyecto.id_proyecto=resi_anteproyecto.id_proyecto and resi_anteproye
         $alcance=$alcances->alcances;
         $delimitacion=$alcances->limitaciones;
         $justificacion=DB::selectOne('SELECT * FROM resi_justificacion WHERE id_anteproyecto = ?', [$id_anteproyecto]);
-        $justificacion=$justificacion->justificacion;
+        $justificacion=$justificacion?->justificacion;
         $marco_teorico=DB::selectOne('SELECT * FROM resi_marco_teorico WHERE id_anteproyecto = ?', [$id_anteproyecto]);
-        $marco_teorico=$marco_teorico->marco_teorico;
+        $marco_teorico=$marco_teorico?->marco_teorico;
 
         $pdf->Ln(5);
         $pdf->Cell(135,5,utf8_decode("DESCRIPCIÓN DEL PROYECTO"),0,1,'L');

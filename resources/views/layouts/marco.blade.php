@@ -18,6 +18,7 @@
 <head>
     @include('partials.panel.modo_oscuro')
     @include($cabeza)
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     @include('partials.favicon')
 
     @include('layouts.tipografia')

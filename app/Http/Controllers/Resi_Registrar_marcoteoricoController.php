@@ -16,7 +16,7 @@ class Resi_Registrar_marcoteoricoController extends Controller
 
         $sin_marco_teorico=DB::selectOne('SELECT count(resi_marco_teorico.id_marco_teorico) numero from resi_marco_teorico WHERE resi_marco_teorico.id_anteproyecto= ?', [$anteproyecto->id_anteproyecto]);
 
-        $sin_marco_teorico=$sin_marco_teorico->numero;
+        $sin_marco_teorico=$sin_marco_teorico?->numero;
         if($sin_marco_teorico ==0){
             $marco_teorico=" ";
 
@@ -30,7 +30,7 @@ class Resi_Registrar_marcoteoricoController extends Controller
 
         }
         $enviado_anteproyecto=DB::selectOne('select resi_anteproyecto.estado_enviado proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $enviado_anteproyecto=$enviado_anteproyecto->proy;
+        $enviado_anteproyecto=$enviado_anteproyecto?->proy;
         return view('residencia.partials.marco_teorico',compact('sin_marco_teorico','marco_teorico','enviado_anteproyecto'));
     }
     public function store(Request $request)

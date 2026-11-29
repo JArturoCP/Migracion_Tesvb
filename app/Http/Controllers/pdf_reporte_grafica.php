@@ -476,7 +476,7 @@ class pdf_reporte_grafica extends Controller
             $criterios=DB::selectOne('select count(id_criterio) numero from eva_criterio');
             $suma=0;
             $contador_cri=0;
-            $criterios=($criterios->numero);
+            $criterios=$criterios?->numero;
             for ($i=1; $i <$criterios+1; $i++)
             {
                 //i==1

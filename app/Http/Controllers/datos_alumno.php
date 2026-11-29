@@ -486,7 +486,7 @@ return view('servicios_escolares.partials.edit_escuela_procedencia',compact('esc
     }
     public function buscarcuenta($cuenta){
         $numero=DB::selectOne('SELECT COUNT(id_alumno) num FROM gnral_alumnos WHERE cuenta LIKE ?', [(string) ($cuenta)]);
-        $numero=$numero->num;
+        $numero=$numero?->num;
         return $numero;
     }
 

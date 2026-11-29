@@ -202,7 +202,7 @@ $(document).ready(function(){
                 arreglo[e]=cuenta[j];
                 j++;
             }
-            window.location.href=direccion+"/edita_jefe_aceptar/"+arreglo;
+            TesvbPost.ir(direccion+"/edita_jefe_aceptar/"+arreglo);
         }
     });
 

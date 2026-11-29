@@ -118,7 +118,7 @@ class In_inicioController extends Controller
              in_cal_periodo.id_grupo= ? and
              in_cal_periodo.id_periodo= ? and
              in_cal_periodo.evaluada=1', [$id_nivel, $id_grupo, $periodo_ingles]);
-                $unidad_maxima = $unidad_maxima->unidad;
+                $unidad_maxima = $unidad_maxima?->unidad;
 
                 $array_calificaciones = array();
                 $reprobacion1 = 0;
@@ -247,7 +247,7 @@ class In_inicioController extends Controller
                     $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=1 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                    $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                    $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                     if ($fecha_unidad1 == 0) {
                         $calificar_unidad['unidad1'] = 9;
 
@@ -272,7 +272,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                     $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=2 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                    $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                    $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                     if ($fecha_unidad1 == 0) {
                         $calificar_unidad['unidad1'] = 10;
                     } else {
@@ -296,7 +296,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                     $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=3 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                    $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                    $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                     if ($fecha_unidad1 == 0) {
                         $calificar_unidad['unidad1'] = 11;
                     } else {
@@ -322,7 +322,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                     $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=4 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                    $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                    $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                     if ($fecha_unidad1 == 0) {
                         $calificar_unidad['unidad1'] = 12;
                     } else {
@@ -447,7 +447,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
              in_cal_periodo.id_grupo= ? and
              in_cal_periodo.id_periodo= ? and
              in_cal_periodo.evaluada=1', [$id_nivel, $id_grupo, $periodo_ingles]);
-                $unidad_maxima = $unidad_maxima->unidad;
+                $unidad_maxima = $unidad_maxima?->unidad;
 
                 $array_calificaciones = array();
                 $reprobacion1 = 0;
@@ -576,7 +576,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                     $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=1 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                    $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                    $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                     if ($fecha_unidad1 == 0) {
                         $calificar_unidad['unidad1'] = 9;
 
@@ -601,7 +601,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                     $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=2 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                    $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                    $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                     if ($fecha_unidad1 == 0) {
                         $calificar_unidad['unidad1'] = 10;
                     } else {
@@ -625,7 +625,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                     $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=3 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                    $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                    $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                     if ($fecha_unidad1 == 0) {
                         $calificar_unidad['unidad1'] = 11;
                     } else {
@@ -651,7 +651,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                     $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=4 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                    $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                    $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                     if ($fecha_unidad1 == 0) {
                         $calificar_unidad['unidad1'] = 12;
                     } else {
@@ -766,39 +766,30 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
             ->where('in_cal_periodo.id_grupo', '=', $id_grupo)
             ->select(DB::raw('count(in_cal_periodo.id_cal_periodo) as total'))
             ->get();
-        $cuenta_periodos=$cuenta_periodos[0]->total;
-        if($cuenta_periodos == 0){
-            $cuenta_periodos=0;
-            $periodo1=0;
-            $periodo2=0;
-
-        }elseif($cuenta_periodos == 1)
-        {
-            $cuenta_periodos=1;
-            $periodo1 = DB::table('in_cal_periodo')
-                ->where('in_cal_periodo.id_periodo', '=', $periodo_ingles)
-                ->where('in_cal_periodo.id_nivel', '=', $id_nivel)
-                ->where('in_cal_periodo.id_grupo', '=', $id_grupo)
-                ->where('in_cal_periodo.id_unidad', '=', 1)
-                ->select('in_cal_periodo.*')
-                ->get();
-            $periodo2=0;
-        }
-        else{
-            $periodo1 = DB::table('in_cal_periodo')
-                ->where('in_cal_periodo.id_periodo', '=', $periodo_ingles)
-                ->where('in_cal_periodo.id_nivel', '=', $id_nivel)
-                ->where('in_cal_periodo.id_grupo', '=', $id_grupo)
-                ->where('in_cal_periodo.id_unidad', '=', 1)
-                ->select('in_cal_periodo.*')
-                ->get();
-            $periodo2 = DB::table('in_cal_periodo')
-                ->where('in_cal_periodo.id_periodo', '=', $periodo_ingles)
-                ->where('in_cal_periodo.id_nivel', '=', $id_nivel)
-                ->where('in_cal_periodo.id_grupo', '=', $id_grupo)
-                ->where('in_cal_periodo.id_unidad', '=', 4)
-                ->select('in_cal_periodo.*')
-                ->get();
+        $periodo1 = DB::table('in_cal_periodo')
+            ->where('in_cal_periodo.id_periodo', '=', $periodo_ingles)
+            ->where('in_cal_periodo.id_nivel', '=', $id_nivel)
+            ->where('in_cal_periodo.id_grupo', '=', $id_grupo)
+            ->where('in_cal_periodo.id_unidad', '=', 1)
+            ->select('in_cal_periodo.*')
+            ->get();
+        $periodo2 = DB::table('in_cal_periodo')
+            ->where('in_cal_periodo.id_periodo', '=', $periodo_ingles)
+            ->where('in_cal_periodo.id_nivel', '=', $id_nivel)
+            ->where('in_cal_periodo.id_grupo', '=', $id_grupo)
+            ->where('in_cal_periodo.id_unidad', '=', 4)
+            ->select('in_cal_periodo.*')
+            ->get();
+        // La vista muestra el periodo de la unidad 1 (1 periodo) o los de las unidades 1 y 4 (2 periodos).
+        if ($periodo1->isEmpty()) {
+            $cuenta_periodos = 0;
+            $periodo1 = 0;
+            $periodo2 = 0;
+        } elseif ($periodo2->isEmpty()) {
+            $cuenta_periodos = 1;
+            $periodo2 = 0;
+        } else {
+            $cuenta_periodos = 2;
         }
         $nivel = DB::table('in_niveles_ingles')
             ->where('in_niveles_ingles.id_niveles_ingles', '=', $id_nivel)

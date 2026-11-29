@@ -426,7 +426,7 @@ where id_materia= ? and id_grupo= ? and id_periodos= ?', [$id_materia, $id_grupo
 
 
                 $calf_duales = DB::selectOne('SELECT COUNT(id_duales) total from gnral_calificar_duales where id_materia= ? and status=1 and id_periodo= ? and id_grupo= ?', [$id_materia, $periodo, $id_grupo]);
-                $calf_duales = $calf_duales->total;
+                $calf_duales = $calf_duales?->total;
                 if ($num_duales == 0 ) {
                     $habilitaPDF=2;
                     if($alumno_rep == 0){
@@ -640,7 +640,7 @@ where id_materia= ? and id_grupo= ? and id_periodos= ?', [$id_materia, $id_grupo
 
 
                 $calf_duales = DB::selectOne('SELECT COUNT(id_duales) total from gnral_calificar_duales where id_materia= ? and status=1 and id_periodo= ? and id_grupo= ?', [$id_materia, $periodo, $id_grupo]);
-                $calf_duales = $calf_duales->total;
+                $calf_duales = $calf_duales?->total;
                 if ($num_duales == 0 ) {
                     $habilitaPDF=2;
                 } else {

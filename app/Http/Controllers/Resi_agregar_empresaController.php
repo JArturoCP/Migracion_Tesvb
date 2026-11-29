@@ -72,7 +72,7 @@ public function agregar_empresa(){
 }
 else {
     $registro_empresa = DB::selectOne('SELECT count(id_proy_empresa) registro FROM resi_proy_empresa WHERE id_anteproyecto = ?', [$anteproyecto->id_anteproyecto]);
-    $registro_empresa = $registro_empresa->registro;
+    $registro_empresa = $registro_empresa?->registro;
     if ($registro_empresa == 0) {
         $reg_empresa = 0;
         $proyecto_empresa = 0;

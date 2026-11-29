@@ -1,18 +1,15 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Titulación')
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true, 'datatables' => true])
 @section('content')
+<div class="tw-pantalla">
 
-    <main class="col-md-12">
+    <main class="tw:w-full tw:lg:w-full tw:px-2">
 
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h3 class="panel-title text-center">Enviar registro de datos personales para titulación  <br>
-                        </h3>
-                    </div>
-                </div>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <x-panel.encabezado titulo="Enviar registro de datos personales para titulación" :migas="['Titulación' => null]" />
             </div>
         </div>
         {{--
@@ -21,135 +18,134 @@
         <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 
         --}}
-        <div id="reg_datos">
+        <div id="reg_datos" x-ignore>
             <template v-if="registro_hecho == 0 ">
-                <div class="panel panel-success">
-                    <div class="panel-body">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:p-5 tw:sm:p-6">
 
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Correo electronico<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="correo_electronico" name="correo_electronico" type="email" v-model="docu.correo_electronico"  placeholder="Ingresa tu correo electronico" style="" :disabled="true" required/>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Correo electronico<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="correo_electronico" name="correo_electronico" type="email" v-model="docu.correo_electronico"  placeholder="Ingresa tu correo electronico" style="" :disabled="true" required/>
                         </div>
                     </div>
-                    <div class="col-md-3 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de emisión del certificado<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_emision_certificado" name="fecha_emision_certificado" type="date" v-model="docu.fecha_emision_certificado"  placeholder="Selecciona la fecha de emisión del certificado " style="" required/>
-                        <p v-if="docu.fecha_emision_certificado == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de emisión del certificado<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_emision_certificado" name="fecha_emision_certificado" type="date" v-model="docu.fecha_emision_certificado"  placeholder="Selecciona la fecha de emisión del certificado " style="" required/>
+                        <p v-if="docu.fecha_emision_certificado == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                         </div>
                     </div>
-                    <div class="col-md-3 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de registro del trámite de titulación<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_reg_tramite_titulacion" name="fecha_reg_tramite_titulacion" type="date" v-model="docu.fecha_reg_tramite_titulacion"  placeholder="Selecciona la fecha de registro del trámite de titulación" style="" required/>
-                            <p v-if="docu.fecha_reg_tramite_titulacion == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de registro del trámite de titulación<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_reg_tramite_titulacion" name="fecha_reg_tramite_titulacion" type="date" v-model="docu.fecha_reg_tramite_titulacion"  placeholder="Selecciona la fecha de registro del trámite de titulación" style="" required/>
+                            <p v-if="docu.fecha_reg_tramite_titulacion == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de pago de derecho de titulación<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_pag_derechos_titulacion" name="fecha_pag_derechos_titulacion" type="date" v-model="docu.fecha_pag_derechos_titulacion"  placeholder="Selecciona la fecha de pago de derecho de titulación" style="" required/>
-                            <p v-if="docu.fecha_pag_derechos_titulacion == ''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de pago de derecho de titulación<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_pag_derechos_titulacion" name="fecha_pag_derechos_titulacion" type="date" v-model="docu.fecha_pag_derechos_titulacion"  placeholder="Selecciona la fecha de pago de derecho de titulación" style="" required/>
+                            <p v-if="docu.fecha_pag_derechos_titulacion == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Número de  cuenta<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="no_cuenta" name="no_cuenta" type="text" v-model="docu.no_cuenta"  placeholder="Ingresa tu No. cuenta" style="" onkeyup="javascript:this.value=this.value.toUpperCase();" required/>
-                            <p v-if="docu.no_cuenta == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Número de  cuenta<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="no_cuenta" name="no_cuenta" type="text" v-model="docu.no_cuenta"  placeholder="Ingresa tu No. cuenta" style="" onkeyup="javascript:this.value=this.value.toUpperCase();" required/>
+                            <p v-if="docu.no_cuenta == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">¿ Eres estudiante ?<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_tipo_estudiante" >
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">¿ Eres estudiante ?<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_tipo_estudiante" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="tipo_estudiante in tipos_estudiantes" :value="tipo_estudiante.id_tipo_estudiante">@{{tipo_estudiante.tipo_estudiante }}</option>
                             </select>
-                            <p v-if="docu.id_tipo_estudiante == 0" class="alert alert-danger">
+                            <p v-if="docu.id_tipo_estudiante == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                 </div>
-                <div class="row">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
-                        <hr style=" height: 2px;
-  background-color: lightblue;">
+                        <hr class="tw:bg-sky-100 tw:dark:bg-sky-500/15" style="height: 2px">
 
 
                 </div>
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                         <p style="color: #942a25"> Ingresa tu nombre y apellidos como aparecen en tu acta de nacimiento, sin acentos o con acentos.</p>
                     </div>
-                    <div class="row">
-                        <div class="col-md-3 col-md-offset-1">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">Nombre<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="nombre" name="nombre" type="text" v-model="docu.nombre_al"  placeholder="Ingresa tu nombre"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                                <p v-if="docu.nombre_al == ''" class="alert alert-danger">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">Nombre<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="nombre" name="nombre" type="text" v-model="docu.nombre_al"  placeholder="Ingresa tu nombre"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                                <p v-if="docu.nombre_al == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">Apellido paterno<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="apaterno" name="apaterno" type="text" v-model="docu.apaterno"  placeholder="Ingresa tu apellido paterno"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                                <p v-if="docu.apaterno == ''" class="alert alert-danger">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">Apellido paterno<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="apaterno" name="apaterno" type="text" v-model="docu.apaterno"  placeholder="Ingresa tu apellido paterno"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                                <p v-if="docu.apaterno == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">Apellido materno<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="amaterno" name="amaterno" type="text" v-model="docu.amaterno"  placeholder="Ingresa tu apellido materno"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                                <p v-if="docu.amaterno == ''" class="alert alert-danger">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">Apellido materno<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="amaterno" name="amaterno" type="text" v-model="docu.amaterno"  placeholder="Ingresa tu apellido materno"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                                <p v-if="docu.amaterno == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Curp<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="curp" name="curp" type="text" v-model="docu.curp_al"  placeholder="Ingresa tu curp"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" :disabled="true" required/>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Curp<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="curp" name="curp" type="text" v-model="docu.curp_al"  placeholder="Ingresa tu curp"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" :disabled="true" required/>
 
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">Carrera<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_carrera" :disabled="true">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Carrera<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_carrera" :disabled="true">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="carrera in carreras" :value="carrera.id_carrera">@{{carrera.nombre }}</option>
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">Plan de Estudio<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_plan_estudio">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Plan de Estudio<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_plan_estudio">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="plan in planes_estudios" :value="plan.id_plan_estudio">@{{plan.plan_estudio }}</option>
                             </select>
-                            <p v-if="docu.id_plan_estudio == 0" class="alert alert-danger">
+                            <p v-if="docu.id_plan_estudio == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
@@ -157,64 +153,64 @@
 
                 </div>
 
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Promedio General del TESVB<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="promedio_general_tesvb" name="promedio_general_tesvb" type="number" step="any" min="0" max="100"  v-model="docu.promedio_general_tesvb"  placeholder="Ingresa tu Promedio General del TESVB"  style="text-transform:uppercase;"    required/>
-                            <p v-if="docu.promedio_general_tesvb == ''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Promedio General del TESVB<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="promedio_general_tesvb" name="promedio_general_tesvb" type="number" step="any" min="0" max="100"  v-model="docu.promedio_general_tesvb"  placeholder="Ingresa tu Promedio General del TESVB"  style="text-transform:uppercase;"    required/>
+                            <p v-if="docu.promedio_general_tesvb == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">¿ Reprobaste alguna materia ?<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.reprobacion_mat">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">¿ Reprobaste alguna materia ?<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.reprobacion_mat">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="responder in responder" :value="responder.id_respuesta">@{{ responder.descripcion }}</option>
                             </select>
-                            <p v-if="docu.reprobacion_mat == 0" class="alert alert-danger">
+                            <p v-if="docu.reprobacion_mat == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de ingreso al TESVB<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_ingreso_tesvb" name="fecha_ingreso_tesvb" type="date" v-model="docu.fecha_ingreso_tesvb"  placeholder="Selecciona la fecha de ingreso al TESVB" style="" required/>
-                            <p v-if="docu.fecha_ingreso_tesvb == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de ingreso al TESVB<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_ingreso_tesvb" name="fecha_ingreso_tesvb" type="date" v-model="docu.fecha_ingreso_tesvb"  placeholder="Selecciona la fecha de ingreso al TESVB" style="" required/>
+                            <p v-if="docu.fecha_ingreso_tesvb == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de egreso al TESVB<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_egreso_tesvb" name="fecha_egreso_tesvb" type="date" v-model="docu.fecha_egreso_tesvb"  placeholder="Selecciona la fecha de egreso al TESVB" style="" required/>
-                            <p v-if="docu.fecha_egreso_tesvb == ''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de egreso al TESVB<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_egreso_tesvb" name="fecha_egreso_tesvb" type="date" v-model="docu.fecha_egreso_tesvb"  placeholder="Selecciona la fecha de egreso al TESVB" style="" required/>
+                            <p v-if="docu.fecha_egreso_tesvb == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">Número de semestres cursados<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_semestre">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Número de semestres cursados<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_semestre">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="numeros_sem in numeros_semestres" :value="numeros_sem.id_semestre">@{{numeros_sem.id_semestre }}</option>
-                                <p v-if="docu.id_semestre > 8" class="alert alert-danger">
+                                <p v-if="docu.id_semestre > 8" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">Opción de titulación<b style="color:red; font-size:23px;" >*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_opcion_titulacion" :disabled="true">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Opción de titulación<b  class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_opcion_titulacion" :disabled="true">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="opcion in opciones_titulacion" :value="opcion.id_opcion_titulacion">@{{ opcion.opcion_titulacion }}</option>
                             </select>
@@ -222,141 +218,139 @@
                     </div>
 
                 </div>
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="domicilio3">Nombre del proyecto <b style="color:red; font-size:23px;">*</b></label>
-                            <textarea class="form-control" id="nom_proyecto" v-model="docu.nom_proyecto" name="nom_proyecto" rows="2"  onkeyup="javascript:this.value=this.value.toUpperCase();"  required></textarea>
-                            <p v-if="docu.nom_proyecto ==''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="domicilio3">Nombre del proyecto <b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" id="nom_proyecto" v-model="docu.nom_proyecto" name="nom_proyecto" rows="2"  onkeyup="javascript:this.value=this.value.toUpperCase();"  required></textarea>
+                            <p v-if="docu.nom_proyecto ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div class="row">
-                    <hr style=" height: 2px;
-  background-color: lightblue;">
-                        <h4 style="text-align: center; color: #942a25; "> Ingresa tu Dirección</h4>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <hr class="tw:bg-sky-100 tw:dark:bg-sky-500/15" style="height: 2px">
+                        <h4 class="tw:text-center" style="color: #942a25"> Ingresa tu Dirección</h4>
 
 
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <label for="domicilio3">Calle<b style="color:red; font-size:23px;">*</b></label>
-                        <input class="form-control"  id="calle_domicilio" name="calle_domicilio" type="text" v-model="docu.calle_domicilio" onkeyup="javascript:this.value=this.value.toUpperCase();" placeholder="Ingresa la calle de tu domicilio" style="" required/>
-                        <p v-if="docu.calle_domicilio ==''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <label for="domicilio3">Calle<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                        <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="calle_domicilio" name="calle_domicilio" type="text" v-model="docu.calle_domicilio" onkeyup="javascript:this.value=this.value.toUpperCase();" placeholder="Ingresa la calle de tu domicilio" style="" required/>
+                        <p v-if="docu.calle_domicilio ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
-                    <div class="col-md-3">
-                        <label for="domicilio3">Número<b style="color:red; font-size:23px;">*</b></label>
-                        <input class="form-control"  id="numero_domicilio" name="numero_domicilio" type="text" v-model="docu.numero_domicilio" onkeyup="javascript:this.value=this.value.toUpperCase();" placeholder="Ingresa el número de tu domicilio" style="" required/>
-                        <p v-if="docu.numero_domicilio ==''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <label for="domicilio3">Número<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                        <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="numero_domicilio" name="numero_domicilio" type="text" v-model="docu.numero_domicilio" onkeyup="javascript:this.value=this.value.toUpperCase();" placeholder="Ingresa el número de tu domicilio" style="" required/>
+                        <p v-if="docu.numero_domicilio ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
-                    <div class="col-md-3">
-                        <label for="domicilio3">Colonia o comunidad<b style="color:red; font-size:23px;">*</b></label>
-                        <input class="form-control"  id="colonia_domicilio" name="colonia_domicilio" type="text" v-model="docu.colonia_domicilio" onkeyup="javascript:this.value=this.value.toUpperCase();" placeholder="Ingresa la colonia de tu domicilio" style="" required/>
-                        <p v-if="docu.colonia_domicilio ==''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <label for="domicilio3">Colonia o comunidad<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                        <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="colonia_domicilio" name="colonia_domicilio" type="text" v-model="docu.colonia_domicilio" onkeyup="javascript:this.value=this.value.toUpperCase();" placeholder="Ingresa la colonia de tu domicilio" style="" required/>
+                        <p v-if="docu.colonia_domicilio ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="personal">Entidad Federativa<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.entidad_federativa" v-on:change="municipios_estado($event)" >
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Entidad Federativa<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.entidad_federativa" v-on:change="municipios_estado($event)" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="estado in estados" :value="estado.id_estado">@{{ estado.nombre_estado }}</option>
                             </select>
-                            <p v-if="docu.entidad_federativa  == 0" class="alert alert-danger">
+                            <p v-if="docu.entidad_federativa  == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="personal">Municipio o Ciudad<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.municipio_domicilio" >
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Municipio o Ciudad<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.municipio_domicilio" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="municipio in municipios" :value="municipio.id_municipio">@{{ municipio.nombre_municipio }}</option>
                             </select>
-                            <p v-if="docu.municipio_domicilio  == 0" class="alert alert-danger">
+                            <p v-if="docu.municipio_domicilio  == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
 
                 </div>
-                        <div class="row">
-                            <hr style=" height: 2px;
-  background-color: lightblue;">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <hr class="tw:bg-sky-100 tw:dark:bg-sky-500/15" style="height: 2px">
 
 
 
                         </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1 ">
-                        <label for="exampleInputEmail1">Telefono<b style="color:red; font-size:23px;">*</b></label>
-                        <input type="text" class="form-control" id="telefono"  name="telefono" v-model="docu.telefono" :disabled="true" required>
-                        <p v-if="docu.telefono ==''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <label for="exampleInputEmail1">Telefono<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                        <input type="text" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="telefono"  name="telefono" v-model="docu.telefono" :disabled="true" required>
+                        <p v-if="docu.telefono ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
 
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Jefe de división<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="nombre_jefe" name="nombre_jefe" type="text" v-model="docu.nombre_jefe"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" :disabled="true"  required/>
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Jefe de división<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="nombre_jefe" name="nombre_jefe" type="text" v-model="docu.nombre_jefe"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" :disabled="true"  required/>
                         </div>
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="domicilio3">Nombre de la empresa donde se realizó la Residencia Profesional <b style="color:red; font-size:23px;">*</b> </label>
-                            <textarea class="form-control" id="nom_empresa" v-model="docu.nom_empresa" name="nom_empresa" rows="2" onkeyup="javascript:this.value=this.value.toUpperCase();"    required></textarea>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="domicilio3">Nombre de la empresa donde se realizó la Residencia Profesional <b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b> </label>
+                            <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" id="nom_empresa" v-model="docu.nom_empresa" name="nom_empresa" rows="2" onkeyup="javascript:this.value=this.value.toUpperCase();"    required></textarea>
                         </div>
-                        <p v-if="docu.nom_empresa ==''" class="alert alert-danger">
+                        <p v-if="docu.nom_empresa ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="personal">Red Social que utilizas habitualmente<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_red_social" >
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Red Social que utilizas habitualmente<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_red_social" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="red_social in redes_sociales" :value="red_social.id_red_social">@{{ red_social.red_social }}</option>
                             </select>
-                            <p v-if="docu.id_red_social == 0" class="alert alert-danger">
+                            <p v-if="docu.id_red_social == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
 
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">¿Cuál es tu nombre de usuario de la red social <b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="" name="nombre_usuario_red" type="text" v-model="docu.nombre_usuario_red"       required/>
-                            <p v-if="docu.nombre_usuario_red == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">¿Cuál es tu nombre de usuario de la red social <b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="" name="nombre_usuario_red" type="text" v-model="docu.nombre_usuario_red"       required/>
+                            <p v-if="docu.nombre_usuario_red == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-2">
-                        <div class="form-group">
-                            <label for="personal">Tipo de donación<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_tipo_donacion" >
+                    <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Tipo de donación<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_tipo_donacion" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="donacion in tipos_donaciones" :value="donacion.id_tipo_donacion">@{{ donacion.tipo_donacion }}</option>
                             </select>
-                            <p v-if="docu.id_tipo_donacion == 0" class="alert alert-danger">
+                            <p v-if="docu.id_tipo_donacion == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
@@ -364,90 +358,90 @@
 
 
                 </div>
-                <div class="row">
-                    <div class="col-md-2 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="personal">Presentas alguna discapacidad<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.presenta_discapacidad" >
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Presentas alguna discapacidad<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.presenta_discapacidad" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="responder in responder" :value="responder.id_respuesta">@{{ responder.descripcion }}</option>
                             </select>
-                            <p v-if="docu.presenta_discapacidad == 0" class="alert alert-danger">
+                            <p v-if="docu.presenta_discapacidad == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                     <template v-if="docu.presenta_discapacidad   == 1">
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">¿ Cual ?<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="discapacidad_que_presenta" name="discapacidad_que_presenta" type="text" v-model="docu.discapacidad_que_presenta"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                                <p v-if="docu.discapacidad_que_presenta == ''" class="alert alert-danger">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">¿ Cual ?<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="discapacidad_que_presenta" name="discapacidad_que_presenta" type="text" v-model="docu.discapacidad_que_presenta"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                                <p v-if="docu.discapacidad_que_presenta == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </div>
                         </div>
                     </template>
-                    <div class="col-md-2 ">
-                        <div class="form-group">
-                            <label for="personal">Hablas alguna lengua indígena<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.lengua_indigena" >
+                    <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Hablas alguna lengua indígena<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.lengua_indigena" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="responder in responder" :value="responder.id_respuesta">@{{ responder.descripcion }}</option>
                             </select>
-                            <p v-if="docu.lengua_indigena == 0" class="alert alert-danger">
+                            <p v-if="docu.lengua_indigena == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                     <template v-if="docu.lengua_indigena   == 1">
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">¿ Cual ?<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="habla_lengua_indigena" name="habla_lengua_indigena" type="text" v-model="docu.habla_lengua_indigena"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                        <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">¿ Cual ?<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="habla_lengua_indigena" name="habla_lengua_indigena" type="text" v-model="docu.habla_lengua_indigena"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
                             </div>
-                            <p v-if="docu.habla_lengua_indigena == ''" class="alert alert-danger">
+                            <p v-if="docu.habla_lengua_indigena == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </template>
                 </div>
-                        <div class="row">
-                            <div class="col-md-3 col-md-offset-1">
-                                <div class="form-group">
-                                    <label for="personal">Selecciona tu nacionalidad<b style="color:red; font-size:23px;">*</b></label>
-                                    <select class="form-control"  v-validate="'required'" v-model="docu.id_nacionalidad" >
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="personal">Selecciona tu nacionalidad<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_nacionalidad" >
                                         <option disabled selected hidden :value="0">Selecciona una opción</option>
                                         <option v-for="nacionalidad in nacionalidades" :value="nacionalidad.id_nacionalidad">@{{ nacionalidad.nacionalidad }}</option>
                                     </select>
-                                    <p v-if="docu.id_nacionalidad == 0" class="alert alert-danger">
+                                    <p v-if="docu.id_nacionalidad == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                         Este campo es obligatorio
                                     </p>
                                 </div>
                             </div>
-                            <div class="col-md-3 ">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Fecha de ingreso a la preparatoria o bachillerato que estudiaste<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="fecha_ingreso_preparatoria" name="fecha_ingreso_preparatoria" type="date" v-model="docu.fecha_ingreso_preparatoria"  placeholder="Selecciona fecha de egreso de la preparatoria o bachillerato que estudiaste" style="" required/>
-                                    <p v-if="docu.fecha_ingreso_preparatoria == ''" class="alert alert-danger">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Fecha de ingreso a la preparatoria o bachillerato que estudiaste<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_ingreso_preparatoria" name="fecha_ingreso_preparatoria" type="date" v-model="docu.fecha_ingreso_preparatoria"  placeholder="Selecciona fecha de egreso de la preparatoria o bachillerato que estudiaste" style="" required/>
+                                    <p v-if="docu.fecha_ingreso_preparatoria == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                         Este campo es obligatorio
                                     </p>
                                 </div>
                             </div>
-                            <div class="col-md-3 ">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Fecha de egreso de la preparatoria o bachillerato que estudiaste<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="fecha_egreso_preparatoria" name="fecha_egreso_preparatoria" type="date" v-model="docu.fecha_egreso_preparatoria"  placeholder="Selecciona fecha de egreso de la preparatoria o bachillerato que estudiaste" style="" required/>
-                                    <p v-if="docu.fecha_egreso_preparatoria == ''" class="alert alert-danger">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Fecha de egreso de la preparatoria o bachillerato que estudiaste<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_egreso_preparatoria" name="fecha_egreso_preparatoria" type="date" v-model="docu.fecha_egreso_preparatoria"  placeholder="Selecciona fecha de egreso de la preparatoria o bachillerato que estudiaste" style="" required/>
+                                    <p v-if="docu.fecha_egreso_preparatoria == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                         Este campo es obligatorio
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-5">
-                        <button type="button " class="btn btn-primary btn-lg" @click="guardar_datos();" :disabled="estado_guardar_datos">Guardar datos</button>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[41.6667%] tw:px-2">
+                        <button type="button " class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base" @click="guardar_datos();" :disabled="estado_guardar_datos">Guardar datos</button>
 <p><br></p>
                     </div>
                 </div>
@@ -459,79 +453,62 @@
             <template v-if="registro_hecho >0 ">
 
                 <template v-if="docu.id_estado_enviado == 1 ">
-                    <div class="row">
-                        <div class="col-md-8 col-md-offset-2">
-                            <div class="panel panel-success">
-                                <div class="panel-heading">
-                                    <h3 class="panel-title text-center">Se envio correctamente tus datos personales de titulación para su revisión por el Departamento de Titulación</h3>
-                                </div>
-                            </div>
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                            <x-panel.encabezado titulo="Se envio correctamente tus datos personales de titulación para su revisión por el Departamento de Titulación" :migas="['Titulación' => null]" />
                         </div>
                     </div>
                 </template>
                 <template v-if=" docu.id_estado_enviado == 3 ">
-                    <div class="row">
-                        <div class="col-md-8 col-md-offset-2">
-                            <div class="panel panel-success">
-                                <div class="panel-heading">
-                                    <h3 class="panel-title text-center">Se envio correctamente tus correcciones de tus datos personales de titulación para su revisión por el Departamento de Titulación</h3>
-                                </div>
-                            </div>
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                            <x-panel.encabezado titulo="Se envio correctamente tus correcciones de tus datos personales de titulación para su revisión por el Departamento de Titulación" :migas="['Titulación' => null]" />
                         </div>
                     </div>
                 </template>
                 <template v-if="docu.id_estado_enviado == 4 ">
-                    <div class="row">
-                        <div class="col-md-8 col-md-offset-2">
-                            <div class="panel panel-success">
-                                <div class="panel-heading">
-                                    <h3 class="panel-title text-center">Tus datos personales de titulación han sido autorizados, el siguiente paso es acudir al Centro de Información para entregar la información correspondiente  y si la opción por la que vas a titularte es alguna de las siguientes:
-                                        Informe técnico de profesional, proyecto de investigación, tesis o tesina, deberás entregar el documento en PDF.</h3>
-                                </div>
-                            </div>
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                            <x-panel.encabezado titulo="Tus datos personales de titulación han sido autorizados, el siguiente paso es acudir al Centro de Información para entregar la información correspondiente y si la opción por la que vas a titularte es alguna de las siguientes: Informe técnico de profesional, proyecto de investigación, tesis o tesina, deberás entregar el documento en PDF." :migas="['Titulación' => null]" />
                         </div>
                     </div>
                 </template>
                 <template v-if="docu.id_estado_enviado == 5 ">
-                    <div class="row">
-                        <div class="col-md-8 col-md-offset-2">
-                            <div class="panel panel-success">
-                                <div class="panel-heading">
-                                    <h3 class="panel-title text-center">Autorización exitosa, el siguiente paso es agendar cita en el Sistema de Citas para entregar la documentación de requisitos de titulación en fisico,  que fue autorizada anteriormente en el presente sistema . Descargar e imprimir los siguientes documentos :</h3>
-                                </div>
-                            </div>
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                            <x-panel.encabezado titulo="Autorización exitosa, el siguiente paso es agendar cita en el Sistema de Citas para entregar la documentación de requisitos de titulación en fisico, que fue autorizada anteriormente en el presente sistema . Descargar e imprimir los siguientes documentos :" :migas="['Titulación' => null]" />
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-8 col-md-offset-2">
-                            <div class="panel panel-success">
-                                <div class="panel-heading">
-                                    <div class="row">
-                                        <div class="col-md-12" style="text-align: center">
-                                            <p> <a class="btn btn-primary "
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center">
+                                            <p> <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                onclick="window.open('{{url('/titulacion/pdf_proyecto_titulacion/'.$id_alumno)}}')">PDF de liberación para proyecto de titulación y titulación integral</a>
                                         </p>
                                         <p><br></p>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-12" style="text-align: center">
-                                            <a class="btn btn-primary "
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center">
+                                            <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                onclick="window.open('{{url('/titulacion/pdf_solicitud_opcion_titulacion/'.$id_alumno)}}')">PDF de solicitud de opción de titulación y titulación integral</a>
                                     <p><br></p>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-12" style="text-align: center">
-                                            <a class="btn btn-primary "
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center">
+                                            <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                onclick="window.open('{{url('/titulacion/pdf_constancia_no_incoveniencia/'.$id_alumno)}}')">PDF de la constancia de no incoveniencia</a>
                                         <p><br></p>
                                         </div>
                                     </div>
                                     <template v-if="veri_anterior_2010 == 0 ">
-                                    <div class="row">
-                                        <div class="col-md-12" style="text-align: center">
-                                            <a class="btn btn-primary "
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center">
+                                            <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                onclick="window.open('{{url('/titulacion/pdf_constancia_liberación/'.$id_alumno)}}')">PDF de la constancia de liberación</a>
                                         <p><br></p>
                                     </div>
@@ -543,11 +520,11 @@
                     </div>
                 </template>
                 <template v-if="docu.id_estado_enviado == 2 ">
-                    <div class="row">
-                        <div class="col-md-8 col-md-offset-2">
-                            <div class="panel panel-danger">
-                                <div class="panel-heading">
-                                    <h3 class="panel-title text-center">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:text-center">
                                         <h4>Correcciones:</h4>
                                         <p>@{{ docu.comentario }}</p>
 
@@ -560,133 +537,132 @@
                 <template v-if="docu.id_estado_enviado == 3 ">
                 </template>
                 <template v-if="docu.id_estado_enviado == 0 ||  docu.id_estado_enviado == 2">
-                <div class="panel panel-success">
-                    <div class="panel-body">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:p-5 tw:sm:p-6">
 
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Correo electronico<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="correo_electronico" name="correo_electronico" type="email" v-model="docu.correo_electronico"  placeholder="Ingresa tu correo electronico" style="" :disabled="true" required/>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Correo electronico<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="correo_electronico" name="correo_electronico" type="email" v-model="docu.correo_electronico"  placeholder="Ingresa tu correo electronico" style="" :disabled="true" required/>
                         </div>
                     </div>
-                    <div class="col-md-3 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de emisión del certificado<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_emision_certificado" name="fecha_emision_certificado" type="date" v-model="docu.fecha_emision_certificado"  placeholder="Selecciona la fecha de emisión del certificado " style="" required/>
-                            <p v-if="docu.fecha_emision_certificado == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de emisión del certificado<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_emision_certificado" name="fecha_emision_certificado" type="date" v-model="docu.fecha_emision_certificado"  placeholder="Selecciona la fecha de emisión del certificado " style="" required/>
+                            <p v-if="docu.fecha_emision_certificado == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de registro del trámite de titulación<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_reg_tramite_titulacion" name="fecha_reg_tramite_titulacion" type="date" v-model="docu.fecha_reg_tramite_titulacion"  placeholder="Selecciona la fecha de registro del trámite de titulación" style="" required/>
-                            <p v-if="docu.fecha_reg_tramite_titulacion == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de registro del trámite de titulación<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_reg_tramite_titulacion" name="fecha_reg_tramite_titulacion" type="date" v-model="docu.fecha_reg_tramite_titulacion"  placeholder="Selecciona la fecha de registro del trámite de titulación" style="" required/>
+                            <p v-if="docu.fecha_reg_tramite_titulacion == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de pago de derecho de titulación<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_pag_derechos_titulacion" name="fecha_pag_derechos_titulacion" type="date" v-model="docu.fecha_pag_derechos_titulacion"  placeholder="Selecciona la fecha de pago de derecho de titulación" style="" required/>
-                            <p v-if="docu.fecha_pag_derechos_titulacion == ''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de pago de derecho de titulación<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_pag_derechos_titulacion" name="fecha_pag_derechos_titulacion" type="date" v-model="docu.fecha_pag_derechos_titulacion"  placeholder="Selecciona la fecha de pago de derecho de titulación" style="" required/>
+                            <p v-if="docu.fecha_pag_derechos_titulacion == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Número de  cuenta<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="no_cuenta" name="no_cuenta" type="text" v-model="docu.no_cuenta"  placeholder="Ingresa tu No. cuenta" style="" onkeyup="javascript:this.value=this.value.toUpperCase();" required/>
-                            <p v-if="docu.no_cuenta == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Número de  cuenta<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="no_cuenta" name="no_cuenta" type="text" v-model="docu.no_cuenta"  placeholder="Ingresa tu No. cuenta" style="" onkeyup="javascript:this.value=this.value.toUpperCase();" required/>
+                            <p v-if="docu.no_cuenta == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">¿ Eres estudiante regular o de revalidación ?<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_tipo_estudiante" >
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">¿ Eres estudiante regular o de revalidación ?<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_tipo_estudiante" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="tipo_estudiante in tipos_estudiantes" :value="tipo_estudiante.id_tipo_estudiante">@{{tipo_estudiante.tipo_estudiante }}</option>
                             </select>
-                            <p v-if="docu.id_tipo_estudiante == 0" class="alert alert-danger">
+                            <p v-if="docu.id_tipo_estudiante == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <hr style=" height: 2px;
-  background-color: lightblue;">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <hr class="tw:bg-sky-100 tw:dark:bg-sky-500/15" style="height: 2px">
 
 
 
                 </div>
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                         <p style="color: #942a25"> Ingresa tu nombre y apellidos como aparecen en tu acta de nacimiento, sin acentos o con acentos.</p>
                     </div>
-                    <div class="row">
-                        <div class="col-md-3 col-md-offset-1">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">Nombre<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="nombre" name="nombre" type="text" v-model="docu.nombre_al"  placeholder="Ingresa tu nombre"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                                <p v-if="docu.nombre_al == ''" class="alert alert-danger">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">Nombre<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="nombre" name="nombre" type="text" v-model="docu.nombre_al"  placeholder="Ingresa tu nombre"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                                <p v-if="docu.nombre_al == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">Apellido paterno<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="apaterno" name="apaterno" type="text" v-model="docu.apaterno"  placeholder="Ingresa tu apellido paterno"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                                <p v-if="docu.apaterno == ''" class="alert alert-danger">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">Apellido paterno<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="apaterno" name="apaterno" type="text" v-model="docu.apaterno"  placeholder="Ingresa tu apellido paterno"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                                <p v-if="docu.apaterno == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">Apellido materno<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="amaterno" name="amaterno" type="text" v-model="docu.amaterno"  placeholder="Ingresa tu apellido materno"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                                <p v-if="docu.amaterno == ''" class="alert alert-danger">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">Apellido materno<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="amaterno" name="amaterno" type="text" v-model="docu.amaterno"  placeholder="Ingresa tu apellido materno"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                                <p v-if="docu.amaterno == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Curp<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="curp" name="curp" type="text" v-model="docu.curp_al"  placeholder="Ingresa tu curp"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" :disabled="true" required/>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Curp<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="curp" name="curp" type="text" v-model="docu.curp_al"  placeholder="Ingresa tu curp"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" :disabled="true" required/>
 
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">Carrera<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_carrera" :disabled="true">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Carrera<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_carrera" :disabled="true">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="carrera in carreras" :value="carrera.id_carrera">@{{carrera.nombre }}</option>
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">Plan de Estudio<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_plan_estudio">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Plan de Estudio<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_plan_estudio">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="plan in planes_estudios" :value="plan.id_plan_estudio">@{{plan.plan_estudio }}</option>
                             </select>
-                            <p v-if="docu.id_plan_estudio == 0" class="alert alert-danger">
+                            <p v-if="docu.id_plan_estudio == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
@@ -694,64 +670,64 @@
 
                 </div>
 
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Promedio General del TESVB<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="promedio_general_tesvb" name="promedio_general_tesvb" type="number" step="any" min="0" max="100"  v-model="docu.promedio_general_tesvb"  placeholder="Ingresa tu Promedio General del TESVB"  style="text-transform:uppercase;"    required/>
-                            <p v-if="docu.promedio_general_tesvb == ''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Promedio General del TESVB<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="promedio_general_tesvb" name="promedio_general_tesvb" type="number" step="any" min="0" max="100"  v-model="docu.promedio_general_tesvb"  placeholder="Ingresa tu Promedio General del TESVB"  style="text-transform:uppercase;"    required/>
+                            <p v-if="docu.promedio_general_tesvb == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">¿ Reprobaste alguna materia ?<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.reprobacion_mat">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">¿ Reprobaste alguna materia ?<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.reprobacion_mat">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="responder in responder" :value="responder.id_respuesta">@{{ responder.descripcion }}</option>
                             </select>
-                            <p v-if="docu.reprobacion_mat == 0" class="alert alert-danger">
+                            <p v-if="docu.reprobacion_mat == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3 ">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de ingreso al TESVB<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_ingreso_tesvb" name="fecha_ingreso_tesvb" type="date" v-model="docu.fecha_ingreso_tesvb"  placeholder="Selecciona la fecha de ingreso al TESVB" style="" required/>
-                            <p v-if="docu.fecha_ingreso_tesvb == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de ingreso al TESVB<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_ingreso_tesvb" name="fecha_ingreso_tesvb" type="date" v-model="docu.fecha_ingreso_tesvb"  placeholder="Selecciona la fecha de ingreso al TESVB" style="" required/>
+                            <p v-if="docu.fecha_ingreso_tesvb == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Fecha de egreso al TESVB<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="fecha_egreso_tesvb" name="fecha_egreso_tesvb" type="date" v-model="docu.fecha_egreso_tesvb"  placeholder="Selecciona la fecha de egreso al TESVB" style="" required/>
-                            <p v-if="docu.fecha_egreso_tesvb == ''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Fecha de egreso al TESVB<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_egreso_tesvb" name="fecha_egreso_tesvb" type="date" v-model="docu.fecha_egreso_tesvb"  placeholder="Selecciona la fecha de egreso al TESVB" style="" required/>
+                            <p v-if="docu.fecha_egreso_tesvb == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">Número de semestres cursados<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_semestre">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Número de semestres cursados<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_semestre">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="numeros_sem in numeros_semestres" :value="numeros_sem.id_semestre">@{{numeros_sem.id_semestre }}</option>
-                                <p v-if="docu.id_semestre > 8" class="alert alert-danger">
+                                <p v-if="docu.id_semestre > 8" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="personal">Opción de titulación<b style="color:red; font-size:23px;" >*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_opcion_titulacion" :disabled="true">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Opción de titulación<b  class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_opcion_titulacion" :disabled="true">
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="opcion in opciones_titulacion" :value="opcion.id_opcion_titulacion">@{{ opcion.opcion_titulacion }}</option>
                             </select>
@@ -759,222 +735,220 @@
                     </div>
 
                 </div>
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="domicilio3">Nombre del proyecto <b style="color:red; font-size:23px;">*</b></label>
-                            <textarea class="form-control" id="nom_proyecto" v-model="docu.nom_proyecto" name="nom_proyecto" rows="2"  onkeyup="javascript:this.value=this.value.toUpperCase();"  required></textarea>
-                            <p v-if="docu.nom_proyecto ==''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="domicilio3">Nombre del proyecto <b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" id="nom_proyecto" v-model="docu.nom_proyecto" name="nom_proyecto" rows="2"  onkeyup="javascript:this.value=this.value.toUpperCase();"  required></textarea>
+                            <p v-if="docu.nom_proyecto ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div class="row">
-                    <hr style=" height: 2px;
-  background-color: lightblue;">
-                    <h4 style="text-align: center; color: #942a25; ">Dirección</h4>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <hr class="tw:bg-sky-100 tw:dark:bg-sky-500/15" style="height: 2px">
+                    <h4 class="tw:text-center" style="color: #942a25">Dirección</h4>
 
 
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <label for="domicilio3">Calle<b style="color:red; font-size:23px;">*</b></label>
-                        <input class="form-control"  id="calle_domicilio" name="calle_domicilio" type="text" v-model="docu.calle_domicilio"  placeholder="Ingresa la calle de tu domicilio" style="" required/>
-                        <p v-if="docu.calle_domicilio ==''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <label for="domicilio3">Calle<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                        <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="calle_domicilio" name="calle_domicilio" type="text" v-model="docu.calle_domicilio"  placeholder="Ingresa la calle de tu domicilio" style="" required/>
+                        <p v-if="docu.calle_domicilio ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
-                    <div class="col-md-3">
-                        <label for="domicilio3">Número<b style="color:red; font-size:23px;">*</b></label>
-                        <input class="form-control"  id="numero_domicilio" name="numero_domicilio" type="text" v-model="docu.numero_domicilio"  placeholder="Ingresa el número de tu domicilio" style="" required/>
-                        <p v-if="docu.numero_domicilio ==''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <label for="domicilio3">Número<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                        <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="numero_domicilio" name="numero_domicilio" type="text" v-model="docu.numero_domicilio"  placeholder="Ingresa el número de tu domicilio" style="" required/>
+                        <p v-if="docu.numero_domicilio ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
-                    <div class="col-md-3">
-                        <label for="domicilio3">Colonia o Comunidad<b style="color:red; font-size:23px;">*</b></label>
-                        <input class="form-control"  id="colonia_domicilio" name="colonia_domicilio" type="text" v-model="docu.colonia_domicilio"  placeholder="Ingresa la colonia de tu domicilio" style="" required/>
-                        <p v-if="docu.colonia_domicilio ==''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <label for="domicilio3">Colonia o Comunidad<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                        <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="colonia_domicilio" name="colonia_domicilio" type="text" v-model="docu.colonia_domicilio"  placeholder="Ingresa la colonia de tu domicilio" style="" required/>
+                        <p v-if="docu.colonia_domicilio ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="personal">Entidad Federativa<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.entidad_federativa" v-on:change="municipios_estado($event)" >
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Entidad Federativa<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.entidad_federativa" v-on:change="municipios_estado($event)" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="estado in estados" :value="estado.id_estado">@{{ estado.nombre_estado }}</option>
                             </select>
-                            <p v-if="docu.entidad_federativa  == 0" class="alert alert-danger">
+                            <p v-if="docu.entidad_federativa  == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="personal">Municipio o Ciudad<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.municipio_domicilio" >
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Municipio o Ciudad<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.municipio_domicilio" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="municipio in municipios" :value="municipio.id_municipio">@{{ municipio.nombre_municipio }}</option>
                             </select>
-                            <p v-if="docu.municipio_domicilio  == 0" class="alert alert-danger">
+                            <p v-if="docu.municipio_domicilio  == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
 
                 </div>
-                <div class="row">
-                    <hr style=" height: 2px;
-  background-color: lightblue;">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <hr class="tw:bg-sky-100 tw:dark:bg-sky-500/15" style="height: 2px">
 
 
 
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1 ">
-                        <label for="exampleInputEmail1">Telefono<b style="color:red; font-size:23px;">*</b></label>
-                        <input type="tel" class="form-control" id="telefono"  name="telefono" v-model="docu.telefono" :disabled="true" required>
-                        <p v-if="docu.telefono ==''" class="alert alert-danger">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <label for="exampleInputEmail1">Telefono<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                        <input type="tel" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="telefono"  name="telefono" v-model="docu.telefono" :disabled="true" required>
+                        <p v-if="docu.telefono ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
 
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">Jefe de división<b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="nombre_jefe" name="nombre_jefe" type="text" v-model="docu.nombre_jefe"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" :disabled="true"  required/>
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">Jefe de división<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="nombre_jefe" name="nombre_jefe" type="text" v-model="docu.nombre_jefe"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" :disabled="true"  required/>
                         </div>
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="domicilio3">Nombre de la empresa donde se realizó la Residencia Profesional <b style="color:red; font-size:23px;">*</b> </label>
-                            <textarea class="form-control" id="nom_empresa" v-model="docu.nom_empresa" name="nom_empresa" rows="2"    required></textarea>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="domicilio3">Nombre de la empresa donde se realizó la Residencia Profesional <b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b> </label>
+                            <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" id="nom_empresa" v-model="docu.nom_empresa" name="nom_empresa" rows="2"    required></textarea>
                         </div>
-                        <p v-if="docu.nom_empresa ==''" class="alert alert-danger">
+                        <p v-if="docu.nom_empresa ==''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                             Este campo es obligatorio
                         </p>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="personal">Red Social que utilizas habitualmente<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_red_social" >
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Red Social que utilizas habitualmente<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_red_social" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="red_social in redes_sociales" :value="red_social.id_red_social">@{{ red_social.red_social }}</option>
                             </select>
-                            <p v-if="docu.id_red_social == 0" class="alert alert-danger">
+                            <p v-if="docu.id_red_social == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
 
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="nombre_proyecto">¿Cuál es tu nombre de usuario de la red social <b style="color:red; font-size:23px;">*</b></label>
-                            <input class="form-control"  id="" name="nombre_usuario_red" type="text" v-model="docu.nombre_usuario_red"       required/>
-                            <p v-if="docu.nombre_usuario_red == ''" class="alert alert-danger">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="nombre_proyecto">¿Cuál es tu nombre de usuario de la red social <b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="" name="nombre_usuario_red" type="text" v-model="docu.nombre_usuario_red"       required/>
+                            <p v-if="docu.nombre_usuario_red == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-2">
-                        <div class="form-group">
-                            <label for="personal">Tipo de donación<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.id_tipo_donacion" >
+                    <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Tipo de donación<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_tipo_donacion" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="donacion in tipos_donaciones" :value="donacion.id_tipo_donacion">@{{ donacion.tipo_donacion }}</option>
                             </select>
-                            <p v-if="docu.id_tipo_donacion == 0" class="alert alert-danger">
+                            <p v-if="docu.id_tipo_donacion == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
 
                 </div>
-                <div class="row">
-                    <div class="col-md-2 col-md-offset-1">
-                        <div class="form-group">
-                            <label for="personal">Presentas alguna discapacidad<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.presenta_discapacidad" >
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Presentas alguna discapacidad<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.presenta_discapacidad" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="responder in responder" :value="responder.id_respuesta">@{{ responder.descripcion }}</option>
                             </select>
-                            <p v-if="docu.presenta_discapacidad == 0" class="alert alert-danger">
+                            <p v-if="docu.presenta_discapacidad == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                     <template v-if="docu.presenta_discapacidad   == 1">
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">¿ Cual ?<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="discapacidad_que_presenta" name="discapacidad_que_presenta" type="text" v-model="docu.discapacidad_que_presenta"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
-                                <p v-if="docu.discapacidad_que_presenta == ''" class="alert alert-danger">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">¿ Cual ?<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="discapacidad_que_presenta" name="discapacidad_que_presenta" type="text" v-model="docu.discapacidad_que_presenta"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                                <p v-if="docu.discapacidad_que_presenta == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                     Este campo es obligatorio
                                 </p>
                             </div>
                         </div>
                     </template>
-                    <div class="col-md-2 ">
-                        <div class="form-group">
-                            <label for="personal">Hablas alguna lengua indígena<b style="color:red; font-size:23px;">*</b></label>
-                            <select class="form-control"  v-validate="'required'" v-model="docu.lengua_indigena" >
+                    <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
+                        <div class="tw:mb-4">
+                            <label for="personal">Hablas alguna lengua indígena<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.lengua_indigena" >
                                 <option disabled selected hidden :value="0">Selecciona una opción</option>
                                 <option v-for="responder in responder" :value="responder.id_respuesta">@{{ responder.descripcion }}</option>
                             </select>
-                            <p v-if="docu.lengua_indigena == 0" class="alert alert-danger">
+                            <p v-if="docu.lengua_indigena == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </div>
                     <template v-if="docu.lengua_indigena   == 1">
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="nombre_proyecto">¿ Cual ?<b style="color:red; font-size:23px;">*</b></label>
-                                <input class="form-control"  id="habla_lengua_indigena" name="habla_lengua_indigena" type="text" v-model="docu.habla_lengua_indigena"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                        <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                            <div class="tw:mb-4">
+                                <label for="nombre_proyecto">¿ Cual ?<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="habla_lengua_indigena" name="habla_lengua_indigena" type="text" v-model="docu.habla_lengua_indigena"   style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
                             </div>
-                            <p v-if="docu.habla_lengua_indigena == ''" class="alert alert-danger">
+                            <p v-if="docu.habla_lengua_indigena == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                 Este campo es obligatorio
                             </p>
                         </div>
                     </template>
                 </div>
-                        <div class="row">
-                            <div class="col-md-3 col-md-offset-1">
-                                <div class="form-group">
-                                    <label for="personal">Selecciona tu nacionalidad<b style="color:red; font-size:23px;">*</b></label>
-                                    <select class="form-control"  v-validate="'required'" v-model="docu.id_nacionalidad" >
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="personal">Selecciona tu nacionalidad<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  v-validate="'required'" v-model="docu.id_nacionalidad" >
                                         <option disabled selected hidden :value="0">Selecciona una opción</option>
                                         <option v-for="nacionalidad in nacionalidades" :value="nacionalidad.id_nacionalidad">@{{ nacionalidad.nacionalidad }}</option>
                                     </select>
-                                    <p v-if="docu.id_nacionalidad == 0" class="alert alert-danger">
+                                    <p v-if="docu.id_nacionalidad == 0" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                         Este campo es obligatorio
                                     </p>
                                 </div>
                             </div>
-                            <div class="col-md-3 ">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Fecha de ingreso a la preparatoria o bachillerato que estudiaste<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="fecha_ingreso_preparatoria" name="fecha_ingreso_preparatoria" type="date" v-model="docu.fecha_ingreso_preparatoria"  placeholder="Selecciona fecha de egreso de la preparatoria o bachillerato que estudiaste" style="" required/>
-                                    <p v-if="docu.fecha_ingreso_preparatoria == ''" class="alert alert-danger">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Fecha de ingreso a la preparatoria o bachillerato que estudiaste<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_ingreso_preparatoria" name="fecha_ingreso_preparatoria" type="date" v-model="docu.fecha_ingreso_preparatoria"  placeholder="Selecciona fecha de egreso de la preparatoria o bachillerato que estudiaste" style="" required/>
+                                    <p v-if="docu.fecha_ingreso_preparatoria == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                         Este campo es obligatorio
                                     </p>
                                 </div>
                             </div>
-                            <div class="col-md-3 ">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Fecha de egreso de la preparatoria o bachillerato que estudiaste<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="fecha_egreso_preparatoria" name="fecha_egreso_preparatoria" type="date" v-model="docu.fecha_egreso_preparatoria"  placeholder="Selecciona fecha de egreso de la preparatoria o bachillerato que estudiaste" style="" required/>
-                                    <p v-if="docu.fecha_egreso_preparatoria == ''" class="alert alert-danger">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Fecha de egreso de la preparatoria o bachillerato que estudiaste<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="fecha_egreso_preparatoria" name="fecha_egreso_preparatoria" type="date" v-model="docu.fecha_egreso_preparatoria"  placeholder="Selecciona fecha de egreso de la preparatoria o bachillerato que estudiaste" style="" required/>
+                                    <p v-if="docu.fecha_egreso_preparatoria == ''" class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                                         Este campo es obligatorio
                                     </p>
                                 </div>
@@ -982,37 +956,31 @@
                         </div>
 
                 <template v-if="docu.mencion_honorifica   == 1">
-                <div class="row">
-                    <div class="col-md-4 col-md-offset-4">
-                        <div class="panel panel-success">
-                            <div class="panel-heading">
-                                <h3 class="panel-title text-center">Con Mención honorifica<br>
-                                </h3>
-                            </div>
-                        </div>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-4/12 tw:lg:ml-[33.3333%] tw:px-2">
+                        <x-panel.encabezado titulo="Con Mención honorifica" :migas="['Titulación' => null]" />
                     </div>
                 </div>
                 </template>
 
-                <div class="row">
-                    <div class="col-md-3 col-md-offset-5">
-                        <button type="button " class="btn btn-primary btn-lg" @click="modificar_datos();" >Modificar datos</button>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[41.6667%] tw:px-2">
+                        <button type="button " class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base" @click="modificar_datos();" >Modificar datos</button>
                         <p><br></p>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <hr style=" height: 5px;
-  background-color: black;">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <hr style="height: 5px; background-color: black">
                         <p></p>
                     </div>
                 </div>
 
                 <template v-if="docu.id_tipo_donaciones  == 3">
                     <template v-if="docu.id_estado_enviado == 0">
-                    <div class="row">
-                        <div class="col-md-2 col-md-offset-5"><p><br></p>
-                            <button   @click="enviar_datos_alumno();"  title="Enviar datos"  type="button" class="btn btn-success btn-lg flotante">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[41.6667%] tw:px-2"><p><br></p>
+                            <button   @click="enviar_datos_alumno();"  title="Enviar datos"  type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
                                 Enviar datos
                             </button>
                             <p><br></p>
@@ -1020,9 +988,9 @@
                     </div>
                     </template>
                     <template v-if="docu.id_estado_enviado == 2">
-                        <div class="row">
-                            <div class="col-md-2 col-md-offset-5"><p><br></p>
-                                <button   @click="enviar_datos_alumno_mod();"  title="Enviar correcciones de tus datos"  type="button" class="btn btn-success btn-lg flotante">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[41.6667%] tw:px-2"><p><br></p>
+                                <button   @click="enviar_datos_alumno_mod();"  title="Enviar correcciones de tus datos"  type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
                                     Enviar correcciones
                                 </button>
                                 <p><br></p>
@@ -1031,18 +999,19 @@
                     </template>
                 </template>
                 <template v-if="docu.id_tipo_donaciones  == 2">
-                    <div class="row">
-                        <div class="col-md-3 col-md-offset-5">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[41.6667%] tw:px-2">
                                <h3 style="color: #942a25">Agregar donacion de Equipo y/o Material didáctico</h3>
-                            <button data-toggle="modal"  @click="agregar_donacion_computo();" data-tooltip="true" data-placement="left" title="Agregar registro de donación de Equipo y/o Material didáctico"  type="button" class="btn btn-success btn-lg flotante">
-                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            <button data-toggle="modal"  @click="agregar_donacion_computo();" data-tooltip="true" data-placement="left" title="Agregar registro de donación de Equipo y/o Material didáctico"  type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
+                                <span class="fa fa-plus" aria-hidden="true"></span>
                             </button>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6 col-md-offset-3">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
                             <p><br></p>
-                            <table class="table table-bordered">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                 <thead>
                                 <tr>
                                     <th>Título</th>
@@ -1059,26 +1028,26 @@
                                     <td>@{{ computo.descripcion }}</td>
                                     <td>@{{ computo.folio_fiscal }}</td>
                                     <td>@{{ computo.nombre_tienda }}</td>
-                                    <td> <button  class="btn btn-primary btn-sm" v-on:click="modificar_computo(computo);" >Modificar</button></td>
-                                    <td> <button  class="btn btn-danger btn-sm" v-on:click="eliminar_computo(computo);" >Eliminar</button></td>
+                                    <td> <button  class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" v-on:click="modificar_computo(computo);" >Modificar</button></td>
+                                    <td> <button  class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" v-on:click="eliminar_computo(computo);" >Eliminar</button></td>
 
                                 </tr>
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-10 col-md-offset-1">
-                            <hr style=" height: 5px;
-  background-color: black;">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                            <hr style="height: 5px; background-color: black">
                             <p></p>
                         </div>
                     </div>
                     <template v-if="contar_computo  > 0">
                         <template v-if="docu.id_estado_enviado == 0">
-                            <div class="row">
-                                <div class="col-md-2 col-md-offset-5"><p><br></p>
-                                    <button   @click="enviar_datos_alumno();"  title="Enviar datos"  type="button" class="btn btn-success btn-lg flotante">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[41.6667%] tw:px-2"><p><br></p>
+                                    <button   @click="enviar_datos_alumno();"  title="Enviar datos"  type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
                                         Enviar datos
                                     </button>
                                     <p><br></p>
@@ -1086,9 +1055,9 @@
                             </div>
                         </template>
                         <template v-if="docu.id_estado_enviado == 2">
-                            <div class="row">
-                                <div class="col-md-2 col-md-offset-5"><p><br></p>
-                                    <button   @click="enviar_datos_alumno_mod();"  title="Enviar correcciones de tus datos"  type="button" class="btn btn-success btn-lg flotante">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[41.6667%] tw:px-2"><p><br></p>
+                                    <button   @click="enviar_datos_alumno_mod();"  title="Enviar correcciones de tus datos"  type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
                                         Enviar correcciones
                                     </button>
                                     <p><br></p>
@@ -1098,18 +1067,19 @@
                     </template>
                 </template>
                 <div v-if="docu.id_tipo_donaciones  == 1">
-                    <div class="row">
-                        <div class="col-md-3 col-md-offset-4">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-3/12 tw:lg:ml-[33.3333%] tw:px-2">
                             <h3 style="color: #942a25">Agregar donacion de Libros</h3>
-                            <button data-toggle="modal" @click="agregar_donacion_libro();" data-tooltip="true" data-placement="left" title="Agregar registro de donación de libros"  type="button" class="btn btn-success btn-lg ">
-                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            <button data-toggle="modal" @click="agregar_donacion_libro();" data-tooltip="true" data-placement="left" title="Agregar registro de donación de libros"  type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base">
+                                <span class="fa fa-plus" aria-hidden="true"></span>
                             </button>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6 col-md-offset-3">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
                             <p><br></p>
-                            <table class="table table-bordered">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                 <thead>
                                 <tr>
                                     <th>Título</th>
@@ -1124,26 +1094,26 @@
                                     <td>@{{ libro.titulo }}</td>
                                     <td>@{{ libro.autor }}</td>
                                     <td>@{{ libro.editorial }}</td>
-                                    <td> <button  class="btn btn-primary btn-sm" v-on:click="modificar_libro(libro);" >Modificar</button></td>
-                                    <td> <button  class="btn btn-danger btn-sm" v-on:click="eliminar_libro(libro);" >Eliminar</button></td>
+                                    <td> <button  class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" v-on:click="modificar_libro(libro);" >Modificar</button></td>
+                                    <td> <button  class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" v-on:click="eliminar_libro(libro);" >Eliminar</button></td>
 
                                 </tr>
                                 </tbody>
                             </table>
+</div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-10 col-md-offset-1">
-                            <hr style=" height: 5px;
-  background-color: black;">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                            <hr style="height: 5px; background-color: black">
                             <p></p>
                         </div>
                     </div>
                     <template v-if="contar_libro  > 0">
                         <template v-if="docu.id_estado_enviado == 0">
-                            <div class="row">
-                                <div class="col-md-2 col-md-offset-5"><p><br></p>
-                                    <button   @click="enviar_datos_alumno();"  title="Enviar datos"  type="button" class="btn btn-success btn-lg flotante">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[41.6667%] tw:px-2"><p><br></p>
+                                    <button   @click="enviar_datos_alumno();"  title="Enviar datos"  type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
                                         Enviar datos
                                     </button>
                                     <p><br></p>
@@ -1151,9 +1121,9 @@
                             </div>
                         </template>
                         <template v-if="docu.id_estado_enviado == 2">
-                            <div class="row">
-                                <div class="col-md-2 col-md-offset-5"><p><br></p>
-                                    <button   @click="enviar_datos_alumno_mod();"  title="Enviar correcciones de tus datos"  type="button" class="btn btn-success btn-lg flotante">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[41.6667%] tw:px-2"><p><br></p>
+                                    <button   @click="enviar_datos_alumno_mod();"  title="Enviar correcciones de tus datos"  type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
                                         Enviar correcciones
                                     </button>
                                     <p><br></p>
@@ -1474,14 +1444,14 @@
                 },
                 async libross(){
                     const libros = await axios.get('/titulacion/ver_libros/'+this.docu.id_reg_dato_alum);
-                    this.libros = libros.data;
+                    TesvbDataTables.actualizarVue(this, function () { this.libros = libros.data; });
                     const contar = await axios.get('/titulacion/contar_libros/'+this.docu.id_reg_dato_alum);
                     this.contar_libro = contar.data;
 
                 },
                 async computos(){
                     const computo = await axios.get('/titulacion/ver_material_computo/'+this.docu.id_reg_dato_alum);
-                    this.computo = computo.data;
+                    TesvbDataTables.actualizarVue(this, function () { this.computo = computo.data; });
                     const contar = await axios.get('/titulacion/contar_computo/'+this.docu.id_reg_dato_alum);
                     this.contar_computo = contar.data;
 
@@ -2650,4 +2620,5 @@
         }
     </style>
 
+</div>
 @endsection

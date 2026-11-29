@@ -16,7 +16,7 @@ class Pre_reg_req_adminController extends Controller
 
        $estado_registro=DB::selectOne('SELECT count(id_req_mat_ante)contar from pres_req_mat_ante
        where year_requisicion = ? and id_unidad_admin =100', [$proyecto->year]);
-       $estado_registro=$estado_registro->contar;
+       $estado_registro=$estado_registro?->contar;
 
        $meses=DB::select('SELECT * FROM `pres_mes` ORDER BY `id_mes` ASC');
 

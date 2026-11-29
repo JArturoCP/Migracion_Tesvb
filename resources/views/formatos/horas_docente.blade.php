@@ -7,7 +7,7 @@
     <main class="tw-pantalla">
         <x-panel.encabezado titulo="Horas docente por materia de las carreras">
             <x-slot:extra>
-                <x-panel.badge>{{ $nombre_periodo1->periodo }}, {{ $nombre_periodo2->periodo }}</x-panel.badge>
+                <x-panel.badge>{{ $nombre_periodo1?->periodo }}, {{ $nombre_periodo2?->periodo }}</x-panel.badge>
             </x-slot:extra>
         </x-panel.encabezado>
 

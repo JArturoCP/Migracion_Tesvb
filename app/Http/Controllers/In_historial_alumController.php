@@ -57,7 +57,7 @@ GROUP BY gnral_alumnos.id_alumno ORDER BY `gnral_alumnos`.`apaterno`,
                     $carga=DB::selectOne('SELECT * FROM `in_carga_academica_ingles`
                    WHERE `id_alumno` = ? AND `id_periodo_ingles` = ? ', [$alumno->id_alumno, $periodo->id_periodo_ingles]);
                     $nivel=DB::selectOne('SELECT * FROM `in_niveles_ingles` WHERE `id_niveles_ingles` = ? ', [$carga->id_nivel]);
-                    $nivel=$nivel->descripcion;
+                    $nivel=$nivel?->descripcion;
                     $calificacion=DB::selectOne('SELECT SUM(calificacion) calificacion
                   from in_evaluar_calificacion where id_carga_ingles= ?', [$carga->id_carga_ingles]);
                     if($calificacion->calificacion == 0){

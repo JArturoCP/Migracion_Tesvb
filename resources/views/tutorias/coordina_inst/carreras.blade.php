@@ -1,58 +1,64 @@
-@extends('tutorias.app_tutorias')
+@extends('layouts.panel')
+@include('tutorias.partials.recursos_panel', ['graficas' => true])
 @section('content')
-    <div class="container" id="ind">
-        <div class="row" >
-            <div class="col-5">
-                <ul class="nav flex-column nav-pills bg-white" id="myTab" role="tablist">
-                    <li class="nav-item border">
-                        <a class="nav-link" id="carreras-tab" @click="GeneroInstitucion()" data-toggle="tab" href="#carreras" role="tab"  aria-controls="carreras" aria-selected="false">INSTITUCIONAL</a>
+<div class="tw-pantalla">
+    <div class="tw:w-full" id="ind" x-ignore>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" >
+            <div class="tw:w-5/12 tw:px-2">
+                <ul class="tw:flex-col tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]" id="myTab" role="tablist">
+                    <li class="tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                        <a class="tw-pestana" id="carreras-tab" @click="GeneroInstitucion()" data-toggle="tab" href="#carreras" role="tab"  aria-controls="carreras" aria-selected="false">INSTITUCIONAL</a>
                     </li>
-                    <li class="nav-item border" v-for="carrera in carreras">
-                        <a class="nav-link" id="carreras-tab" @click="GeneroCarrera(carrera)" data-toggle="tab" href="#carreras" role="tab"  aria-controls="carreras" aria-selected="false">@{{ carrera.nombre }}</a>
+                    <li class="tw:border tw:border-gray-200 tw:dark:border-gray-800" v-for="carrera in carreras">
+                        <a class="tw-pestana" id="carreras-tab" @click="GeneroCarrera(carrera)" data-toggle="tab" href="#carreras" role="tab"  aria-controls="carreras" aria-selected="false">@{{ carrera.nombre }}</a>
                     </li>
                 </ul>
             </div>
-            <div class="col-7">
+            <div class="tw:w-7/12 tw:px-2">
                 <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade" id="carreras" role="tabpanel" aria-labelledby="generacion-tab">
-                        <div class="row">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                             <div class="grafgen" id="genero"></div>
                         </div>
-                        <div class="row pt-3" v-if="inst==false">
-                            <div class="col-5 offset-4" v-if="carrerag==true">
-                                <table class="table table-bordered">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4" v-if="inst==false">
+                            <div class="tw:w-5/12 tw:ml-[33.3333%] tw:px-2" v-if="carrerag==true">
+                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                     <tbody>
                                     <tr>
-                                        <td style="background:darkseagreen">@{{ this.generocarrera[0].name }}</td>
+                                        <td style="background: darkseagreen">@{{ this.generocarrera[0].name }}</td>
                                         <td>@{{ this.generocarrera[0].total }}</td>
                                     </tr>
                                     <tr>
-                                        <td style="background:darkseagreen">@{{  this.generocarrera[1].name }}</td>
+                                        <td style="background: darkseagreen">@{{  this.generocarrera[1].name }}</td>
                                         <td>@{{  this.generocarrera[1].total }}</td>
                                     </tr>
                                     </tbody>
                                 </table>
+</div>
                                 <br>
                             </div>
-                            <div class="col-5 offset-4"><button @click="getGraficasCarrera()" class="btn btn-outline-success" data-toggle="tooltip" data-placement="bottom" title="Gráficas">Estadísticas del expediente <i class="fas fa-chart-pie"></i></button></div>
+                            <div class="tw:w-5/12 tw:ml-[33.3333%] tw:px-2"><button @click="getGraficasCarrera()" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-green-700 tw:dark:text-green-400 tw:ring-1 tw:ring-green-300 tw:ring-inset tw:hover:bg-green-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" data-placement="bottom" title="Gráficas">Estadísticas del expediente <i class="fas fa-chart-pie"></i></button></div>
 
                         </div>
-                        <div class="row pt-3" v-if="inst==true">
-                            <div class="col-5 offset-4">
-                            <table class="table table-bordered">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4" v-if="inst==true">
+                            <div class="tw:w-5/12 tw:ml-[33.3333%] tw:px-2">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                 <tbody>
                                 <tr>
-                                    <td style="background:darkseagreen">@{{ this.generocarrera[0].name }}</td>
+                                    <td style="background: darkseagreen">@{{ this.generocarrera[0].name }}</td>
                                     <td>@{{ this.generocarrera[0].total }}</td>
                                 </tr>
                                 <tr>
-                                    <td style="background:darkseagreen">@{{ this.generocarrera[1].name }}</td>
+                                    <td style="background: darkseagreen">@{{ this.generocarrera[1].name }}</td>
                                     <td>@{{ this.generocarrera[1].total }}</td>
                                 </tr>
                                 </tbody>
                             </table>
+</div>
                             </div>
-                            <div class="col-7 offset-3"><button @click="getGraficasInstitucion()" class="btn btn-outline-success" data-toggle="tooltip" data-placement="bottom" title="Gráficas">Estadísticas institucionales del expediente <i class="fas fa-chart-pie"></i></button></div>
+                            <div class="tw:w-7/12 tw:ml-[25%] tw:px-2"><button @click="getGraficasInstitucion()" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-green-700 tw:dark:text-green-400 tw:ring-1 tw:ring-green-300 tw:ring-inset tw:hover:bg-green-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" data-placement="bottom" title="Gráficas">Estadísticas institucionales del expediente <i class="fas fa-chart-pie"></i></button></div>
                         </div>
                     </div>
                 </div>
@@ -1484,4 +1490,5 @@
         });
     </script>
 
+</div>
 @endsection

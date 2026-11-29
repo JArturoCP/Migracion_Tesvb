@@ -88,7 +88,7 @@ where resi_asesores.id_profesor=gnral_personales.id_personal and
     resi_asesores.id_anteproyecto= ?', [$id_anteproyecto]);
         //dd($alumno);
         $promedio_residencia=DB::selectOne('SELECT * FROM `resi_promedio_general_residencia` WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $promedio_residencia=$promedio_residencia->promedio_general;
+        $promedio_residencia=$promedio_residencia?->promedio_general;
 
         $pdf=new PDF_Resi_acta_calificacionesController($orientation='L',$unit='mm',$format='Letter');
         #Establecemos los márgenes izquierda, arriba y derecha:

@@ -158,7 +158,7 @@
     $(".selectCaso_{{ $docente["id_horario"] }}{{ $mates["id_materia"] }}").on('change',function(){
       var idh=$(this).attr('id');
       var caso=$(".selectCaso_{{ $docente["id_horario"] }}{{ $mates["id_materia"] }}").val();    
-      window.location.href='/cambiar/caso/'+idh+'/'+caso ;
+      TesvbPost.ir('/cambiar/caso/'+idh+'/'+caso);
     });
   @endforeach
 @endforeach

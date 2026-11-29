@@ -224,7 +224,7 @@ where amb_documentacion_encargados.id_encargado=amb_encargados.id_encargado and
             $estado_actual=0;
         } else{
             $contar1=DB::selectOne('SELECT *from amb_documentacion_encargados where id_periodo_amb= ? and id_encargado= ? ', [$id_periodo, $id_encargado]);
-            $contar1=$contar1->estado_envio_doc;
+            $contar1=$contar1?->estado_envio_doc;
             //verificacion de estado de envio de la documentacion 0 todavia no enviado 1 enviado
             if($contar1 == 0) {
                 $estado_actual = 1;

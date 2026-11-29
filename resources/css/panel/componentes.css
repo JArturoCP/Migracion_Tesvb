@@ -418,3 +418,107 @@ body.tw-modal-abierto {
 .tw-tabla-centrada td {
   text-align: center;
 }
+
+/* ---------- Animaciones del panel ----------
+ * Solo opacity y transform (las compone la GPU, sin recalcular el diseño), cortas y una sola vez.
+ * fill-mode backwards: al terminar no queda transform, así no altera position: fixed/sticky de los hijos.
+ * Con "reducir movimiento" del sistema operativo no se aplica ninguna. */
+@keyframes tw-entrar { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tw-aparecer { from { opacity: 0; } }
+@keyframes tw-modal-entrar { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+@keyframes tw-girar { to { transform: rotate(360deg); } }
+
+/* Botón que envió el formulario mientras carga la siguiente pantalla (resources/js/carga.js):
+ * indicador giratorio y sin más clics (evita envíos dobles). */
+.tw-enviando {
+  pointer-events: none;
+  opacity: 0.85;
+}
+.tw-enviando::after {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-left: 0.5em;
+  vertical-align: -0.15em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: tw-girar 0.7s linear infinite;
+}
+/* Métricas: los dígitos no bailan mientras cuentan. */
+[data-panel-valor] {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada del contenido: bloques de la pantalla y tarjetas del dashboard, escalonados. */
+  [data-panel-contenido] > :not(.tw-pantalla, :has([data-panel-dashboard]), .tw-modal, .tw-modal-compat, .modal, script, style),
+  .tw-pantalla > :not(.tw-modal, .tw-modal-compat, .modal, script, style),
+  [data-panel-dashboard] {
+    animation: tw-entrar 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+  :is(.tw-pantalla > *, [data-panel-dashboard]):nth-child(2) { animation-delay: 40ms; }
+  :is(.tw-pantalla > *, [data-panel-dashboard]):nth-child(3) { animation-delay: 80ms; }
+  :is(.tw-pantalla > *, [data-panel-dashboard]):nth-child(4) { animation-delay: 120ms; }
+  :is(.tw-pantalla > *, [data-panel-dashboard]):nth-child(5) { animation-delay: 160ms; }
+  :is(.tw-pantalla > *, [data-panel-dashboard]):nth-child(n + 6) { animation-delay: 200ms; }
+
+  /* Modales: fondo que aparece y caja que sube. */
+  .tw-modal:not([hidden]) > .tw-modal-fondo,
+  .tw-modal-compat:not([hidden]):is(.show, .in, .mostrar) {
+    animation: tw-aparecer 0.2s ease-out;
+  }
+  .tw-modal:not([hidden]) > .tw-modal-caja,
+  .tw-modal-compat:not([hidden]):is(.show, .in, .mostrar) > .modal-dialog {
+    animation: tw-modal-entrar 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  /* Pestañas y colapsables al mostrarse. */
+  .tw-modulo .tab-content > .tab-pane.active,
+  .tw-modulo .collapse:is(.show, .in) {
+    animation: tw-aparecer 0.2s ease-out;
+  }
+
+  /* Accesos rápidos: se elevan al pasar el cursor. */
+  [data-panel-acceso]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -6px rgb(16 24 40 / 0.12);
+  }
+
+  /* Tarjetas de métricas: se elevan al pasar el cursor, como los accesos rápidos. */
+  [data-panel-metrica] {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  [data-panel-metrica]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -6px rgb(16 24 40 / 0.12);
+  }
+
+  /* Tablas: las filas aparecen al dibujarse (paginar, ordenar, buscar) y el resaltado entra suave. */
+  .tw-modulo table.dataTable > tbody > tr {
+    animation: tw-aparecer 0.2s ease-out backwards;
+  }
+  .tw-modulo table > tbody > tr > td {
+    transition: background-color 0.15s ease;
+  }
+
+  /* Campos: el borde y el anillo de foco entran suave. */
+  .tw-modulo :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  /* Cambio de modo claro/oscuro (resources/js/panel/animaciones.js): los colores se funden. */
+  .tw-cambio-tema,
+  .tw-cambio-tema *,
+  .tw-cambio-tema *::before,
+  .tw-cambio-tema *::after {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease !important;
+  }
+
+  /* Botones: respuesta al presionar. */
+  [data-panel-contenido] :is(button, .btn, input[type='submit'], input[type='button']):not(:disabled):active,
+  .tw-modal-caja button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}

@@ -69,7 +69,7 @@
             const evidencias = selectores.map(selector => selector.dataset.evidencia);
             const cuentas = selectores.map(selector => selector.dataset.cuenta);
             const datos = [...calificaciones, ...evidencias, ...cuentas].map(encodeURIComponent);
-            window.location.href = formulario.dataset.url + '/' + datos.join(',');
+            TesvbPost.ir(formulario.dataset.url + '/' + datos.join(','));
         });
 
         $('#modal_evaluacion').modal('show');

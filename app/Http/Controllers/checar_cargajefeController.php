@@ -70,7 +70,7 @@ class checar_cargajefeController extends Controller
         $grupo=$reg_alumno->grupo;
 
         $semestre=DB::selectOne('SELECT * FROM `gnral_semestres` WHERE `id_semestre` = ?', [$id_semestre]);
-         $semestre=$semestre->descripcion;
+         $semestre=$semestre?->descripcion;
 
          $grup_sem=$id_semestre.'0'.$grupo;
 

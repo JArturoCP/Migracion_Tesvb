@@ -216,8 +216,8 @@ ORDER by ti_reg_datos_alum.apaterno desc,ti_reg_datos_alum.amaterno desc,ti_reg_
 
             $presidente=DB::selectOne('SELECT * FROM `gnral_personales` WHERE `id_personal` = ?', [$datos->asesor]);
             $secretario=DB::selectOne('SELECT * FROM `gnral_personales` WHERE `id_personal` = ?', [$datos->revisor]);
-            $presidente=$presidente->nombre;
-            $secretario=$secretario->nombre;
+            $presidente=$presidente?->nombre;
+            $secretario=$secretario?->nombre;
             $dat['presidente']=$presidente;
             $dat['secretario']=$secretario;
             $dat['pdf_reporte_titulacion']=$datos->pdf_reporte_titulacion;

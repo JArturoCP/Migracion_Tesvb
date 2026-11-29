@@ -1,16 +1,16 @@
 
-<div class="row">
-    <div class="col-md-10 col-md-offset-1">
-        <p style="text-align: center"><b>PROFESOR: {{ $profesor->nombre }}</b></p>
+<div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+        <p class="tw:text-center"><b>PROFESOR: {{ $profesor->nombre }}</b></p>
 
     </div>
 </div>
 
-<div class="row">
-    <div class="col-md-10 col-md-offset-1">
-        <input type="hidden" class="form-control" id="id_personal"  name="id_personal" value="{{ $profesor->id_personal }}" required>
+<div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+        <input type="hidden" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="id_personal"  name="id_personal" value="{{ $profesor->id_personal }}" required>
         <label>Ingresa cedula</label>
-        <input type="int" class="form-control" id="cedula"  name="cedula" value="{{ $profesor->cedula }}" required>
+        <input type="int" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="cedula"  name="cedula" value="{{ $profesor->cedula }}" required>
         <br>
     </div>
 

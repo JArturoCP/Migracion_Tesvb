@@ -192,12 +192,12 @@ and resi_comentarios_cronograma.numero_evaluacion= ?', [$id_anteproyecto, $id_pr
     public function ver_alumno_residencia($id_anteproyecto){
         $id_profesor = Session::get('id_perso');
         $numero_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ?', [$id_anteproyecto]);
-        $numero_evaluacion=$numero_evaluacion->numero_evaluacion;
+        $numero_evaluacion=$numero_evaluacion?->numero_evaluacion;
 
         $comentario_portada=DB::selectOne('SELECT count(resi_comentarios_portada.id_comentario_portada) comentario_portada
 from resi_comentarios_portada where id_anteproyecto= ? and id_profesor= ?
 and resi_comentarios_portada.numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
-        $comentario_portada=$comentario_portada->comentario_portada;
+        $comentario_portada=$comentario_portada?->comentario_portada;
         // dd($comentario_portada);
         $periodo=Session::get('periodo_actual');
         $portada=DB::selectOne('SELECT resi_anteproyecto.*,gnral_carreras.nombre carrera,gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.amaterno,gnral_alumnos.cuenta,resi_proyecto.nom_proyecto
@@ -236,13 +236,13 @@ and resi_anteproyecto.id_anteproyecto= ?
 and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto', [$id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_anteproyecto]);
         ///
 
-        $anteproyecto_calificado=$anteproyecto_calificado->proy;
+        $anteproyecto_calificado=$anteproyecto_calificado?->proy;
         $autorizado_portada=DB::selectOne('SELECT * FROM `resi_comentarios_portada` WHERE id_anteproyecto = ? AND id_profesor = ? AND numero_evaluacion = ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
         if ($autorizado_portada == null){
             $autorizado_profesor=0;
         }
         else{
-            $autorizado_portada=$autorizado_portada->id_estado_evaluacion;
+            $autorizado_portada=$autorizado_portada?->id_estado_evaluacion;
             if($autorizado_portada ==1){
                 $autorizado_profesor=1;
             }
@@ -293,13 +293,13 @@ and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto',
        //dd($id_profesor);
         $alumno=DB::selectOne('SELECT gnral_alumnos.nombre,gnral_alumnos.apaterno, gnral_alumnos.amaterno from gnral_alumnos,resi_anteproyecto WHERE gnral_alumnos.id_alumno=resi_anteproyecto.id_alumno and resi_anteproyecto.id_anteproyecto= ?', [$id_anteproyecto]);
         $numero_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ?', [$id_anteproyecto]);
-        $numero_evaluacion=$numero_evaluacion->numero_evaluacion;
+        $numero_evaluacion=$numero_evaluacion?->numero_evaluacion;
 
         $comentario_objetivos=DB::selectOne('SELECT count(resi_comentarios_objetivos.id_comentario_objetivos) comentario_objetivos
 from resi_comentarios_objetivos where id_anteproyecto= ? and id_profesor= ?
 and resi_comentarios_objetivos.numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
            // dd($comentario_objetivos);
-        $comentario_objetivos=$comentario_objetivos->comentario_objetivos;
+        $comentario_objetivos=$comentario_objetivos?->comentario_objetivos;
 
         $objetivos=DB::selectOne('SELECT * FROM resi_objetivos WHERE id_anteproyecto = ?', [$id_anteproyecto]);
 
@@ -338,7 +338,7 @@ and resi_comentarios_alcances.estado_evaluacion=1
 and resi_comentarios_alcances.numero_evaluacion= ?
 and resi_anteproyecto.id_anteproyecto= ?
 and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto', [$id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_anteproyecto]);
-        $anteproyecto_calificado=$anteproyecto_calificado->proy;
+        $anteproyecto_calificado=$anteproyecto_calificado?->proy;
         $autorizado_objetivos=DB::selectOne('SELECT * FROM resi_comentarios_objetivos WHERE  id_anteproyecto = ? AND id_profesor = ? and numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
 
 
@@ -347,7 +347,7 @@ and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto',
         }
         else {
 
-            $autorizado_objetivos = $autorizado_objetivos->id_estado_evaluacion;
+            $autorizado_objetivos = $autorizado_objetivos?->id_estado_evaluacion;
             //dd($autorizado_objetivos);
             if ($autorizado_objetivos == 1) {
                 $autorizado_profesor = 1;
@@ -397,11 +397,11 @@ FROM resi_comentarios_objetivos WHERE id_anteproyecto = ?  and numero_evaluacion
         //dd($id_profesor);
         $alumno=DB::selectOne('SELECT gnral_alumnos.nombre,gnral_alumnos.apaterno, gnral_alumnos.amaterno from gnral_alumnos,resi_anteproyecto WHERE gnral_alumnos.id_alumno=resi_anteproyecto.id_alumno and resi_anteproyecto.id_anteproyecto= ?', [$id_anteproyecto]);
         $numero_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ?', [$id_anteproyecto]);
-        $numero_evaluacion=$numero_evaluacion->numero_evaluacion;
+        $numero_evaluacion=$numero_evaluacion?->numero_evaluacion;
         $comentario_alcances=DB::selectOne('SELECT count(resi_comentarios_alcances.id_comentario_alcances) comentario_alcances
 from resi_comentarios_alcances where id_anteproyecto= ? and id_profesor= ?
 and resi_comentarios_alcances.numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
-        $comentario_alcances=$comentario_alcances->comentario_alcances;
+        $comentario_alcances=$comentario_alcances?->comentario_alcances;
         $periodo=Session::get('periodo_actual');
         $alcances=DB::selectOne('SELECT * FROM resi_alcances WHERE id_anteproyecto = ?', [$id_anteproyecto]);
         //dd($alcances);
@@ -439,17 +439,17 @@ and resi_comentarios_alcances.estado_evaluacion=1
 and resi_comentarios_alcances.numero_evaluacion= ?
 and resi_anteproyecto.id_anteproyecto= ?
 and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto', [$id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_anteproyecto]);
-        $anteproyecto_calificado=$anteproyecto_calificado->proy;
+        $anteproyecto_calificado=$anteproyecto_calificado?->proy;
 //dd($comentarios_profesores_objetivos);
         $autorizado_alcances=DB::selectOne('SELECT * FROM resi_comentarios_alcances WHERE  id_anteproyecto = ? AND id_profesor = ? and numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
-        //$autorizado_portada=$autorizado_portada->estado_evaluacion;
+        //$autorizado_portada=$autorizado_portada?->estado_evaluacion;
       //  dd($autorizado_alcances);
         if($autorizado_alcances== null){
             $autorizado_profesor = 0;
         }
         else {
 
-            $autorizado_alcances=$autorizado_alcances->id_estado_evaluacion;
+            $autorizado_alcances=$autorizado_alcances?->id_estado_evaluacion;
             if ($autorizado_alcances == 1) {
                 $autorizado_profesor = 1;
             } else {
@@ -492,11 +492,11 @@ and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto',
     public function revisar_justificacion($id_anteproyecto,$id_profesor){
         $alumno=DB::selectOne('SELECT gnral_alumnos.nombre,gnral_alumnos.apaterno, gnral_alumnos.amaterno from gnral_alumnos,resi_anteproyecto WHERE gnral_alumnos.id_alumno=resi_anteproyecto.id_alumno and resi_anteproyecto.id_anteproyecto= ?', [$id_anteproyecto]);
         $numero_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ?', [$id_anteproyecto]);
-        $numero_evaluacion=$numero_evaluacion->numero_evaluacion;
+        $numero_evaluacion=$numero_evaluacion?->numero_evaluacion;
         $comentario_justificacion=DB::selectOne('SELECT count(resi_comentarios_justificacion.id_comentario_justificacion) comentario_justificacion
 from resi_comentarios_justificacion where id_anteproyecto= ? and id_profesor= ?
  and resi_comentarios_justificacion.numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
-        $comentario_justificacion=$comentario_justificacion->comentario_justificacion;
+        $comentario_justificacion=$comentario_justificacion?->comentario_justificacion;
         $periodo=Session::get('periodo_actual');
         $justificacion=DB::selectOne('SELECT * FROM resi_justificacion WHERE id_anteproyecto = ?', [$id_anteproyecto]);
 
@@ -535,7 +535,7 @@ and resi_comentarios_alcances.estado_evaluacion=1
 and resi_comentarios_alcances.numero_evaluacion= ?
 and resi_anteproyecto.id_anteproyecto= ?
 and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto', [$id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_anteproyecto]);
-        $anteproyecto_calificado=$anteproyecto_calificado->proy;
+        $anteproyecto_calificado=$anteproyecto_calificado?->proy;
 
         $autorizado_justificacion=DB::selectOne('SELECT * FROM resi_comentarios_justificacion WHERE  id_anteproyecto = ? AND id_profesor = ? and numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
         if($autorizado_justificacion== null){
@@ -543,7 +543,7 @@ and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto',
         }
         else {
 
-            $autorizado_justificacion=$autorizado_justificacion->id_estado_evaluacion;
+            $autorizado_justificacion=$autorizado_justificacion?->id_estado_evaluacion;
             if ($autorizado_justificacion == 1) {
                 $autorizado_profesor = 1;
             } else {
@@ -587,11 +587,11 @@ FROM resi_comentarios_justificacion WHERE id_anteproyecto = ? and numero_evaluac
     public function revisar_marcoteorico($id_anteproyecto,$id_profesor){
         $alumno=DB::selectOne('SELECT gnral_alumnos.nombre,gnral_alumnos.apaterno, gnral_alumnos.amaterno from gnral_alumnos,resi_anteproyecto WHERE gnral_alumnos.id_alumno=resi_anteproyecto.id_alumno and resi_anteproyecto.id_anteproyecto= ?', [$id_anteproyecto]);
         $numero_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ?', [$id_anteproyecto]);
-        $numero_evaluacion=$numero_evaluacion->numero_evaluacion;
+        $numero_evaluacion=$numero_evaluacion?->numero_evaluacion;
         $comentario_marcoteorico=DB::selectOne('SELECT count(resi_comentarios_marcoteorico.id_comentario_marcoteorico) comentario_marcoteorico
 from resi_comentarios_marcoteorico where id_anteproyecto= ? and id_profesor= ?
 and resi_comentarios_marcoteorico.numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
-        $comentario_marcoteorico=$comentario_marcoteorico->comentario_marcoteorico;
+        $comentario_marcoteorico=$comentario_marcoteorico?->comentario_marcoteorico;
         $periodo=Session::get('periodo_actual');
         $marco_teorico=DB::selectOne('SELECT * FROM resi_marco_teorico WHERE id_anteproyecto = ?', [$id_anteproyecto]);
 
@@ -630,14 +630,14 @@ and resi_comentarios_alcances.estado_evaluacion=1
 and resi_comentarios_alcances.numero_evaluacion= ?
 and resi_anteproyecto.id_anteproyecto= ?
 and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto', [$id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_anteproyecto]);
-        $anteproyecto_calificado=$anteproyecto_calificado->proy;
+        $anteproyecto_calificado=$anteproyecto_calificado?->proy;
         $autorizado_marco_teorico=DB::selectOne('SELECT * FROM resi_comentarios_marcoteorico WHERE  id_anteproyecto = ? AND id_profesor = ? and numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
         if($autorizado_marco_teorico== null){
             $autorizado_profesor = 0;
         }
         else {
 
-            $autorizado_marco_teorico=$autorizado_marco_teorico->id_estado_evaluacion;
+            $autorizado_marco_teorico=$autorizado_marco_teorico?->id_estado_evaluacion;
             if ($autorizado_marco_teorico == 1) {
                 $autorizado_profesor = 1;
             } else {
@@ -681,11 +681,11 @@ and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto',
     public function revisar_cronograma($id_anteproyecto,$id_profesor){
         $alumno=DB::selectOne('SELECT gnral_alumnos.nombre,gnral_alumnos.apaterno, gnral_alumnos.amaterno from gnral_alumnos,resi_anteproyecto WHERE gnral_alumnos.id_alumno=resi_anteproyecto.id_alumno and resi_anteproyecto.id_anteproyecto= ?', [$id_anteproyecto]);
         $numero_evaluacion=DB::selectOne('SELECT * FROM resi_contar_evaluaciones WHERE id_anteproyecto = ?', [$id_anteproyecto]);
-        $numero_evaluacion=$numero_evaluacion->numero_evaluacion;
+        $numero_evaluacion=$numero_evaluacion?->numero_evaluacion;
         $comentario_cronograma=DB::selectOne('SELECT count(resi_comentarios_cronograma.id_comentario_cronograma) comentario_cronograma
 from resi_comentarios_cronograma where id_anteproyecto= ? and id_profesor= ?
 and resi_comentarios_cronograma.numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
-        $comentario_cronograma=$comentario_cronograma->comentario_cronograma;
+        $comentario_cronograma=$comentario_cronograma?->comentario_cronograma;
         $periodo=Session::get('periodo_actual');
         $cronograma=DB::select('SELECT * FROM resi_cronograma WHERE id_anteproyecto = ? ORDER BY resi_cronograma.no_semana ASC', [$id_anteproyecto]);
 //dd($cronograma);
@@ -722,7 +722,7 @@ and resi_comentarios_alcances.estado_evaluacion=1
 and resi_comentarios_alcances.numero_evaluacion= ?
 and resi_anteproyecto.id_anteproyecto= ?
 and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto', [$id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_profesor, $numero_evaluacion, $id_anteproyecto]);
-        $anteproyecto_calificado=$anteproyecto_calificado->proy;
+        $anteproyecto_calificado=$anteproyecto_calificado?->proy;
 
         $autorizado_cronograma=DB::selectOne('SELECT * FROM resi_comentarios_cronograma WHERE  id_anteproyecto = ? AND id_profesor = ? and numero_evaluacion= ?', [$id_anteproyecto, $id_profesor, $numero_evaluacion]);
         if($autorizado_cronograma== null){
@@ -730,7 +730,7 @@ and resi_contar_evaluaciones.id_anteproyecto=resi_anteproyecto.id_anteproyecto',
         }
         else {
 
-            $autorizado_cronograma=$autorizado_cronograma->id_estado_evaluacion;
+            $autorizado_cronograma=$autorizado_cronograma?->id_estado_evaluacion;
             if ($autorizado_cronograma == 1) {
                 $autorizado_profesor = 1;
             } else {

@@ -1,8 +1,9 @@
-@extends('layouts.app')
-
+@extends('layouts.panel')
 @section('title', 'Titulación')
 
+@include('partials.panel.recursos_app', ['datepicker' => true])
 @section('content')
+<div class="tw-pantalla">
 
 <style>
     /* =========================================
@@ -242,18 +243,14 @@ RESPONSIVE
 
     }
 </style>
-<main class="container-fluid">
+<main class="tw:w-full">
     {{-- =========================================
      TÍTULO PRINCIPAL
 ========================================== --}}
 
-    <div class="row titulo-principal">
-        <div class="col-md-8 col-md-offset-2">
-            <div class="panel panel-info">
-                <div class="panel-heading text-center">
-                    <h3>TITULACIONES AUTORIZADAS</h3>
-                </div>
-            </div>
+    <div class="titulo-principal tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+            <x-panel.encabezado titulo="TITULACIONES AUTORIZADAS" :migas="['Titulación' => null]" />
         </div>
     </div>
 
@@ -261,35 +258,35 @@ RESPONSIVE
      CONSULTA DE FECHA
 ========================================== --}}
 
-    <div class="row">
-        <div class="col-md-4 col-md-offset-4">
-            <div class="panel panel-default panel-consulta">
-                <div class="panel-heading text-center">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-4/12 tw:lg:ml-[33.3333%] tw:px-2">
+            <div class="panel-consulta tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4 tw:text-center">
                     <span class="fecha-titulo">Selecciona la fecha del día a consultar</span>
                 </div>
 
-                <div class="panel-body">
-                    <div class="form-group">
-                        <div class="input-group date" id="fecha_dia" data-date-format="dd/mm/yyyy">
+                <div class="tw:p-5 tw:sm:p-6">
+                    <div class="tw:mb-4">
+                        <div class="date tw:flex tw:w-full tw:items-stretch" id="fecha_dia" data-date-format="dd/mm/yyyy">
                             @if($estado_consulta_dia == 0)
-                            <input type="text" id="fecha_dia1" class="form-control" autocomplete="off" required>
+                            <input type="text" id="fecha_dia1" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" autocomplete="off" required>
                             @else
-                            <input type="text" id="fecha_dia2" class="form-control" value="{{ $fecha_dia }}"
+                            <input type="text" id="fecha_dia2" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" value="{{ $fecha_dia }}"
                                 autocomplete="off" required>
                             @endif
-                            <span class="input-group-addon">
-                                <span class="glyphicon glyphicon-calendar"></span>
+                            <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400">
+                                <span class="fa fa-calendar"></span>
                             </span>
                         </div>
                     </div>
                     @if($estado_consulta_dia == 0)
-                    <button type="button" id="ver_consulta_fecha" class="btn btn-info btn-block">
-                        <span class="glyphicon glyphicon-search"></span>
+                    <button type="button" id="ver_consulta_fecha" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:flex tw:w-full tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+                        <span class="fa fa-search"></span>
                         Consultar
                     </button>
                     @else
-                    <button type="button" id="ver_consulta_fecha2" class="btn btn-success btn-block">
-                        <span class="glyphicon glyphicon-search"></span>
+                    <button type="button" id="ver_consulta_fecha2" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:flex tw:w-full tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+                        <span class="fa fa-search"></span>
                         Consultar otra fecha
                     </button>
                     @endif
@@ -306,19 +303,19 @@ RESPONSIVE
 
     @if(session('success'))
 
-    <div class="row">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
-        <div class="col-md-8 col-md-offset-2">
+        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
 
-            <div class="alert alert-success alert-dismissible text-center">
+            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:dark:bg-green-500/15 tw:text-green-800 tw:dark:text-green-300 tw:relative tw:pr-10 tw:text-center">
 
-                <button type="button" class="close" data-dismiss="alert">
+                <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" data-dismiss="alert">
 
                     &times;
 
                 </button>
 
-                <span class="glyphicon glyphicon-ok"></span>
+                <span class="fa fa-check"></span>
 
                 {{ session('success') }}
 
@@ -336,19 +333,19 @@ RESPONSIVE
 
     @if(session('error'))
 
-    <div class="row">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
-        <div class="col-md-8 col-md-offset-2">
+        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
 
-            <div class="alert alert-danger alert-dismissible text-center">
+            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:relative tw:pr-10 tw:text-center">
 
-                <button type="button" class="close" data-dismiss="alert">
+                <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" data-dismiss="alert">
 
                     &times;
 
                 </button>
 
-                <span class="glyphicon glyphicon-warning-sign"></span>
+                <span class="fa fa-exclamation-triangle"></span>
 
                 {{ session('error') }}
 
@@ -364,13 +361,13 @@ RESPONSIVE
          FECHA DE TITULACIÓN
     ========================================== --}}
 
-    <div class="row">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
-        <div class="col-md-8 col-md-offset-2">
+        <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
 
-            <div class="alert alert-info titulo-fecha">
+            <div class="titulo-fecha tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">
 
-                <span class="glyphicon glyphicon-calendar"></span>
+                <span class="fa fa-calendar"></span>
 
                 <strong>Día de Titulación:</strong>
 
@@ -386,17 +383,17 @@ RESPONSIVE
          SALAS
     ========================================== --}}
 
-    <div class="row">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
         {{-- =====================================
              SALA 1 - AUDITORIO
         ====================================== --}}
 
-        <div class="col-md-6">
+        <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
 
             <div class="sala-auditorio">
 
-                <span class="glyphicon glyphicon-home"></span>
+                <span class="fa fa-home"></span>
 
                 SALA DE AUDITORIO
 
@@ -404,11 +401,11 @@ RESPONSIVE
 
             @foreach($horas as $hora)
 
-            <div class="panel panel-default horario-panel horario-auditorio">
+            <div class="horario-panel horario-auditorio tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
 
-                <div class="panel-heading">
+                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
 
-                    <span class="glyphicon glyphicon-time"></span>
+                    <span class="fa fa-clock-o"></span>
 
                     {{ $hora->horario_dia }}
 
@@ -420,7 +417,7 @@ RESPONSIVE
 
                 </div>
 
-                <div class="panel-body">
+                <div class="tw:p-5 tw:sm:p-6">
 
                     @php
 
@@ -435,9 +432,9 @@ RESPONSIVE
 
                     @foreach($registrosSala1 as $index => $alumno)
 
-                    <div class="panel panel-default registro registro-auditorio">
+                    <div class="registro registro-auditorio tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
 
-                        <div class="panel-body">
+                        <div class="tw:p-5 tw:sm:p-6">
 
                             <h4 class="numero-cuenta">
 
@@ -491,10 +488,10 @@ RESPONSIVE
 
                             </div>
 
-                            <button type="button" class="btn btn-primary btn-sm btn-modificar" data-toggle="modal"
+                            <button type="button" class="btn-modificar tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" data-toggle="modal"
                                 data-target="#modalEditar{{ $alumno['id_fecha_jurado_alumn'] }}">
 
-                                <span class="glyphicon glyphicon-cog"></span>
+                                <span class="fa fa-cog"></span>
 
                                 Modificar Registro
 
@@ -508,24 +505,15 @@ RESPONSIVE
                                      MODAL SALA 1
                                 ====================================== --}}
 
-                    <div class="modal fade" id="modalEditar{{ $alumno['id_fecha_jurado_alumn'] }}" tabindex="-1"
-                        role="dialog">
+                    <x-panel.modal id="modalEditar{{ $alumno['id_fecha_jurado_alumn'] }}" tamano="md" sin-relleno clase-cerrar="close">
 
-                        <div class="modal-dialog modal-md" role="document">
+                                <div class="tw:px-6 tw:pt-6 tw:pr-14">
 
-                            <div class="modal-content">
+                                    
 
-                                <div class="modal-header">
+                                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
 
-                                    <button type="button" class="close" data-dismiss="modal">
-
-                                        <span>&times;</span>
-
-                                    </button>
-
-                                    <h4 class="modal-title">
-
-                                        <span class="glyphicon glyphicon-cog"></span>
+                                        <span class="fa fa-cog"></span>
 
                                         Modificar Registro
 
@@ -540,9 +528,9 @@ RESPONSIVE
                                     <input type="hidden" name="id_fecha_jurado_alumn"
                                         value="{{ $alumno['id_fecha_jurado_alumn'] }}">
 
-                                    <div class="modal-body">
+                                    <div class="tw-modal-cuerpo">
 
-                                        <div class="alert alert-info">
+                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">
 
                                             <strong>
 
@@ -556,13 +544,13 @@ RESPONSIVE
 
                                         {{-- FECHA --}}
 
-                                        <div class="form-group">
+                                        <div class="tw:mb-4">
 
                                             <label>
                                                 Fecha de Titulación
                                             </label>
 
-                                            <input type="date" name="fecha_titulacion" class="form-control"
+                                            <input type="date" name="fecha_titulacion" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"
                                                 value="{{ \Carbon\Carbon::createFromFormat('d-m-Y', $alumno['fecha_titulacion'])->format('Y-m-d') }}"
                                                 required>
 
@@ -570,13 +558,13 @@ RESPONSIVE
 
                                         {{-- SALA --}}
 
-                                        <div class="form-group">
+                                        <div class="tw:mb-4">
 
                                             <label>
                                                 Sala
                                             </label>
 
-                                            <select name="id_sala" class="form-control select-sala"
+                                            <select name="id_sala" class="select-sala tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"
                                                 data-alumno="{{ $alumno['id_fecha_jurado_alumn'] }}" required>
 
                                                 <option value="1" {{ $alumno['id_sala'] == 1 ? 'selected' : '' }}>
@@ -597,7 +585,7 @@ RESPONSIVE
 
                                         {{-- HORARIO --}}
 
-                                        <div class="form-group">
+                                        <div class="tw:mb-4">
 
                                             <label>
                                                 Horario
@@ -605,24 +593,24 @@ RESPONSIVE
 
                                             <div class="leyenda-horarios">
 
-                                                <span class="label label-success">
-                                                    <span class="glyphicon glyphicon-ok"></span>
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:dark:bg-green-500/15 tw:text-green-700 tw:dark:text-green-400">
+                                                    <span class="fa fa-check"></span>
                                                     Disponible
                                                 </span>
 
-                                                <span class="label label-danger">
-                                                    <span class="glyphicon glyphicon-remove"></span>
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-600 tw:dark:text-red-400">
+                                                    <span class="fa fa-times"></span>
                                                     Ocupado
                                                 </span>
 
-                                                <span class="label label-primary">
-                                                    <span class="glyphicon glyphicon-time"></span>
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-brand-50 tw:text-brand-500">
+                                                    <span class="fa fa-clock-o"></span>
                                                     Actual
                                                 </span>
 
                                             </div>
 
-                                            <select name="id_horarios_dias" class="form-control select-horario"
+                                            <select name="id_horarios_dias" class="select-horario tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"
                                                 data-sala="{{ $alumno['id_sala'] }}" required>
 
                                                 @foreach($horas as $horaModal)
@@ -681,17 +669,17 @@ RESPONSIVE
 
                                     </div>
 
-                                    <div class="modal-footer">
+                                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
 
-                                        <button type="button" class="btn btn-default" data-dismiss="modal">
+                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
 
                                             Cancelar
 
                                         </button>
 
-                                        <button type="submit" class="btn btn-success">
+                                        <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
 
-                                            <span class="glyphicon glyphicon-floppy-disk"></span>
+                                            <span class="fa fa-floppy-o"></span>
 
                                             Guardar cambios
 
@@ -701,11 +689,11 @@ RESPONSIVE
 
                                 </form>
 
-                            </div>
+                            
 
-                        </div>
+                        
 
-                    </div>
+                    </x-panel.modal>
 
                     @endforeach
 
@@ -713,7 +701,7 @@ RESPONSIVE
 
                     <div class="sin-registro">
 
-                        <span class="glyphicon glyphicon-calendar"></span>
+                        <span class="fa fa-calendar"></span>
 
                         Sin titulación programada
 
@@ -733,11 +721,11 @@ RESPONSIVE
              SALA 2 - VINCULACIÓN
         ====================================== --}}
 
-        <div class="col-md-6">
+        <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
 
             <div class="sala-vinculacion">
 
-                <span class="glyphicon glyphicon-home"></span>
+                <span class="fa fa-home"></span>
 
                 SALA DE VINCULACIÓN
 
@@ -745,11 +733,11 @@ RESPONSIVE
 
             @foreach($horas as $hora)
 
-            <div class="panel panel-default horario-panel horario-vinculacion">
+            <div class="horario-panel horario-vinculacion tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
 
-                <div class="panel-heading">
+                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
 
-                    <span class="glyphicon glyphicon-time"></span>
+                    <span class="fa fa-clock-o"></span>
 
                     {{ $hora->horario_dia }}
 
@@ -761,7 +749,7 @@ RESPONSIVE
 
                 </div>
 
-                <div class="panel-body">
+                <div class="tw:p-5 tw:sm:p-6">
 
                     @php
 
@@ -776,9 +764,9 @@ RESPONSIVE
 
                     @foreach($registrosSala2 as $index => $alumno)
 
-                    <div class="panel panel-default registro registro-vinculacion">
+                    <div class="registro registro-vinculacion tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
 
-                        <div class="panel-body">
+                        <div class="tw:p-5 tw:sm:p-6">
 
                             <h4 class="numero-cuenta">
 
@@ -832,10 +820,10 @@ RESPONSIVE
 
                             </div>
 
-                            <button type="button" class="btn btn-success btn-sm btn-modificar" data-toggle="modal"
+                            <button type="button" class="btn-modificar tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" data-toggle="modal"
                                 data-target="#modalEditar{{ $alumno['id_fecha_jurado_alumn'] }}">
 
-                                <span class="glyphicon glyphicon-cog"></span>
+                                <span class="fa fa-cog"></span>
 
                                 Modificar Registro
 
@@ -849,24 +837,15 @@ RESPONSIVE
                                      MODAL SALA 2
                                 ====================================== --}}
 
-                    <div class="modal fade" id="modalEditar{{ $alumno['id_fecha_jurado_alumn'] }}" tabindex="-1"
-                        role="dialog">
+                    <x-panel.modal id="modalEditar{{ $alumno['id_fecha_jurado_alumn'] }}" tamano="md" sin-relleno clase-cerrar="close">
 
-                        <div class="modal-dialog modal-md" role="document">
+                                <div class="tw:px-6 tw:pt-6 tw:pr-14">
 
-                            <div class="modal-content">
+                                    
 
-                                <div class="modal-header">
+                                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
 
-                                    <button type="button" class="close" data-dismiss="modal">
-
-                                        <span>&times;</span>
-
-                                    </button>
-
-                                    <h4 class="modal-title">
-
-                                        <span class="glyphicon glyphicon-cog"></span>
+                                        <span class="fa fa-cog"></span>
 
                                         Modificar Registro
 
@@ -881,9 +860,9 @@ RESPONSIVE
                                     <input type="hidden" name="id_fecha_jurado_alumn"
                                         value="{{ $alumno['id_fecha_jurado_alumn'] }}">
 
-                                    <div class="modal-body">
+                                    <div class="tw-modal-cuerpo">
 
-                                        <div class="alert alert-info">
+                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">
 
                                             <strong>
 
@@ -897,13 +876,13 @@ RESPONSIVE
 
                                         {{-- FECHA --}}
 
-                                        <div class="form-group">
+                                        <div class="tw:mb-4">
 
                                             <label>
                                                 Fecha de Titulación
                                             </label>
 
-                                            <input type="date" name="fecha_titulacion" class="form-control"
+                                            <input type="date" name="fecha_titulacion" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"
                                                 value="{{ \Carbon\Carbon::createFromFormat('d-m-Y', $alumno['fecha_titulacion'])->format('Y-m-d') }}"
                                                 required>
 
@@ -911,13 +890,13 @@ RESPONSIVE
 
                                         {{-- SALA --}}
 
-                                        <div class="form-group">
+                                        <div class="tw:mb-4">
 
                                             <label>
                                                 Sala
                                             </label>
 
-                                            <select name="id_sala" class="form-control select-sala"
+                                            <select name="id_sala" class="select-sala tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"
                                                 data-alumno="{{ $alumno['id_fecha_jurado_alumn'] }}" required>
 
                                                 <option value="1" {{ $alumno['id_sala'] == 1 ? 'selected' : '' }}>
@@ -938,7 +917,7 @@ RESPONSIVE
 
                                         {{-- HORARIO --}}
 
-                                        <div class="form-group">
+                                        <div class="tw:mb-4">
 
                                             <label>
                                                 Horario
@@ -946,24 +925,24 @@ RESPONSIVE
 
                                             <div class="leyenda-horarios">
 
-                                                <span class="label label-success">
-                                                    <span class="glyphicon glyphicon-ok"></span>
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:dark:bg-green-500/15 tw:text-green-700 tw:dark:text-green-400">
+                                                    <span class="fa fa-check"></span>
                                                     Disponible
                                                 </span>
 
-                                                <span class="label label-danger">
-                                                    <span class="glyphicon glyphicon-remove"></span>
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-600 tw:dark:text-red-400">
+                                                    <span class="fa fa-times"></span>
                                                     Ocupado
                                                 </span>
 
-                                                <span class="label label-primary">
-                                                    <span class="glyphicon glyphicon-time"></span>
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-brand-50 tw:text-brand-500">
+                                                    <span class="fa fa-clock-o"></span>
                                                     Actual
                                                 </span>
 
                                             </div>
 
-                                            <select name="id_horarios_dias" class="form-control select-horario"
+                                            <select name="id_horarios_dias" class="select-horario tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"
                                                 data-sala="{{ $alumno['id_sala'] }}" required>
 
                                                 @foreach($horas as $horaModal)
@@ -1022,17 +1001,17 @@ RESPONSIVE
 
                                     </div>
 
-                                    <div class="modal-footer">
+                                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
 
-                                        <button type="button" class="btn btn-default" data-dismiss="modal">
+                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
 
                                             Cancelar
 
                                         </button>
 
-                                        <button type="submit" class="btn btn-success">
+                                        <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
 
-                                            <span class="glyphicon glyphicon-floppy-disk"></span>
+                                            <span class="fa fa-floppy-o"></span>
 
                                             Guardar cambios
 
@@ -1042,11 +1021,11 @@ RESPONSIVE
 
                                 </form>
 
-                            </div>
+                            
 
-                        </div>
+                        
 
-                    </div>
+                    </x-panel.modal>
 
                     @endforeach
 
@@ -1054,7 +1033,7 @@ RESPONSIVE
 
                     <div class="sin-registro">
 
-                        <span class="glyphicon glyphicon-calendar"></span>
+                        <span class="fa fa-calendar"></span>
 
                         Sin titulación programada
 
@@ -1177,4 +1156,5 @@ RESPONSIVE
         });
     });
 </script>
+</div>
 @endsection

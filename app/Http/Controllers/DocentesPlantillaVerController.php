@@ -48,7 +48,7 @@ class DocentesPlantillaVerController extends Controller
         $numero_periodos=count($periodos);
 
         $nombre=DB::selectOne('select gnral_personales.nombre from gnral_personales where id_personal= ?', [$id_docente]);
-        $nombre=($nombre->nombre);
+        $nombre=$nombre?->nombre;
 
         $arregloclase="[";
         $arregloextra="[";
@@ -262,7 +262,7 @@ class DocentesPlantillaVerController extends Controller
         }
 
         $fecha_nuevo = DB::selectOne('select gp.fecha_inicio from gnral_periodos gp WHERE gp.id_periodo= ?', [$id_periodo]);
-        $fecha_nuevo=($fecha_nuevo->fecha_inicio);
+        $fecha_nuevo=$fecha_nuevo?->fecha_inicio;
 
         $docentes= DB::select('select DISTINCT h.id_personal, h.id_horario_profesor, p.nombre, h.aprobado,
             p.rfc, p.clave,p.fch_ingreso_tesvb,gf.descripcion

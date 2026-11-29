@@ -1,22 +1,19 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Centro de Computo')
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true])
 @section('content')
+<div class="tw-pantalla">
 
-    <main class="col-md-12">
+    <main class="tw:w-full tw:lg:w-full tw:px-2">
 
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h3 class="panel-title text-center">Estado armar horarios <br>
-                        </h3>
-                    </div>
-                </div>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <x-panel.encabezado titulo="Estado armar horarios" :migas="['Centro de cómputo' => null]" />
             </div>
         </div>
 
-        <div id="envio_doc">
+        <div id="envio_doc" x-ignore>
 
         </div>
 
@@ -1018,4 +1015,5 @@
         }
     </style>
 
+</div>
 @endsection

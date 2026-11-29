@@ -157,7 +157,7 @@ from eva_validacion_de_cargas, eva_carga_academica where eva_validacion_de_carga
                                                      and eva_carga_academica.id_materia IN (773,845,853,1160,1263,1264,1265,1443,1496,1502,1565,1566,1567,1568,1569,1571)
                                                      and eva_validacion_de_cargas.id_alumno=eva_carga_academica.id_alumno and
                                                       eva_validacion_de_cargas.id_periodo=eva_carga_academica.id_periodo ', [$periodo, $alumno]);
-         $estado_residencia=$estado_residencia->estado;
+         $estado_residencia=$estado_residencia?->estado;
         $proceso=0;
         $cal_residencia=0;
          if($estado_residencia == 0){
@@ -172,14 +172,14 @@ from eva_validacion_de_cargas, eva_carga_academica where eva_validacion_de_carga
                  $proceso=1; //proceso de   validacion de anteproyecto
                  $cal_residencia=0;
              }else{
-                 $id_anteproyecto=$id_anteproyecto->id_anteproyecto;
+                 $id_anteproyecto=$id_anteproyecto?->id_anteproyecto;
                 $cal_residencia=DB::selectOne('SELECT * FROM `resi_promedio_general_residencia` WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
              if($cal_residencia == null){
                  $proceso=2; //proceso  de seguimiento
                  $cal_residencia=0;
              }else{
                  $proceso=3;
-                 $cal_residencia=$cal_residencia->promedio_general;
+                 $cal_residencia=$cal_residencia?->promedio_general;
 
              }
              }

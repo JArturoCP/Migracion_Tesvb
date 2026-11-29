@@ -1,15 +1,16 @@
 @extends('layouts.panel')
+@section('title', 'Acciones asignadas')
 @include('partials.panel.recursos_app')
 @section('content')
 <div class="tw-pantalla">
     <div class="tw:w-full">
-        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Acciones Asignadas</h2>
+        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:dark:border-gray-800 tw:dark:bg-white/[0.03] tw:px-5 tw:py-4">
+                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:text-center">Acciones Asignadas</h2>
             </div>
         </div>
 
-        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
+        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 <table class="tw-tabla tw-tabla-bordes">
             <thead>
             <tr>
@@ -54,7 +55,7 @@
                                         {{--<p><strong>Observaciones:</strong> {{ $r->observaciones ?? 'Sin Observaciones por el momento'}}</p>--}}
                                     </div>
                                     <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
                                     </div>
                                 
                             
@@ -82,8 +83,9 @@
                                         </div>
                                         <div class="tw-modal-cuerpo">
                                             @if($planAcciones->isEmpty())
-                                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800">No hay acciones ni correcciones registradas.</div>
+                                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:dark:border-sky-500/30 tw:dark:bg-sky-500/15 tw:dark:text-sky-400">No hay acciones ni correcciones registradas.</div>
                                             @else
+                                                <div class="tw:max-w-full tw:overflow-x-auto">
                                                 <table class="tw-tabla tw-tabla-compacta tw-tabla-bordes">
                                                     <thead>
                                                     <tr>
@@ -113,6 +115,7 @@
                                                     @endforeach
                                                     </tbody>
                                                 </table>
+                                                </div>
                                             @endif
                                         </div>
                                     
@@ -141,7 +144,7 @@
                             <form action="{{ route('auditorias.evaluar_accion', $a->responsable->id_responsable) }}" method="POST" id="form-{{ $a->responsable->id_responsable }}">
                                 @csrf
                                 <div class="tw:flex tw:flex-wrap tw:items-center tw:gap-3">
-                                    <select name="estado" class="estado-select tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" data-id="{{ $a->responsable->id_responsable }}" required>
+                                    <select name="estado" class="estado-select tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:dark:border-gray-700 tw:dark:bg-gray-900 tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:dark:disabled:bg-gray-800 tw:dark:disabled:text-gray-500 tw:h-11" data-id="{{ $a->responsable->id_responsable }}" required>
                                         <option value="">-- Evaluar --</option>
                                         <option value="4">Aceptar</option>
                                         <option value="5">Rechazar</option>
@@ -162,11 +165,11 @@
                                                 
                                             </div>
                                             <div class="tw-modal-cuerpo">
-                                                <textarea name="observaciones" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" placeholder="Describe el motivo del rechazo" required></textarea>
+                                                <textarea name="observaciones" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:dark:border-gray-700 tw:dark:bg-gray-900 tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:dark:disabled:bg-gray-800 tw:dark:disabled:text-gray-500" placeholder="Describe el motivo del rechazo" required></textarea>
                                             </div>
                                             <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
                                                 <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar Rechazo</button>
-                                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
                                             </div>
                                         
                                     </form>

@@ -149,7 +149,7 @@ $(document).ready(function(){
                 j++;
             }
 
-            window.location.href=direccion+"/edita_planeacion/"+arreglo;
+            TesvbPost.ir(direccion+"/edita_planeacion/"+arreglo);
         }
     });
 

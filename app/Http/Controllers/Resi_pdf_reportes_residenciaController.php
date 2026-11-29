@@ -233,7 +233,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
         $pdf->Cell(35,5,utf8_decode('informe'),'LR',0,'C');
 
         $rubro_actitud=DB::selectOne('SELECT * FROM `resi_rubro_actitud` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana1]);
-        $rubro_actitud=$rubro_actitud->calificacion;
+        $rubro_actitud=$rubro_actitud?->calificacion;
         if($rubro_actitud < 70)
         {
             $rubro_actitud="N.A.";
@@ -242,7 +242,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_actitud=$rubro_actitud;
         }
         $rubro_aplicacion=DB::selectOne('SELECT * FROM `resi_rubro_aplicacion` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana1]);
-        $rubro_aplicacion=$rubro_aplicacion->calificacion;
+        $rubro_aplicacion=$rubro_aplicacion?->calificacion;
         if($rubro_aplicacion < 70)
         {
             $rubro_aplicacion="N.A.";
@@ -251,7 +251,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_aplicacion=$rubro_aplicacion;
         }
         $rubro_calidad=DB::selectOne('SELECT * FROM `resi_rubro_calidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana1]);
-        $rubro_calidad=$rubro_calidad->calificacion;
+        $rubro_calidad=$rubro_calidad?->calificacion;
         if($rubro_calidad < 70)
         {
             $rubro_calidad="N.A.";
@@ -260,7 +260,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_calidad=$rubro_calidad;
         }
         $rubro_capacidad=DB::selectOne('SELECT * FROM `resi_rubro_capacidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana1]);
-        $rubro_capacidad=$rubro_capacidad->calificacion;
+        $rubro_capacidad=$rubro_capacidad?->calificacion;
         if($rubro_capacidad < 70)
         {
             $rubro_capacidad="N.A.";
@@ -269,7 +269,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_capacidad=$rubro_capacidad;
         }
         $rubro_responsabilidad=DB::selectOne('SELECT * FROM `resi_rubro_responsabilidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana1]);
-        $rubro_responsabilidad=$rubro_responsabilidad->calificacion;
+        $rubro_responsabilidad=$rubro_responsabilidad?->calificacion;
         if($rubro_responsabilidad < 70)
         {
             $rubro_responsabilidad="N.A.";
@@ -368,7 +368,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
         $pdf->Cell(35,1,'','LBR',0,'C');
 
         $rubro_actitud=DB::selectOne('SELECT * FROM `resi_rubro_actitud` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana2]);
-        $rubro_actitud=$rubro_actitud->calificacion;
+        $rubro_actitud=$rubro_actitud?->calificacion;
         if($rubro_actitud < 70)
         {
             $rubro_actitud="N.A.";
@@ -377,7 +377,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_actitud=$rubro_actitud;
         }
         $rubro_aplicacion=DB::selectOne('SELECT * FROM `resi_rubro_aplicacion` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana2]);
-        $rubro_aplicacion=$rubro_aplicacion->calificacion;
+        $rubro_aplicacion=$rubro_aplicacion?->calificacion;
         if($rubro_aplicacion < 70)
         {
             $rubro_aplicacion="N.A.";
@@ -386,7 +386,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_aplicacion=$rubro_aplicacion;
         }
         $rubro_calidad=DB::selectOne('SELECT * FROM `resi_rubro_calidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana2]);
-        $rubro_calidad=$rubro_calidad->calificacion;
+        $rubro_calidad=$rubro_calidad?->calificacion;
         if($rubro_calidad < 70)
         {
             $rubro_calidad="N.A.";
@@ -395,7 +395,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_calidad=$rubro_calidad;
         }
         $rubro_capacidad=DB::selectOne('SELECT * FROM `resi_rubro_capacidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana2]);
-        $rubro_capacidad=$rubro_capacidad->calificacion;
+        $rubro_capacidad=$rubro_capacidad?->calificacion;
         if($rubro_capacidad < 70)
         {
             $rubro_capacidad="N.A.";
@@ -404,7 +404,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_capacidad=$rubro_capacidad;
         }
         $rubro_responsabilidad=DB::selectOne('SELECT * FROM `resi_rubro_responsabilidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana2]);
-        $rubro_responsabilidad=$rubro_responsabilidad->calificacion;
+        $rubro_responsabilidad=$rubro_responsabilidad?->calificacion;
         if($rubro_responsabilidad < 70)
         {
             $rubro_responsabilidad="N.A.";
@@ -516,7 +516,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
         $pdf->SetXY(26,142);
         $pdf->Cell(35,1,'','LBR',0,'C');
         $rubro_actitud=DB::selectOne('SELECT * FROM `resi_rubro_actitud` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana3]);
-        $rubro_actitud=$rubro_actitud->calificacion;
+        $rubro_actitud=$rubro_actitud?->calificacion;
         if($rubro_actitud < 70)
         {
             $rubro_actitud="N.A.";
@@ -525,7 +525,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_actitud=$rubro_actitud;
         }
         $rubro_aplicacion=DB::selectOne('SELECT * FROM `resi_rubro_aplicacion` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana3]);
-        $rubro_aplicacion=$rubro_aplicacion->calificacion;
+        $rubro_aplicacion=$rubro_aplicacion?->calificacion;
         if($rubro_aplicacion < 70)
         {
             $rubro_aplicacion="N.A.";
@@ -534,7 +534,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_aplicacion=$rubro_aplicacion;
         }
         $rubro_calidad=DB::selectOne('SELECT * FROM `resi_rubro_calidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana3]);
-        $rubro_calidad=$rubro_calidad->calificacion;
+        $rubro_calidad=$rubro_calidad?->calificacion;
         if($rubro_calidad < 70)
         {
             $rubro_calidad="N.A.";
@@ -543,7 +543,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_calidad=$rubro_calidad;
         }
         $rubro_capacidad=DB::selectOne('SELECT * FROM `resi_rubro_capacidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana3]);
-        $rubro_capacidad=$rubro_capacidad->calificacion;
+        $rubro_capacidad=$rubro_capacidad?->calificacion;
         if($rubro_capacidad < 70)
         {
             $rubro_capacidad="N.A.";
@@ -552,7 +552,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_capacidad=$rubro_capacidad;
         }
         $rubro_responsabilidad=DB::selectOne('SELECT * FROM `resi_rubro_responsabilidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana3]);
-        $rubro_responsabilidad=$rubro_responsabilidad->calificacion;
+        $rubro_responsabilidad=$rubro_responsabilidad?->calificacion;
         if($rubro_responsabilidad < 70)
         {
             $rubro_responsabilidad="N.A.";
@@ -645,7 +645,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
         $pdf->Cell(35,1,'','LBR',0,'C');
 
         $rubro_actitud=DB::selectOne('SELECT * FROM `resi_rubro_actitud` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana4]);
-        $rubro_actitud=$rubro_actitud->calificacion;
+        $rubro_actitud=$rubro_actitud?->calificacion;
         if($rubro_actitud < 70)
         {
             $rubro_actitud="N.A.";
@@ -654,7 +654,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_actitud=$rubro_actitud;
         }
         $rubro_aplicacion=DB::selectOne('SELECT * FROM `resi_rubro_aplicacion` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana4]);
-        $rubro_aplicacion=$rubro_aplicacion->calificacion;
+        $rubro_aplicacion=$rubro_aplicacion?->calificacion;
         if($rubro_aplicacion < 70)
         {
             $rubro_aplicacion="N.A.";
@@ -663,7 +663,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_aplicacion=$rubro_aplicacion;
         }
         $rubro_calidad=DB::selectOne('SELECT * FROM `resi_rubro_calidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana4]);
-        $rubro_calidad=$rubro_calidad->calificacion;
+        $rubro_calidad=$rubro_calidad?->calificacion;
         if($rubro_calidad < 70)
         {
             $rubro_calidad="N.A.";
@@ -672,7 +672,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_calidad=$rubro_calidad;
         }
         $rubro_capacidad=DB::selectOne('SELECT * FROM `resi_rubro_capacidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana4]);
-        $rubro_capacidad=$rubro_capacidad->calificacion;
+        $rubro_capacidad=$rubro_capacidad?->calificacion;
         if($rubro_capacidad < 70)
         {
             $rubro_capacidad="N.A.";
@@ -681,7 +681,7 @@ $fecha_inicial= date("d-m-Y",strtotime($fechas->fecha_inicial));
             $rubro_capacidad=$rubro_capacidad;
         }
         $rubro_responsabilidad=DB::selectOne('SELECT * FROM `resi_rubro_responsabilidad` WHERE `id_anteproyecto` = ? AND `semana` = ?', [$id_anteproyecto, $semana4]);
-        $rubro_responsabilidad=$rubro_responsabilidad->calificacion;
+        $rubro_responsabilidad=$rubro_responsabilidad?->calificacion;
         if($rubro_responsabilidad < 70)
         {
             $rubro_responsabilidad="N.A.";

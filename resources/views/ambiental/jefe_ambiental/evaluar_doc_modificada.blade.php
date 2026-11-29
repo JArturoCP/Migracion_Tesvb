@@ -1622,7 +1622,7 @@
                 },
 
                 async guardar_enviar_aceptacion(){
-                    window.location.href = '/ambiental/enviar_aceptacion_documentacion/'+this.id_documentacion_encar;
+                    TesvbPost.ir('/ambiental/enviar_aceptacion_documentacion/'+this.id_documentacion_encar);
                     swal({
                         position: "top",
                         type: "success",
@@ -1634,7 +1634,7 @@
 
                 },
                 async Enviar_correcciones(){
-                    window.location.href = '/ambiental/enviar_correciones_documentacion/'+this.id_documentacion_encar;
+                    TesvbPost.ir('/ambiental/enviar_correciones_documentacion/'+this.id_documentacion_encar);
                     swal({
                         position: "top",
                         type: "success",

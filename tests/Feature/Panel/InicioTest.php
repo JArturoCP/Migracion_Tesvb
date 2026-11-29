@@ -47,9 +47,11 @@ it('/inicio devuelve panel.inicio con el layout nuevo', function (string $rol, a
             ->and(strtolower($recurso))->not->toContain('bootstrap');
     }
 
-    // Solo se permiten URLs del propio sitio y el espacio de nombres de los SVG (no es una petición).
+    // Solo se permiten URLs del propio sitio, el espacio de nombres de los SVG (no es una petición) y la
+    // tipografía Atkinson Hyperlegible Next de Google Fonts (layouts/tipografia).
     preg_match_all('#https?://[^"\'\s)<>]+#', $html, $urls);
-    $externas = array_filter($urls[0], fn ($u) => ! str_starts_with($u, 'http://localhost') && $u !== 'http://www.w3.org/2000/svg');
+    $externas = array_filter($urls[0], fn ($u) => ! str_starts_with($u, 'http://localhost') && $u !== 'http://www.w3.org/2000/svg'
+        && ! preg_match('#^https://fonts\.(googleapis|gstatic)\.com(/|$)#', $u));
     expect(array_values($externas))->toBe([]);
 })->with('roles');
 

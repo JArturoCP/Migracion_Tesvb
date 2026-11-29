@@ -29,6 +29,10 @@
     <svg class="tw:size-5 tw:shrink-0" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M8 2.75v2m8-2v2M3.75 9.25h16.5M5.25 4.75h13.5a1.5 1.5 0 011.5 1.5v12.5a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5V6.25a1.5 1.5 0 011.5-1.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
+    @if($esIngles)
+        {{-- distingue el botón de inglés del periodo escolar (ambos muestran las mismas fechas) --}}
+        <span class="tw:rounded-md tw:bg-brand-50 tw:px-1.5 tw:py-0.5 tw:text-xs tw:font-semibold tw:text-brand-600 tw:dark:bg-brand-500/15 tw:dark:text-brand-400">Inglés</span>
+    @endif
     @if($periodo_corto !== '')
         <span class="tw:hidden tw:text-sm tw:font-medium tw:whitespace-nowrap tw:xl:inline">{{ $periodo_corto }}</span>
     @endif

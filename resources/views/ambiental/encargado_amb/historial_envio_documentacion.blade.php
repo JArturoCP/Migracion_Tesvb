@@ -1,6 +1,8 @@
 @extends('layouts.panel')
 @section('title', 'Historial de documentación ambiental')
 
+@include('partials.panel.recursos_app', ['datatables' => true])
+
 @push('cabeza')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
@@ -117,7 +119,7 @@
 
 
                     const resultado = await axios.get('/ambiental/ver_procedimiento_encargado/'+this.periodo.id_periodo);
-                    this.procedimientos = resultado.data;
+                    TesvbDataTables.actualizarVue(this, function () { this.procedimientos = resultado.data; });
                     this.estadover=true;
                 },
                 async abrirdocumentos_ver(data={}) {

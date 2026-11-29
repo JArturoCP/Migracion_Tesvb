@@ -1,4 +1,5 @@
 @extends('layouts.panel')
+@section('title', 'Acciones de responsables')
 @include('partials.panel.recursos_app')
 @section('content')
 <div class="tw-pantalla">
@@ -116,7 +117,7 @@
         }
 
         .auditoria-heading:hover {
-            background: #257fb0 !important;
+            background: var(--tw-color-gray-100);
         }
 
         .auditoria-heading .panel-title {
@@ -135,8 +136,8 @@
         }
 
         .auditoria-badge {
-            background: #fff !important;
-            color: #2f97ce !important;
+            background: var(--tw-color-brand-50) !important;
+            color: var(--tw-color-brand-500) !important;
             font-weight: 700;
             padding: 5px 9px;
         }
@@ -158,7 +159,7 @@
         }
 
         .auditoria-collapse {
-            border-top: 1px solid #d9edf7;
+            border-top: 1px solid var(--tw-color-gray-100);
         }
 
         .bloque-sin-atender {
@@ -335,13 +336,7 @@
         }
 
         .auditoria-heading {
-            background: #1f4e79 !important;
-            color: #fff !important;
             cursor: pointer;
-        }
-
-        .auditoria-heading:hover {
-            background: #173b5c !important;
         }
 
         .auditoria-titulo-principal {
@@ -481,7 +476,7 @@
         }
 
         .panel-control-acciones {
-            border-left: 5px solid #337ab7;
+            border-left: 5px solid var(--tw-color-gray-300);
             margin-bottom: 18px;
         }
 
@@ -499,12 +494,108 @@
             white-space: normal;
         }
 
+        .auditoria-heading .auditoria-help {
+            color: var(--tw-color-gray-500);
+        }
+
+        .lider-nc-container h4 {
+            color: var(--tw-color-gray-800);
+        }
+
+        /* ============================
+           Modo oscuro (clase "dark" en <html>; colores de partials/panel: fondo gray-900, bordes gray-800)
+           ============================ */
+        .dark .lider-nc-container h4,
+        .dark .panel-control-acciones strong {
+            color: rgb(255 255 255 / 0.9);
+        }
+
+        .dark .reporte-auditor-scroll {
+            background: rgb(255 255 255 / 0.03);
+            border-color: var(--tw-color-gray-800);
+        }
+
+        .dark .reporte-auditor-scroll::-webkit-scrollbar-thumb {
+            background: var(--tw-color-gray-700);
+        }
+
+        .dark .auditoria-panel {
+            border-color: var(--tw-color-gray-800);
+            box-shadow: none;
+        }
+
+        .dark .auditoria-heading:hover {
+            background: rgb(255 255 255 / 0.05);
+        }
+
+        .dark .auditoria-heading .auditoria-help {
+            color: var(--tw-color-gray-400);
+        }
+
+        .dark .auditoria-collapse {
+            border-top-color: var(--tw-color-gray-800);
+        }
+
+        .dark .seccion-auditoria {
+            background: rgb(255 255 255 / 0.02);
+            border-color: var(--tw-color-gray-800);
+        }
+
+        .dark .seccion-auditoria-header {
+            border-bottom-color: var(--tw-color-gray-800);
+        }
+
+        .dark .seccion-sin-atender {
+            border-left-color: #f0ad4e;
+        }
+
+        .dark .seccion-sin-atender .seccion-auditoria-header {
+            background: rgb(240 173 78 / 0.12);
+            color: #fcd38d;
+        }
+
+        .dark .seccion-seguimiento {
+            border-left-color: #5cb85c;
+        }
+
+        .dark .seccion-seguimiento .seccion-auditoria-header {
+            background: rgb(92 184 92 / 0.12);
+            color: #a3e0a3;
+        }
+
+        .dark .tabla-sin-atender thead tr {
+            background: transparent;
+        }
+
+        .dark .panel-control-acciones.panel-abierto {
+            border-left-color: #5cb85c;
+        }
+
+        .dark .panel-control-acciones.panel-cerrado {
+            border-left-color: #d9534f;
+        }
+
+        .dark .sin-atender-body,
+        .dark .auditoria-pendiente-card {
+            background: rgb(255 255 255 / 0.03);
+            border-color: var(--tw-color-gray-800);
+        }
+
+        .dark .auditoria-pendiente-title {
+            background: rgb(240 173 78 / 0.12);
+            color: #fcd38d;
+        }
+
+        .dark .texto-ayuda-sin-atender {
+            color: #fcd38d;
+        }
+
     </style>
 
     <div class="lider-nc-container tw:w-full">
-        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Acciones de Responsables</h2>
+        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:dark:border-gray-800 tw:dark:bg-white/[0.03] tw:px-5 tw:py-4">
+                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:text-center">Acciones de Responsables</h2>
             </div>
         </div>
         @php
@@ -518,39 +609,39 @@
         @endphp
 
         @if(session('success'))
-            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:text-green-800">
+            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:text-green-800 tw:dark:border-green-500/30 tw:dark:bg-green-500/15 tw:dark:text-green-400">
                 <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" data-dismiss="alert" aria-hidden="true">&times;</button>
                 {{ session('success') }}
             </div>
         @endif
 
         @if(session('error'))
-            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:text-red-700">
+            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:text-red-700 tw:dark:border-red-500/30 tw:dark:bg-red-500/15 tw:dark:text-red-400">
                 <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" data-dismiss="alert" aria-hidden="true">&times;</button>
                 {{ session('error') }}
             </div>
         @endif
 
         @if(session('warning'))
-            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:text-amber-800">
+            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:text-amber-800 tw:dark:border-amber-500/30 tw:dark:bg-amber-500/15 tw:dark:text-amber-400">
                 <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" data-dismiss="alert" aria-hidden="true">&times;</button>
                 {{ session('warning') }}
             </div>
         @endif
 
         @if($esLiderActivo)
-            <div class="panel-control-acciones {{ $moduloAccionesCerrado ? 'panel-cerrado' : 'panel-abierto' }} tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
+            <div class="panel-control-acciones {{ $moduloAccionesCerrado ? 'panel-cerrado' : 'panel-abierto' }} tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                 <div class="tw:p-5 tw:sm:p-6">
                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                         <div class="tw:w-full tw:lg:w-8/12 tw:px-2">
                             <strong>Estado del módulo No conformidades y acciones correctivas:</strong>
                             @if($moduloAccionesCerrado)
-                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600">Cerrado</span>
+                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600 tw:dark:bg-red-500/15 tw:dark:text-red-500">Cerrado</span>
                                 <p style="margin-top: 8px; margin-bottom: 0;">
                                     {{ $mensajeCierreAcciones }}
                                 </p>
                             @else
-                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700">Activo</span>
+                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700 tw:dark:bg-green-500/15 tw:dark:text-green-500">Activo</span>
                                 <p style="margin-top: 8px; margin-bottom: 0;">
                                     Los responsables pueden capturar y actualizar acciones correctivas.
                                 </p>
@@ -586,13 +677,13 @@
         @endif
 
         @if(!$esLiderActivo)
-            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:text-center tw:mt-6">
+            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:dark:border-sky-500/30 tw:dark:bg-sky-500/15 tw:dark:text-sky-400 tw:text-center tw:mt-6">
                 <h4>Hola, aún no estás asignado como líder.</h4>
                 <p>Una vez que se te asigne como líder de acciones, podrás ver aquí las actividades correspondientes.</p>
             </div>
 
         @elseif($accionesAgrupadas->isEmpty() && $sinAtenderAgrupadas->isEmpty())
-            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:text-amber-800 tw:text-center">
+            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:text-amber-800 tw:dark:border-amber-500/30 tw:dark:bg-amber-500/15 tw:dark:text-amber-400 tw:text-center">
                 No hay no conformidades u oportunidades de mejora asignadas, sin atender o enviadas para revisión.
             </div>
 
@@ -632,14 +723,14 @@
                     $collapseId = 'auditoria-collapse-' . $loop->iteration;
                 @endphp
 
-                <div class="auditoria-panel tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white" style="margin-top: 18px;">
-                    <div class="auditoria-heading tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4"
+                <div class="auditoria-panel tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]" style="margin-top: 18px;">
+                    <div class="auditoria-heading tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4 tw:dark:border-gray-800 tw:dark:bg-white/[0.03]"
                          role="button"
                          data-toggle="collapse"
                          data-target="#{{ $collapseId }}"
                          aria-expanded="false"
                          aria-controls="{{ $collapseId }}">
-                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800">
+                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">
                             <span class="auditoria-title-main">
                                 <span class="auditoria-titulo-principal">
                                     Auditoría: {{ $numeroAuditoria }}
@@ -677,7 +768,7 @@
 
                                 <div class="seccion-auditoria-body">
                                     @if($totalSinAtender === 0)
-                                        <div class="texto-seccion-vacia tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:text-green-800">
+                                        <div class="texto-seccion-vacia tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:text-green-800 tw:dark:border-green-500/30 tw:dark:bg-green-500/15 tw:dark:text-green-400">
                                             No hay NC u OM asignadas sin atender en esta auditoría.
                                         </div>
                                     @else
@@ -693,13 +784,13 @@
 
                                             @if($pendientesCategoria->count() > 0)
                                                 <h4 style="margin-top: 15px;">
-                                                    <span class="{{ ['success' => 'tw:bg-green-50 tw:text-green-700', 'info' => 'tw:bg-sky-50 tw:text-sky-600', 'warning' => 'tw:bg-amber-50 tw:text-amber-700', 'danger' => 'tw:bg-red-50 tw:text-red-600', 'primary' => 'tw:bg-brand-50 tw:text-brand-500'][$labelClasePendiente] ?? 'tw:bg-gray-100 tw:text-gray-700' }} tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium">
+                                                    <span class="{{ ['success' => 'tw:bg-green-50 tw:text-green-700 tw:dark:bg-green-500/15 tw:dark:text-green-500', 'info' => 'tw:bg-sky-50 tw:text-sky-600 tw:dark:bg-sky-500/15 tw:dark:text-sky-500', 'warning' => 'tw:bg-amber-50 tw:text-amber-700 tw:dark:bg-amber-500/15 tw:dark:text-amber-400', 'danger' => 'tw:bg-red-50 tw:text-red-600 tw:dark:bg-red-500/15 tw:dark:text-red-500', 'primary' => 'tw:bg-brand-50 tw:text-brand-500 tw:dark:bg-brand-500/15 tw:dark:text-brand-400'][$labelClasePendiente] ?? 'tw:bg-gray-100 tw:text-gray-700 tw:dark:bg-white/5 tw:dark:text-white/80' }} tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium">
                                                         {{ $categoriaPendiente }}
                                                     </span>
                                                     {{ $tituloPendiente }}
                                                 </h4>
 
-                                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
+                                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 <table class="tabla-sin-atender tw-tabla tw-tabla-bordes tw-tabla-compacta">
                                                     <thead>
                                                     <tr>
@@ -726,7 +817,7 @@
                                                                     @elseif(!empty($accion->observaciones_auditor))
                                                                         {!! nl2br(e($accion->observaciones_auditor)) !!}
                                                                     @else
-                                                                        <span class="tw:text-gray-500">Sin reporte registrado</span>
+                                                                        <span class="tw:text-gray-500 tw:dark:text-gray-400">Sin reporte registrado</span>
                                                                     @endif
                                                                 </div>
                                                             </td>
@@ -735,9 +826,9 @@
 
                                                             <td>
                                                                 @if((int) $accion->total_acciones_plan === 0)
-                                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:text-gray-700">Sin plan</span>
+                                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:text-gray-700 tw:dark:bg-white/5 tw:dark:text-white/80">Sin plan</span>
                                                                 @else
-                                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-sky-50 tw:text-sky-600">
+                                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-sky-50 tw:text-sky-600 tw:dark:bg-sky-500/15 tw:dark:text-sky-500">
                                                                         {{ $accion->total_acciones_plan }} acción(es)
                                                                     </span>
                                                                 @endif
@@ -778,7 +869,7 @@
 
                                 <div class="seccion-auditoria-body">
                                     @if($totalSeguimiento === 0)
-                                        <div class="texto-seccion-vacia tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800">
+                                        <div class="texto-seccion-vacia tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:dark:border-sky-500/30 tw:dark:bg-sky-500/15 tw:dark:text-sky-400">
                                             No hay NC u OM en seguimiento o atendidas en esta auditoría.
                                         </div>
                                     @else
@@ -793,21 +884,21 @@
 
                                             <h4 style="margin-top: 20px;">
                                                 @if($categoria == 'NC')
-                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600">NC</span>
+                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600 tw:dark:bg-red-500/15 tw:dark:text-red-500">NC</span>
                                                 @else
-                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700">OM</span>
+                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700 tw:dark:bg-green-500/15 tw:dark:text-green-500">OM</span>
                                                 @endif
 
                                                 {{ $tituloCategoria }}
                                             </h4>
 
                                             @if($accionesCategoria->isEmpty())
-                                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800">
+                                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:dark:border-sky-500/30 tw:dark:bg-sky-500/15 tw:dark:text-sky-400">
                                                     No hay registros en esta categoría.
                                                 </div>
                                             @else
                                                 <div class="lider-table-wrapper">
-                                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
+                                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 <table class="lider-acciones-table tw-tabla tw-tabla-bordes tw-tabla-rayas">
                                                         <colgroup>
                                                             <col style="width: 3%;">
@@ -858,7 +949,7 @@
                                                                         @elseif(!empty($accion->observaciones_auditor))
                                                                             {!! nl2br(e($accion->observaciones_auditor)) !!}
                                                                         @else
-                                                                            <span class="tw:text-gray-500">Sin reporte registrado</span>
+                                                                            <span class="tw:text-gray-500 tw:dark:text-gray-400">Sin reporte registrado</span>
                                                                         @endif
                                                                     </div>
                                                                 </td>
@@ -896,7 +987,7 @@
                                                                                 </div>
 
                                                                                 <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                                                                                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
+                                                                                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
                                                                                         Cerrar
                                                                                     </button>
                                                                                 </div>
@@ -913,7 +1004,7 @@
                                                                                 Ver reporte NC
                                                                             </a>
                                                                         @else
-                                                                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" disabled>
+                                                                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" disabled>
                                                                                 Pendiente de validación
                                                                             </button>
                                                                         @endif
@@ -924,7 +1015,7 @@
                                                                                 Ver reporte OM
                                                                             </a>
                                                                         @else
-                                                                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" disabled>
+                                                                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" disabled>
                                                                                 Pendiente de validación
                                                                             </button>
                                                                         @endif
@@ -962,7 +1053,7 @@
 
                                                                                 <div class="tw-modal-cuerpo">
                                                                                     @if($planAcciones->isEmpty())
-                                                                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800">
+                                                                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:dark:border-sky-500/30 tw:dark:bg-sky-500/15 tw:dark:text-sky-400">
                                                                                             No hay acciones ni correcciones registradas.
                                                                                         </div>
                                                                                     @else
@@ -980,9 +1071,9 @@
 
                                                                                             <tbody>
                                                                                             @if($accionesCorrectivas->count() > 0)
-                                                                                                <tr class="tw:bg-brand-50">
+                                                                                                <tr class="tw:bg-brand-50 tw:dark:bg-brand-500/15">
                                                                                                     <td colspan="6">
-                                                                                                        <strong style="color:blue;">Acciones Correctivas NC</strong>
+                                                                                                        <strong class="tw:text-brand-500 tw:dark:text-brand-400">Acciones Correctivas NC</strong>
                                                                                                     </td>
                                                                                                 </tr>
 
@@ -1019,17 +1110,17 @@
                                                                                                                     </a>
                                                                                                                 @endif
                                                                                                             @else
-                                                                                                                <div class="tw:text-gray-500" style="margin-top: 4px;">Sin PDF cargado</div>
+                                                                                                                <div class="tw:text-gray-500 tw:dark:text-gray-400" style="margin-top: 4px;">Sin PDF cargado</div>
                                                                                                             @endif
 
                                                                                                             @if(isset($plan->estado) && (int) $plan->estado === 1)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700" style="display: inline-block; margin-top: 4px;">Autorizada</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700 tw:dark:bg-green-500/15 tw:dark:text-green-500" style="display: inline-block; margin-top: 4px;">Autorizada</span>
                                                                                                             @elseif(isset($plan->estado) && (int) $plan->estado === 2)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:text-amber-700" style="display: inline-block; margin-top: 4px;">En revisión</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:text-amber-700 tw:dark:bg-amber-500/15 tw:dark:text-amber-400" style="display: inline-block; margin-top: 4px;">En revisión</span>
                                                                                                             @elseif(isset($plan->estado) && (int) $plan->estado === 3)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600" style="display: inline-block; margin-top: 4px;">Rechazada</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600 tw:dark:bg-red-500/15 tw:dark:text-red-500" style="display: inline-block; margin-top: 4px;">Rechazada</span>
                                                                                                             @else
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:text-gray-700" style="display: inline-block; margin-top: 4px;">Pendiente</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:text-gray-700 tw:dark:bg-white/5 tw:dark:text-white/80" style="display: inline-block; margin-top: 4px;">Pendiente</span>
                                                                                                             @endif
                                                                                                         </td>
                                                                                                     </tr>
@@ -1039,7 +1130,7 @@
                                                                                             @if($correcciones->count() > 0)
                                                                                                 <tr class="tw:bg-amber-50">
                                                                                                     <td colspan="6">
-                                                                                                        <strong style="color:blue;">Correcciones NC</strong>
+                                                                                                        <strong class="tw:text-brand-500 tw:dark:text-brand-400">Correcciones NC</strong>
                                                                                                     </td>
                                                                                                 </tr>
 
@@ -1076,17 +1167,17 @@
                                                                                                                     </a>
                                                                                                                 @endif
                                                                                                             @else
-                                                                                                                <div class="tw:text-gray-500" style="margin-top: 4px;">Sin PDF cargado</div>
+                                                                                                                <div class="tw:text-gray-500 tw:dark:text-gray-400" style="margin-top: 4px;">Sin PDF cargado</div>
                                                                                                             @endif
 
                                                                                                             @if(isset($plan->estado) && (int) $plan->estado === 1)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700" style="display: inline-block; margin-top: 4px;">Autorizada</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700 tw:dark:bg-green-500/15 tw:dark:text-green-500" style="display: inline-block; margin-top: 4px;">Autorizada</span>
                                                                                                             @elseif(isset($plan->estado) && (int) $plan->estado === 2)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:text-amber-700" style="display: inline-block; margin-top: 4px;">En revisión</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:text-amber-700 tw:dark:bg-amber-500/15 tw:dark:text-amber-400" style="display: inline-block; margin-top: 4px;">En revisión</span>
                                                                                                             @elseif(isset($plan->estado) && (int) $plan->estado === 3)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600" style="display: inline-block; margin-top: 4px;">Rechazada</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600 tw:dark:bg-red-500/15 tw:dark:text-red-500" style="display: inline-block; margin-top: 4px;">Rechazada</span>
                                                                                                             @else
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:text-gray-700" style="display: inline-block; margin-top: 4px;">Pendiente</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:text-gray-700 tw:dark:bg-white/5 tw:dark:text-white/80" style="display: inline-block; margin-top: 4px;">Pendiente</span>
                                                                                                             @endif
                                                                                                         </td>
                                                                                                     </tr>
@@ -1096,7 +1187,7 @@
                                                                                             @if($accionesOMPlan->count() > 0)
                                                                                                 <tr class="tw:bg-green-50">
                                                                                                     <td colspan="6">
-                                                                                                        <strong style="color:blue;">Acciones de oportunidad de mejora</strong>
+                                                                                                        <strong class="tw:text-brand-500 tw:dark:text-brand-400">Acciones de oportunidad de mejora</strong>
                                                                                                     </td>
                                                                                                 </tr>
 
@@ -1133,17 +1224,17 @@
                                                                                                                     </a>
                                                                                                                 @endif
                                                                                                             @else
-                                                                                                                <div class="tw:text-gray-500" style="margin-top: 4px;">Sin PDF cargado</div>
+                                                                                                                <div class="tw:text-gray-500 tw:dark:text-gray-400" style="margin-top: 4px;">Sin PDF cargado</div>
                                                                                                             @endif
 
                                                                                                             @if(isset($plan->estado) && (int) $plan->estado === 1)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700" style="display: inline-block; margin-top: 4px;">Autorizada</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-green-50 tw:text-green-700 tw:dark:bg-green-500/15 tw:dark:text-green-500" style="display: inline-block; margin-top: 4px;">Autorizada</span>
                                                                                                             @elseif(isset($plan->estado) && (int) $plan->estado === 2)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:text-amber-700" style="display: inline-block; margin-top: 4px;">En revisión</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:text-amber-700 tw:dark:bg-amber-500/15 tw:dark:text-amber-400" style="display: inline-block; margin-top: 4px;">En revisión</span>
                                                                                                             @elseif(isset($plan->estado) && (int) $plan->estado === 3)
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600" style="display: inline-block; margin-top: 4px;">Rechazada</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-red-50 tw:text-red-600 tw:dark:bg-red-500/15 tw:dark:text-red-500" style="display: inline-block; margin-top: 4px;">Rechazada</span>
                                                                                                             @else
-                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:text-gray-700" style="display: inline-block; margin-top: 4px;">Pendiente</span>
+                                                                                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:text-gray-700 tw:dark:bg-white/5 tw:dark:text-white/80" style="display: inline-block; margin-top: 4px;">Pendiente</span>
                                                                                                             @endif
                                                                                                         </td>
                                                                                                     </tr>
@@ -1152,7 +1243,7 @@
 
                                                                                             @if($accionesCorrectivas->count() == 0 && $correcciones->count() == 0 && $accionesOMPlan->count() == 0)
                                                                                                 <tr>
-                                                                                                    <td colspan="6" class="tw:text-center tw:text-gray-500">
+                                                                                                    <td colspan="6" class="tw:text-center tw:text-gray-500 tw:dark:text-gray-400">
                                                                                                         No hay acciones registradas.
                                                                                                     </td>
                                                                                                 </tr>
@@ -1191,7 +1282,7 @@
                                                                             }
                                                                         }
                                                                     @endphp
-                                                                    <span class="{{ ['success' => 'tw:bg-green-50 tw:text-green-700', 'info' => 'tw:bg-sky-50 tw:text-sky-600', 'warning' => 'tw:bg-amber-50 tw:text-amber-700', 'danger' => 'tw:bg-red-50 tw:text-red-600', 'primary' => 'tw:bg-brand-50 tw:text-brand-500'][$labelClass] ?? 'tw:bg-gray-100 tw:text-gray-700' }} tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium">{{ $estadoTexto }}</span>
+                                                                    <span class="{{ ['success' => 'tw:bg-green-50 tw:text-green-700 tw:dark:bg-green-500/15 tw:dark:text-green-500', 'info' => 'tw:bg-sky-50 tw:text-sky-600 tw:dark:bg-sky-500/15 tw:dark:text-sky-500', 'warning' => 'tw:bg-amber-50 tw:text-amber-700 tw:dark:bg-amber-500/15 tw:dark:text-amber-400', 'danger' => 'tw:bg-red-50 tw:text-red-600 tw:dark:bg-red-500/15 tw:dark:text-red-500', 'primary' => 'tw:bg-brand-50 tw:text-brand-500 tw:dark:bg-brand-500/15 tw:dark:text-brand-400'][$labelClass] ?? 'tw:bg-gray-100 tw:text-gray-700 tw:dark:bg-white/5 tw:dark:text-white/80' }} tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium">{{ $estadoTexto }}</span>
 
                                                                     @if((int) $accion->estado === 6 && (!isset($accion->estado_cierre) || (int) $accion->estado_cierre !== 3))
                                                                         <form method="POST"
@@ -1230,7 +1321,7 @@
                                                                                     </div>
 
                                                                                     <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                                                                                        <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
+                                                                                        <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
                                                                                             Cerrar
                                                                                         </button>
                                                                                     </div>
@@ -1247,7 +1338,7 @@
                                                                         @csrf
                                                                         @method('PUT')
 
-                                                                        <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"
+                                                                        <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:dark:border-gray-700 tw:dark:bg-gray-900 tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:dark:disabled:bg-gray-800 tw:dark:disabled:text-gray-500 tw:h-11"
                                                                                 name="estado"
                                                                                 {{ in_array($accion->estado, [6, 7]) ? 'disabled' : '' }}
                                                                                 required>
@@ -1281,13 +1372,13 @@
 
                                                                                 <div class="tw-modal-cuerpo">
                                                             <textarea id="textareaObs{{ $accion->id_responsable }}"
-                                                                      class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500"
+                                                                      class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:dark:border-gray-700 tw:dark:bg-gray-900 tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:dark:disabled:bg-gray-800 tw:dark:disabled:text-gray-500"
                                                                       rows="4"
                                                                       placeholder="Escribe las observaciones..."></textarea>
                                                                                 </div>
 
                                                                                 <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                                                                                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
+                                                                                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
                                                                                         Cancelar
                                                                                     </button>
 

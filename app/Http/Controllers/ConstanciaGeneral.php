@@ -96,7 +96,7 @@ class ConstanciaGeneral extends Controller
                                     and gnral_personales.tipo_usuario= ?', [$usuario]);
         $persona=$personall->id_personal;
         $etiqueta=DB::selectOne('SELECT etiqueta.descripcion from etiqueta WHERE id_etiqueta=1');
-        $etiqueta=$etiqueta->descripcion;
+        $etiqueta=$etiqueta?->descripcion;
 
 		$pdf=new PDF3($orientation='P',$unit='mm',$format='Letter');
 		#Establecemos los márgenes izquierda, arriba y derecha:

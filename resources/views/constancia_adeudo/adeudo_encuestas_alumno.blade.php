@@ -166,7 +166,7 @@
                     var id_alumno = $("#id_alumno").val();
                     
                     var id_carrera = $("#id_carrera").val();
-                    window.location.href='/encuestas_adeudo/enviar_datos_encuesta/'+id_carrera+"/"+id_alumno;
+                    TesvbPost.ir('/encuestas_adeudo/enviar_datos_encuesta/'+id_carrera+"/"+id_alumno);
 
             });
 

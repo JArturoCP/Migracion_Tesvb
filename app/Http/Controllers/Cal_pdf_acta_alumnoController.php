@@ -176,13 +176,13 @@ gnral_materias.creditos,eva_status_materia.nombre_status,gnral_materias.clave,ev
 
 
             $materia_promedio=DB::selectOne('SELECT SUM(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and calificacion >=70', [$materias->id_carga_academica]);
-            $materia_promedio=$materia_promedio->suma;
+            $materia_promedio=$materia_promedio?->suma;
 
             $contar_unidades_pasadas=DB::selectOne('SELECT count(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and calificacion >=70', [$materias->id_carga_academica]);
-            $contar_unidades_pasadas=$contar_unidades_pasadas->suma;
+            $contar_unidades_pasadas=$contar_unidades_pasadas?->suma;
 
             $contar_sumativa=DB::selectOne('SELECT count(esc) contar FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and esc=1', [$materias->id_carga_academica]);
-            $contar_sumativa=$contar_sumativa->contar;
+            $contar_sumativa=$contar_sumativa?->contar;
 
             if($contar_unidades_pasadas ==$materias->unidades){
                 if($materia_promedio == 0){

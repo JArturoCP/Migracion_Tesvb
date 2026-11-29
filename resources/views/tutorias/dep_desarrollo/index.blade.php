@@ -1,60 +1,62 @@
-@extends('tutorias.app_tutorias')
+@extends('layouts.panel')
+@include('tutorias.partials.recursos_panel', ['graficas' => true])
 @section('content')
-    <div class="container" id="ind">
-        <div class="row" v-show="menugrupos==true">
-            <div class="col-12">
-                <div class="row" >
-                    <div class="col-2 pt-2" v-for="grupo in grupos">
-                        <div class="card">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Generación @{{ grupo.generacion }}</h5>
-                                <a href="#" @click="getlista(grupo)" class="btn btn-outline-primary">Ver</a>
+<div class="tw-pantalla">
+    <div class="tw:w-full" id="ind" x-ignore>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-show="menugrupos==true">
+            <div class="tw:w-full tw:px-2">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" >
+                    <div class="tw:w-2/12 tw:pt-2 tw:px-2" v-for="grupo in grupos">
+                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:p-5 tw:sm:p-6 tw:text-center">
+                                <h5 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Generación @{{ grupo.generacion }}</h5>
+                                <a href="#" @click="getlista(grupo)" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="row" v-show="menu==true">
-            <div class="col-12">
-                <div class="row">
-                    <div class="col-12 pb-3">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-show="menu==true">
+            <div class="tw:w-full tw:px-2">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:pb-4 tw:px-2">
                         <i class="fas fa-chevron-right h5"></i>
-                        <a href="{{url('/tutorias/planeaciondesarrollo')}}" class="font-weight-bold h6 pb-1">GENERACIONES</a>
+                        <a href="{{url('/tutorias/planeaciondesarrollo')}}" class="h6 tw:font-semibold tw:pb-1">GENERACIONES</a>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card">
-                                <div class="card-header">
-                                    <div class="row"><div class="col-12 text-center">PLANEACIÓN @{{ gen }}</div></div>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:px-2">
+                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4"><div class="tw:w-full tw:text-center tw:px-2">PLANEACIÓN @{{ gen }}</div></div>
                                 </div>
-                                <div class="card-body" v-if="(lista==true && datos.length>0)">
-                                    <div class="row">
-                                        <div class="col-12">
+                                <div class="tw:p-5 tw:sm:p-6" v-if="(lista==true && datos.length>0)">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:px-2">
                                             <div class="tableFixHeadLista">
-                                                <data-table class=" col-12 table-hover table-sm" :data="datos" :columns-to-display="gridColumns">
+                                                <data-table class="tw:w-full tw-tabla-compacta tw:px-2" :data="datos" :columns-to-display="gridColumns">
                                                     <template slot="Fecha Inicio" scope="alumno">
-                                                        <div class="text-center pt-2">@{{ alumno.entry.fi_acti}}</div>
+                                                        <div class="tw:text-center tw:pt-2">@{{ alumno.entry.fi_acti}}</div>
                                                     </template>
                                                     <template slot="Fecha Fin" scope="alumno">
-                                                        <div class="text-center pt-2">@{{ alumno.entry.ff_acti}}</div>
+                                                        <div class="tw:text-center tw:pt-2">@{{ alumno.entry.ff_acti}}</div>
                                                     </template>
                                                     <template slot="Nombre Actividad" scope="alumno">
-                                                        <div class="text-center pt-2">@{{ alumno.entry.desc_actividad}}</div>
+                                                        <div class="tw:text-center tw:pt-2">@{{ alumno.entry.desc_actividad}}</div>
                                                     </template>
                                                     <template slot="Revisar" scope="alumno">
-                                                        <div class="text-center" v-if="alumno.entry.id_estado==1">
+                                                        <div class="tw:text-center" v-if="alumno.entry.id_estado==1">
                                                             <a>Actividad Aprobada</a>
                                                         </div>
-                                                        <div class="text-center" v-else-if="alumno.entry.id_estado==2" class="text-center">
-                                                            <button class="btn btn-outline-primary m-1"
+                                                        <div class="tw:text-center" v-else-if="alumno.entry.id_estado==2" class="tw:text-center">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                                     @click="des_ver(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Revisar Actividad"><i class="far fa-edit"></i>
                                                             </button>
                                                         </div>
-                                                        <div class="text-center" v-else-if="alumno.entry.id_estado==3">
-                                                            <button class="btn btn-outline-dark m-1"
+                                                        <div class="tw:text-center" v-else-if="alumno.entry.id_estado==3">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-800 tw:dark:text-white/90 tw:ring-1 tw:ring-gray-400 tw:ring-inset tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                                     @click="ver_corr(alumno.entry)" data-toggle="tooltip"
                                                                     data-placement="bottom"
                                                                     title="Actividad con Cambios"><i class="far fa-edit"></i>
@@ -62,7 +64,7 @@
                                                         </div>
                                                     </template>
                                                     <template slot="nodata">
-                                                        <div class=" alert font-weight-bold alert-danger text-center">Ningún dato encontrado</div>
+                                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:font-semibold tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">Ningún dato encontrado</div>
                                                     </template>
                                                 </data-table>
                                             </div>
@@ -70,10 +72,10 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-body" v-if="datos.length==0">
-                                <div class="row ">
-                                    <div class="col-12 alert-info alert text-center">
-                                        <h5 class="font-weight-bold">No se han asignado actividades</h5>
+                            <div class="tw:p-5 tw:sm:p-6" v-if="datos.length==0">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:text-center tw:px-2">
+                                        <h5 class="tw:font-semibold">No se han asignado actividades</h5>
                                     </div>
                                 </div>
                             </div>
@@ -239,4 +241,5 @@
             },
         });
     </script>
+</div>
 @endsection

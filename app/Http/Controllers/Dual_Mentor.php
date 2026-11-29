@@ -60,7 +60,7 @@ class Dual_Mentor extends Controller
           AND gnral_alumnos.id_carrera= ?', [$id_periodo, $id_carrera]);
 
         $estado_periodo=DB::selectOne('SELECT count(id_periodo)contar FROM gnral_periodos WHERE estado = 1 and id_periodo= ?', [$id_periodo]);
-        $estado_periodo=$estado_periodo->contar;
+        $estado_periodo=$estado_periodo?->contar;
 
         //dd($datos);
         return view('duales.Agregar_docentes_duales', compact('estudiantes','docentes','datos','estado_periodo','aviso'));

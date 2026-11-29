@@ -1,27 +1,26 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Titulacion')
+@include('partials.panel.recursos_app')
 @section('content')
-    <main class="col-md-12">
-        <div class="row">
-            <div class="col-md-5 col-md-offset-3">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h3 class=" text-center">Preparatorias</h3>
-                    </div>
-                </div>
+<div class="tw-pantalla">
+    <main class="tw:w-full tw:lg:w-full tw:px-2">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-5/12 tw:lg:ml-[25%] tw:px-2">
+                <x-panel.encabezado titulo="Preparatorias" :migas="['Titulación' => null]" />
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-2 col-md-offset-5">
-                <p style="text-align: center">Agregar preparatoria<button data-toggle="modal"  data-tooltip="true" data-placement="left" title="Agregar otra preparatoria" data-target="#modal_agregar_preparatoria" type="button" class="btn btn-success" >
-                        <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-2/12 tw:lg:ml-[41.6667%] tw:px-2">
+                <p class="tw:text-center">Agregar preparatoria<button data-toggle="modal"  data-tooltip="true" data-placement="left" title="Agregar otra preparatoria" data-target="#modal_agregar_preparatoria" type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" >
+                        <span class="fa fa-plus" aria-hidden="true"></span>
                     </button></p>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <table id="paginar_table" class="table table-bordered table-resposive">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table id="paginar_table" class="table-resposive tw-tabla tw-tabla-bordes">
                     <thead>
                     <tr>
                         <th>Número</th>
@@ -44,44 +43,43 @@
                             <td>{{$preparatoria->nom_entidad}}</td>
                                 <td>{{$preparatoria->tipo_estudio_antecedente}}</td>
                                 <td>{{$preparatoria->tipo_educativo_atecedente}}</td>
-                                <td class="text-center">
-                                    <button class="btn btn-primary editar_preparatoria" id="{{ $preparatoria->id_preparatoria }}">Editar preparatoria</button>
+                                <td class="tw:text-center">
+                                    <button class="editar_preparatoria tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{ $preparatoria->id_preparatoria }}">Editar preparatoria</button>
                                 </td>
 
                         </tr>
                     @endforeach
                     </tbody>
                 </table>
+</div>
             </div>
         </div>
 
     </main>
     {{-- Modal agregar preparatoria--}}
-    <div class="modal fade" id="modal_agregar_preparatoria" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
+    <x-panel.modal id="modal_agregar_preparatoria" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
 
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Agregar preparatoria</h4>
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Agregar preparatoria</h4>
                 </div>
-                <form class="form" id="form_reg_preparatoria" action="{{url("/titulacion/guardar_nueva_preparatoria/")}}" role="form" method="POST" >
+                <form class="" id="form_reg_preparatoria" action="{{url("/titulacion/guardar_nueva_preparatoria/")}}" role="form" method="POST" >
                     {{ csrf_field() }}
 
-                    <div class="row">
-                        <div class="col-md-10 col-md-offset-1">
-                            <div class="form-group">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                            <div class="tw:mb-4">
                                 <label for="nombre_preparatoria">Nombre preparatoria</label>
-                                <textarea class="form-control" id="nombre_preparatoria"  name="nombre_preparatoria" rows="2"  onkeyup="javascript:this.value=this.value.toUpperCase();" type="text"  required></textarea>
+                                <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" id="nombre_preparatoria"  name="nombre_preparatoria" rows="2"  onkeyup="javascript:this.value=this.value.toUpperCase();" type="text"  required></textarea>
                             </div>
 
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-10 col-md-offset-1">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                     <div class="dropdown">
                         <label for="id_decision">Selecciona entidad federativa de la preparatoria</label>
-                        <select class="form-control" id="id_entidad_federativa" name="id_entidad_federativa" >
+                        <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="id_entidad_federativa" name="id_entidad_federativa" >
                             <option disabled selected hidden>Selecciona una opción</option>
                             @foreach($estados as $estado)
                                 <option value="{{$estado->id_entidad_federativa}}"> {{$estado->nom_entidad }}</option>
@@ -91,11 +89,11 @@
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-md-10 col-md-offset-1">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                             <div class="dropdown">
                                 <label for="id_decision">Selecciona tipo de estudio de antecedente</label>
-                                <select class="form-control" id="id_tipo_estudio_antecedente" name="id_tipo_estudio_antecedente" >
+                                <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="id_tipo_estudio_antecedente" name="id_tipo_estudio_antecedente" >
                                     <option disabled selected hidden>Selecciona una opción</option>
                                     @foreach($tipo_estudio_antecedente as $tipo)
                                         <option value="{{$tipo->id_tipo_estudio_antecedente}}"> {{$tipo->tipo_estudio_antecedente }} (tipo educativo: {{$tipo->tipo_educativo_atecedente }})</option>
@@ -104,46 +102,43 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-10 col-md-offset-1">
+                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                        <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                         </div>
                     </div>
 
                 </form>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                    <button  type="button" id="guardar_preparatoria" class="btn btn-primary" >Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                    <button  type="button" id="guardar_preparatoria" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" >Guardar</button>
                 </div>
 
-            </div>
+            
 
-        </div>
-    </div>
+        
+    </x-panel.modal>
 
 
 
-    <div class="modal fullscreen-modal fade" id="modal_modificar_preparatoria" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog modal-lg" role="document">
-
-            <div class="modal-content">
-                <form id="form_editar_preparatoria" class="form" action="{{url("/titulacion/guardar_modificacion_preparatoria/")}}" role="form" method="POST" >
+    <x-panel.modal id="modal_modificar_preparatoria" tamano="lg" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <form id="form_editar_preparatoria" class="" action="{{url("/titulacion/guardar_modificacion_preparatoria/")}}" role="form" method="POST" >
                     {{ csrf_field() }}
-                    <div class="modal-header bg-info">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                        <h4 class="modal-title text-center" id="myModalLabel">Modificar preparatoria</h4>
+                    <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                        
+                        <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Modificar preparatoria</h4>
                     </div>
-                    <div class="modal-body">
+                    <div class="tw-modal-cuerpo">
                         <div id="contenedor_modificar_preparatoria">
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                        <button  type="submit" style="" class="btn btn-primary"  >Guardar modificación</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <button  type="submit" style="" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"  >Guardar modificación</button>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
 
 
@@ -211,4 +206,5 @@
 
         });
     </script>
+</div>
 @endsection

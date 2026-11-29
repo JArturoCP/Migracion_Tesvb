@@ -66,7 +66,7 @@ AND car.id_carrera NOT IN (15)');
 WHERE car.id_carrera NOT IN (9)
 AND car.id_carrera NOT IN (11)
 AND car.id_carrera NOT IN (15)');
-        $contar_c=$contar_c->contar;
+        $contar_c=$contar_c?->contar;
 
         $pdf = new PDF_Tutorias_PdfReporteSemetraliController();
         $pdf->AddPage();
@@ -383,7 +383,7 @@ AND reporte_tutor.id_asigna_generacion= ?', [$tutor->id_asigna_generacion]);
 
             $observaci = DB::selectOne('SELECT COUNT(id_carrera) contar from rep_institucional where observaciones != \'\' AND id_periodo = ? AND id_carrera = ?', [$periodo_actual, $id_c]);
 
-        $observaci = $observaci->contar;
+        $observaci = $observaci?->contar;
         if($observaci == 0){
             $pdf->Cell(20, 4, "", 1, 1, "C");
         }else{

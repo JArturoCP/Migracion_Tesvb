@@ -1,33 +1,31 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Titulación')
+@include('partials.panel.recursos_app', ['datepicker' => true])
 @section('content')
+<div class="tw-pantalla">
 
-    <main class="col-md-12">
-        <div class="row">
-            <div class="col-md-10 col-xs-10 col-md-offset-1">
+    <main class="tw:w-full tw:lg:w-full tw:px-2">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                 <p>
-                    <span class="glyphicon glyphicon-arrow-right"></span>
+                    <span class="fa fa-arrow-right"></span>
                     <a href="{{url("/titulacion/autorizados_jurado/".$datos_alumno->id_carrera)}}"> Estudiantes con jurado autorizado</a>
-                    <span class="glyphicon glyphicon-chevron-right"></span>
+                    <span class="fa fa-chevron-right"></span>
                     <span>Jurado de Titulación del Estudiante</span>
                 </p>
                 <br>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h1 class="panel-title text-center">Jurado de Titulación del Estudiante</h1>
-                    </div>
-                </div>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <x-panel.encabezado titulo="Jurado de Titulación del Estudiante" :migas="['Titulación' => null]" />
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-6 col-md-offset-3">
-                <div class="panel panel-info">
-                    <div class="panel-body">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:p-5 tw:sm:p-6">
                         <h4 for="deparamento">Número de cuenta: {{ $datos_alumno->no_cuenta}}  </h4>
                         <h4 for="deparamento"> Nombre del estudiante: {{ $datos_alumno->nombre_al }} {{ $datos_alumno->apaterno }} {{ $datos_alumno->amaterno }}</h4>
                         <h4 for="deparamento"> Carrera: {{ $datos_alumno->carrera}}</h4>
@@ -40,22 +38,18 @@
             </div>
         </div>
         @if($datos_alumno->honorifica == 1)
-            <div class="row">
-                <div class="col-md-6 col-md-offset-3">
-                    <div class="panel panel-success">
-                        <div class="panel-heading">
-                            <h3 class="panel-title text-center">Con Mención honorifica<br>
-                            </h3>
-                        </div>
-                    </div>
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
+                    <x-panel.encabezado titulo="Con Mención honorifica" :migas="['Titulación' => null]" />
                 </div>
             </div>
         @endif
-        <div class="row">
-            <div class="col-md-6 col-md-offset-3">
-                <div class="panel panel-info">
-                    <div class="panel-body">
-                        <table class="table table-bordered">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:p-5 tw:sm:p-6">
+                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                             <thead>
                             <tr>
                                 <th>Nombre del documento </th>
@@ -67,20 +61,20 @@
                             <tr>
                                 <td>Oficio de notificación del Jurado (Jefe de División) </td>
                                 @if($datos_alumno->id_oficio_noti_jurado_jefe == 0)
-                                    <td><button id="capturar_dat_jefe" class="btn btn-primary">Capturar fecha y número de oficio</button></td>
+                                    <td><button id="capturar_dat_jefe" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Capturar fecha y número de oficio</button></td>
                                 @elseif($datos_alumno->id_oficio_noti_jurado_jefe == 1)
                                     <td>
                                         Fecha del oficio: <b>{{ $datos_alumno->fecha_oficio_noti_jurado_jefe }}</b> <br>
                                         Número de oficio: <b>{{ $datos_alumno->oficio_noti_jurado_jefe }}</b> <br>
-                                        <button id="editar_dat_jefe" class="btn btn-primary">Modificar</button>
-                                        <button id="autorizar_dat_jefe" class="btn btn-success">Autorizar</button>
+                                        <button id="editar_dat_jefe" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar</button>
+                                        <button id="autorizar_dat_jefe" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Autorizar</button>
                                     </td>
                                 @elseif($datos_alumno->id_oficio_noti_jurado_jefe == 2)
 
                                     <td>
                                         Fecha del oficio: <b>{{ $datos_alumno->fecha_oficio_noti_jurado_jefe }}</b> <br>
                                         Número de oficio: <b>{{ $datos_alumno->oficio_noti_jurado_jefe }}</b> <br>
-                                        <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/pdf_oficio_notificacion_jefe/'.$datos_alumno->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
+                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/pdf_oficio_notificacion_jefe/'.$datos_alumno->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
 
 
                                     </td>
@@ -89,20 +83,20 @@
                             <tr>
                                 <td>Oficio de notificación del Jurado (Estudiante) </td>
                                 @if($datos_alumno->id_oficio_noti_jurado_estudiante  == 0)
-                                    <td><button id="capturar_dat_estudiante" class="btn btn-primary">Capturar fecha y número de oficio</button></td>
+                                    <td><button id="capturar_dat_estudiante" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Capturar fecha y número de oficio</button></td>
                                 @elseif($datos_alumno->id_oficio_noti_jurado_estudiante  == 1)
                                     <td>
                                         Fecha del oficio: <b>{{ $datos_alumno->fecha_oficio_noti_jurado_estudiante }}</b> <br>
                                         Número de oficio: <b>{{ $datos_alumno->oficio_noti_jurado_estudiante }}</b> <br>
-                                        <button id="editar_dat_estudiante" class="btn btn-primary">Modificar</button>
-                                        <button id="autorizar_dat_estudiante" class="btn btn-success">Autorizar</button>
+                                        <button id="editar_dat_estudiante" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar</button>
+                                        <button id="autorizar_dat_estudiante" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Autorizar</button>
                                     </td>
                                 @elseif($datos_alumno->id_oficio_noti_jurado_estudiante == 2)
 
                                     <td>
                                         Fecha del oficio: <b>{{ $datos_alumno->fecha_oficio_noti_jurado_estudiante }}</b> <br>
                                         Número de oficio: <b>{{ $datos_alumno->oficio_noti_jurado_estudiante }}</b> <br>
-                                        <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/pdf_oficio_notificacion_estudiante/'.$datos_alumno->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
+                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/pdf_oficio_notificacion_estudiante/'.$datos_alumno->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
 
 
                                     </td>
@@ -111,7 +105,7 @@
                             <tr>
                                 <td>Carta de compromiso</td>
                                 <td>
-                                <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/pdf_carta_compromiso/'.$datos_alumno->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
+                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/pdf_carta_compromiso/'.$datos_alumno->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
                                 </td>
 
                             </tr>
@@ -119,20 +113,20 @@
                                <tr>
                                 <td>Mención honorifica</td>
                                    @if($datos_alumno->id_mencion_honorifica  == 0)
-                                       <td><button id="capturar_dat_honorifica" class="btn btn-primary">Capturar fecha y número de oficio</button></td>
+                                       <td><button id="capturar_dat_honorifica" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Capturar fecha y número de oficio</button></td>
                                    @elseif($datos_alumno->id_mencion_honorifica  == 1)
                                        <td>
                                            Fecha del oficio: <b>{{ $datos_alumno->fecha_mencion_honorifica }}</b> <br>
                                            Número de oficio: <b>{{ $datos_alumno->mencion_honorifica }}</b> <br>
-                                           <button id="editar_dat_honorifica" class="btn btn-primary">Modificar</button>
-                                           <button id="autorizar_dat_honorifica" class="btn btn-success">Autorizar</button>
+                                           <button id="editar_dat_honorifica" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar</button>
+                                           <button id="autorizar_dat_honorifica" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Autorizar</button>
                                        </td>
                                    @elseif($datos_alumno->id_mencion_honorifica == 2)
 
                                        <td>
                                            Fecha del oficio: <b>{{ $datos_alumno->fecha_mencion_honorifica }}</b> <br>
                                            Número de oficio: <b>{{ $datos_alumno->mencion_honorifica }}</b> <br>
-                                           <button type="button" class="btn btn-primary center" onclick="window.open('{{url('/titulacion/pdf_mencion_honorifica/'.$datos_alumno->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
+                                           <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:text-center tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/titulacion/pdf_mencion_honorifica/'.$datos_alumno->id_fecha_jurado_alumn)}}')">Imprimir oficio</button>
 
 
                                        </td>
@@ -142,6 +136,7 @@
 
                             </tbody>
                         </table>
+</div>
                     </div>
                 </div>
             </div>
@@ -150,10 +145,10 @@
 
 
 
-        <div class="row">
-            <div class="col-md-6 col-md-offset-3">
-                <div class="panel panel-info">
-                    <div class="panel-body">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:p-5 tw:sm:p-6">
                          <h2 for="deparamento">Fecha Titulación: {{ $datos_alumno->fecha_titulacion }}</h2>
                         <h2 for="deparamento">Horario de titulación: {{ $hora->horario_dia }}</h2>
                     </div>
@@ -161,11 +156,12 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-6 col-md-offset-3">
-                <div class="panel panel-info">
-                    <div class="panel-body">
-                        <table class="table table-bordered">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-6/12 tw:lg:ml-[25%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:p-5 tw:sm:p-6">
+                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                             <thead>
                             <tr>
                                 <th>Jurado</th>
@@ -178,37 +174,38 @@
                             <tr>
                                 <td>Presidente </td>
                                 <td>{{ $dato_presidente->nombre }}</td>
-                                <td><button id="modificar_presidente" class="btn btn-primary">Modificar presidente</button></td>
+                                <td><button id="modificar_presidente" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar presidente</button></td>
 
                                </tr>
                             <tr>
                                 <td>Secretario</td>
 
                                 <td>{{ $dato_secretario->nombre }}</td>
-                                <td><button id="modificar_secretario" class="btn btn-primary">Modificar secretario</button></td>
+                                <td><button id="modificar_secretario" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar secretario</button></td>
                              </tr>
                             <tr>
                                 <td>Vocal</td>
                                 <td>{{ $dato_vocal->nombre }}</td>
-                                <td><button id="modificar_vocal" class="btn btn-primary">Modificar vocal</button></td>
+                                <td><button id="modificar_vocal" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar vocal</button></td>
 
 
                             </tr>
                             <tr>
                                 <td>Suplente</td>
                                 <td>{{ $dato_suplente->nombre }}</td>
-                                <td><button id="modificar_suplente" class="btn btn-primary">Modificar suplente</button></td>
+                                <td><button id="modificar_suplente" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar suplente</button></td>
                                </tr>
                             </tbody>
                         </table>
+</div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="row">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
         </div>
-        <div class="row">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <p></p>
 
         </div>
@@ -219,24 +216,22 @@
 
     </main>
     {{--agregar fecha y nuemero de oficio  del oficio de notificacionjefe de division--}}
-    <div class="modal fade" id="modal_agregar_dat_jefe" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Oficio de notificación del Jurado (Jefe de División) </h4>
+    <x-panel.modal id="modal_agregar_dat_jefe" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Oficio de notificación del Jurado (Jefe de División) </h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_agregar_dat_jefe" class="form" action="{{url("/titulacion/guardar_datos_oficio_notificacion_jefe/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_agregar_dat_jefe" class="" action="{{url("/titulacion/guardar_datos_oficio_notificacion_jefe/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
                                     <label for="deparamento">Selecciona fecha del oficio de notificacion del jurado (Jefe de División)</label>
-                                    <div class='input-group date' style='font-size: 25px; size: 25px;' data-date-format="dd-mm-yyyy" id='datetimepicker11' >
-                                        <input type='text' id="fecha_oficio_jefe" name="fecha_oficio_jefe" class="form-control" required />
-                                        <span class="input-group-addon" >
-                                        <span class="glyphicon glyphicon-calendar">
+                                    <div class='date tw:flex tw:w-full tw:items-stretch' data-date-format="dd-mm-yyyy" id='datetimepicker11'  style="font-size: 25px; size: 25px">
+                                        <input type='text' id="fecha_oficio_jefe" name="fecha_oficio_jefe" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required />
+                                        <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" >
+                                        <span class="fa fa-calendar">
                                      </span>
                                     </span>
                                     </div>
@@ -244,11 +239,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Jefe de División)<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="numero_oficio_jefe" name="numero_oficio_jefe" type="text"   placeholder="Ingresa número de oficio de notificacion del jurado (Jefe de División)"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Jefe de División)<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="numero_oficio_jefe" name="numero_oficio_jefe" type="text"   placeholder="Ingresa número de oficio de notificacion del jurado (Jefe de División)"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
 
                                 </div>
                             </div>
@@ -258,35 +253,33 @@
                     </form>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_agregar_dat_jefe" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_agregar_dat_jefe" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin agregar fecha y nuemero de oficio  del oficio de notificacionjefe de division--}}
     {{--editar fecha y nuemero de oficio  del oficio de notificacionjefe de division--}}
-    <div class="modal fade" id="modal_editar_dat_jefe" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Modificar datos del oficio de notificación del jurado (Jefe de División) </h4>
+    <x-panel.modal id="modal_editar_dat_jefe" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Modificar datos del oficio de notificación del jurado (Jefe de División) </h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_editar_dat_jefe" class="form" action="{{url("/titulacion/guardar_editar_datos_oficio_notificacion_jefe/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_editar_dat_jefe" class="" action="{{url("/titulacion/guardar_editar_datos_oficio_notificacion_jefe/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
                                     <label for="deparamento">Selecciona fecha del oficio de notificacion del jurado (Jefe de visión)</label>
-                                    <div class='input-group date' style='font-size: 25px; size: 25px;' data-date-format="dd-mm-yyyy" id='datetimepicker12' >
-                                        <input type='text' id="fecha_oficio_jefes" name="fecha_oficio_jefes"  value="{{ $datos_alumno->fecha_oficio_noti_jurado_jefe}}" class="form-control" required />
-                                        <span class="input-group-addon" >
-                                        <span class="glyphicon glyphicon-calendar">
+                                    <div class='date tw:flex tw:w-full tw:items-stretch' data-date-format="dd-mm-yyyy" id='datetimepicker12'  style="font-size: 25px; size: 25px">
+                                        <input type='text' id="fecha_oficio_jefes" name="fecha_oficio_jefes"  value="{{ $datos_alumno->fecha_oficio_noti_jurado_jefe}}" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required />
+                                        <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" >
+                                        <span class="fa fa-calendar">
                                      </span>
                                     </span>
                                     </div>
@@ -294,11 +287,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Jefe de visión)<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="numero_oficio_jefes" name="numero_oficio_jefes" type="text"   placeholder="Ingresa número de oficio de notificacion del jurado (Jefe de visión)"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" value="{{ $datos_alumno->oficio_noti_jurado_jefe }}"  required/>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Jefe de visión)<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="numero_oficio_jefes" name="numero_oficio_jefes" type="text"   placeholder="Ingresa número de oficio de notificacion del jurado (Jefe de visión)"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" value="{{ $datos_alumno->oficio_noti_jurado_jefe }}"  required/>
 
                                 </div>
                             </div>
@@ -308,31 +301,29 @@
                     </form>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_editar_agregar_dat_jefe" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_editar_agregar_dat_jefe" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin editar fecha y nuemero de oficio  del oficio de notificacionjefe de division--}}
     {{--autorizar fecha y nuemero de oficio  del oficio de notificacionjefe de division --}}
 
-    <div class="modal fade" id="modal_autorizar_oficio_jefe" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Autorizar fecha y número de oficio de notificacion (jefe de division)</h4>
+    <x-panel.modal id="modal_autorizar_oficio_jefe" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Autorizar fecha y número de oficio de notificacion (jefe de division)</h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_autorizar_oficio_jefe" class="form" action="{{url("/titulacion/autorizar_datos_oficio_notificacion_jefe/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_autorizar_oficio_jefe" class="" action="{{url("/titulacion/autorizar_datos_oficio_notificacion_jefe/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
 
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                                 <h3>¿Seguro que quieres autorizar fecha y número, ya no podras hacer ninguna modificación? </h3>
                             </div>
                         </div>
@@ -340,36 +331,34 @@
 
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_autorizar_oficio_jefe" class="btn btn-success">Aceptar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_autorizar_oficio_jefe" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Aceptar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--autorizar fecha y nuemero de oficio  del oficio de notificacionjefe de division--}}
 
     {{--agregar fecha y nuemero de oficio  del oficio de notificacion estudiante--}}
-    <div class="modal fade" id="modal_agregar_dat_estudiante" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Oficio de notificación del Jurado (Estudiante) </h4>
+    <x-panel.modal id="modal_agregar_dat_estudiante" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Oficio de notificación del Jurado (Estudiante) </h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_agregar_dat_estudiante" class="form" action="{{url("/titulacion/guardar_datos_oficio_notificacion_estudiante/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_agregar_dat_estudiante" class="" action="{{url("/titulacion/guardar_datos_oficio_notificacion_estudiante/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
                                     <label for="deparamento">Selecciona fecha del oficio de notificacion del jurado (Estudiante)</label>
-                                    <div class='input-group date' style='font-size: 25px; size: 25px;' data-date-format="dd-mm-yyyy" id='datetimepicker13' >
-                                        <input type='text' id="fecha_oficio_estudiante" name="fecha_oficio_estudiante" class="form-control" required />
-                                        <span class="input-group-addon" >
-                                        <span class="glyphicon glyphicon-calendar">
+                                    <div class='date tw:flex tw:w-full tw:items-stretch' data-date-format="dd-mm-yyyy" id='datetimepicker13'  style="font-size: 25px; size: 25px">
+                                        <input type='text' id="fecha_oficio_estudiante" name="fecha_oficio_estudiante" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required />
+                                        <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" >
+                                        <span class="fa fa-calendar">
                                      </span>
                                     </span>
                                     </div>
@@ -377,11 +366,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Estudiante)<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="numero_oficio_estudiante" name="numero_oficio_estudiante" type="text"   placeholder="Ingresa número de oficio de notificacion del jurado (Estudiante)"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Estudiante)<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="numero_oficio_estudiante" name="numero_oficio_estudiante" type="text"   placeholder="Ingresa número de oficio de notificacion del jurado (Estudiante)"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
 
                                 </div>
                             </div>
@@ -391,36 +380,34 @@
                     </form>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_agregar_dat_estudiante" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_agregar_dat_estudiante" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin agregar fecha y nuemero de oficio  del oficio de notificacionjefe de division--}}
 
     {{--editar fecha y nuemero de oficio  del oficio de notificacion estudiantes--}}
-    <div class="modal fade" id="modal_editar_dat_estudiante" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Modificar datos del oficio de notificación del jurado (Estudiante) </h4>
+    <x-panel.modal id="modal_editar_dat_estudiante" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Modificar datos del oficio de notificación del jurado (Estudiante) </h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_editar_dat_estudiante" class="form" action="{{url("/titulacion/guardar_editar_datos_oficio_notificacion_estudiante/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_editar_dat_estudiante" class="" action="{{url("/titulacion/guardar_editar_datos_oficio_notificacion_estudiante/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
                                     <label for="deparamento">Selecciona fecha del oficio de notificacion del jurado (Estudiante)</label>
-                                    <div class='input-group date' style='font-size: 25px; size: 25px;' data-date-format="dd-mm-yyyy" id='datetimepicker14' >
-                                        <input type='text' id="fecha_oficio_estudiantes" name="fecha_oficio_estudiantes"  value="{{ $datos_alumno->fecha_oficio_noti_jurado_estudiante}}" class="form-control" required />
-                                        <span class="input-group-addon" >
-                                        <span class="glyphicon glyphicon-calendar">
+                                    <div class='date tw:flex tw:w-full tw:items-stretch' data-date-format="dd-mm-yyyy" id='datetimepicker14'  style="font-size: 25px; size: 25px">
+                                        <input type='text' id="fecha_oficio_estudiantes" name="fecha_oficio_estudiantes"  value="{{ $datos_alumno->fecha_oficio_noti_jurado_estudiante}}" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required />
+                                        <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" >
+                                        <span class="fa fa-calendar">
                                      </span>
                                     </span>
                                     </div>
@@ -428,11 +415,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Estudiante)<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="numero_oficio_estudiantes" name="numero_oficio_estudiantes" type="text"   placeholder="Ingresa número de oficio de notificacion del jurado (Estudiante)"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" value="{{ $datos_alumno->oficio_noti_jurado_estudiante }}"  required/>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Estudiante)<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="numero_oficio_estudiantes" name="numero_oficio_estudiantes" type="text"   placeholder="Ingresa número de oficio de notificacion del jurado (Estudiante)"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" value="{{ $datos_alumno->oficio_noti_jurado_estudiante }}"  required/>
 
                                 </div>
                             </div>
@@ -442,31 +429,29 @@
                     </form>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_editar_agregar_dat_estudiante" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_editar_agregar_dat_estudiante" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin editar fecha y nuemero de oficio  del oficio de notificacion estudiantes--}}
     {{--autorizar fecha y nuemero de oficio  del oficio de notificacion estudiante --}}
 
-    <div class="modal fade" id="modal_autorizar_oficio_estudiante" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Autorizar fecha y número de oficio de notificacion (estudiante)</h4>
+    <x-panel.modal id="modal_autorizar_oficio_estudiante" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Autorizar fecha y número de oficio de notificacion (estudiante)</h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_autorizar_oficio_estudiante" class="form" action="{{url("/titulacion/autorizar_datos_oficio_notificacion_estudiante/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_autorizar_oficio_estudiante" class="" action="{{url("/titulacion/autorizar_datos_oficio_notificacion_estudiante/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
 
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                                 <h3>¿Seguro que quieres autorizar fecha y número, ya no podras hacer ninguna modificación? </h3>
                             </div>
                         </div>
@@ -474,36 +459,34 @@
 
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_autorizar_oficio_estudiante" class="btn btn-success">Aceptar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_autorizar_oficio_estudiante" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Aceptar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--autorizar fecha y nuemero de oficio  del oficio de notificacionjefe de estudiante--}}
 
     {{--agregar mencion honorifica--}}
-    <div class="modal fade" id="modal_agregar_dat_honorifica" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Mención honorifica </h4>
+    <x-panel.modal id="modal_agregar_dat_honorifica" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Mención honorifica </h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_agregar_dat_honorifica" class="form" action="{{url("/titulacion/guardar_datos_mencion_honorifica/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_agregar_dat_honorifica" class="" action="{{url("/titulacion/guardar_datos_mencion_honorifica/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
                                     <label for="deparamento">Selecciona fecha del oficio de la mención honorifica</label>
-                                    <div class='input-group date' style='font-size: 25px; size: 25px;' data-date-format="dd-mm-yyyy" id='datetimepicker15' >
-                                        <input type='text' id="fecha_honorifica" name="fecha_honorifica" class="form-control" required />
-                                        <span class="input-group-addon" >
-                                        <span class="glyphicon glyphicon-calendar">
+                                    <div class='date tw:flex tw:w-full tw:items-stretch' data-date-format="dd-mm-yyyy" id='datetimepicker15'  style="font-size: 25px; size: 25px">
+                                        <input type='text' id="fecha_honorifica" name="fecha_honorifica" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required />
+                                        <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" >
+                                        <span class="fa fa-calendar">
                                      </span>
                                     </span>
                                     </div>
@@ -511,11 +494,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Número del oficio de la mención honorifica<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="numero_honorifica" name="numero_honorifica" type="text"   placeholder="Ingresa número del oficio de la mención honorifica"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Número del oficio de la mención honorifica<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="numero_honorifica" name="numero_honorifica" type="text"   placeholder="Ingresa número del oficio de la mención honorifica"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();"  required/>
 
                                 </div>
                             </div>
@@ -525,35 +508,33 @@
                     </form>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_agregar_dat_honorifica" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_agregar_dat_honorifica" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin agregar mencion honorifica--}}
     {{--editar fecha y nuemero de oficio honorifica--}}
-    <div class="modal fade" id="modal_editar_dat_honorifica" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Modificar datos del oficio de la mención honorifica </h4>
+    <x-panel.modal id="modal_editar_dat_honorifica" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Modificar datos del oficio de la mención honorifica </h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_editar_dat_honorifica" class="form" action="{{url("/titulacion/guardar_editar_datos_oficio_mencion_honorifica/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_editar_dat_honorifica" class="" action="{{url("/titulacion/guardar_editar_datos_oficio_mencion_honorifica/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
                                     <label for="deparamento">Selecciona fecha del oficio de la mención honorifica</label>
-                                    <div class='input-group date' style='font-size: 25px; size: 25px;' data-date-format="dd-mm-yyyy" id='datetimepicker16' >
-                                        <input type='text' id="fecha_honorificas" name="fecha_honorificas"  value="{{ $datos_alumno->fecha_mencion_honorifica}}" class="form-control" required />
-                                        <span class="input-group-addon" >
-                                        <span class="glyphicon glyphicon-calendar">
+                                    <div class='date tw:flex tw:w-full tw:items-stretch' data-date-format="dd-mm-yyyy" id='datetimepicker16'  style="font-size: 25px; size: 25px">
+                                        <input type='text' id="fecha_honorificas" name="fecha_honorificas"  value="{{ $datos_alumno->fecha_mencion_honorifica}}" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required />
+                                        <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" >
+                                        <span class="fa fa-calendar">
                                      </span>
                                     </span>
                                     </div>
@@ -561,11 +542,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
-                                <div class="form-group">
-                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Estudiante)<b style="color:red; font-size:23px;">*</b></label>
-                                    <input class="form-control"  id="numero_honorificas" name="numero_honorificas" type="text"   placeholder="Ingresa número del oficio de la mención honorifica"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" value="{{ $datos_alumno->mencion_honorifica }}"  required/>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                                <div class="tw:mb-4">
+                                    <label for="nombre_proyecto">Número de oficio de notificacion del jurado (Estudiante)<b class="tw:text-red-600 tw:dark:text-red-400" style="font-size: 23px">*</b></label>
+                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="numero_honorificas" name="numero_honorificas" type="text"   placeholder="Ingresa número del oficio de la mención honorifica"  style="text-transform:uppercase;"   onkeyup="javascript:this.value=this.value.toUpperCase();" value="{{ $datos_alumno->mencion_honorifica }}"  required/>
 
                                 </div>
                             </div>
@@ -575,31 +556,29 @@
                     </form>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_editar_agregar_dat_honorifica" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_editar_agregar_dat_honorifica" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin editar fecha y nuemero de oficio  honorifica--}}
     {{--autorizar fecha y nuemero de oficio  mencion honorifica --}}
 
-    <div class="modal fade" id="modal_autorizar_oficio_honorifica" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Autorizar fecha y número del oficio de la mención honorifica</h4>
+    <x-panel.modal id="modal_autorizar_oficio_honorifica" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Autorizar fecha y número del oficio de la mención honorifica</h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_autorizar_oficio_honorifica" class="form" action="{{url("/titulacion/autorizar_oficio_mencion_honorifica/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_autorizar_oficio_honorifica" class="" action="{{url("/titulacion/autorizar_oficio_mencion_honorifica/".$datos_alumno->id_fecha_jurado_alumn)}}" role="form" method="POST" >
                         {{ csrf_field() }}
 
-                        <div class="row">
-                            <div class="col-md-10 col-md-offset-1">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                            <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                                 <h3>¿Seguro que quieres autorizar fecha y número, ya no podras hacer ninguna modificación? </h3>
                             </div>
                         </div>
@@ -607,121 +586,113 @@
 
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_autorizar_oficio_honorifica" class="btn btn-success">Aceptar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_autorizar_oficio_honorifica" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Aceptar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--autorizar fecha y nuemero de oficio  mencion honorifica--}}
     {{--modificar presidente--}}
 
-    <div class="modal fade" id="modal_modificar_presidente" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Modificar Presidente</h4>
+    <x-panel.modal id="modal_modificar_presidente" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Modificar Presidente</h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_modificar_presidente" class="form" action="{{url("/titulacion/guardar_modificacion_presidente/")}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_modificar_presidente" class="" action="{{url("/titulacion/guardar_modificacion_presidente/")}}" role="form" method="POST" >
                         {{ csrf_field() }}
                         <div id="contenedor_modificar_presidente">
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_modificar_presidente" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_modificar_presidente" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin de modificar presidente--}}
 
     {{--modificar secretario--}}
 
-    <div class="modal fade" id="modal_modificar_secretario" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Modificar Secretario</h4>
+    <x-panel.modal id="modal_modificar_secretario" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Modificar Secretario</h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_modificar_secretario" class="form" action="{{url("/titulacion/guardar_modificacion_secretario/")}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_modificar_secretario" class="" action="{{url("/titulacion/guardar_modificacion_secretario/")}}" role="form" method="POST" >
                         {{ csrf_field() }}
                         <div id="contenedor_modificar_secretario">
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_modificar_secretario" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_modificar_secretario" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin de modificar secretario--}}
 
     {{--modificar vocal--}}
 
-    <div class="modal fade" id="modal_modificar_vocal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Modificar Vocal</h4>
+    <x-panel.modal id="modal_modificar_vocal" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Modificar Vocal</h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_modificar_vocal" class="form" action="{{url("/titulacion/guardar_modificacion_vocal/")}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_modificar_vocal" class="" action="{{url("/titulacion/guardar_modificacion_vocal/")}}" role="form" method="POST" >
                         {{ csrf_field() }}
                         <div id="contenedor_modificar_vocal">
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_modificar_vocal" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_modificar_vocal" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin de modificar vocal--}}
 
     {{--modificar suplente--}}
 
-    <div class="modal fade" id="modal_modificar_suplente" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Modificar Suplente</h4>
+    <x-panel.modal id="modal_modificar_suplente" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Modificar Suplente</h4>
                 </div>
-                <div class="modal-body">
-                    <form id="form_modificar_suplente" class="form" action="{{url("/titulacion/guardar_modificacion_suplente/")}}" role="form" method="POST" >
+                <div class="tw-modal-cuerpo">
+                    <form id="form_modificar_suplente" class="" action="{{url("/titulacion/guardar_modificacion_suplente/")}}" role="form" method="POST" >
                         {{ csrf_field() }}
                         <div id="contenedor_modificar_suplente">
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button id="guardar_modificar_suplente" class="btn btn-primary">Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button id="guardar_modificar_suplente" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
 
                 </div>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--fin de modificar suplente--}}
     <script type="text/javascript">
@@ -1143,4 +1114,5 @@
         });
 
     </script>
+</div>
 @endsection

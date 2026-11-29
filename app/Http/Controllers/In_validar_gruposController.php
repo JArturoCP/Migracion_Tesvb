@@ -118,7 +118,7 @@ class In_validar_gruposController extends Controller
         and in_voucher_pago.id_estado_valida_voucher=2 and in_voucher_pago.id_periodo_ingles= ? and gnral_alumnos.id_carrera= ?
         and gnral_alumnos.id_semestre= ? and gnral_alumnos.grupo= ?', [$periodo_ingles, $id_carrera, $id_semestre, $id_grupos_carrera]);
 
-        $estado_estudiantes=$estado_estudiantes->contar;
+        $estado_estudiantes=$estado_estudiantes?->contar;
 
         $estudiantes=DB::select('SELECT gnral_alumnos.id_alumno, gnral_alumnos.cuenta, gnral_alumnos.nombre, gnral_alumnos.apaterno,
         gnral_alumnos.amaterno FROM gnral_alumnos, in_voucher_pago where gnral_alumnos.id_usuario = in_voucher_pago.id_usuario
@@ -139,7 +139,7 @@ class In_validar_gruposController extends Controller
         and gnral_alumnos.id_alumno = in_carga_academica_ingles.id_alumno and in_validar_carga.id_alumno=gnral_alumnos.id_alumno
         and in_validar_carga.id_periodo=in_carga_academica_ingles.id_periodo_ingles and in_validar_carga.id_estado=2 ', [$id_nivel, $id_grupo, $periodo_ingles]);
 
-        $total_est_ins=$total_est_ins->contar;
+        $total_est_ins=$total_est_ins?->contar;
 
 
         $periodo_ingles = Session::get('periodo_ingles');

@@ -1,14 +1,16 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Titulación')
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true])
 @section('content')
+<div class="tw-pantalla">
 
-    <main class="col-md-12">
-        <div class="row">
-            <div class="col-md-10 col-xs-10 col-md-offset-1">
+    <main class="tw:w-full tw:lg:w-full tw:px-2">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                 <p>
-                    <span class="glyphicon glyphicon-arrow-right"></span>
+                    <span class="fa fa-arrow-right"></span>
                     <a href="{{url("/titulacion/documentacion_requisitos_titulacion")}}">Enviar documentación de los requisitos de Titulación </a>
-                    <span class="glyphicon glyphicon-chevron-right"></span>
+                    <span class="fa fa-chevron-right"></span>
                     <span>Documentación de Requisitos de Titulación Autorizada </span>
 
                 </p>
@@ -16,39 +18,32 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-success">
-                    <div class="panel-heading">
-                        <h3 class="panel-title text-center">Documentación de Requisitos de Titulación Autorizada <br>
-                            No. Cuenta: {{ $alumno->cuenta }} <br>
-                            Nombre del estudiante: {{ $alumno->nombre }}  {{ $alumno->apaterno }}  {{ $alumno->amaterno }}
-                        </h3>
-                    </div>
-                </div>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                <x-panel.encabezado titulo="Documentación de Requisitos de Titulación Autorizada No. Cuenta: {{ $alumno->cuenta }} Nombre del estudiante: {{ $alumno->nombre }} {{ $alumno->apaterno }} {{ $alumno->amaterno }}" :migas="['Titulación' => null]" />
             </div>
         </div>
         {{--
         <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
         <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
         --}}
-        <div id="envio_doc">
+        <div id="envio_doc" x-ignore>
 
 
 
 
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h3>Acta de nacimiento</h3><br>
                                 <br/>
 
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_acta_nac   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_acta_nac   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
                         </div>
@@ -57,72 +52,72 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h3>Curp<br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_curp   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_curp   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
-                                <h3>Certificado de preparatoria <b style="color: red;">(Documento legalizado y escaneado por los dos lados)</b><br>
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
+                                <h3>Certificado de preparatoria <b class="tw:text-red-600 tw:dark:text-red-400">(Documento legalizado y escaneado por los dos lados)</b><br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_certificado_prep   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_certificado_prep   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
-                                <h3>Certificado del TESVB <b style="color: red;">(Documento escaneado por los dos lados)</b><br>
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
+                                <h3>Certificado del TESVB <b class="tw:text-red-600 tw:dark:text-red-400">(Documento escaneado por los dos lados)</b><br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_certificado_tesvb   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_certificado_tesvb   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h3>Constancia de liberación del Servicio Social<br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_constancia_ss    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_constancia_ss    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
 
@@ -131,21 +126,21 @@
                 </div>
             </div>
             <template v-if="veri_constancia_ingles == 2">
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="panel panel-success">
-                            <div class="panel-body">
-                                <div class="col-md-4 ">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:p-5 tw:sm:p-6">
+                                <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                     <h3>Constancia de Acreditación del Idioma Ingles<br>
                                         <br/>
                                     </h3>
                                 </div>
-                                <div class="col-md-3 ">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>
-                                        <a  target="_blank" href="/certificado_ingles/@{{ingles.pdf_certificado   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/certificado_ingles/@{{ingles.pdf_certificado   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </div>
-                                <div class="col-md-3" style="text-align: left">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2 tw:text-left">
                                     <label>El departamento de Actividades Culturales y deportivas subió al sistema la Constancia de Acreditación del Idioma Ingles.</label>
                                 </div>
 
@@ -158,18 +153,18 @@
                 </div>
             </template>
             <template v-if="veri_constancia_ingles == 1">
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="panel panel-success">
-                            <div class="panel-body">
-                                <div class="col-md-4 ">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:p-5 tw:sm:p-6">
+                                <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                     <h3>Constancia de Acreditación del Idioma Ingles<br>
                                         <br/>
                                     </h3>
                                 </div>
-                                <div class="col-md-3 ">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>
-                                        <a  target="_blank" href="/titulacion/@{{docu.pdf_certificado_acred_ingles    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/titulacion/@{{docu.pdf_certificado_acred_ingles    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </div>
                             </div>
@@ -179,18 +174,18 @@
             </template>
 
             <template v-if="veri_egel == 1">
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="panel panel-success">
-                            <div class="panel-body">
-                                <div class="col-md-4 ">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:p-5 tw:sm:p-6">
+                                <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                     <h3>Reporte individual de resultados del EGEL (ceneval) <br>
                                         <br/>
                                     </h3>
                                 </div>
-                                <div class="col-md-3 ">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>
-                                        <a  target="_blank" href="/titulacion/@{{docu.pdf_reporte_result_egel    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/titulacion/@{{docu.pdf_reporte_result_egel    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </div>
                             </div>
@@ -198,11 +193,11 @@
                     </div>
                 </div>
             </template>
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h4>Opcion de titulación:<br>
                                     <br/>
 
@@ -267,10 +262,10 @@
 
                                 </h4>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <template v-if="docu.id_opcion_titulacion   != 8 ">
                                     <label>
-                                        <a  target="_blank" href="/titulacion/@{{docu.pdf_opcion_titulacion    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/titulacion/@{{docu.pdf_opcion_titulacion    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </template>
                             </div>
@@ -280,18 +275,18 @@
                 </div>
             </div>
             <template v-if="veri_anterior_10 == 0">
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="panel panel-success">
-                            <div class="panel-body">
-                                <div class="col-md-4 ">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:p-5 tw:sm:p-6">
+                                <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                     <h3>Acta de residencia profesional<br>
                                         <br/>
                                     </h3>
                                 </div>
-                                <div class="col-md-3 ">
+                                <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                     <label>
-                                        <a  target="_blank" href="/titulacion/@{{docu.pdf_acta_residencia    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/titulacion/@{{docu.pdf_acta_residencia    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </div>
 
@@ -304,18 +299,18 @@
                     </div>
                 </div>
             </template>
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h3>Constancia de No Adeudo<br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_constancia_adeudo   }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_constancia_adeudo   }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
                         </div>
@@ -323,18 +318,18 @@
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h3>Pago de registro de título profesional de licenciatura con timbre holograma<br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_pago_titulo    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_pago_titulo    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
 
@@ -343,18 +338,18 @@
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h3>Pago de constancia de no adeudo<br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_pago_contancia    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_pago_contancia    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
 
@@ -364,18 +359,18 @@
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h3>Pago de derecho de titulación<br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_pago_derecho_ti    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_pago_derecho_ti    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
                         </div>
@@ -383,18 +378,18 @@
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-10 col-md-offset-1">
-                    <div class="panel panel-success">
-                        <div class="panel-body">
-                            <div class="col-md-4 ">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <h3>Pago de integrantes a jurado<br>
                                     <br/>
                                 </h3>
                             </div>
-                            <div class="col-md-3 ">
+                            <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label>
-                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_pago_integrante_jurado    }}" class="btn btn-success "><i class="glyphicon glyphicon-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/titulacion/@{{docu.pdf_pago_integrante_jurado    }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
 
@@ -721,4 +716,5 @@
         }
     </style>
 
+</div>
 @endsection

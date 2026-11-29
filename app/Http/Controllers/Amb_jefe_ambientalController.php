@@ -429,7 +429,7 @@ ORDER BY amb_procedimientos.nom_procedimiento ASC');
             $proces['nombre_procedimiento']=$procedimiento->nom_procedimiento;
             $reg_doc=DB::selectOne('SELECT count(id_documentacion_encar)contar
        from amb_documentacion_encargados where id_periodo_amb= ? and id_encargado= ?', [$id_periodo, $procedimiento->id_encargado]);
-            $reg_doc=$reg_doc->contar;
+            $reg_doc=$reg_doc?->contar;
             if($reg_doc == 0){
                 $proces['estado_doc']=0;
             }else{

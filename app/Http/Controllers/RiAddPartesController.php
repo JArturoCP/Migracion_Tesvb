@@ -21,11 +21,11 @@ class RiAddPartesController extends Controller
         //dd("oki");
         $this->middleware('auth');
 
-        $this->id_unidad_admin=Session()->has('id_unidad_admin')?Session()->has('id_unidad_admin'):false;
-
-        if(!$this->id_unidad_admin)
-            return back();
-        else        $this->id_unidad_admin=session::get('id_unidad_admin');
+        // La sesión aún no está iniciada en el constructor: se lee al atender la petición.
+        $this->middleware(function ($request, $next) {
+            $this->id_unidad_admin = \Illuminate\Support\Facades\Session::get('id_unidad_admin', false);
+            return $next($request);
+        });
 
     }
 

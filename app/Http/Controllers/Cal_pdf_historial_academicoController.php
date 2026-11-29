@@ -343,7 +343,7 @@ class Cal_pdf_historial_academicoController extends Controller
         }
 
         $servicio_social=DB::selectOne('SELECT count(id_servicio_social) servicio FROM cal_servicio_social WHERE id_alumno= ?', [$id_alumno]);
-        $servicio_social=$servicio_social->servicio;
+        $servicio_social=$servicio_social?->servicio;
         if($servicio_social == 0){
             $servicio=0;
 
@@ -361,7 +361,7 @@ class Cal_pdf_historial_academicoController extends Controller
 
 
         $actividades_complementaria=DB::selectOne('SELECT count(id_actividades_comple)actividades from cal_actividades_complementarias WHERE id_alumno= ?', [$id_alumno]);
-        $actividades_complementaria=$actividades_complementaria->actividades;
+        $actividades_complementaria=$actividades_complementaria?->actividades;
         if($actividades_complementaria == 0){
             $actividades=0;
         }

@@ -15,19 +15,19 @@ class Resi_Registrar_anteproyectoController extends Controller
         $datosalumno=DB::selectOne('select * FROM gnral_alumnos WHERE id_usuario= ?', [$id_usuario]);
         $alumno=$datosalumno->id_alumno;
         $registro_proy=DB::selectOne('select count(resi_anteproyecto.id_anteproyecto) proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $registro_proy=$registro_proy->proy;
+        $registro_proy=$registro_proy?->proy;
          if($registro_proy ==0){
     $autorizar_proyecto=0;
              $reg_proy=0;
           }
          else{
              $reg_proy=DB::selectOne('select resi_anteproyecto.id_anteproyecto proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-$reg_proy=$reg_proy->proy;
+$reg_proy=$reg_proy?->proy;
              $anteproyecto_completo=DB::selectOne('SELECT count(resi_anteproyecto.id_anteproyecto) anteproyecto from resi_anteproyecto,resi_alcances,resi_justificacion,resi_marco_teorico,resi_objetivos WHERE resi_alcances.id_anteproyecto=resi_anteproyecto.id_anteproyecto and resi_justificacion.id_anteproyecto=resi_anteproyecto.id_anteproyecto and resi_marco_teorico.id_anteproyecto=resi_anteproyecto.id_anteproyecto
 and resi_objetivos.id_anteproyecto=resi_anteproyecto.id_anteproyecto and resi_anteproyecto.id_anteproyecto= ?', [$reg_proy]);
-             $anteproyecto_completo=$anteproyecto_completo->anteproyecto;
+             $anteproyecto_completo=$anteproyecto_completo?->anteproyecto;
              $cronograma=DB::selectOne('SELECT MAX(resi_cronograma.no_semana) numero from resi_cronograma where id_anteproyecto= ?', [$reg_proy]);
-         $cronograma=$cronograma->numero;
+         $cronograma=$cronograma?->numero;
       //  dd($anteproyecto_completo);
             // if ($periodo%2==0) {
                  if($cronograma==18 and $anteproyecto_completo==1)
@@ -58,7 +58,7 @@ and resi_objetivos.id_anteproyecto=resi_anteproyecto.id_anteproyecto and resi_an
             $enviado_anteproyecto=0;
         }
         else{
-            $enviado_anteproyecto=$enviado_anteproyecto->proy;
+            $enviado_anteproyecto=$enviado_anteproyecto?->proy;
         }
 //dd($autorizar_proyecto);
 

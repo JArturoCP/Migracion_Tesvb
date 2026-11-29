@@ -152,7 +152,7 @@ class Pres_historial_anteproyectosController extends Controller
 
         $year=$presupueto->year;
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$year]);
-        $id_year = $id_year->id_year;
+        $id_year = $id_year?->id_year;
 
         return view('departamento_finanzas.jefe_finanazas.historial_anteproyecto.inicio_proyecto_anteproyecto_historial',compact('proyecto','id_presupuesto','year','id_year'));
     }
@@ -162,7 +162,7 @@ class Pres_historial_anteproyectosController extends Controller
        WHERE pres_presupuesto_anteproyecto.id_proyecto = pres_proyectos.id_proyecto and pres_presupuesto_anteproyecto.id_presupuesto = ? ', [$id_presupuesto]);
 
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
         $year=$proyecto->year;
         ///presupuesto del proyecto del anteproyecto
         $presupuesto_ante_proy=DB::select('SELECT pres_fuentes_financiamiento.*, pres_capitulos.capitulo from
@@ -270,7 +270,7 @@ class Pres_historial_anteproyectosController extends Controller
        WHERE pres_presupuesto_anteproyecto.id_proyecto = pres_proyectos.id_proyecto and pres_presupuesto_anteproyecto.id_presupuesto = ? ', [$id_presupuesto]);
 
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         ///presupuesto del proyecto del anteproyecto
         $presupuesto_ante_proy = DB::select('SELECT pres_fuentes_financiamiento.*, pres_capitulos.capitulo from
@@ -296,7 +296,7 @@ class Pres_historial_anteproyectosController extends Controller
        WHERE pres_presupuesto_anteproyecto.id_proyecto = pres_proyectos.id_proyecto and pres_presupuesto_anteproyecto.id_presupuesto = ? ', [$fuente_financiamiento[0]->id_presupuesto_ante]);
 
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         $id_presupuesto=$fuente_financiamiento[0]->id_presupuesto_ante;
 
@@ -406,7 +406,7 @@ class Pres_historial_anteproyectosController extends Controller
        WHERE pres_presupuesto_anteproyecto.id_proyecto = pres_proyectos.id_proyecto and pres_presupuesto_anteproyecto.id_presupuesto = ? ', [$id_presupuesto]);
 
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         ///presupuesto del proyecto del anteproyecto
         $presupuesto_ante_proy = DB::select('SELECT pres_fuentes_financiamiento.*, pres_capitulos.capitulo from
@@ -428,7 +428,7 @@ class Pres_historial_anteproyectosController extends Controller
         $proyecto = DB::selectOne('SELECT pres_presupuesto_anteproyecto.*,pres_proyectos.nombre_proyecto from pres_presupuesto_anteproyecto, pres_proyectos
        WHERE pres_presupuesto_anteproyecto.id_proyecto = pres_proyectos.id_proyecto and pres_presupuesto_anteproyecto.id_presupuesto = ? ', [$id_presupuesto]);
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
         ///presupuesto del proyecto del anteproyecto
         $presupuesto_ante_proy = DB::select('SELECT pres_fuentes_financiamiento.*, pres_capitulos.capitulo from
        pres_fuentes_financiamiento, pres_capitulos where pres_fuentes_financiamiento.id_capitulo = pres_capitulos.id_capitulo
@@ -450,7 +450,7 @@ class Pres_historial_anteproyectosController extends Controller
        WHERE pres_presupuesto_anteproyecto.id_proyecto = pres_proyectos.id_proyecto and pres_presupuesto_anteproyecto.id_presupuesto = ? ', [$id_presupuesto]);
 
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         $fuente_financiamiento = DB::select('SELECT * FROM `pres_fuentes_financiamiento` WHERE `id_presupuesto_ante` = ?
         ORDER BY `pres_fuentes_financiamiento`.`id_capitulo` ASC', [$id_presupuesto]);
@@ -570,7 +570,7 @@ class Pres_historial_anteproyectosController extends Controller
 
         $year=$proyecto->year;
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         ///presupuesto del proyecto del anteproyecto
         $presupuesto_ante_proy=DB::select('SELECT pres_fuentes_financiamiento.*, pres_capitulos.capitulo from
@@ -676,7 +676,7 @@ class Pres_historial_anteproyectosController extends Controller
 
         $year=$proyecto->year;
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         ///presupuesto del proyecto del anteproyecto
         $presupuesto_ante_proy = DB::select('SELECT pres_fuentes_financiamiento.*, pres_capitulos.capitulo from
@@ -702,7 +702,7 @@ class Pres_historial_anteproyectosController extends Controller
 
         $year=$proyecto->year;
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         $id_presupuesto=$fuente_financiamiento[0]->id_presupuesto_ante;
 
@@ -812,7 +812,7 @@ class Pres_historial_anteproyectosController extends Controller
 
         $year=$proyecto->year;
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         ///presupuesto del proyecto del anteproyecto
         $presupuesto_ante_proy = DB::select('SELECT pres_fuentes_financiamiento.*, pres_capitulos.capitulo from
@@ -836,7 +836,7 @@ class Pres_historial_anteproyectosController extends Controller
 
         $year=$proyecto->year;
         $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-        $id_year=$id_year->id_year;
+        $id_year=$id_year?->id_year;
 
         $fuente_financiamiento=DB::select('SELECT * FROM `pres_fuentes_financiamiento` WHERE `id_presupuesto_ante` = ?
         ORDER BY `pres_fuentes_financiamiento`.`id_capitulo` ASC', [$id_presupuesto]);
@@ -950,7 +950,7 @@ public function proyecto_metas_anteproyecto_inc_historial($id_presupuesto){
 
     $year=$proyecto->year;
     $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-    $id_year=$id_year->id_year;
+    $id_year=$id_year?->id_year;
 
     ///presupuesto del proyecto del anteproyecto
     $presupuesto_ante_proy = DB::select('SELECT pres_fuentes_financiamiento.*, pres_capitulos.capitulo from
@@ -972,7 +972,7 @@ public function ver_proyecto_meta_ante_inc_historial($id_meta, $id_presupuesto){
        WHERE pres_presupuesto_anteproyecto.id_proyecto = pres_proyectos.id_proyecto and pres_presupuesto_anteproyecto.id_presupuesto = ? ', [$id_presupuesto]);
     $year=$proyecto->year;
     $id_year=DB::selectOne('SELECT * FROM `pres_year` WHERE `descripcion` = ?', [$proyecto->year]);
-    $id_year=$id_year->id_year;
+    $id_year=$id_year?->id_year;
     $fuente_financiamiento = DB::select('SELECT * FROM `pres_fuentes_financiamiento` WHERE `id_presupuesto_ante` = ?
         ORDER BY `pres_fuentes_financiamiento`.`id_capitulo` ASC', [$id_presupuesto]);
 

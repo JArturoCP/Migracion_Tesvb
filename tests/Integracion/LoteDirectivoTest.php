@@ -90,7 +90,16 @@ function loteComparar($prueba, string $ruta): string
 
     // misma vista anterior con los mismos datos
     View::flushState();
-    $viejo = view('antes::' . $vista->name(), $vista->getData())->render();
+    try {
+        $viejo = view('antes::' . $vista->name(), $vista->getData())->render();
+    } catch (\Illuminate\View\ViewException $e) {
+        // La versión anterior falla con estos datos (p. ej. un periodo que no existe) y la nueva ya lo tolera.
+        $mensaje = $e->getPrevious()?->getMessage() ?? $e->getMessage();
+        expect($mensaje)->toMatch('/on null|Undefined (array key|variable|offset)/', "$ruta: la vista anterior falla por otra causa");
+        fwrite(STDERR, "\n  [aviso] $ruta: la vista anterior falla con los datos de prueba y la nueva no: $mensaje\n");
+
+        return $nuevo;
+    }
     $a = CompararVistas::regionApp($viejo);
     $b = CompararVistas::region($nuevo, '//*[@data-panel-contenido]');
 

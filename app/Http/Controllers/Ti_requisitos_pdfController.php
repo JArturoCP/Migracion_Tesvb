@@ -202,7 +202,7 @@ WHERE ti_requisitos_titulacion.id_opcion_titulacion = ti_opciones_titulacion.id_
         if($estado_contancia == 1)
         {
           $estado_ingles=DB::selectOne('SELECT COUNT(id_alumno) contar FROM in_certificado_acreditacion WHERE id_alumno = ? and enviado=1 ', [$id_alumno]);
-          $estado_ingles=$estado_ingles->contar;
+          $estado_ingles=$estado_ingles?->contar;
           if($estado_ingles > 0){
               $estado_constacia_ingles=1;
           }else{

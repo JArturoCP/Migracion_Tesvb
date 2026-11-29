@@ -69,7 +69,7 @@ FROM resi_anteproyecto,resi_proyecto,gnral_alumnos,resi_asesores,gnral_personale
         $id_carrera=$presidente->id_carrera;
         $id_periodo_carrera=DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND
             id_carrera= ?', [$periodo_siguiente, $id_carrera]);
-        $id_periodo_carrera=($id_periodo_carrera->id_periodo_carrera);
+        $id_periodo_carrera=$id_periodo_carrera?->id_periodo_carrera;
         $plantillas = DB::select('select gnral_personales.id_personal,gnral_personales.nombre
 FROM gnral_personales, gnral_horarios WHERE gnral_horarios.id_periodo_carrera= ?
 AND gnral_horarios.id_personal=gnral_personales.id_personal', [$id_periodo_carrera]);
@@ -108,7 +108,7 @@ return view('residencia.seguimiento.profesor_plantilla',compact('plantillas','id
         $id_carrera=$presidente->id_carrera;
         $id_periodo_carrera=DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND
             id_carrera= ?', [$periodo_siguiente, $id_carrera]);
-        $id_periodo_carrera=($id_periodo_carrera->id_periodo_carrera);
+        $id_periodo_carrera=$id_periodo_carrera?->id_periodo_carrera;
         $plantillas = DB::select('select gnral_personales.id_personal,gnral_personales.nombre
 FROM gnral_personales, gnral_horarios WHERE gnral_horarios.id_periodo_carrera= ?
 AND gnral_horarios.id_personal=gnral_personales.id_personal', [$id_periodo_carrera]);

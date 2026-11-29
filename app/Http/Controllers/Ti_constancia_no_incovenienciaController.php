@@ -49,7 +49,7 @@ class Ti_constancia_no_incovenienciaController extends Controller
         $carrera=$alumno->carrera;
         $cuenta=$alumno->no_cuenta;
         $opcion_titulacion=DB::selectOne('SELECT * FROM `ti_opciones_titulacion` WHERE `id_opcion_titulacion` = ?', [$alumno->id_opcion_titulacion]);
-        $opcion_titulacion=$opcion_titulacion->opcion_titulacion;
+        $opcion_titulacion=$opcion_titulacion?->opcion_titulacion;
 
         $nombre_proyecto=$alumno->nom_proyecto;
 

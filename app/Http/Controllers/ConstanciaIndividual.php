@@ -92,7 +92,7 @@ class ConstanciaIndividual extends Controller
             $persona=$personall->id_personal;
 
         $etiqueta=DB::selectOne('SELECT etiqueta.descripcion from etiqueta WHERE id_etiqueta=1');
-        $etiqueta=$etiqueta->descripcion;
+        $etiqueta=$etiqueta?->descripcion;
 
             $pdf=new PDF2ConstanciaIndividual($orientation='P',$unit='mm',$format='Letter');
             $pdf->SetMargins(20, 25 , 20);

@@ -152,7 +152,7 @@
 
                     var plan=plan.toUpperCase();
 
-                    window.location.href='/plan/modificacion_plan/'+id_plan+'/'+plan;
+                    TesvbPost.ir('/plan/modificacion_plan/'+id_plan+'/'+plan);
 
 
                 } else {

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Support\TablaServidor;
 use Session;
 use App\alumnos;
 use App\carreras;
@@ -226,7 +227,7 @@ gnral_materias.creditos,eva_status_materia.nombre_status from
                 $contar_evaluaciones = DB::selectOne('SELECT count(id_evaluacion) contar FROM cal_evaluaciones
                       WHERE id_carga_academica= ?
                       ORDER BY cal_evaluaciones.id_unidad', [$materia->id_carga_academica]);
-                $contar_evaluaciones = $contar_evaluaciones->contar;
+                $contar_evaluaciones = $contar_evaluaciones?->contar;
 
                 $suma_unidades = 0;
                 $mat_reprobada = 0;
@@ -332,7 +333,7 @@ gnral_materias.creditos,eva_status_materia.nombre_status from
 
         $computo=DB::selectOne('SELECT * FROM `computo_user` WHERE `id_user_computo` =1');
 
-        $computo=$computo->contrasena;
+        $computo=$computo?->contrasena;
 
 
         if (Hash::check($password, $computo)) {
@@ -377,31 +378,22 @@ gnral_materias.creditos,eva_status_materia.nombre_status from
 
 
     }
-    public function ver_usuario_estudiante(){
-        $usuarios=DB::select("SELECT * FROM `users` WHERE `tipo_usuario` = 1");
-
-        $usuario_no_reg=array();
-        $usuario_reg=array();
-        foreach ($usuarios as $usuario){
-            $estado_reg=DB::selectOne('SELECT COUNT(id_alumno)contar FROM gnral_alumnos WHERE id_usuario = ?', [$usuario->id]);
-            if($estado_reg->contar == 0)
-            {
-                $dat_sin['id']=$usuario->id;
-                $dat_sin['email']=$usuario->email;
-                $dat_sin['tipo_usuario']=$usuario->tipo_usuario;
-                $dat_sin['info_ok']=$usuario->info_ok;
-                array_push($usuario_no_reg,$dat_sin);
-            }else{
-                $dat_reg['id']=$usuario->id;
-                $dat_reg['email']=$usuario->email;
-                $dat_reg['tipo_usuario']=$usuario->tipo_usuario;
-                $dat_reg['info_ok']=$usuario->info_ok;
-                array_push($usuario_reg,$dat_reg);
-            }
+    public function ver_usuario_estudiante(Request $request){
+        // Las tablas se llenan por página desde el servidor (DataTables serverSide): ya no se cargan todos
+        // los usuarios ni se cuenta el registro de cada uno por separado.
+        if (TablaServidor::esPeticion($request)) {
+            $registrados = $request->input('tabla') === 'registrados';
+            $consulta = DB::table('users')
+                ->where('users.tipo_usuario', 1)
+                ->select('users.id', 'users.email', 'users.info_ok');
+            $tieneRegistro = DB::table('gnral_alumnos')->whereColumn('gnral_alumnos.id_usuario', 'users.id');
+            $registrados ? $consulta->whereExists($tieneRegistro) : $consulta->whereNotExists($tieneRegistro);
+            return TablaServidor::responder($request, $consulta,
+                ['email' => 'users.email', 'estado' => 'users.info_ok'],
+                fn ($u) => ['id' => $u->id, 'email' => $u->email, 'estado' => $u->info_ok == 0 ? 'Sin datos' : 'Con datos']);
         }
 
-        return view('centro_computo.registrar_usuarios.estudiantes',compact('usuario_no_reg','usuario_reg'));
-
+        return view('centro_computo.registrar_usuarios.estudiantes');
     }
     public function eliminar_user_sin_reg($id){
         $reg_user=DB::selectOne('SELECT *FROM users WHERE id = ?', [$id]);
@@ -428,29 +420,22 @@ gnral_materias.creditos,eva_status_materia.nombre_status from
         }
         return back();
     }
-    public function ver_usuario_personal_tesvb(){
-        $usuarios=DB::select("SELECT * FROM `users` WHERE `tipo_usuario` = 2");
-
-        $usuario_no_reg=array();
-        $usuario_reg=array();
-        foreach ($usuarios as $usuario){
-            $estado_reg=DB::selectOne('SELECT count(id_personal)contar FROM `gnral_personales` WHERE `tipo_usuario` = ?', [$usuario->id]);
-            if($estado_reg->contar == 0)
-            {
-                $dat_sin['id']=$usuario->id;
-                $dat_sin['email']=$usuario->email;
-                $dat_sin['tipo_usuario']=$usuario->tipo_usuario;
-                $dat_sin['info_ok']=$usuario->info_ok;
-                array_push($usuario_no_reg,$dat_sin);
-            }else{
-                $dat_reg['id']=$usuario->id;
-                $dat_reg['email']=$usuario->email;
-                $dat_reg['tipo_usuario']=$usuario->tipo_usuario;
-                $dat_reg['info_ok']=$usuario->info_ok;
-                array_push($usuario_reg,$dat_reg);
-            }
+    public function ver_usuario_personal_tesvb(Request $request){
+        // Las tablas se llenan por página desde el servidor (DataTables serverSide): ya no se cargan todos
+        // los usuarios ni se cuenta el registro de cada uno por separado.
+        if (TablaServidor::esPeticion($request)) {
+            $registrados = $request->input('tabla') === 'registrados';
+            $consulta = DB::table('users')
+                ->where('users.tipo_usuario', 2)
+                ->select('users.id', 'users.email', 'users.info_ok');
+            $tieneRegistro = DB::table('gnral_personales')->whereColumn('gnral_personales.tipo_usuario', 'users.id');
+            $registrados ? $consulta->whereExists($tieneRegistro) : $consulta->whereNotExists($tieneRegistro);
+            return TablaServidor::responder($request, $consulta,
+                ['email' => 'users.email', 'estado' => 'users.info_ok'],
+                fn ($u) => ['id' => $u->id, 'email' => $u->email, 'estado' => $u->info_ok == 0 ? 'Sin datos' : 'Con datos']);
         }
-        return view('centro_computo.registrar_usuarios.personal_tesvb',compact('usuario_no_reg','usuario_reg'));
+
+        return view('centro_computo.registrar_usuarios.personal_tesvb');
     }
     public function eliminacion_user_per_sin_reg(){
 
@@ -464,29 +449,22 @@ gnral_materias.creditos,eva_status_materia.nombre_status from
         }
         return back();
     }
-    public function ver_usuario_facilitadores(){
-        $usuarios=DB::select("SELECT * FROM `users` WHERE `tipo_usuario` = 3");
-
-        $usuario_no_reg=array();
-        $usuario_reg=array();
-        foreach ($usuarios as $usuario){
-            $estado_reg=DB::selectOne('SELECT count(id_profesores)contar FROM in_profesores_ingles WHERE id_tipo_usuario = ?', [$usuario->id]);
-            if($estado_reg->contar == 0)
-            {
-                $dat_sin['id']=$usuario->id;
-                $dat_sin['email']=$usuario->email;
-                $dat_sin['tipo_usuario']=$usuario->tipo_usuario;
-                $dat_sin['info_ok']=$usuario->info_ok;
-                array_push($usuario_no_reg,$dat_sin);
-            }else{
-                $dat_reg['id']=$usuario->id;
-                $dat_reg['email']=$usuario->email;
-                $dat_reg['tipo_usuario']=$usuario->tipo_usuario;
-                $dat_reg['info_ok']=$usuario->info_ok;
-                array_push($usuario_reg,$dat_reg);
-            }
+    public function ver_usuario_facilitadores(Request $request){
+        // Las tablas se llenan por página desde el servidor (DataTables serverSide): ya no se cargan todos
+        // los usuarios ni se cuenta el registro de cada uno por separado.
+        if (TablaServidor::esPeticion($request)) {
+            $registrados = $request->input('tabla') === 'registrados';
+            $consulta = DB::table('users')
+                ->where('users.tipo_usuario', 3)
+                ->select('users.id', 'users.email', 'users.info_ok');
+            $tieneRegistro = DB::table('in_profesores_ingles')->whereColumn('in_profesores_ingles.id_tipo_usuario', 'users.id');
+            $registrados ? $consulta->whereExists($tieneRegistro) : $consulta->whereNotExists($tieneRegistro);
+            return TablaServidor::responder($request, $consulta,
+                ['email' => 'users.email', 'estado' => 'users.info_ok'],
+                fn ($u) => ['id' => $u->id, 'email' => $u->email, 'estado' => $u->info_ok == 0 ? 'Sin datos' : 'Con datos']);
         }
-        return view('centro_computo.registrar_usuarios.facilitadores',compact('usuario_no_reg','usuario_reg'));
+
+        return view('centro_computo.registrar_usuarios.facilitadores');
     }
     public function eliminacion_user_facilitadores_sin_reg(){
         $usuarios=DB::select("SELECT * FROM `users` WHERE `tipo_usuario` = 3");

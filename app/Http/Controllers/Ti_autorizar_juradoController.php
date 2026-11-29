@@ -67,9 +67,9 @@ WHERE abreviaciones.id_abreviacion= abreviaciones_prof.id_abreviacion
         $alumno=DB::selectOne('SELECT * FROM `ti_reg_datos_alum` WHERE `id_alumno` = ?', [$id_alumno]);
         $id_carrera=$alumno->id_carrera;
         $nombre_carrera=DB::selectOne('SELECT * FROM `gnral_carreras` WHERE `id_carrera` = ?', [$id_carrera]);
-        $nombre_carrera=$nombre_carrera->nombre;
+        $nombre_carrera=$nombre_carrera?->nombre;
         $nombre_sala=DB::selectOne('SELECT * FROM `ti_sala` WHERE `id_sala` = ?', [$id_sala]);
-        $nombre_sala=$nombre_sala->nombre_sala;
+        $nombre_sala=$nombre_sala?->nombre_sala;
 
 
 

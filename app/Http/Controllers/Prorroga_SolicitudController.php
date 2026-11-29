@@ -22,7 +22,7 @@ class Prorroga_SolicitudController extends Controller
 
         $fecha_hoy = date("Y-m-d ");
         $per = DB::selectOne('SELECT COUNT(id_prorroga_periodo)contar FROM `prorroga_periodo` WHERE id_periodo= ?', [$id_periodo]);
-        $per = $per->contar;
+        $per = $per?->contar;
 
         if ($per == 0) {
             $estado_periodo_prorroga=0;
@@ -34,7 +34,7 @@ class Prorroga_SolicitudController extends Controller
             $estado_periodo_prorroga=1;
 
             $fecha = DB::selectOne('SELECT count(id_prorroga_periodo)fecha  FROM prorroga_periodo WHERE ? BETWEEN 	fecha_inicial AND fecha_final and id_periodo=?', [(string) ($fecha_hoy), (string) ($id_periodo)]);
-            $fecha=$fecha->fecha;
+            $fecha=$fecha?->fecha;
             $id_usuario = Session::get('usuario_alumno');
             $datosalumno = DB::table('gnral_alumnos')
                 ->join('gnral_carreras', 'gnral_carreras.id_carrera', '=', 'gnral_alumnos.id_carrera')
@@ -48,7 +48,7 @@ class Prorroga_SolicitudController extends Controller
             $no_cuenta = $datosalumno[0]->cuenta;
             $id_alumno = $datosalumno[0]->id_alumno;
             $estado_solicitud = DB::selectOne('SELECT COUNT(id_prorroga_solicitudes)solicitud FROM `prorroga_solicitudes` WHERE `id_alumno` = ? AND `id_periodo` = ?', [$id_alumno, $id_periodo]);
-            $estado_solicitud = $estado_solicitud->solicitud;
+            $estado_solicitud = $estado_solicitud?->solicitud;
             if ($estado_solicitud == 0) {
                 $estado_solicitud = 0;
                 $prorroga_solicitudes = 0;

@@ -74,13 +74,13 @@ class OcEvaluacionOficioController extends Controller
 
 
         $ofic=DB::selectOne('SELECT COUNT(oc_oficio_personal.id_oficio_personal) ofs from oc_oficio_personal where  oc_oficio_personal.id_notificacion=1');
-        $ofic=$ofic->ofs;
+        $ofic=$ofic?->ofs;
 
         return view('comision_oficio.historial_oficios_recibidos', compact('ofic','anos_oficios','id_anos','mostrar'));
     }
     public function historial_mostrar($id_anos){
         $id_a=DB::selectOne('SELECT * FROM oc_anos where id_ano= ?', [$id_anos]);
-       $id_a=$id_a->descripcion;
+       $id_a=$id_a?->descripcion;
        // dd($id_anos);
         $anos_oficios=DB::select('SELECT * FROM oc_anos');
         $oficioss = DB::table('oc_oficio_personal')
@@ -97,7 +97,7 @@ class OcEvaluacionOficioController extends Controller
 
 
         $ofic=DB::selectOne('SELECT COUNT(oc_oficio_personal.id_oficio_personal) ofs from oc_oficio_personal where  oc_oficio_personal.id_notificacion=1');
-        $ofic=$ofic->ofs;
+        $ofic=$ofic?->ofs;
 
         return view('comision_oficio.historial_oficios_recibidos', compact('oficioss','ofic','anos_oficios','id_anos','mostrar'));
 
@@ -113,14 +113,14 @@ class OcEvaluacionOficioController extends Controller
 
 
         $ofic=DB::selectOne('SELECT COUNT(oc_oficio_personal.id_oficio_personal) ofs from oc_oficio_personal where  oc_oficio_personal.id_notificacion=5');
-        $ofic=$ofic->ofs;
+        $ofic=$ofic?->ofs;
 
         return view('comision_oficio.historial_oficios_profesores', compact('anos_oficios','ofic','id_anos','mostrar'));
     }
     public function historial_mostrar_profesores($id_anos){
         $anos_oficios=DB::select('SELECT * FROM oc_anos');
         $id_a=DB::selectOne('SELECT * FROM oc_anos where id_ano= ?', [$id_anos]);
-        $id_a=$id_a->descripcion;
+        $id_a=$id_a?->descripcion;
         $mostrar=1;
         $id_periodo = Session::get('periodotrabaja');
         $oficioss = DB::table('oc_oficio_personal')
@@ -139,7 +139,7 @@ class OcEvaluacionOficioController extends Controller
             ->get();
 
         $ofic=DB::selectOne('SELECT COUNT(oc_oficio_personal.id_oficio_personal) ofs from oc_oficio_personal where  oc_oficio_personal.id_notificacion=5');
-        $ofic=$ofic->ofs;
+        $ofic=$ofic?->ofs;
        // dd($oficioss);
         return view('comision_oficio.historial_oficios_profesores', compact('oficioss','anos_oficios','ofic','id_anos','mostrar'));
 

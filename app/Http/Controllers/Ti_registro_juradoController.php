@@ -15,7 +15,7 @@ class Ti_registro_juradoController extends Controller
         $alumno=DB::selectOne('SELECT * FROM `gnral_alumnos` WHERE `id_usuario` = ?', [$id_usuario]);
         $id_alumno=$alumno->id_alumno;
         $estado_fecha=DB::selectOne('SELECT COUNT(id_fecha_jurado_alumn) contar from ti_fecha_jurado_alumn where id_alumno= ?', [$id_alumno]);
-        $estado_fecha=$estado_fecha->contar;
+        $estado_fecha=$estado_fecha?->contar;
         if($estado_fecha == 0) {
             $estado = 0;
         }
@@ -33,7 +33,7 @@ class Ti_registro_juradoController extends Controller
         $alumno=DB::selectOne('SELECT * FROM `gnral_alumnos` WHERE `id_usuario` = ?', [$id_usuario]);
         $id_alumno=$alumno->id_alumno;
         $estado_fecha=DB::selectOne('SELECT COUNT(id_fecha_jurado_alumn) contar from ti_fecha_jurado_alumn where  id_horarios_dias > 0 and  id_alumno= ? and id_autorizar_agendar_jurado =1', [$id_alumno]);
-        $estado_fecha=$estado_fecha->contar;
+        $estado_fecha=$estado_fecha?->contar;
         $estado_jurado=0;
         $presidente=0;
         $dato_presidente=0;
@@ -78,7 +78,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
             */
 
             $estado_jurado=DB::selectOne('SELECT COUNT(id_jurado_alumno) contar from ti_jurado_alumno where id_alumno= ?', [$id_alumno]);
-            $estado_jurado=$estado_jurado->contar;
+            $estado_jurado=$estado_jurado?->contar;
 
             if($estado_jurado == 0){
                 $estado_jurado=0;
@@ -87,7 +87,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
                 $estado_jurado = 1;
             }
             $presidente=DB::selectOne('SELECT count(id_jurado_alumno)contar from ti_jurado_alumno WHERE id_alumno= ? and id_tipo_jurado=1', [$id_alumno]);
-            $presidente=$presidente->contar;
+            $presidente=$presidente?->contar;
             if($presidente == 0){
                 $presidente=0;
                 $dato_presidente=0;
@@ -98,7 +98,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
         AND ti_jurado_alumno.id_tipo_jurado = 1 and gnral_personales.id_personal= ti_jurado_alumno.id_personal', [$id_alumno]);
             }
             $secretario=DB::selectOne('SELECT count(id_jurado_alumno)contar from ti_jurado_alumno WHERE id_alumno= ? and id_tipo_jurado=2', [$id_alumno]);
-            $secretario=$secretario->contar;
+            $secretario=$secretario?->contar;
             if($secretario == 0){
                 $secretario=0;
                 $dato_secretario=0;
@@ -109,7 +109,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
         AND ti_jurado_alumno.id_tipo_jurado = 2 and gnral_personales.id_personal= ti_jurado_alumno.id_personal', [$id_alumno]);
             }
             $vocal=DB::selectOne('SELECT count(id_jurado_alumno)contar from ti_jurado_alumno WHERE id_alumno= ? and id_tipo_jurado=3', [$id_alumno]);
-            $vocal=$vocal->contar;
+            $vocal=$vocal?->contar;
             if($vocal == 0){
                 $vocal=0;
                 $dato_vocal=0;
@@ -120,7 +120,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
         AND ti_jurado_alumno.id_tipo_jurado = 3 and gnral_personales.id_personal= ti_jurado_alumno.id_personal', [$id_alumno]);
             }
             $suplente=DB::selectOne('SELECT count(id_jurado_alumno)contar from ti_jurado_alumno WHERE id_alumno= ? and id_tipo_jurado=4', [$id_alumno]);
-            $suplente=$suplente->contar;
+            $suplente=$suplente?->contar;
             if($suplente == 0){
                 $suplente=0;
                 $dato_suplente=0;
@@ -255,7 +255,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
     public function modificar_presidente($id_alumno){
         $id_periodo = Session::get('periodotrabaja');
         $id_carrera = DB::selectOne('SELECT * FROM `ti_reg_datos_alum` WHERE `id_alumno` = ?', [$id_alumno]);
-        $id_carrera=$id_carrera->id_carrera;
+        $id_carrera=$id_carrera?->id_carrera;
         $id_periodo_carrera = DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND id_carrera= ?', [$id_periodo, $id_carrera]);
         // Sin carrera seleccionada o sin registro en el periodo: listas vacías en lugar de error.
         $id_periodo_carrera = $id_periodo_carrera->id_periodo_carrera ?? 0;
@@ -341,7 +341,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
     public function modificar_secretario($id_alumno){
         $id_periodo = Session::get('periodotrabaja');
         $id_carrera = DB::selectOne('SELECT * FROM `ti_reg_datos_alum` WHERE `id_alumno` = ?', [$id_alumno]);
-        $id_carrera=$id_carrera->id_carrera;
+        $id_carrera=$id_carrera?->id_carrera;
         $id_periodo_carrera = DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND id_carrera= ?', [$id_periodo, $id_carrera]);
         // Sin carrera seleccionada o sin registro en el periodo: listas vacías en lugar de error.
         $id_periodo_carrera = $id_periodo_carrera->id_periodo_carrera ?? 0;
@@ -420,7 +420,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
     public function modificar_vocal($id_alumno){
         $id_periodo = Session::get('periodotrabaja');
         $id_carrera = DB::selectOne('SELECT * FROM `ti_reg_datos_alum` WHERE `id_alumno` = ?', [$id_alumno]);
-        $id_carrera=$id_carrera->id_carrera;
+        $id_carrera=$id_carrera?->id_carrera;
         $id_periodo_carrera = DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND id_carrera= ?', [$id_periodo, $id_carrera]);
         // Sin carrera seleccionada o sin registro en el periodo: listas vacías en lugar de error.
         $id_periodo_carrera = $id_periodo_carrera->id_periodo_carrera ?? 0;
@@ -501,7 +501,7 @@ WHERE ti_fecha_jurado_alumn.id_horarios_dias=ti_horarios_dias.id_horarios_dias
 
         $id_periodo = Session::get('periodotrabaja');
         $id_carrera = DB::selectOne('SELECT * FROM `ti_reg_datos_alum` WHERE `id_alumno` = ?', [$id_alumno]);
-        $id_carrera=$id_carrera->id_carrera;
+        $id_carrera=$id_carrera?->id_carrera;
         $id_periodo_carrera = DB::selectOne('select id_periodo_carrera from gnral_periodo_carreras where id_periodo= ? AND id_carrera= ?', [$id_periodo, $id_carrera]);
         // Sin carrera seleccionada o sin registro en el periodo: listas vacías en lugar de error.
         $id_periodo_carrera = $id_periodo_carrera->id_periodo_carrera ?? 0;
@@ -676,7 +676,7 @@ where ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno and
         $sala=DB::selectOne('SELECT * FROM `ti_sala` WHERE `id_sala` = ?', [$sala_titulacion]);
         $fecha_hora1=DB::selectOne('SELECT count(id_fecha_jurado_alumn) contar
            FROM ti_fecha_jurado_alumn where fecha_titulacion = ? and id_horarios_dias = 1 and id_sala = ? ', [(string) ($fecha_titulacion), $sala_titulacion]);
-        $fecha_hora1=$fecha_hora1->contar;
+        $fecha_hora1=$fecha_hora1?->contar;
         $horas_disponible=array();
         $disponibilidad_dia=0;
         if($fecha_hora1 == 0){
@@ -689,7 +689,7 @@ where ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno and
         }
         $fecha_hora2=DB::selectOne('SELECT count(id_fecha_jurado_alumn) contar
            FROM ti_fecha_jurado_alumn where fecha_titulacion = ? and id_horarios_dias = 2 and id_sala = ? ', [(string) ($fecha_titulacion), $sala_titulacion]);
-        $fecha_hora2=$fecha_hora2->contar;
+        $fecha_hora2=$fecha_hora2?->contar;
         if($fecha_hora2 == 0){
             $disponibilidad_dia++;
             $horas['id_horario_dias']=2;
@@ -701,7 +701,7 @@ where ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno and
 
         $fecha_hora3=DB::selectOne('SELECT count(id_fecha_jurado_alumn) contar
            FROM ti_fecha_jurado_alumn where fecha_titulacion = ? and id_horarios_dias = 3 and id_sala = ? ', [(string) ($fecha_titulacion), $sala_titulacion]);
-        $fecha_hora3=$fecha_hora3->contar;
+        $fecha_hora3=$fecha_hora3?->contar;
         if($fecha_hora3 == 0){
             $disponibilidad_dia++;
             $horas['id_horario_dias']=3;
@@ -712,7 +712,7 @@ where ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno and
         }
         $fecha_hora4=DB::selectOne('SELECT count(id_fecha_jurado_alumn) contar
            FROM ti_fecha_jurado_alumn where fecha_titulacion = ? and id_horarios_dias = 4 and id_sala = ? ', [(string) ($fecha_titulacion), $sala_titulacion]);
-        $fecha_hora4=$fecha_hora4->contar;
+        $fecha_hora4=$fecha_hora4?->contar;
         if($fecha_hora4 == 0){
             $disponibilidad_dia++;
             $horas['id_horario_dias']=4;
@@ -724,7 +724,7 @@ where ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno and
 
         $fecha_hora5=DB::selectOne('SELECT count(id_fecha_jurado_alumn) contar
            FROM ti_fecha_jurado_alumn where fecha_titulacion = ? and id_horarios_dias = 5 and id_sala = ? ', [(string) ($fecha_titulacion), $sala_titulacion]);
-        $fecha_hora5=$fecha_hora5->contar;
+        $fecha_hora5=$fecha_hora5?->contar;
         if($fecha_hora5 == 0){
             $disponibilidad_dia++;
             $horas['id_horario_dias']=5;

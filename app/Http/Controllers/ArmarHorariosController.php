@@ -68,7 +68,7 @@ class ArmarHorariosController extends Controller
 
         $creditos=DB::selectOne('select SUM(gnral_materias.hrs_practicas+gnral_materias.hrs_teoria)suma
             from gnral_materias WHERE gnral_materias.id_materia= ?', [$id_materia]);
-        $creditos=($creditos->suma);
+        $creditos=$creditos?->suma;
 
         $actual=DB::selectOne('select count(hrs_rhps.id_rhps)hrs from gnral_materias,gnral_materias_perfiles,
         gnral_horarios,gnral_horas_profesores,hrs_rhps,gnral_periodo_carreras,gnral_periodos,gnral_carreras
@@ -85,7 +85,7 @@ class ArmarHorariosController extends Controller
         gnral_horas_profesores.id_materia_perfil=gnral_materias_perfiles.id_materia_perfil AND
         gnral_materias_perfiles.id_materia=gnral_materias.id_materia AND
         hrs_rhps.id_hrs_profesor=gnral_horas_profesores.id_hrs_profesor', [$id_carrera, $id_periodo, $id_profesor, $id_materia, $request->get('selectGrupo')]);
-        $actual=($actual->hrs);
+        $actual=$actual?->hrs;
 
         if($actual>0&&$actual<$creditos)
             Session::put('bloquear',true);
@@ -280,7 +280,7 @@ class ArmarHorariosController extends Controller
 
                 $creditos=DB::selectOne('select SUM(gnral_materias.hrs_practicas+gnral_materias.hrs_teoria)suma
                     from gnral_materias WHERE gnral_materias.id_materia= ?', [$gr_mat->id_materia]);
-                $creditos=($creditos->suma);
+                $creditos=$creditos?->suma;
 
                 $actual=DB::selectOne('select count(hrs_rhps.id_rhps)hrs from gnral_materias,gnral_materias_perfiles,
                 gnral_horarios,gnral_horas_profesores,hrs_rhps,gnral_periodo_carreras,gnral_periodos,gnral_carreras
@@ -297,7 +297,7 @@ class ArmarHorariosController extends Controller
                 gnral_horas_profesores.id_materia_perfil=gnral_materias_perfiles.id_materia_perfil AND
                 gnral_materias_perfiles.id_materia=gnral_materias.id_materia AND
                 hrs_rhps.id_hrs_profesor=gnral_horas_profesores.id_hrs_profesor', [$id_carrera, $id_periodo, $id_profesor, $gr_mat->id_materia, $gr_mat->grupo]);
-                $actual=($actual->hrs);
+                $actual=$actual?->hrs;
 
                 if($actual>0&&$actual<$creditos)
                 {
@@ -331,7 +331,7 @@ class ArmarHorariosController extends Controller
        // $horas= DB::select('select DISTINCT hora FROM hrs_semanas ORDER BY hora ');
         $dias = DB::select('select DISTINCT dia FROM hrs_semanas');
         $hrs_maximas=DB::selectOne('select horas_maxima from gnral_personales WHERE id_personal= ?', [$id_profesor]);
-        $hrs_maximas=($hrs_maximas->horas_maxima);
+        $hrs_maximas=$hrs_maximas?->horas_maxima;
         $hrs_maximas_ingles=DB::select('select maximo_horas_ingles from gnral_personales WHERE id_personal= ?', [$id_profesor]);
 
         $cargos = DB::select('select *from gnral_cargos order by cargo');
@@ -358,7 +358,7 @@ class ArmarHorariosController extends Controller
             }
         $aula_comp= DB::select('select hrs_aulas.id_aula,hrs_aulas.nombre from hrs_aulas where comp=1');
         $tipo_cargo = DB::selectOne('select gnral_personales.id_cargo FROM gnral_personales WHERE gnral_personales.id_personal= ?', [$id_profesor]);
-        $tipo_cargo= ($tipo_cargo->id_cargo);
+        $tipo_cargo= $tipo_cargo?->id_cargo;
 
         $materias = DB::select('select gnral_materias_perfiles.id_materia_perfil, gnral_materias.id_materia, gnral_materias.nombre,
          gnral_reticulas.clave

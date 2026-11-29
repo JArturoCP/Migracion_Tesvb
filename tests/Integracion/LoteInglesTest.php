@@ -98,12 +98,48 @@ function loteInglesComparar($prueba, string $ruta): string
         ->and(CompararVistas::camposNavegador($nuevo, 'data-panel-contenido', 'data-panel-pie'))
         ->toEqual(CompararVistas::camposNavegador($viejo, 'class="tesvb-contenido"', '<footer'), "campos de $ruta")
         ->and(array_values(array_diff(CompararVistas::ids($a), CompararVistas::ids($b))))->toBe([], "ids de $ruta");
-    $clasesUsadas = array_intersect(CompararVistas::clasesDeScripts($a), CompararVistas::clases($a));
+    $clasesUsadas = array_diff(
+        array_intersect(CompararVistas::clasesDeScripts($a), CompararVistas::clases($a)),
+        clasesDeDatepickerReemplazado($viejo, $nuevo)
+    );
     expect(array_values(array_diff($clasesUsadas, CompararVistas::clases($b))))->toBe([], "clases de scripts en $ruta");
     $textoNuevo = CompararVistas::textoPlano(CompararVistas::region($nuevo, '//body'));
-    expect(array_values(array_filter(CompararVistas::textos($a), fn ($t) => ! str_contains($textoNuevo, $t))))->toBe([], "textos de $ruta");
+    // Textos reescritos a propósito (commit 5ebb759 "Mejora la interfaz y navegación…"): el anterior
+    // ya no aparece, pero sí su reemplazo.
+    $reescritos = TEXTOS_REESCRITOS_INGLES[$ruta] ?? [];
+    $faltan = array_filter(CompararVistas::textos($a), fn ($t) => ! str_contains($textoNuevo, $t)
+        && ! (isset($reescritos[$t]) && str_contains($textoNuevo, $reescritos[$t])));
+    expect(array_values($faltan))->toBe([], "textos de $ruta");
 
     return $nuevo;
+}
+
+const TEXTOS_REESCRITOS_INGLES = [
+    '/profesores_ingles/modificar/1' => [
+        'Selecciona nivel de ingles...' => 'Selecciona una opción',
+        'Selecciona ...' => 'Selecciona una opción',
+        'Fecha emision de Constancia o Certificado' => 'Fecha de emisión del certificado o constancia',
+    ],
+];
+
+/**
+ * Clases que el HTML anterior usaba solo para iniciar bootstrap-datepicker en un campo que ahora es
+ * type="date" (Flatpickr lo atiende por el tipo, layouts/fechas): ya no hace falta conservarlas.
+ */
+function clasesDeDatepickerReemplazado(string $viejo, string $nuevo): array
+{
+    $clases = [];
+    preg_match_all('#<input\b[^>]*>#i', $viejo, $inputs);
+    foreach ($inputs[0] as $input) {
+        if (! preg_match('#\bclass="([^"]*\bdatepicker\b[^"]*)"#', $input, $c) || ! preg_match('#\bid="([^"]+)"#', $input, $id)) {
+            continue;
+        }
+        if (preg_match('#<input\b(?=[^>]*\bid="' . preg_quote($id[1], '#') . '")(?=[^>]*\btype="date")[^>]*>#i', $nuevo)) {
+            $clases = array_merge($clases, preg_split('/\s+/', trim($c[1])));
+        }
+    }
+
+    return array_values(array_unique($clases));
 }
 
 /** Fragmento que la pantalla carga por AJAX: se compara con su versión anterior renderizada con los mismos datos. */
@@ -153,7 +189,10 @@ function grupoProfesorIngles(): ?object
 it('Datos P. › Editar se abre en el panel con el mismo formulario', function () {
     entrarProfesorIngles($this);
     $html = loteInglesComparar($this, '/profesores_ingles/modificar/' . session('id_usuario'));
-    expect($html)->toContain('id="form_modificar_profesores_ingles"')->toContain('datepicker/js/bootstrap-datepicker.js');
+    // La fecha ahora es type="date" con Flatpickr (layouts/fechas), ya no bootstrap-datepicker.
+    expect($html)->toContain('id="form_modificar_profesores_ingles"');
+    preg_match('#<input[^>]*id="fecha_termino"[^>]*>#', $html, $fecha);
+    expect($fecha[0] ?? '')->toContain('type="date"');
 });
 
 it('Calificaciones (inicio) se abre en el panel con los mismos grupos y enlaces', function () {

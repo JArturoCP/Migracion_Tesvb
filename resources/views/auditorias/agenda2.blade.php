@@ -360,7 +360,7 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                 <br><br><br>
-                                <botton class="pull-right programar tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:float-right tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-fecha="{{$dia}}">Ver disponibilidad</botton>
+                                <botton class="pull-right programar tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:float-right tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-fecha="{{$dia ?? ''}}">Ver disponibilidad</botton>
                             </div>
                         </div>
                         <div class="horas tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4"></div>

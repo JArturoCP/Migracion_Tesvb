@@ -215,7 +215,7 @@ return view('residencia.departamento_residencia.inicio_residencia');
             $dat_carrera['carrera']=$carrera->nombre;
             $dat_carrera['color']=$carrera->COLOR;
             $dat_carrera['total']=$anteproyectos[0]->total;
-            $porcentaje=($anteproyectos[0]->total*100)/$total_anteproyecto;
+            $porcentaje=$total_anteproyecto > 0 ? ($anteproyectos[0]->total*100)/$total_anteproyecto : 0;
             $dat_carrera['porcentaje']=number_format($porcentaje, 2, '.', '');
             array_push($array_carrera,$dat_carrera);
         }
@@ -252,7 +252,7 @@ return view('residencia.departamento_residencia.carreras_estadisticas',compact('
 
             $dat_carrera['id_giro']=$giro->id_giro;
             $dat_carrera['giro']=$giro->descripcion;
-            $porcentaje=($anteproyectos[0]->total*100)/$total_giro;
+            $porcentaje=$total_giro > 0 ? ($anteproyectos[0]->total*100)/$total_giro : 0;
             $dat_carrera['porcentaje']=number_format($porcentaje, 2, '.', '');
             $dat_carrera['total']=$anteproyectos[0]->total;
             array_push($array_giro,$dat_carrera);
@@ -291,7 +291,7 @@ return view('residencia.departamento_residencia.carreras_estadisticas',compact('
 
             $dat_carrera['id_sector']=$sector->id_sector;
             $dat_carrera['sector']=$sector->descripcion;
-            $porcentaje=($anteproyectos[0]->total*100)/$total_sector;
+            $porcentaje=$total_sector > 0 ? ($anteproyectos[0]->total*100)/$total_sector : 0;
             $dat_carrera['porcentaje']=number_format($porcentaje, 2, '.', '');
             $dat_carrera['total']=$anteproyectos[0]->total;
             array_push($array_sector,$dat_carrera);
@@ -353,7 +353,7 @@ return view('residencia.departamento_residencia.carreras_estadisticas',compact('
                         ->get();
                     $dat_carrera['id_giro']=$giro->id_giro;
                     $dat_carrera['giro']=$giro->descripcion;
-                    $porcentaje=($anteproyectos[0]->total*100)/$total_giro;
+                    $porcentaje=$total_giro > 0 ? ($anteproyectos[0]->total*100)/$total_giro : 0;
                     $dat_carrera['porcentaje']=number_format($porcentaje, 2, '.', '');
                     $dat_carrera['total']=$anteproyectos[0]->total;
                     array_push($array_giro,$dat_carrera);
@@ -423,7 +423,7 @@ return view('residencia.departamento_residencia.carreras_estadisticas',compact('
 
                 $dat_carrera['id_sector'] = $sector->id_sector;
                 $dat_carrera['sector'] = $sector->descripcion;
-                $porcentaje = ($anteproyectos[0]->total * 100) / $total_sector;
+                $porcentaje=$total_sector > 0 ? ($anteproyectos[0]->total*100)/$total_sector : 0;
                 $dat_carrera['porcentaje'] = number_format($porcentaje, 2, '.', '');
                 $dat_carrera['total'] = $anteproyectos[0]->total;
                 array_push($array_sector, $dat_carrera);

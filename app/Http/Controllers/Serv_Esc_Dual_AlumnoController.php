@@ -73,7 +73,7 @@ GROUP BY eva_validacion_de_cargas.id_alumno',
 
 
         $estado_periodo = DB::selectOne('SELECT count(id_periodo)contar FROM gnral_periodos WHERE estado = 1 and id_periodo= ?', [$id_periodo]);
-        $estado_periodo = $estado_periodo->contar;
+        $estado_periodo = $estado_periodo?->contar;
 
 
         return view('servicios_escolares.duales.agregar_alumnos_dual', compact('array_estudiantes', 'plantillas', 'estado_periodo'));

@@ -51,6 +51,8 @@
                            @elseif($peri->id_estado_actualizacion == 2)
                                 <td>Finalizado</td>
 
+                            @else
+                                <td></td>
                             @endif
 
 

@@ -33,7 +33,7 @@ class Dual_Checar_Carga_Academica_Alumno extends Controller
             );
         }
 
-        $id_alu = $id_alu->id_alumno;
+        $id_alu = $id_alu?->id_alumno;
 //dd($id_alu);
         /*
          * IMPORTANTE:
@@ -221,7 +221,7 @@ class Dual_Checar_Carga_Academica_Alumno extends Controller
              WHERE id_alumno = ?', [$id_alu]
         );
 
-        $adeudo_departamento = $adeudo_departamento->adeudo;
+        $adeudo_departamento = $adeudo_departamento?->adeudo;
 
         if ($adeudo_departamento == 0) {
 
@@ -630,7 +630,7 @@ class Dual_Checar_Carga_Academica_Alumno extends Controller
              WHERE id_alumno = ?', [$alumno]
         );
 
-        $estado_sem_act = $estado_sem_act->contar;
+        $estado_sem_act = $estado_sem_act?->contar;
 
         $periodos = DB::select(
             'SELECT *

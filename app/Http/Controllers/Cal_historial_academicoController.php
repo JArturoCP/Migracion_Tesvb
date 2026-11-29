@@ -281,7 +281,7 @@ class Cal_historial_academicoController extends Controller {
                                         if ($residencia == 0) {
                                             $resi = 0;
                                             $verificar_reg_ante = DB::selectOne("SELECT COUNT(id_anteproyecto) AS contar FROM resi_anteproyecto WHERE id_alumno = ? AND id_periodo >= 26 AND estado_enviado = 3", [$id_alumno]);
-                                            $verificar_reg_ante = $verificar_reg_ante->contar;
+                                            $verificar_reg_ante = $verificar_reg_ante?->contar;
                                             $verificar_periodo_residencia = DB::select("SELECT gnral_periodos.id_periodo,gnral_periodos.periodo FROM eva_validacion_de_cargas,eva_carga_academica,gnral_materias,gnral_periodos
                                             WHERE eva_validacion_de_cargas.id_alumno = ? AND eva_carga_academica.id_status_materia = 1 AND eva_carga_academica.id_materia IN ($marcadores_excluidas) AND eva_validacion_de_cargas.estado_validacion IN (2,8,9,10)
                                             AND eva_validacion_de_cargas.id_alumno = eva_carga_academica.id_alumno AND eva_validacion_de_cargas.id_periodo = eva_carga_academica.id_periodo AND eva_validacion_de_cargas.id_periodo = gnral_periodos.id_periodo
@@ -298,13 +298,13 @@ class Cal_historial_academicoController extends Controller {
                                                         $periodo1 = $periodo1->id_periodo + 1;
                                                         $verifi_reg_ante = 1;
                                                         $periodo_seguimiento = DB::selectOne("SELECT * FROM gnral_periodos WHERE id_periodo = ?", [$periodo1]);
-                                                        $periodo_seguimiento = $periodo_seguimiento->periodo;
+                                                        $periodo_seguimiento = $periodo_seguimiento?->periodo;
                                                         }
                                                 }
                                                 else {
                                                     $resi = 10;
                                                     $residencia4 = DB::selectOne("SELECT COUNT(id_cal_residencia) AS residencia FROM cal_residencia WHERE id_alumno = ?", [$id_alumno]);
-                                                    $residencia4 = $residencia4->residencia;
+                                                    $residencia4 = $residencia4?->residencia;
                                                     if ($residencia4 == 0) {
                                                         $datos_residencia = DB::selectOne("SELECT calificacion, created_at AS fecha_termino FROM cal_evaluaciones WHERE id_carga_academica IN (SELECT id_carga_academica FROM eva_carga_academica
                                                         WHERE id_alumno = ? AND id_materia IN ($marcadores_excluidas))", [$id_alumno, ...$materias_excluidas]);
@@ -323,7 +323,7 @@ class Cal_historial_academicoController extends Controller {
                                                 }
                                             }
                                             $servicio_social = DB::selectOne("SELECT COUNT(id_servicio_social) AS servicio FROM cal_servicio_social WHERE id_alumno = ? ", [$id_alumno]);
-                                            $servicio_social = $servicio_social->servicio;
+                                            $servicio_social = $servicio_social?->servicio;
                                             if ($servicio_social == 0) {
                                                 $servicio = 0;
                                             }
@@ -338,7 +338,7 @@ class Cal_historial_academicoController extends Controller {
                                                     }
                                                     }
                                                     $actividades_complementaria = DB::selectOne("SELECT COUNT(id_actividades_comple) AS actividades FROM cal_actividades_complementarias WHERE id_alumno = ?", [$id_alumno]);
-                                                    $actividades_complementaria = $actividades_complementaria->actividades;
+                                                    $actividades_complementaria = $actividades_complementaria?->actividades;
                                                     if ($actividades_complementaria == 0) {
                                                         $actividades = 0;
                                                     }
@@ -639,7 +639,7 @@ gnral_periodos.siglas from eva_validacion_de_cargas,eva_carga_academica,gnral_ma
 
 
             $contar_unidades_pasadas = DB::selectOne('SELECT count(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and calificacion >=70', [$materia->id_carga_academica]);
-            $contar_unidades_pasadas = $contar_unidades_pasadas->suma;
+            $contar_unidades_pasadas = $contar_unidades_pasadas?->suma;
 
             if ($contar_unidades_pasadas == $materia->unidades) {
                 $contar_mat++;
@@ -655,10 +655,10 @@ gnral_periodos.siglas from eva_validacion_de_cargas,eva_carga_academica,gnral_ma
 
 
                 $materia_promedio = DB::selectOne('SELECT SUM(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and calificacion >=70', [$materia->id_carga_academica]);
-                $materia_promedio = $materia_promedio->suma;
+                $materia_promedio = $materia_promedio?->suma;
 
                 $contar_sumativa = DB::selectOne('SELECT count(calificacion) suma FROM `cal_evaluaciones` WHERE `id_carga_academica` = ? and esc =70', [$materia->id_carga_academica]);
-                $contar_sumativa = $contar_sumativa->suma;
+                $contar_sumativa = $contar_sumativa?->suma;
                 $promedio_materia = round($materia_promedio / $materia->unidades);
                 $contar_promedio += $promedio_materia;
                 $alumnos_materia['promedio'] = $promedio_materia;
@@ -705,7 +705,7 @@ gnral_periodos.siglas from eva_validacion_de_cargas,eva_carga_academica,gnral_ma
         } else {
             $contar = 0;
             $residencia = DB::selectOne('SELECT count(id_cal_residencia) residencia FROM cal_residencia WHERE id_alumno= ?', [$id_alumno]);
-            $residencia = $residencia->residencia;
+            $residencia = $residencia?->residencia;
             if ($residencia == 0) {
                 $resi = 0;
                 $promedio_residencia = 0;
@@ -719,7 +719,7 @@ gnral_periodos.siglas from eva_validacion_de_cargas,eva_carga_academica,gnral_ma
             }
 
             $servicio_social = DB::selectOne('SELECT count(id_servicio_social) servicio FROM cal_servicio_social WHERE id_alumno= ?', [$id_alumno]);
-            $servicio_social = $servicio_social->servicio;
+            $servicio_social = $servicio_social?->servicio;
             if ($servicio_social == 0) {
                 $servicio = 0;
                 $promedio_servicio = 0;
@@ -733,7 +733,7 @@ gnral_periodos.siglas from eva_validacion_de_cargas,eva_carga_academica,gnral_ma
 
 
             $actividades_complementaria = DB::selectOne('SELECT count(id_actividades_comple)actividades from cal_actividades_complementarias WHERE id_alumno= ?', [$id_alumno]);
-            $actividades_complementaria = $actividades_complementaria->actividades;
+            $actividades_complementaria = $actividades_complementaria?->actividades;
             if ($actividades_complementaria == 0) {
                 $actividades = 0;
             } else {

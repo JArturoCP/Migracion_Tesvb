@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Ambiental')
-@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true])
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true, 'datatables' => true])
 @section('content')
 <div class="tw-pantalla">
     <div id="periodoss" x-ignore data-carga-axios>
@@ -91,7 +91,7 @@
                 async Periodos() {
                     //llamar datos al controlador
                     const resultado = await axios.get('/ambiental/ver_periodos/tabla');
-                    this.periodos = resultado.data;
+                    TesvbDataTables.actualizarVue(this, function () { this.periodos = resultado.data; });
                     const contar = await axios.get('/ambiental/periodo_activado');
                     this.activaciones = contar.data;
                     this.activo = this.activaciones[0].contar;

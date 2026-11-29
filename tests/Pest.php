@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /*
@@ -16,8 +15,9 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)->in('Feature');
 
-// Las pruebas del panel preparan el esquema TESVB mínimo que necesitan con EscenariosPanel.
-pest()->use(RefreshDatabase::class)->in('Feature/Auth', 'Feature/ProfileTest.php', 'Feature/ExampleTest.php');
+// Las migraciones usan SQL de MySQL y no corren en SQLite: cada grupo prepara el esquema mínimo que
+// necesita (el panel con EscenariosPanel, la autenticación con EsquemaAuth).
+pest()->beforeEach(fn () => \Tests\Support\EsquemaAuth::crear())->in('Feature/Auth', 'Feature/ExampleTest.php');
 
 /*
 |--------------------------------------------------------------------------

@@ -34,7 +34,7 @@ class DocentesAgController extends Controller
         if ($jefe_division == false) {
             $usuario = Session::get('usuario_alumno');
             $correo = DB::selectOne('SELECT email from users where id= ?', [$usuario]);
-            $correo = ($correo->email);
+            $correo = $correo?->email;
         } else {
             $correo = " ";
         }
@@ -548,7 +548,7 @@ class DocentesAgController extends Controller
 
 
                 $calf_duales = DB::selectOne('SELECT COUNT(id_duales) total from gnral_calificar_duales where id_materia= ? and status=1 and id_periodo= ? and id_grupo= ?', [$id_materia, $periodo, $id_grupo]);
-                $calf_duales = $calf_duales->total;
+                $calf_duales = $calf_duales?->total;
                 if ($num_duales == 0) {
                     $habilitaPDF = 2;
                     if ($alumno_rep == 0) {
@@ -753,7 +753,7 @@ class DocentesAgController extends Controller
 
 
                 $calf_duales = DB::selectOne('SELECT COUNT(id_duales) total from gnral_calificar_duales where id_materia= ? and status=1 and id_periodo= ? and id_grupo= ?', [$id_materia, $periodo, $id_grupo]);
-                $calf_duales = $calf_duales->total;
+                $calf_duales = $calf_duales?->total;
                 if ($num_duales == 0) {
                     $habilitaPDF = 2;
                 } else {
@@ -970,7 +970,7 @@ where id_materia= ? and id_grupo= ? and id_periodos= ?', [$id_materia, $id_grupo
 
 
             $calf_duales = DB::selectOne('SELECT COUNT(id_duales) total from gnral_calificar_duales where id_materia= ? and status=1 and id_periodo= ? and id_grupo= ?', [$id_materia, $periodo, $id_grupo]);
-            $calf_duales = $calf_duales->total;
+            $calf_duales = $calf_duales?->total;
             if ($num_duales == 0) {
                 $habilitaPDF = 2;
             } else {
@@ -1130,12 +1130,12 @@ and cal_periodos_califica.id_periodos= ? and
             $periodo = Session::get('periodo_actual');
             $id_unidad_pasada = $id_unidad - 1;
             $fecha_f = DB::selectOne('SELECT fecha FROM cal_periodos_califica where cal_periodos_califica.id_unidad= ? and cal_periodos_califica.id_periodos= ? and cal_periodos_califica.id_materia= ? and cal_periodos_califica.id_grupo= ?', [$id_unidad_pasada, $periodo, $id_materia, $id_grupo]);
-            $fecha_f = $fecha_f->fecha;
+            $fecha_f = $fecha_f?->fecha;
             //dd($id_unidad_pasada);
             $fecha_i = date("Y-m-d");
 
             if ($fecha_f >= $fecha_i) {
-                // $fecha_f = $fecha_f->fecha;
+                // $fecha_f = $fecha_f?->fecha;
                 $dias = (strtotime($fecha_f) - strtotime($fecha_i)) / 86400;
                 $dias = abs($dias);
                 $dias = floor($dias);
@@ -1143,7 +1143,7 @@ and cal_periodos_califica.id_periodos= ? and
                 $di = 2;
             } else {
                 // dd('hola');
-                // $fecha_f = $fecha_f->fecha;
+                // $fecha_f = $fecha_f?->fecha;
                 $dias = (strtotime($fecha_i) - strtotime($fecha_f)) / 86400;
                 $dias = abs($dias);
                 $dias = floor($dias);
@@ -1203,7 +1203,7 @@ and cal_periodos_califica.id_periodos= ? and
         }
         $fecha_i = date("Y-m-d");
         if ($fecha_final > $fecha_i) {
-            $fecha_f = $fecha_f->fecha;
+            $fecha_f = $fecha_f?->fecha;
             $dias = (strtotime($fecha_f) - strtotime($fecha_i)) / 86400;
             $dias = abs($dias);
             $dias = floor($dias);
@@ -1213,7 +1213,7 @@ and cal_periodos_califica.id_periodos= ? and
             $dias = 0;
             $di = 1;
         } else {
-            $fecha_f = $fecha_f->fecha;
+            $fecha_f = $fecha_f?->fecha;
             $dias = (strtotime($fecha_i) - strtotime($fecha_f)) / 86400;
             $dias = abs($dias);
             $dias = floor($dias);
@@ -1276,7 +1276,7 @@ and cal_periodos_califica.id_periodos= ? and
         }
         $fecha_i = date("Y-m-d");
         if ($fecha_final > $fecha_i) {
-            $fecha_f = $fecha_f->fecha;
+            $fecha_f = $fecha_f?->fecha;
             $dias = (strtotime($fecha_f) - strtotime($fecha_i)) / 86400;
             $dias = abs($dias);
             $dias = floor($dias);
@@ -1286,7 +1286,7 @@ and cal_periodos_califica.id_periodos= ? and
             $dias = 0;
             $di = 1;
         } else {
-            $fecha_f = $fecha_f->fecha;
+            $fecha_f = $fecha_f?->fecha;
             $dias = (strtotime($fecha_i) - strtotime($fecha_f)) / 86400;
             $dias = abs($dias);
             $dias = floor($dias);

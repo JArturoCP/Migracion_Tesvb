@@ -113,9 +113,9 @@
         color: var(--td-ink);
         background: var(--td-surface);
         overflow-wrap: anywhere;
-        transition: background-color .16s, border-color .16s;
+        transition: background-color .16s, border-color .16s, transform .16s, box-shadow .16s;
     }
-    {!! $alcanceTd !!} a.td-access:hover { background: var(--td-tint); border-color: var(--td-accent-ink); }
+    {!! $alcanceTd !!} a.td-access:hover { background: var(--td-tint); border-color: var(--td-accent-ink); transform: translateY(-2px); box-shadow: 0 6px 16px -8px rgb(0 0 0 / .18); }
     {!! $alcanceTd !!} .td-access-icon {
         display: grid;
         place-items: center;
@@ -168,6 +168,6 @@
         {!! $alcanceTd !!} .td-access-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
-        {!! $alcanceTd !!} .td-access { transition: none; }
+        {!! $alcanceTd !!} .td-access { transition: none; } {!! $alcanceTd !!} a.td-access:hover { transform: none; }
     }
 </style>

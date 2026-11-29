@@ -19,7 +19,7 @@
     ]
   },
   "resources/css/marco.css": {
-    "file": "assets/marco-ChcUbw5H.css",
+    "file": "assets/marco-YTMMjBsB.css",
     "src": "resources/css/marco.css",
     "isEntry": true,
     "name": "marco",
@@ -37,7 +37,7 @@
     ]
   },
   "resources/js/carga.js": {
-    "file": "assets/carga-BRV1tVSM.js",
+    "file": "assets/carga-DxFql66-.js",
     "name": "carga",
     "src": "resources/js/carga.js",
     "isEntry": true
@@ -52,7 +52,7 @@
     ]
   },
   "resources/js/panel.js": {
-    "file": "assets/panel-B045RTDW.js",
+    "file": "assets/panel-CJWleVfs.js",
     "name": "panel",
     "src": "resources/js/panel.js",
     "isEntry": true,

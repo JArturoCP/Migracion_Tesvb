@@ -68,7 +68,7 @@ class In_registrar_profesoresController extends Controller
     public function recargar_periodo($id_periodo){
         //dd($id_periodo);
         $periodo_actual_ingles= DB::selectOne('SELECT * FROM in_periodos WHERE id_periodo_ingles = ?', [$id_periodo]);
-        $periodo_actual_ingles=$periodo_actual_ingles->periodo_ingles;
+        $periodo_actual_ingles=$periodo_actual_ingles?->periodo_ingles;
         Session::put('periodo_ingles',$id_periodo);
         Session::put('nombre_periodo_ingles',$periodo_actual_ingles);
         //dd($id_periodo);

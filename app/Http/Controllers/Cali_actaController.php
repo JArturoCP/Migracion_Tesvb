@@ -20,7 +20,7 @@ class Cali_actaController extends Controller
     public function acta_constituitiva($id_docente,$id_materia,$id_grupo)
     {
         $mat=DB::selectOne('SELECT * FROM `gnral_materias` WHERE `id_materia` = ?', [$id_materia]);
-        $mat=$mat->nombre;
+        $mat=$mat?->nombre;
         return Excel::download(new Cali_acta_normalExport($id_docente,$id_materia,$id_grupo), 'Acta_'.$mat.'.xlsx');
 
     }
@@ -222,7 +222,7 @@ $mat=$mat->nombre;
     */
     public function acta_constituitiva_sumativa($id_docente,$id_materia,$id_grupo){
         $mat=DB::selectOne('SELECT * FROM `gnral_materias` WHERE `id_materia` = ?', [$id_materia]);
-        $mat=$mat->nombre;
+        $mat=$mat?->nombre;
         return Excel::download(new Cali_acta_normal_sumativaExport($id_docente,$id_materia,$id_grupo), 'Acta_sumativa_'.$mat.'.xlsx');
 
     }

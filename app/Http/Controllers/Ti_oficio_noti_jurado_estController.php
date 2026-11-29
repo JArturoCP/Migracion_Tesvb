@@ -217,7 +217,7 @@ FROM ti_reg_datos_alum,gnral_carreras WHERE ti_reg_datos_alum.id_carrera = gnral
         $carrera=$alumno->carrera;
         $cuenta=$alumno->no_cuenta;
         $opcion_titulacion=DB::selectOne('SELECT * FROM `ti_opciones_titulacion` WHERE `id_opcion_titulacion` = ?', [$alumno->id_opcion_titulacion]);
-        $opcion_titulacion=$opcion_titulacion->opcion_titulacion;
+        $opcion_titulacion=$opcion_titulacion?->opcion_titulacion;
 
         $jefe_division=DB::selectOne('SELECT gnral_personales.nombre,abreviaciones.titulo
 from abreviaciones,abreviaciones_prof,gnral_personales WHERE

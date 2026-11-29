@@ -212,7 +212,7 @@ $(document).ready(function(){
                 arreglo[e]=cuenta[j];
                 j++;
             }
-            window.location.href=direccion+"/constancias_si/"+arreglo;
+            TesvbPost.ir(direccion+"/constancias_si/"+arreglo);
         }
     });
 

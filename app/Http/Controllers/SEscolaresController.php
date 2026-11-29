@@ -500,7 +500,7 @@ public function indice_reprobacion_semestre_materia($id_carrera,$id_semestre){
                     $contar+=$contar_promedio->contar;
 
                     $contar_reprobados = (object) ['contar' => $cal_carga ? (int) $cal_carga->reprobadas : 0];
-                    $contar_reprobados=$contar_reprobados->contar;
+                    $contar_reprobados=$contar_reprobados?->contar;
                     if($contar_reprobados != 0){
                         $alReprobados+=1;
                     }
@@ -595,7 +595,7 @@ public function indice_reprobacion_semestre_materia($id_carrera,$id_semestre){
         $calificar_sumativa=DB::selectOne('SELECT count(id_calificar_sumativas) sumativa
 FROM `gnral_calificar_sumativas`
 WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` = ?', [$id_materia, $id_grupo, $periodo]);
-        $calificar_sumativa=$calificar_sumativa->sumativa;
+        $calificar_sumativa=$calificar_sumativa?->sumativa;
         if($calificar_sumativa == 0) {
 
              $alumnos = DB::select('SELECT gnral_alumnos.id_alumno, gnral_alumnos.cuenta,gnral_alumnos.nombre,
@@ -1412,7 +1412,7 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
                                     eva_validacion_de_cargas.estado_validacion=2
                                     GROUP BY id_evaluacion ORDER BY `id_evaluacion` ASC) AS porcentaje', [$periodo, $id_materia, $id_grupo, $i+1]);
 
-            $dat_porcentajes['porcentaje']="".($porcentaje[0]->porcentaje!=null) ? round((($porcentaje[0]->porcentaje*100)/$num_alumnos), 2) : round(0 , 2);
+            $dat_porcentajes['porcentaje']=($num_alumnos > 0 && $porcentaje[0]->porcentaje!=null) ? round((($porcentaje[0]->porcentaje*100)/$num_alumnos), 2) : round(0 , 2);
             array_push($array_porcentajes,$dat_porcentajes);
             //dd($id_materia);
         }
@@ -1483,7 +1483,7 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
         $calificar_sumativa=DB::selectOne('SELECT count(id_calificar_sumativas) sumativa
 FROM `gnral_calificar_sumativas`
 WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` = ?', [$id_materia, $id_grupo, $periodo]);
-        $calificar_sumativa=$calificar_sumativa->sumativa;
+        $calificar_sumativa=$calificar_sumativa?->sumativa;
        if($calificar_sumativa == 0){
            $estado_sumativa=0;
            return view ('servicios_escolares.evaluaciones_sumativas',compact('estado_sumativa','nom_docente','nom_carrera','grupo','mat','id_carrera'));

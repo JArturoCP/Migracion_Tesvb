@@ -130,7 +130,7 @@
 
                     var especialidad=especialidad.toUpperCase();
 
-                    window.location.href='/especialidades/modificacion_especialidad/'+id_especialidad+'/'+especialidad;
+                    TesvbPost.ir('/especialidades/modificacion_especialidad/'+id_especialidad+'/'+especialidad);
 
 
                 } else {

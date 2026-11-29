@@ -35,15 +35,15 @@ WHERE resi_proyecto.id_proyecto=resi_anteproyecto.id_proyecto and resi_anteproye
         }
 
         $registro_proy=DB::selectOne('select count(resi_anteproyecto.id_anteproyecto) proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $registro_proy=$registro_proy->proy;
+        $registro_proy=$registro_proy?->proy;
         $enviado_anteproyecto=DB::selectOne('select resi_anteproyecto.estado_enviado proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        //$enviado_anteproyecto=$enviado_anteproyecto->proy;
+        //$enviado_anteproyecto=$enviado_anteproyecto?->proy;
         if($enviado_anteproyecto == null)
         {
             $enviado_anteproyecto=0;
         }
         else{
-            $enviado_anteproyecto=$enviado_anteproyecto->proy;
+            $enviado_anteproyecto=$enviado_anteproyecto?->proy;
         }
         return view('residencia.partials.portada',compact('tipo_proyecto','sin_proyecto','anteproyecto','id_proyecto','nombres','nombre','registro_proy','enviado_anteproyecto'));
     }

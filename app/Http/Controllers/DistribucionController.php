@@ -20,7 +20,7 @@ class DistribucionController extends Controller
     {
         $id_periodo=Session::get('periodotrabaja');
         $periodo=DB::selectOne('select gnral_periodos.periodo from gnral_periodos where gnral_periodos.id_periodo= ?', [$id_periodo]);
-        $periodo=($periodo->periodo);
+        $periodo=$periodo?->periodo;
 
         $jefe_division=session()->has('jefe_division')?session()->has('jefe_division'):false;
         $directivo=session()->has('directivo')?session()->has('directivo'):false;
@@ -58,11 +58,11 @@ class DistribucionController extends Controller
         $t_tr=0;
         $id_periodo=Session::get('periodotrabaja');
         $periodo=DB::selectOne('select gnral_periodos.periodo from gnral_periodos where gnral_periodos.id_periodo= ?', [$id_periodo]);
-        $periodo=($periodo->periodo);
+        $periodo=$periodo?->periodo;
 
         $id_periodo_carrera=DB::selectOne('select id_periodo_carrera id FROM gnral_periodo_carreras
             WHERE id_periodo= ? AND id_carrera= ?', [$id_periodo, $id_carrera]);
-        $id_periodo_carrera=($id_periodo_carrera->id);
+        $id_periodo_carrera=$id_periodo_carrera?->id;
 
         $carreras = Carreras::all();
 
@@ -81,7 +81,7 @@ class DistribucionController extends Controller
             hrs_horario_extra_clase.id_extra_clase=hrs_extra_clase.id_extra_clase AND
             hrs_horario_extra_clase.id_cargo<>5 AND hrs_horario_extra_clase.id_cargo<>6 AND
             hrs_act_extra_clases.id_hrs_actividad_extra=hrs_actividades_extras.id_hrs_actividad_extra ', [$id_periodo, $id_carrera]);
-        $resi_hrs=($resi_hrs->hrs_resi);
+        $resi_hrs=$resi_hrs?->hrs_resi;
 
                 $resi_direc=DB::selectOne('select COUNT(hrs_act_extra_clases.id_act_extra_clase) hrs_resi FROM
             gnral_horarios,hrs_act_extra_clases,hrs_extra_clase,hrs_horario_extra_clase, hrs_actividades_extras,
@@ -96,7 +96,7 @@ class DistribucionController extends Controller
             hrs_horario_extra_clase.id_extra_clase=hrs_extra_clase.id_extra_clase AND
             hrs_act_extra_clases.id_hrs_actividad_extra=hrs_actividades_extras.id_hrs_actividad_extra AND
             hrs_horario_extra_clase.id_cargo BETWEEN 5 AND 6', [$id_periodo, $id_carrera]);
-        $resi_direc=($resi_direc->hrs_resi);
+        $resi_direc=$resi_direc?->hrs_resi;
 
         $claves_resi=DB::select('select DISTINCT gnral_personales.clave FROM
             gnral_horarios,hrs_act_extra_clases,hrs_extra_clase,hrs_horario_extra_clase, hrs_actividades_extras,
@@ -184,7 +184,7 @@ foreach($claves_resi as $clr)
                 hrs_distribucion_horas.id_periodo_carrera=gnral_periodo_carreras.id_periodo_carrera AND
                 gnral_periodo_carreras.id_carrera=gnral_carreras.id_carrera AND
                 gnral_periodo_carreras.id_periodo=gnral_periodos.id_periodo', [$idmateria, $id_carrera, $id_periodo]);
-                //$cantidad=($cantidad->no_alum);
+                //$cantidad=$cantidad?->no_alum;
 
                     $grupos=DB::select('select DISTINCT gnral_horas_profesores.grupo
                     FROM gnral_materias_perfiles,gnral_materias,gnral_horarios,gnral_horas_profesores,
@@ -284,11 +284,11 @@ else if($directivo==true)
             {
                             $id_carrera=Session::get('carrera_s');
             $carreran=DB::selectOne('select gnral_carreras.nombre from gnral_carreras where id_carrera= ?', [$id_carrera]);
-            $carreran=($carreran->nombre);
+            $carreran=$carreran?->nombre;
 
             $id_periodo=Session::get('periodotrabaja');
             $periodo=DB::selectOne('select gnral_periodos.periodo from gnral_periodos where gnral_periodos.id_periodo= ?', [$id_periodo]);
-            $periodo=($periodo->periodo);
+            $periodo=$periodo?->periodo;
 
                 $resi_hrs=DB::selectOne('select COUNT(hrs_act_extra_clases.id_act_extra_clase) hrs_resi FROM
             gnral_horarios,hrs_act_extra_clases,hrs_extra_clase,hrs_horario_extra_clase, hrs_actividades_extras,
@@ -302,7 +302,7 @@ else if($directivo==true)
             hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
             hrs_horario_extra_clase.id_extra_clase=hrs_extra_clase.id_extra_clase AND
             hrs_act_extra_clases.id_hrs_actividad_extra=hrs_actividades_extras.id_hrs_actividad_extra ', [$id_periodo, $id_carrera]);
-        $resi_hrs=($resi_hrs->hrs_resi);
+        $resi_hrs=$resi_hrs?->hrs_resi;
 
         $claves_resi=DB::select('select DISTINCT gnral_personales.clave FROM
             gnral_horarios,hrs_act_extra_clases,hrs_extra_clase,hrs_horario_extra_clase, hrs_actividades_extras,
@@ -365,7 +365,7 @@ foreach($claves_resi as $clr)
                 hrs_distribucion_horas.id_periodo_carrera=gnral_periodo_carreras.id_periodo_carrera AND
                 gnral_periodo_carreras.id_carrera=gnral_carreras.id_carrera AND
                 gnral_periodo_carreras.id_periodo=gnral_periodos.id_periodo', [$idmateria, $id_carrera, $id_periodo]);
-                //$cantidad=($cantidad->no_alum);
+                //$cantidad=$cantidad?->no_alum;
 
                     $grupos=DB::select('select DISTINCT gnral_horas_profesores.grupo
                     FROM gnral_materias_perfiles,gnral_materias,gnral_horarios,gnral_horas_profesores,

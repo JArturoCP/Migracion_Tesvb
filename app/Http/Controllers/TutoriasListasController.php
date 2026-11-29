@@ -14,7 +14,7 @@ class TutoriasListasController extends Controller
       from gnral_periodos, gnral_jefes_periodos WHERE gnral_periodos.id_periodo = gnral_jefes_periodos.id_periodo
       and gnral_jefes_periodos.id_jefe_periodo= ?', [$id_jefe_periodo]);
       if (!$nombre_periodo) { abort(403, 'Esta sección está disponible solo para la coordinación de tutorías del periodo.'); }
-     $nombre_periodo=$nombre_periodo->periodo;
+     $nombre_periodo=$nombre_periodo?->periodo;
 
        $grupos_tutorias=DB::select('SELECT exp_asigna_tutor.*,gnral_personales.nombre,
        exp_asigna_generacion.grupo, exp_generacion.generacion from
@@ -33,7 +33,7 @@ class TutoriasListasController extends Controller
            $grup['generacion']=$grupos->generacion;
 
            $estado_semestre_grup=DB::selectOne('SELECT COUNT(id_grupo_semestre)contar FROM tu_grupo_semestre where id_asigna_tutor = ?', [$grupos->id_asigna_tutor]);
-           $estado_semestre_grup=$estado_semestre_grup->contar;
+           $estado_semestre_grup=$estado_semestre_grup?->contar;
 
            if($estado_semestre_grup == 0){
                $grup['id_estado_semestre']=0;

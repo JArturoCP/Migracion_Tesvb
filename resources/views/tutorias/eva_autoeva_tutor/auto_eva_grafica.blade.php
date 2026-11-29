@@ -1,5 +1,7 @@
-@extends('tutorias.app_tutorias')
+@extends('layouts.panel')
+@include('tutorias.partials.recursos_panel', ['graficas' => true])
 @section('content')
+<div class="tw-pantalla">
     <script>
         $(document).ready(function()
         {
@@ -104,38 +106,39 @@
         });
     </script>
 
-    <div class="row">
-        <div class="col-10 offset-1">
-            <div class="card bg-info text-white text-center">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2">
+            <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:bg-sky-100 tw:dark:bg-sky-500/15 tw:text-white tw:text-center">
                 <h4><strong>Autoevaluación</strong></h4>
             </div>
 
         </div>
     </div>
 
-    <div class="row">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
         <p></p>
     </div>
 
-    <div class="row">
-        <div class="col-2 offset-9">
-            <a id="exportar" class="btn btn-primary crear" target="_blank" style="color: whitesmoke"><span class="glyphicon glyphicon-print"  aria-hidden="true"></span> Imprimir</a>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-2/12 tw:ml-[75%] tw:px-2">
+            <a id="exportar" class="crear tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" target="_blank" style="color: whitesmoke"><span class="fa fa-print"  aria-hidden="true"></span> Imprimir</a>
         </div>
     </div>
 
 
 
     <div>
-        <div class="row">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <p><center><strong>Cuestionario al tutor</strong></center></p>
         </div>
-        <table id="paginar_cuest" class="table table-hover">
+        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table id="paginar_cuest" class="tw-tabla">
             <thead>
             <tr>
-                <th style="text-align: center">No</th>
-                <th style="text-align: center">Pregunta</th>
+                <th class="tw:text-center">No</th>
+                <th class="tw:text-center">Pregunta</th>
                 <th></th>
-                <th style="text-align: center"><label align="right" class="text-right">Resultado</label></th>
+                <th class="tw:text-center"><label align="right" class="tw:text-right">Resultado</label></th>
             </tr>
             </thead>
             <tbody>
@@ -154,12 +157,13 @@
             @endforeach
             </tbody>
         </table>
+</div>
     </div>
-    <div class="row">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
         <p></p>
     </div>
-    <div class="row">
-        <div class="col-md-12">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:md:w-full tw:px-2">
             <div id="ver_grafica">
 |
             </div>
@@ -167,29 +171,32 @@
     </div>
 
     <div>
-        <table class="table table-bordered">
+        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
             <thead>
             <tr>
-                <th scope="col" style="text-align: center">#</th>
-                <th scope="col" style="text-align: center">Aspectos Evaluados</th>
+                <th scope="col" class="tw:text-center">#</th>
+                <th scope="col" class="tw:text-center">Aspectos Evaluados</th>
             </tr>
             </thead>
             <tbody>
-            <tr style="text-align: center">
+            <tr class="tw:text-center">
                 <th>A</th>
                 <td>Satisfacción de su desempeño como tutor</td>
             </tr>
-            <tr style="text-align: center">
+            <tr class="tw:text-center">
                 <th>B</th>
                 <td>Necesidades de formación</td>
             </tr>
-            <tr style="text-align: center">
+            <tr class="tw:text-center">
                 <th>C</th>
                 <td>Factores que afectan mi desempeño como tutor</td>
             </tr>
             </tbody>
         </table>
+</div>
     </div>
 
 
+</div>
 @endsection

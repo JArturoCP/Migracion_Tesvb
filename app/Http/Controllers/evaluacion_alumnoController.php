@@ -47,7 +47,7 @@ class evaluacion_alumnoController extends Controller
         [$usuario]
     );
 
-    $id_alu = $id_alu->id_alumno;
+    $id_alu = $id_alu?->id_alumno;
 
     // Obtener el avance de evaluación
     $no_pregunta = DB::selectOne(
@@ -82,7 +82,7 @@ class evaluacion_alumnoController extends Controller
             [$id_alu, $periodo]
         );
 
-        $estado_estudiante = $estado_estudiante->contar;
+        $estado_estudiante = $estado_estudiante?->contar;
 
         if ($estado_estudiante == 0) {
 

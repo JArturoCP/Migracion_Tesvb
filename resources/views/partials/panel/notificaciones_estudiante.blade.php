@@ -10,6 +10,8 @@
     </button>
     <section id="panel-notificaciones-estudiante" aria-labelledby="panel-notificaciones-titulo"
         x-cloak x-show.important="abierto"
+        x-transition:enter="tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:duration-100"
+        x-transition:leave="tw:animate-out tw:fade-out-0 tw:zoom-out-95 tw:fill-mode-forwards tw:duration-75"
         class="tw:absolute tw:inset-x-3 tw:top-full tw:z-50 tw:mt-2 tw:xl:w-72 tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:p-4 tw:shadow-lg tw:xl:right-auto tw:xl:left-0 tw:dark:border-gray-700 tw:dark:bg-gray-800">
         <h2 id="panel-notificaciones-titulo" class="tw:text-sm tw:font-semibold tw:text-gray-900 tw:dark:text-white">Notificaciones recientes</h2>
         <p class="tw:mt-2 tw:text-sm tw:text-gray-600 tw:dark:text-gray-300">No hay notificaciones para mostrar.</p>

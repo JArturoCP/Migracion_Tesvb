@@ -1,5 +1,7 @@
-@extends('tutorias.app_tutorias')
+@extends('layouts.panel')
+@include('tutorias.partials.recursos_panel', ['graficas' => true])
 @section('content')
+<div class="tw-pantalla">
 <style>
 .grupo-card {
     border: none;
@@ -59,43 +61,43 @@
 }
 
 </style>
-    <div class="container" id="ind">
-        <div class="row" v-show="menugrupos == true">
-    <div class="col-12">
-        <div class="row">
+    <div class="tw:w-full" id="ind" x-ignore>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-show="menugrupos == true">
+    <div class="tw:w-full tw:px-2">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
-            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-4"
+            <div class="tw:w-full tw:xl:w-3/12 tw:lg:w-4/12 tw:md:w-6/12 tw:sm:w-full tw:mb-6 tw:px-2"
                  v-for="grupo in grupos"
                  :key="grupo.id">
 
-                <div class="card grupo-card h-100 shadow-sm">
+                <div class="grupo-card tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:h-full tw:shadow-theme-xs">
 
                     <!-- Encabezado -->
-                    <div class="card-header grupo-header text-center">
-                        <h5 class="mb-0 font-weight-bold">
+                    <div class="grupo-header tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:text-center">
+                        <h5 class="tw:mb-0 tw:font-semibold">
                             @{{ grupo.nombre }}
                         </h5>
                     </div>
 
                     <!-- Contenido -->
-                    <div class="card-body d-flex flex-column">
+                    <div class="tw:p-5 tw:sm:p-6 tw:flex tw:flex-col">
 
                         <!-- Información principal -->
-                        <div class="text-center mb-3">
+                        <div class="tw:text-center tw:mb-4">
 
                             <div class="grupo-icon">
                                 <i class="fas fa-users"></i>
                             </div>
 
-                            <h6 class="text-muted mb-1">
+                            <h6 class="tw:text-gray-500 tw:dark:text-gray-400 tw:mb-1">
                                 Generación
                             </h6>
 
-                            <h4 class="font-weight-bold text-dark mb-1">
+                            <h4 class="tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:mb-1">
                                 @{{ grupo.generacion }}
                             </h4>
 
-                            <span class="badge badge-secondary px-3 py-2">
+                            <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-sm tw:font-medium tw:bg-gray-100 tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:px-4 tw:py-2">
                                 Grupo @{{ grupo.grupo }}
                             </span>
 
@@ -104,18 +106,18 @@
                         <hr>
 
                         <!-- Semestre -->
-                        <div class="semestre-section text-center mb-3">
+                        <div class="semestre-section tw:text-center tw:mb-4">
 
                             <div v-show="grupo.estado_semestre == 0">
 
-                                <p class="text-muted mb-2">
+                                <p class="tw:text-gray-500 tw:dark:text-gray-400 tw:mb-2">
                                     No hay semestre registrado
                                 </p>
 
                                 <button type="button"
                                         @click="getagregar_semestre(grupo)"
-                                        class="btn btn-outline-success btn-block">
-                                    <i class="fas fa-plus mr-1"></i>
+                                        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-green-700 tw:dark:text-green-400 tw:ring-1 tw:ring-green-300 tw:ring-inset tw:hover:bg-green-50 tw:flex tw:w-full tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+                                    <i class="fas fa-plus tw:mr-1"></i>
                                     Agregar semestre
                                 </button>
 
@@ -123,18 +125,18 @@
 
                             <div v-show="grupo.estado_semestre == 1">
 
-                                <small class="text-muted d-block mb-1">
+                                <small class="tw:text-gray-500 tw:dark:text-gray-400 tw:block tw:mb-1">
                                     Semestre actual
                                 </small>
 
-                                <h5 class="font-weight-bold text-primary mb-3">
+                                <h5 class="tw:font-semibold tw:text-brand-500 tw:mb-4">
                                     @{{ grupo.nombre_semestre }}
                                 </h5>
 
                                 <button type="button"
                                         @click="geteditar_semestre(grupo)"
-                                        class="btn btn-outline-primary btn-block">
-                                    <i class="fas fa-edit mr-1"></i>
+                                        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:flex tw:w-full tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+                                    <i class="fas fa-edit tw:mr-1"></i>
                                     Editar semestre
                                 </button>
 
@@ -143,12 +145,12 @@
                         </div>
 
                         <!-- Botón principal -->
-                        <div class="mt-auto pt-2">
+                        <div class="mt-auto tw:pt-2">
 
                             <button type="button"
                                     @click="getlista(grupo)"
-                                    class="btn btn-success btn-block">
-                                <i class="fas fa-eye mr-1"></i>
+                                    class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:flex tw:w-full tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+                                <i class="fas fa-eye tw:mr-1"></i>
                                 Ver grupo
                             </button>
 
@@ -163,195 +165,195 @@
     </div>
 </div>
 
-        <div class="row" v-show="menu==true">
-            <div class="col-12">
-                <div class="row">
-                    <div class="col-12 pb-3">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-show="menu==true">
+            <div class="tw:w-full tw:px-2">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:pb-4 tw:px-2">
                         <i class="fas fa-chevron-right h5"></i>
-                        <a href="{{url('/tutorias/tutorvista')}}" class="font-weight-bold h6 pb-1">{{\Illuminate\Support\Facades\Session::get('tutor')>1?'PROGRAMAS EDUCATIVOS':'PROGRAMA EDUCATIVO'}}</a>
+                        <a href="{{url('/tutorias/tutorvista')}}" class="h6 tw:font-semibold tw:pb-1">{{\Illuminate\Support\Facades\Session::get('tutor')>1?'PROGRAMAS EDUCATIVOS':'PROGRAMA EDUCATIVO'}}</a>
                         <i class="fas fa-chevron-right h5"></i>
-                        <a class="text-primary h6" v-if="lista==true">LISTA</a>
-                        <a class="text-primary h6" v-if="graficas==true">ESTADÍSTICAS</a>
-                        <a class="text-primary h6" v-if="actividades==true">ACTIVIDADES APROBADAS</a>
-                        <a class="text-primary h6" v-if="plan==true">PLANEACION</a>
+                        <a class="h6 tw:text-brand-500" v-if="lista==true">LISTA</a>
+                        <a class="h6 tw:text-brand-500" v-if="graficas==true">ESTADÍSTICAS</a>
+                        <a class="h6 tw:text-brand-500" v-if="actividades==true">ACTIVIDADES APROBADAS</a>
+                        <a class="h6 tw:text-brand-500" v-if="plan==true">PLANEACION</a>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card">
-                                <div class="card-header text-center" style="background: #ffffcc">
-                                    <div class="row">
-                                        <div class="col-9 text-center font-weight-bold">@{{ carrera }}</div>
-                                        <div class="row" v-if="datos.length>0">
-                                            <div class="col-3"><button class="btn text-white btn-success" @click="getAlumnos()" data-toggle="tooltip" data-placement="bottom"
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-full tw:px-2">
+                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:text-center" style="background: #ffffcc">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-9/12 tw:text-center tw:font-semibold tw:px-2">@{{ carrera }}</div>
+                                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-if="datos.length>0">
+                                            <div class="tw:w-3/12 tw:px-2"><button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:text-white tw:bg-green-600 tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="getAlumnos()" data-toggle="tooltip" data-placement="bottom"
                                                                        title="Lista"><i class="fas fa-list"></i></button></div>
-                                            <div class="col-3"><button class="btn text-white btn-primary" @click="graficagenero()" data-toggle="tooltip" data-placement="bottom"
+                                            <div class="tw:w-3/12 tw:px-2"><button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:text-white tw:bg-brand-500 tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="graficagenero()" data-toggle="tooltip" data-placement="bottom"
                                                                        title="Gráficas"><i class="fas fa-chart-pie"></i></button></div>
-                                            <div class="col-3"><button class="btn text-white btn-dark"  @click="getplaneacion()" data-toggle="tooltip" data-placement="bottom"
+                                            <div class="tw:w-3/12 tw:px-2"><button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:text-white tw:bg-gray-800 tw:hover:bg-gray-900 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"  @click="getplaneacion()" data-toggle="tooltip" data-placement="bottom"
                                                                        title="Actividades Aprobadas"><i class="fas fa-check-square"></i></button></div>
-                                            <div class="col-3"><button class="btn text-white btn-danger"  @click="getAlumnos1()" data-toggle="tooltip" data-placement="bottom"
+                                            <div class="tw:w-3/12 tw:px-2"><button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:text-white tw:bg-red-600 tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"  @click="getAlumnos1()" data-toggle="tooltip" data-placement="bottom"
                                                                        title="Planeación"><i class="fas fa-file-alt"></i></button></div>
                                         </div>
                                     </div>
-                                    <div class="row"><div class="col-9 text-center">@{{ gen }}</div></div>
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4"><div class="tw:w-9/12 tw:text-center tw:px-2">@{{ gen }}</div></div>
                                 </div>
-                                <div class="card-body" v-if="(lista==true && datos.length>0)">
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="row pb-3">
-                                                <div class="col-6">
+                                <div class="tw:p-5 tw:sm:p-6" v-if="(lista==true && datos.length>0)">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:px-2">
+                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pb-4">
+                                                <div class="tw:w-6/12 tw:px-2">
                                                     <form id="search">
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
+                                                        <div class="tw:flex tw:w-full tw:items-stretch">
+                                                            <div class="tw:flex">
+                                                                <span class="tw:inline-flex tw:h-full tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
                                                             </div>
-                                                            <input class="form-control" name="query" v-model="searchQuery" placeholder="Buscar">
+                                                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="query" v-model="searchQuery" placeholder="Buscar">
                                                         </div>
                                                     </form>
                                                 </div>
-                                                <div class="col-1 offset-5">
-                                                    <button @click="pdf()" target="_blank" class="btn btn-danger text-white float-right" data-toggle="tooltip" data-placement="bottom"
+                                                <div class="tw:w-1/12 tw:ml-[41.6667%] tw:px-2">
+                                                    <button @click="pdf()" target="_blank" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:float-right tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" data-placement="bottom"
                                                             title="Generar lista"> <i class="fas fa-file-pdf"></i></button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-12">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:px-2">
                                             <div class="tableFixHeadLista">
-                                                <data-table class=" col-12 table table-sm" :data="datos" :columns-to-display="gridColumns" :filter-key="searchQuery">
+                                                <data-table class="tw:w-full tw-tabla tw-tabla-compacta tw:px-2" :data="datos" :columns-to-display="gridColumns" :filter-key="searchQuery">
                                                     <template slot="Cuenta" scope="alumno">
-                                                        <div class="text-center font-weight-bold pt-2" style="height: 45px"
+                                                        <div class="tw:text-center tw:font-semibold tw:pt-2" style="height: 45px"
                                                              v-bind:class="[alumno.entry.estado==2 ? 'bg-warning' : alumno.entry.estado==3 ? 'bg-danger':'']">@{{ alumno.entry.cuenta }}</div>
                                                     </template>
                                                     <template slot="Nombre" scope="alumno">
-                                                        <div class="pt-2 text-center">@{{ alumno.entry.apaterno }} @{{ alumno.entry.amaterno}} @{{ alumno.entry.nombre }}</div>
+                                                        <div class="tw:pt-2 tw:text-center">@{{ alumno.entry.apaterno }} @{{ alumno.entry.amaterno}} @{{ alumno.entry.nombre }}</div>
                                                     </template>
                                                     <template slot="Acciones" scope="alumno">
-                                                        <div class="text-center">
-                                                            <button class="btn btn-outline-success" @click="cambio(alumno.entry,1)" data-toggle="tooltip" data-placement="bottom" title="Normal"><i class="fas fa-check-circle"></i></button>
-                                                            <button class="btn btn-outline-warning m-1" @click="cambio(alumno.entry,2)" data-toggle="tooltip" data-placement="bottom" title="Baja temporal"><i class="fas fa-minus-circle"></i></button>
-                                                            <button class="btn btn-outline-danger m-1" @click="cambio(alumno.entry,3)" data-toggle="tooltip" data-placement="bottom" title="Baja definitiva"><i class="fas fa-times-circle"></i></button>
+                                                        <div class="tw:text-center">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-green-700 tw:dark:text-green-400 tw:ring-1 tw:ring-green-300 tw:ring-inset tw:hover:bg-green-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="cambio(alumno.entry,1)" data-toggle="tooltip" data-placement="bottom" title="Normal"><i class="fas fa-check-circle"></i></button>
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-amber-600 tw:ring-1 tw:ring-amber-300 tw:ring-inset tw:hover:bg-amber-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="cambio(alumno.entry,2)" data-toggle="tooltip" data-placement="bottom" title="Baja temporal"><i class="fas fa-minus-circle"></i></button>
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-red-600 tw:dark:text-red-400 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="cambio(alumno.entry,3)" data-toggle="tooltip" data-placement="bottom" title="Baja definitiva"><i class="fas fa-times-circle"></i></button>
                                                         </div>
                                                     </template>
                                                     <template  slot="Expediente" scope="alumno">
-                                                        <div class="text-center" v-if="alumno.entry.expediente">
-                                                            <button class="btn btn-outline-primary m-1" @click="ver(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Editar"><i class="far fa-edit"></i></button>
-                                                            <button class="btn btn-outline-danger" @click="pdfAlumno(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Expediente"><i class="far fa-file-pdf"></i></button>
+                                                        <div class="tw:text-center" v-if="alumno.entry.expediente">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="ver(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Editar"><i class="far fa-edit"></i></button>
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-red-600 tw:dark:text-red-400 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="pdfAlumno(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Expediente"><i class="far fa-file-pdf"></i></button>
                                                         </div>
-                                                        <div v-else class="text-center" ><i class="fas h4 fa-times text-danger pt-2 " data-toggle="tooltip" data-placement="bottom" title="Expediente sin llenar"></i></div>
+                                                        <div v-else class="tw:text-center" ><i class="fas h4 fa-times tw:text-red-600 tw:dark:text-red-400 tw:pt-2" data-toggle="tooltip" data-placement="bottom" title="Expediente sin llenar"></i></div>
                                                     </template>
                                                     <template slot="Canalizacion" scope="alumno">
-                                                        <div class="text-center" v-if="alumno.entry.canalizacion">
-                                                            <button class="btn btn-outline-primary m-1"
+                                                        <div class="tw:text-center" v-if="alumno.entry.canalizacion">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                                     @click="acanaliza(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Editar"><i class="far fa-edit"></i></button>
-                                                            <button class="btn btn-outline-danger" @click="pdfCana(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Canalización"><i class="far fa-file-pdf"></i></button>
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-red-600 tw:dark:text-red-400 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="pdfCana(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Canalización"><i class="far fa-file-pdf"></i></button>
                                                         </div>
-                                                        <div v-else class="text-center">
-                                                            <button class="btn btn-outline-primary m-1" @click="vercanaliza(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Canalizar"><i class="far fa-check-square "></i></button>
+                                                        <div v-else class="tw:text-center">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="vercanaliza(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Canalizar"><i class="far fa-check-square"></i></button>
                                                         </div>
                                                     </template>
                                                     <template slot="nodata">
-                                                        <div class=" alert font-weight-bold alert-danger text-center">Ningún dato encontrado</div>
+                                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:font-semibold tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">Ningún dato encontrado</div>
                                                     </template>
                                                 </data-table>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="card-body" v-if="(actividades==true && datos1.length>0)">
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="row pb-3">
-                                                <div class="col-6">
+                                <div class="tw:p-5 tw:sm:p-6" v-if="(actividades==true && datos1.length>0)">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:px-2">
+                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pb-4">
+                                                <div class="tw:w-6/12 tw:px-2">
                                                     <form id="search">
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
+                                                        <div class="tw:flex tw:w-full tw:items-stretch">
+                                                            <div class="tw:flex">
+                                                                <span class="tw:inline-flex tw:h-full tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
                                                             </div>
-                                                            <input class="form-control" name="query" v-model="searchQuery" placeholder="Buscar">
+                                                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="query" v-model="searchQuery" placeholder="Buscar">
                                                         </div>
                                                     </form>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-12">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:px-2">
                                             <div class="tableFixHeadLista">
-                                                <data-table class=" col-12 table table-sm" :data="datos1" :columns-to-display="gridColumns1" :filter-key="searchQuery">
+                                                <data-table class="tw:w-full tw-tabla tw-tabla-compacta tw:px-2" :data="datos1" :columns-to-display="gridColumns1" :filter-key="searchQuery">
                                                     <template slot="Fecha Inicio" scope="alumno">
-                                                        <div class="text-center">@{{ alumno.entry.fi_actividad }}</div>
+                                                        <div class="tw:text-center">@{{ alumno.entry.fi_actividad }}</div>
                                                     </template>
                                                     <template slot="Fecha Fin" scope="alumno">
-                                                        <div class="text-center">@{{ alumno.entry.ff_actividad }}</div>
+                                                        <div class="tw:text-center">@{{ alumno.entry.ff_actividad }}</div>
                                                     </template>
                                                     <template  slot="Decripción Actividad" scope="alumno">
-                                                        <div class="text-center">@{{ alumno.entry.desc_actividad }}</div>
+                                                        <div class="tw:text-center">@{{ alumno.entry.desc_actividad }}</div>
                                                     </template>
                                                     <template slot="Objetivo" scope="alumno">
-                                                        <div class="text-center">@{{ alumno.entry.objetivo_actividad }}</div>
+                                                        <div class="tw:text-center">@{{ alumno.entry.objetivo_actividad }}</div>
                                                     </template>
                                                     <template slot="Acciones" scope="alumno">
-                                                        <div class="text-center">
-                                                            <button class="btn btn-outline-success m-1"
+                                                        <div class="tw:text-center">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-green-700 tw:dark:text-green-400 tw:ring-1 tw:ring-green-300 tw:ring-inset tw:hover:bg-green-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                                     @click="seleccionact(alumno.entry)" data-toggle="tooltip"
                                                                     data-placement="bottom" title="Agregar Actividad">+</button>
                                                         </div>
                                                     </template>
                                                     <template slot="nodata">
-                                                        <div class=" alert font-weight-bold alert-danger text-center">Las actividades aún no han sido aprobadas</div>
+                                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:font-semibold tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">Las actividades aún no han sido aprobadas</div>
                                                     </template>
                                                 </data-table>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="card-body" v-if="(plan==true && datos1.length>0)">
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="row pb-3">
-                                                <div class="col-6">
+                                <div class="tw:p-5 tw:sm:p-6" v-if="(plan==true && datos1.length>0)">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:px-2">
+                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pb-4">
+                                                <div class="tw:w-6/12 tw:px-2">
                                                     <form id="search">
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
+                                                        <div class="tw:flex tw:w-full tw:items-stretch">
+                                                            <div class="tw:flex">
+                                                                <span class="tw:inline-flex tw:h-full tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
                                                             </div>
-                                                            <input class="form-control" name="query" v-model="searchQuery" placeholder="Buscar">
+                                                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="query" v-model="searchQuery" placeholder="Buscar">
                                                         </div>
                                                     </form>
                                                 </div>
-                                                <div class="col-1 offset-5">
-                                                    <button @click="pdf1()" target="_blank" class="btn btn-danger text-white float-right"
+                                                <div class="tw:w-1/12 tw:ml-[41.6667%] tw:px-2">
+                                                    <button @click="pdf1()" target="_blank" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:float-right tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                             data-toggle="tooltip" data-placement="bottom" title="Generar planeacion">
                                                         <i class="fas fa-file-pdf"></i></button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-12">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                        <div class="tw:w-full tw:px-2">
                                             <div class="tableFixHeadLista">
-                                                <data-table class=" col-12 table table-sm" :data="datos1" :columns-to-display="gridColumns2" :filter-key="searchQuery">
+                                                <data-table class="tw:w-full tw-tabla tw-tabla-compacta tw:px-2" :data="datos1" :columns-to-display="gridColumns2" :filter-key="searchQuery">
                                                     <template slot="Fecha Inicio" scope="alumno">
-                                                        <div class="text-center">@{{ alumno.entry.fi_actividad }}</div>
+                                                        <div class="tw:text-center">@{{ alumno.entry.fi_actividad }}</div>
                                                     </template>
                                                     <template slot="Fecha Fin" scope="alumno">
-                                                        <div class="text-center">@{{ alumno.entry.ff_actividad }}</div>
+                                                        <div class="tw:text-center">@{{ alumno.entry.ff_actividad }}</div>
                                                     </template>
                                                     <template  slot="Decripción Actividad" scope="alumno">
-                                                        <div class="text-center">@{{ alumno.entry.desc_actividad }}</div>
+                                                        <div class="tw:text-center">@{{ alumno.entry.desc_actividad }}</div>
                                                     </template>
                                                     <template slot="Objetivo" scope="alumno">
-                                                        <div class="text-center">@{{ alumno.entry.objetivo_actividad }}</div>
+                                                        <div class="tw:text-center">@{{ alumno.entry.objetivo_actividad }}</div>
                                                     </template>
                                                     <template slot="Estrategia" scope="alumno">
-                                                        <div class="text-center" v-if="alumno.entry.boton==0">
-                                                            <button class="btn btn-outline-success m-1"
+                                                        <div class="tw:text-center" v-if="alumno.entry.boton==0">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-green-700 tw:dark:text-green-400 tw:ring-1 tw:ring-green-300 tw:ring-inset tw:hover:bg-green-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                                     @click="verestrategia(alumno.entry)" data-toggle="tooltip"
                                                                     data-placement="bottom" title="Agregar Estrategia">+</button>
-                                                            <botton class="btn btn-outline-danger m-1"
+                                                            <botton class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-red-600 tw:dark:text-red-400 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                                     @click="eliminaestrategia(alumno.entry)"
                                                                     data-toggle="tooltip"
                                                                     data-placement="bottom"
@@ -359,13 +361,13 @@
                                                             </botton>
                                                         </div>
 
-                                                        <div class="text-center" v-else="alumno.entry.boton==1">
-                                                            <button class="btn btn-outline-primary m-1"
+                                                        <div class="tw:text-center" v-else="alumno.entry.boton==1">
+                                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                                     @click="verest(alumno.entry)" data-toggle="tooltip"
                                                                     data-placement="bottom" title="Editar Estrategia">
                                                                 <i class="fas fa-edit"></i>
                                                             </button>
-                                                            <botton class="btn btn-outline-danger m-1"
+                                                            <botton class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-red-600 tw:dark:text-red-400 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                                     @click="eliminaestrategia(alumno.entry)"
                                                                     data-toggle="tooltip"
                                                                     data-placement="bottom"
@@ -374,7 +376,7 @@
                                                         </div>
                                                     </template>
                                                     <template slot="nodata">
-                                                        <div class=" alert font-weight-bold alert-danger text-center">Ningún dato encontrado</div>
+                                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:font-semibold tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">Ningún dato encontrado</div>
                                                     </template>
                                                 </data-table>
                                             </div>
@@ -382,128 +384,128 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-body" v-if="datos.length==0">
-                                <div class="row ">
-                                    <div class="col-12 alert-info alert text-center">
-                                        <h5 class="font-weight-bold">No se han asignado estudiantes al grupo</h5>
+                            <div class="tw:p-5 tw:sm:p-6" v-if="datos.length==0">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:text-center tw:px-2">
+                                        <h5 class="tw:font-semibold">No se han asignado estudiantes al grupo</h5>
                                     </div>
                                 </div>
                             </div>
-                            <div class="row" v-if="graficas==true">
-                                <div class="col-12">
-                                    <div class="row pt-3">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-if="graficas==true">
+                                <div class="tw:w-full tw:px-2">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
                                         <!--REPORTE PDF GRAFICAS-->
-                                        <div class="col-1 offset-11"><button @click="reporte()" target="_blank" class="btn text-white btn-danger" >
+                                        <div class="tw:w-1/12 tw:ml-[91.6667%] tw:px-2"><button @click="reporte()" target="_blank" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:text-white tw:bg-red-600 tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" >
                                                 <i class="fas fa-file-pdf"></i></button>
                                         </div>
                                     </div>
-                                    <div class="row m-2"><div class="col-12 "><h5 class="alert alert-primary text-center font-weight-bold">Estadísticas</h5></div></div>
-                                    <div class="row text-center"><div class="col-4"></div><div class="col-4 graf" id="genero"></div></div>
-                                    <div class="row pl-4">
-                                        <div class="col-12 pt-4">
-                                            <div class="nav  nav-tabs" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                                <a class="nav-link active" id="v-pills-general-tab" data-toggle="pill"
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:m-2"><div class="tw:w-full tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-brand-200 tw:bg-brand-50 tw:text-brand-700 tw:text-center tw:font-semibold">Estadísticas</h5></div></div>
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:text-center"><div class="tw:w-4/12 tw:px-2"></div><div class="graf tw:w-4/12 tw:px-2" id="genero"></div></div>
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pl-6">
+                                        <div class="tw:w-full tw:pt-6 tw:px-2">
+                                            <div class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                                                <a class="active tw-pestana" id="v-pills-general-tab" data-toggle="pill"
                                                    href="#v-pills-general" role="tab" aria-controls="v-pills-general" aria-selected="true">Datos Generales</a>
-                                                <a class="nav-link" id="v-pills-antecedentes-tab" data-toggle="pill"
+                                                <a class="tw-pestana" id="v-pills-antecedentes-tab" data-toggle="pill"
                                                    href="#v-pills-antecedentes" role="tab" aria-controls="v-pills-antecedentes" aria-selected="false">Antecedentes Acádemicos</a>
-                                                <a class="nav-link" id="v-pills-familiares-tab" data-toggle="pill"
+                                                <a class="tw-pestana" id="v-pills-familiares-tab" data-toggle="pill"
                                                    href="#v-pills-familiares" role="tab" aria-controls="v-pills-familiares" aria-selected="false">Datos Familiares</a>
-                                                <a class="nav-link" id="v-pills-habitos-tab" data-toggle="pill"
+                                                <a class="tw-pestana" id="v-pills-habitos-tab" data-toggle="pill"
                                                    href="#v-pills-habitos" role="tab" aria-controls="v-pills-habitos" aria-selected="false">Hábitos de Estudio</a>
-                                                <a class="nav-link" id="v-pills-formacion-tab" data-toggle="pill"
+                                                <a class="tw-pestana" id="v-pills-formacion-tab" data-toggle="pill"
                                                    href="#v-pills-formacion" role="tab" aria-controls="v-pills-formacion" aria-selected="false">Formación Integral/Salud</a>
-                                                <a class="nav-link" id="v-pills-area-tab" data-toggle="pill"
+                                                <a class="tw-pestana" id="v-pills-area-tab" data-toggle="pill"
                                                    href="#v-pills-area" role="tab" aria-controls="v-pills-area" aria-selected="false">Área Psicopedagógica</a>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row" id='cont-preg'>
-                                        <div class="col-12">
-                                            <div class="tab-content text-justify" id="v-pills-tabContent">
+                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" id='cont-preg'>
+                                        <div class="tw:w-full tw:px-2">
+                                            <div class="tab-content tw:text-justify" id="v-pills-tabContent">
                                                 <div class="tab-pane fade show active" id="v-pills-general" role="tabpanel" aria-labelledby="v-pills-general-tab">
-                                                    <div class="row pt-4">
-                                                        <div class="col-12">
-                                                            <div class="row">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Estado civil</h5></div>
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-6">
+                                                        <div class="tw:w-full tw:px-2">
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Estado civil</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="ecg"></div>
-                                                                        <div class="col-4 graf" id="ecf"></div>
-                                                                        <div class="col-4 graf" id="ecm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Nivel socioeconómico</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="neg"></div>
-                                                                        <div class="col-4 graf" id="nef"></div>
-                                                                        <div class="col-4 graf" id="nem"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="ecg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="ecf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="ecm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Trabaja</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Nivel socioeconómico</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="trag"></div>
-                                                                        <div class="col-4 graf" id="traf"></div>
-                                                                        <div class="col-4 graf" id="tram"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Estado académico</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="eag"></div>
-                                                                        <div class="col-4 graf" id="eaf"></div>
-                                                                        <div class="col-4 graf" id="eam"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="neg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="nef"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="nem"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Beca</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Trabaja</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="bg"></div>
-                                                                        <div class="col-4 graf" id="bf"></div>
-                                                                        <div class="col-4 graf" id="bm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Tipo de beca</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graftb" id="tbg"></div>
-                                                                        <div class="col-4 graftb" id="tbf"></div>
-                                                                        <div class="col-4 graftb" id="tbm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="trag"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="traf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="tram"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Número de hijos</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Estado académico</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="hg"></div>
-                                                                        <div class="col-4 graf" id="hf"></div>
-                                                                        <div class="col-4 graf" id="hm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="eag"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="eaf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="eam"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Beca</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="bg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="bf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="bm"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Tipo de beca</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graftb tw:w-4/12 tw:px-2" id="tbg"></div>
+                                                                        <div class="graftb tw:w-4/12 tw:px-2" id="tbf"></div>
+                                                                        <div class="graftb tw:w-4/12 tw:px-2" id="tbm"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Número de hijos</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="hg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="hf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="hm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -511,53 +513,53 @@
                                                     </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="v-pills-antecedentes" role="tabpanel" aria-labelledby="v-pills-antecedentes-tab">
-                                                    <div class="row pt-4">
-                                                        <div class="col-12">
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">¿Te gusta el programa educativo elegido?</h5></div>
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-6">
+                                                        <div class="tw:w-full tw:px-2">
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">¿Te gusta el programa educativo elegido?</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="gg"></div>
-                                                                        <div class="col-4 graf" id="gf"></div>
-                                                                        <div class="col-4 graf" id="gm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">¿Te motiva tu familia en tus estudios?</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="esg"></div>
-                                                                        <div class="col-4 graf" id="esf"></div>
-                                                                        <div class="col-4 graf" id="esm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="gg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="gf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="gm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">¿Otro programa educativo iniciado?</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">¿Te motiva tu familia en tus estudios?</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="og"></div>
-                                                                        <div class="col-4 graf" id="of"></div>
-                                                                        <div class="col-4 graf" id="om"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="esg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="esf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="esm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Tipo de bachillerato</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">¿Otro programa educativo iniciado?</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 grafmd" id="bag"></div>
-                                                                        <div class="col-4 grafmd" id="baf"></div>
-                                                                        <div class="col-4 grafmd" id="bam"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="og"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="of"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="om"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Tipo de bachillerato</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="grafmd tw:w-4/12 tw:px-2" id="bag"></div>
+                                                                        <div class="grafmd tw:w-4/12 tw:px-2" id="baf"></div>
+                                                                        <div class="grafmd tw:w-4/12 tw:px-2" id="bam"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -565,53 +567,53 @@
                                                     </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="v-pills-familiares" role="tabpanel" aria-labelledby="v-pills-familiares-tab">
-                                                    <div class="row pt-4">
-                                                        <div class="col-12">
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Actualmente viven con</h5></div>
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-6">
+                                                        <div class="tw:w-full tw:px-2">
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Actualmente viven con</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graftb" id="vg"></div>
-                                                                        <div class="col-4 graftb" id="vf"></div>
-                                                                        <div class="col-4 graftb" id="vm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Pertenecen a etnia indígena</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="etg"></div>
-                                                                        <div class="col-4 graf" id="etf"></div>
-                                                                        <div class="col-4 graf" id="etm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graftb tw:w-4/12 tw:px-2" id="vg"></div>
+                                                                        <div class="graftb tw:w-4/12 tw:px-2" id="vf"></div>
+                                                                        <div class="graftb tw:w-4/12 tw:px-2" id="vm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Hablan lengua indígena</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Pertenecen a etnia indígena</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="hag"></div>
-                                                                        <div class="col-4 graf" id="haf"></div>
-                                                                        <div class="col-4 graf" id="ham"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="etg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="etf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="etm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Unión familiar</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Hablan lengua indígena</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="ug"></div>
-                                                                        <div class="col-4 graf" id="uf"></div>
-                                                                        <div class="col-4 graf" id="um"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="hag"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="haf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="ham"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Unión familiar</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="ug"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="uf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="um"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -619,17 +621,17 @@
                                                     </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="v-pills-habitos" role="tabpanel" aria-labelledby="v-pills-habitos-tab">
-                                                    <div class="row pt-4">
-                                                        <div class="col-12">
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Tiempo dedicado a estudiar</h5></div>
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-6">
+                                                        <div class="tw:w-full tw:px-2">
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Tiempo dedicado a estudiar</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 grafmd" id="tg"></div>
-                                                                        <div class="col-4 grafmd" id="tf"></div>
-                                                                        <div class="col-4 grafmd" id="tm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="grafmd tw:w-4/12 tw:px-2" id="tg"></div>
+                                                                        <div class="grafmd tw:w-4/12 tw:px-2" id="tf"></div>
+                                                                        <div class="grafmd tw:w-4/12 tw:px-2" id="tm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -637,113 +639,113 @@
                                                     </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="v-pills-formacion" role="tabpanel" aria-labelledby="v-pills-formacion-tab">
-                                                    <div class="row pt-4">
-                                                        <div class="col-12">
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Practican deporte</h5></div>
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-6">
+                                                        <div class="tw:w-full tw:px-2">
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Practican deporte</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="pdg"></div>
-                                                                        <div class="col-4 graf" id="pdf"></div>
-                                                                        <div class="col-4 graf" id="pdm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Practican alguna actividad artística</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="ag"></div>
-                                                                        <div class="col-4 graf" id="af"></div>
-                                                                        <div class="col-4 graf" id="am"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="pdg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="pdf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="pdm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Participación en actividades culturales o sociales</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Practican alguna actividad artística</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="csg"></div>
-                                                                        <div class="col-4 graf" id="csf"></div>
-                                                                        <div class="col-4 graf" id="csm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Padecen enfermedad crónica</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="enfcg"></div>
-                                                                        <div class="col-4 graf" id="enfcf"></div>
-                                                                        <div class="col-4 graf" id="enfcm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="ag"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="af"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="am"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Padres que padecen enfermedad crónica</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Participación en actividades culturales o sociales</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="penfcg"></div>
-                                                                        <div class="col-4 graf" id="penfcf"></div>
-                                                                        <div class="col-4 graf" id="penfcm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Han tenido una cirugía</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="opeg"></div>
-                                                                        <div class="col-4 graf" id="opef"></div>
-                                                                        <div class="col-4 graf" id="opem"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="csg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="csf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="csm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Padecen enfermedad visual</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Padecen enfermedad crónica</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="visg"></div>
-                                                                        <div class="col-4 graf" id="visf"></div>
-                                                                        <div class="col-4 graf" id="vism"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Usan lentes</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="lg"></div>
-                                                                        <div class="col-4 graf" id="lf"></div>
-                                                                        <div class="col-4 graf" id="lm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="enfcg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="enfcf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="enfcm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Toman medicamento controlado</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Padres que padecen enfermedad crónica</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="meg"></div>
-                                                                        <div class="col-4 graf" id="mef"></div>
-                                                                        <div class="col-4 graf" id="mem"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="penfcg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="penfcf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="penfcm"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Han tenido una cirugía</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="opeg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="opef"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="opem"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Padecen enfermedad visual</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="visg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="visf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="vism"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Usan lentes</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="lg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="lf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="lm"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Toman medicamento controlado</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="meg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="mef"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="mem"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -751,113 +753,113 @@
                                                     </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="v-pills-area" role="tabpanel" aria-labelledby="v-pills-area-tab">
-                                                    <div class="row pt-4">
-                                                        <div class="col-12">
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Trabajo en equipo</h5></div>
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-6">
+                                                        <div class="tw:w-full tw:px-2">
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Trabajo en equipo</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="trg"></div>
-                                                                        <div class="col-4 graf" id="trf"></div>
-                                                                        <div class="col-4 graf" id="trm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Rendimiento escolar</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="reng"></div>
-                                                                        <div class="col-4 graf" id="renf"></div>
-                                                                        <div class="col-4 graf" id="renm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="trg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="trf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="trm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Conocimientos en cómputo</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Rendimiento escolar</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="comg"></div>
-                                                                        <div class="col-4 graf" id="comf"></div>
-                                                                        <div class="col-4 graf" id="comm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Comprensión y retención en clase</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="retg"></div>
-                                                                        <div class="col-4 graf" id="retf"></div>
-                                                                        <div class="col-4 graf" id="retm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="reng"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="renf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="renm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Preparación de examenes</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Conocimientos en cómputo</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="exag"></div>
-                                                                        <div class="col-4 graf" id="exaf"></div>
-                                                                        <div class="col-4 graf" id="exam"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Concentración durante el estudio</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="cong"></div>
-                                                                        <div class="col-4 graf" id="conf"></div>
-                                                                        <div class="col-4 graf" id="conm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="comg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="comf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="comm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Búsqueda bibliográfica</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Comprensión y retención en clase</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="bbg"></div>
-                                                                        <div class="col-4 graf" id="bbf"></div>
-                                                                        <div class="col-4 graf" id="bbm"></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Dominio del idioma inglés</h5></div>
-                                                                    </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="oig"></div>
-                                                                        <div class="col-4 graf" id="oif"></div>
-                                                                        <div class="col-4 graf" id="oim"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="retg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="retf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="retm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row pt-3">
-                                                                <div class="col-12">
-                                                                    <div class="row">
-                                                                        <div class="col-10 offset-1"><h5 class="alert alert-info text-center font-weight-bold">Solución de problemas y aprendizaje de las matemáticas</h5></div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Preparación de examenes</h5></div>
                                                                     </div>
-                                                                    <div class="row">
-                                                                        <div class="col-4 graf" id="matg"></div>
-                                                                        <div class="col-4 graf" id="matf"></div>
-                                                                        <div class="col-4 graf" id="matm"></div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="exag"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="exaf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="exam"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Concentración durante el estudio</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="cong"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="conf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="conm"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Búsqueda bibliográfica</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="bbg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="bbf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="bbm"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Dominio del idioma inglés</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="oig"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="oif"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="oim"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-4">
+                                                                <div class="tw:w-full tw:px-2">
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="tw:w-10/12 tw:ml-[8.3333%] tw:px-2"><h5 class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800 tw:text-center tw:font-semibold">Solución de problemas y aprendizaje de las matemáticas</h5></div>
+                                                                    </div>
+                                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="matg"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="matf"></div>
+                                                                        <div class="graf tw:w-4/12 tw:px-2" id="matm"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -2460,4 +2462,5 @@
             },
         });
     </script>
+</div>
 @endsection

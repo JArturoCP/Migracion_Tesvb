@@ -83,7 +83,7 @@ it('el botón Periodo de Inglés conserva la clase, el id y la ruta del modal de
     expect($menu)->toContain('class="periodo_ingles" href="#" id="15"')
         ->and($header)->toMatch('#<button[^>]*id="15"[^>]*title="Periodo de inglés"[^>]*class="periodo_ingles [^"]*"#')
         ->toContain('FEB – JUL 2028')
-        ->not->toContain('>Inglés<')
+        ->toContain('>Inglés</span>')   // etiqueta que lo distingue del periodo escolar (mismas fechas)
         ->not->toContain('Periodo de Ingles')
         ->and(file_get_contents(resource_path('js/panel/modal_periodo_ingles.js')))
         ->toContain("'/profesores_ingles/periodos/' + disparador.id")
@@ -109,7 +109,7 @@ it('la lista de periodos de inglés conserva datos y enlaces', function () {
         ->toContain('INGLÉS AGOSTO 2027-ENERO 2028');
 });
 
-it("el botón del periodo de inglés usa el mismo diseño que el del periodo escolar y solo cambia el tooltip", function () {
+it("el botón del periodo de inglés usa el mismo diseño que el del periodo escolar; cambian el tooltip y la etiqueta Inglés", function () {
     $this->actingAs(EscenariosPanel::preparar("alumno", ["semestre" => 3]));
     session(["nombre_periodo" => "AGOSTO 2026-ENERO 2027", "nombre_periodo_ingles" => "INGLÉS AGOSTO 2026-ENERO 2027"]);
     View::share("moduloIngles", true);
@@ -118,8 +118,11 @@ it("el botón del periodo de inglés usa el mismo diseño que el del periodo esc
     preg_match_all("#<button[^>]*title=\"Periodo (escolar|de inglés)\"[^>]*>(.*?)</button>#s", $header, $botones);
     expect($botones[1])->toBe(["de inglés", "escolar"]);
     $clases = array_map(fn ($b) => preg_match("#class=\"(?:periodo_ingles )?([^\"]*)\"#", $b, $m) ? $m[1] : null, $botones[0]);
+    $sinEtiqueta = fn ($h) => preg_replace("#\s*<span[^>]*>Inglés</span>#u", "", $h);
     expect($clases[0])->toBe($clases[1])
-        ->and($botones[2][0])->toBe($botones[2][1])
+        ->and($botones[2][0])->toContain(">Inglés</span>")
+        ->and($botones[2][1])->not->toContain(">Inglés</span>")
+        ->and($sinEtiqueta($botones[2][0]))->toBe($botones[2][1])
         ->and($botones[2][0])->toContain("AGO 2026 – ENE 2027");
 });
 

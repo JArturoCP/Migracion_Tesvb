@@ -86,7 +86,7 @@ WHERE `id_asigna_planeacion_tutor` = ? ORDER BY `id_asigna_planeacion_tutor` DES
     public function selecciona(Request $request)
     {
         $id_generacion=DB::selectOne('SELECT * FROM `exp_asigna_generacion` WHERE `id_asigna_generacion` = ?', [$request->id_asigna_generacion]);
-        $id_generacion=$id_generacion->id_generacion;
+        $id_generacion=$id_generacion?->id_generacion;
         $periodo = Session::get('periodo_actual');
         $selecc=DB::select('SELECT * FROM `plan_actividades`
 WHERE `id_generacion` = ? AND `id_periodo` = ? AND `id_estado` = 1
@@ -136,7 +136,7 @@ ORDER BY `plan_actividades`.`fi_actividad` ASC ', [$id_generacion, $periodo, $re
             $dat['id_asigna_generacion']=$dato->id_asigna_generacion;
             $dat['id_asigna_tutor']=$dato->id_asigna_tutor;
             $estado_semestre=DB::selectOne('SELECT count(id_grupo_semestre)contar from tu_grupo_semestre where id_asigna_tutor = ?', [$dato->id_asigna_tutor]);
-            $estado_semestre=$estado_semestre->contar;
+            $estado_semestre=$estado_semestre?->contar;
             if($estado_semestre == 0){
                 $dat['estado_semestre']=0;
                 $dat['nombre_semestre']="";

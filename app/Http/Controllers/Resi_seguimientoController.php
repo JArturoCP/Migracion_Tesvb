@@ -49,7 +49,7 @@ and resi_asesores.id_periodo= ? and resi_anteproyecto.id_alumno= ? ', [$periodo,
     }
     public function seguimiento_cronograma_alumno($id_anteproyecto){
         $asignadas = DB::selectOne('SELECT MAX(semana) semana FROM resi_rubro_aplicacion WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $asignadas=$asignadas->semana;
+        $asignadas=$asignadas?->semana;
         $semanas_asignadas=DB::select('SELECT resi_cronograma.*,resi_promedio_rubros.promedio FROM
  resi_cronograma,resi_promedio_rubros WHERE resi_cronograma.id_cronograma=resi_promedio_rubros.id_cronograma
  and resi_promedio_rubros.id_anteproyecto= ?
@@ -132,9 +132,9 @@ ORDER BY `resi_cronograma`.`no_semana` ASC', [$id_anteproyecto]);
         }
         $semanas = array_merge($array_periodos, $array_peri);
         $ultima=DB::selectOne('SELECT MAX(resi_cronograma.no_semana) semana FROM resi_cronograma WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $ultima=$ultima->semana;
+        $ultima=$ultima?->semana;
         $proyecto_calificado=DB::selectOne('SELECT max(id_semana)semana FROM `resi_promedio_rubros` WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $proyecto_calificado=$proyecto_calificado->semana;
+        $proyecto_calificado=$proyecto_calificado?->semana;
         if($ultima== $proyecto_calificado){
            $terminado_proyecto=1;
         }else{
@@ -148,7 +148,7 @@ ORDER BY `resi_cronograma`.`no_semana` ASC', [$id_anteproyecto]);
         else{
             $promedio_final=1;
             $promedio_residencia=DB::selectOne('SELECT *FROM `resi_promedio_general_residencia` WHERE `id_anteproyecto` = ?', [$id_anteproyecto] );
-            $promedio_residencia=$promedio_residencia->promedio_general;
+            $promedio_residencia=$promedio_residencia?->promedio_general;
         }
       $encuesta=DB::table('resi_encuesta_residencia')
             ->where('resi_encuesta_residencia.id_anteproyecto','=',$id_anteproyecto)
@@ -211,7 +211,7 @@ and resi_anteproyecto.id_proyecto=resi_proyecto.id_proyecto', [$id_profesor, $pe
     public function seguimiento_alumno_residencia($id_anteproyecto){
 
         $asignadas = DB::selectOne('SELECT MAX(semana) semana FROM resi_rubro_aplicacion WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $asignadas=$asignadas->semana;
+        $asignadas=$asignadas?->semana;
         $semanas_asignadas=DB::select('SELECT resi_cronograma.*,resi_promedio_rubros.promedio FROM
  resi_cronograma,resi_promedio_rubros WHERE resi_cronograma.id_cronograma=resi_promedio_rubros.id_cronograma
  and resi_promedio_rubros.id_anteproyecto= ?
@@ -305,9 +305,9 @@ ORDER BY `resi_cronograma`.`no_semana` ASC', [$id_anteproyecto]);
         }
         $semanas = array_merge($array_periodos, $array_peri);
         $ultima=DB::selectOne('SELECT MAX(resi_cronograma.no_semana) semana FROM resi_cronograma WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $ultima=$ultima->semana;
+        $ultima=$ultima?->semana;
         $proyecto_calificado=DB::selectOne('SELECT max(id_semana)semana FROM `resi_promedio_rubros` WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
-        $proyecto_calificado=$proyecto_calificado->semana;
+        $proyecto_calificado=$proyecto_calificado?->semana;
         if($ultima== $proyecto_calificado){
             $terminado_proyecto=1;
         }else{
@@ -323,7 +323,7 @@ ORDER BY `resi_cronograma`.`no_semana` ASC', [$id_anteproyecto]);
         else{
             $promedio_final=1;
             $promedio_residencia=DB::selectOne('SELECT *FROM `resi_promedio_general_residencia` WHERE `id_anteproyecto` = ?', [$id_anteproyecto] );
-            $promedio_residencia=$promedio_residencia->promedio_general;
+            $promedio_residencia=$promedio_residencia?->promedio_general;
             $liberar_depto=DB::selectOne('SELECT * FROM `resi_promedio_general_residencia` WHERE `id_anteproyecto` = ?', [$id_anteproyecto]);
 
 

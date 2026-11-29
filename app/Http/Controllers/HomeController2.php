@@ -40,7 +40,7 @@ class HomeController2 extends Controller
 
             $adeudo_departamento=DB::selectOne('SELECT COUNT(id_adeudo_departamento)adeudo
                         FROM adeudo_departamento WHERE id_alumno = ? ', [$id_alu]);
-            $adeudo_departamento=$adeudo_departamento->adeudo;
+            $adeudo_departamento=$adeudo_departamento?->adeudo;
 
 
             if( $adeudo_departamento ==0){
@@ -94,19 +94,19 @@ class HomeController2 extends Controller
             $periodo=Session::get('periodo_actual');
             //estado encuesta de inscripcion
             $estado_inscripcion= DB::selectOne('SELECT count(id_incripcion) contar from enc_incripcion where id_alumno = ? and id_periodo = ?  and id_estado = 0', [$id_alu, $periodo]);
-            $estado_inscripcion=$estado_inscripcion->contar;
+            $estado_inscripcion=$estado_inscripcion?->contar;
 
             //estado encuesta de rescripcion
             $estado_reinscripcion= DB::selectOne('SELECT count(id_reinscripcion) contar from enc_reinscripcion where id_alumno = ? and id_periodo = ?  and id_estado = 0', [$id_alu, $periodo]);
-            $estado_reinscripcion=$estado_reinscripcion->contar;
+            $estado_reinscripcion=$estado_reinscripcion?->contar;
 
             //estado encuesta de servicio social
             $estado_servicio= DB::selectOne('SELECT count(id_servicio) contar from enc_servicio_social where id_alumno = ?   and id_estado = 0', [$id_alu]);
-            $estado_servicio=$estado_servicio->contar;
+            $estado_servicio=$estado_servicio?->contar;
 
             //estado encuesta de residencia
             $estado_residencia= DB::selectOne('SELECT count(id_alumno)contar from enc_residencia_profesional where id_alumno = ?   and id_estado = 0', [$id_alu]);
-            $estado_residencia=$estado_residencia->contar;
+            $estado_residencia=$estado_residencia?->contar;
 
 
 ///////////////////encuestas de inscripcion

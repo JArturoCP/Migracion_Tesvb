@@ -322,7 +322,7 @@
                         checkboxValues[checkboxValues.length] = valor[i];
                     }
                     var direccion = "{{$direccion}}";
-                    window.location.href = "/insertar/" + checkboxValues;
+                    TesvbPost.ir("/insertar/" + checkboxValues);
                     $("#sig").attr("disabled", true);
                 } else {
                     //TNotify.alert("no has seleccionado algun docente");
@@ -379,7 +379,7 @@
                     for (var i = 0; i < checkboxRadio.length; i++) {
                         checkboxValues[checkboxValues.length] = checkboxRadio[i];
                     }
-                    window.location.href = "/insertaralumno_materia/" + checkboxValues;
+                    TesvbPost.ir("/insertaralumno_materia/" + checkboxValues);
                 } else {
                     $('#fallo').modal('show');
                     setTimeout(myFunction, 3000);

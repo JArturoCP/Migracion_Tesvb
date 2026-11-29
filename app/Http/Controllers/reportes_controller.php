@@ -85,10 +85,10 @@ for ($m=0; $m <$numero_de_materias_por_carrera ; $m++)
             $numero_de_alumnos=DB::selectOne('select COUNT(eva_alumno_materias.id_hrs_profesor)alumnos
                                               from eva_alumno_materias
                                               where eva_alumno_materias.id_hrs_profesor= ?', [$id_profesor]);
-            $numero_de_alumnos=($numero_de_alumnos->alumnos);
+            $numero_de_alumnos=$numero_de_alumnos?->alumnos;
             //dd($numero_de_alumnos);
 
-            $criterios=($criterios->numero);
+            $criterios=$criterios?->numero;
             $ciclodiv=$criterios+1;
 
           //dd($crit);
@@ -486,9 +486,9 @@ return view('evaluacion_docente.Admin.reportes',compact('solo_id_profesor','rubr
             $crit=DB::select('select eva_criterio.id_criterio from eva_criterio');
             $criterios=DB::selectOne('select count(id_criterio) numero from eva_criterio ');
             $numero_de_alumnos=DB::selectOne('select COUNT(eva_alumno_materias.id_hrs_profesor)alumnos from eva_alumno_materias where eva_alumno_materias.id_hrs_profesor= ?', [$id_profesor]);
-            $numero_de_alumnos=($numero_de_alumnos->alumnos);
+            $numero_de_alumnos=$numero_de_alumnos?->alumnos;
             //dd($numero_de_alumnos);
-            $criterios=($criterios->numero);
+            $criterios=$criterios?->numero;
             $ciclodiv=$criterios+1;
 
           //dd($crit);
@@ -883,10 +883,10 @@ for ($m=0; $m <$numero_de_materias_por_carrera ; $m++)
             $crit=DB::select('select eva_criterio.id_criterio from eva_criterio');
             $criterios=DB::selectOne('select count(id_criterio) numero from eva_criterio ');
             $numero_de_alumnos=DB::selectOne('select COUNT(eva_alumno_materias.id_hrs_profesor)alumnos from eva_alumno_materias where eva_alumno_materias.id_hrs_profesor= ?', [$id_profesor]);
-            $numero_de_alumnos=($numero_de_alumnos->alumnos);
+            $numero_de_alumnos=$numero_de_alumnos?->alumnos;
            // dd($numero_de_alumnos);
 
-            $criterios=($criterios->numero);
+            $criterios=$criterios?->numero;
             $ciclodiv=$criterios+1;
 
           //dd($crit);

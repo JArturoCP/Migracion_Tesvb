@@ -73,7 +73,7 @@ class reporte_quincenalController extends Controller
 
         $id_usuario = Session::get('usuario_alumno');
         $id_personal = DB::SelectOne('SELECT * FROM `gnral_personales` WHERE tipo_usuario= ?', [$id_usuario]);
-        $id_personal = $id_personal->id_personal;
+        $id_personal = $id_personal?->id_personal;
 
         ///////variables de sesión////////
 

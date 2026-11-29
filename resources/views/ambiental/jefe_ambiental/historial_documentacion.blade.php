@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Ambiental')
-@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true])
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true, 'datatables' => true])
 @section('content')
 <div class="tw-pantalla">
     <div id="periodoss_ver" x-ignore>
@@ -111,7 +111,7 @@
 
 
                     const resultado = await axios.get('/ambiental/ver_procedimiento_periodo/'+this.periodo.id_periodo);
-                    this.procedimientos = resultado.data;
+                    TesvbDataTables.actualizarVue(this, function () { this.procedimientos = resultado.data; });
                     this.estadover=true;
                 },
                 async abrirdocumentos_ver(data={}) {

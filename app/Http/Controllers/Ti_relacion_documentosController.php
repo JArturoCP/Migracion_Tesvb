@@ -27,7 +27,7 @@ WHERE ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno
   and ti_fecha_jurado_alumn.fecha_titulacion =? and
       ti_reg_datos_alum.id_carrera = gnral_carreras.id_carrera and
       ti_datos_alumno_reg_dep.id_autorizacion = 4  ', [(string) ($fecha)]);
-        $contar_relacion_actas_ti=$contar_relacion_actas_ti->contar;
+        $contar_relacion_actas_ti=$contar_relacion_actas_ti?->contar;
         $contar_relacion_mencion=DB::selectOne('SELECT count(ti_reg_datos_alum.id_alumno)contar
 from ti_reg_datos_alum, ti_fecha_jurado_alumn, ti_datos_alumno_reg_dep, gnral_carreras
 WHERE ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno
@@ -35,7 +35,7 @@ WHERE ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno
   and ti_fecha_jurado_alumn.fecha_titulacion =? and
       ti_reg_datos_alum.id_carrera = gnral_carreras.id_carrera and
       ti_datos_alumno_reg_dep.id_autorizacion = 4 and ti_reg_datos_alum.mencion_honorifica =1', [(string) ($fecha)]);
-        $contar_relacion_mencion=$contar_relacion_mencion->contar;
+        $contar_relacion_mencion=$contar_relacion_mencion?->contar;
         return view('titulacion.jefe_titulacion.relacion_documentos.relacion_docu_carrera',compact('estado_consulta_dia','fecha_dia','fecha','contar_relacion_actas_ti','contar_relacion_mencion'));
 
     }
@@ -169,7 +169,7 @@ WHERE ti_reg_datos_alum.id_alumno = ti_fecha_jurado_alumn.id_alumno
                 $dat_alumn['numero_titulo']="";
             }else{
                 $numero_titulo=DB::selectOne('SELECT * FROM `ti_numeros_titulos` WHERE `id_numero_titulo` = ?', [$alumno->id_numero_titulo]);
-                $numero_titulo=$numero_titulo->abreviatura_folio_titulo;
+                $numero_titulo=$numero_titulo?->abreviatura_folio_titulo;
                 $dat_alumn['numero_titulo']=$numero_titulo;
             }
             array_push($array_alumnos,$dat_alumn);

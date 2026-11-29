@@ -6,7 +6,7 @@
 
     <main class="tw:flex tw:flex-wrap tw:gap-y-4">
 
-        <x-panel.encabezado :titulo="'Evaluación docente de: '.$docentes[0]->nombre.' carrera perteneciente: '.$carreras[0]->carrera" :migas="['Evaluación docente' => null]" />
+        <x-panel.encabezado :titulo="'Evaluación docente de: '.($docentes[0]->nombre ?? '').' carrera perteneciente: '.($carreras[0]->carrera ?? '')" :migas="['Evaluación docente' => null]" />
 
         <div class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:px-2">
             <div class="tw:w-full" id="semes_box">

@@ -1,6 +1,6 @@
 // Indicador de carga del sistema: avisa que la siguiente pantalla se está preparando.
 //
-// - Barra de progreso fina arriba de la página (color de la marca) en cuanto el usuario sale de la pantalla
+// - Barra de progreso fina arriba de la página (guinda institucional, los colores del login) en cuanto el usuario sale de la pantalla
 //   (enlace, formulario, botón con window.location) y durante las peticiones AJAX de jQuery y axios.
 // - Si la espera pasa de ~0.5 s, una tarjeta centrada con el logo, el texto de lo que está pasando
 //   ("Cargando pantalla…", "Guardando información…") y la indicación de no cerrar la página.
@@ -12,44 +12,47 @@
 // Se oculta al volver con "Atrás" (pageshow) y expone window.TesvbCarga.{mostrar, ocultar}.
 // Independiente de Tailwind y de Bootstrap: lo usan layouts/panel, layouts/marco (vía panel.js) y layouts/app.
 
+// Rutas que modifican datos: se envían por POST aunque la pantalla las llame como enlace o con $.get.
+import './rutas_post';
+
 const RETRASO_TARJETA = 500;
 const AVISO_LENTO = 12000;
 const DESCARGA = /\.(pdf|xlsx?|csv|docx?|pptx?|zip|rar|png|jpe?g|gif)(\?|#|$)|(pdf|excel|xlsx|exportar|descargar|download|imprimir|reporte_pdf)/i;
 
 const ESTILOS = `
 .tesvb-carga-barra{position:fixed;top:0;left:0;z-index:2147483646;height:3px;width:0;opacity:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(70,95,255,.55),rgb(70,95,255) 60%,rgb(54,65,245));
-  box-shadow:0 0 10px rgba(70,95,255,.6),0 0 4px rgba(70,95,255,.5);border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,rgba(143,29,50,.55),rgb(143,29,50) 60%,rgb(109,20,36));
+  box-shadow:0 0 10px rgba(143,29,50,.5),0 0 4px rgba(143,29,50,.4);border-radius:0 3px 3px 0;
   transition:width .35s ease,opacity .3s ease}
 .tesvb-carga-barra.activa{opacity:1}
 .tesvb-carga-capa{position:fixed;inset:0;z-index:2147483645;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:rgba(16,24,40,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  background:rgba(58,35,40,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
   opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;
   font-family:var(--tesvb-font-family,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif)}
 .tesvb-carga-capa.visible{opacity:1;visibility:visible;transition:opacity .25s ease}
-.tesvb-carga-tarjeta{width:100%;max-width:360px;border-radius:16px;background:#fff;border:1px solid #e4e7ec;
-  box-shadow:0 20px 24px -4px rgba(16,24,40,.10),0 8px 8px -4px rgba(16,24,40,.04);
+.tesvb-carga-tarjeta{width:100%;max-width:360px;border-radius:16px;background:#fff;border:1px solid #e5d8da;
+  box-shadow:0 20px 24px -4px rgba(58,35,40,.10),0 8px 8px -4px rgba(58,35,40,.04);
   padding:28px 24px 24px;text-align:center;transform:translateY(8px) scale(.98);transition:transform .25s ease}
 .tesvb-carga-capa.visible .tesvb-carga-tarjeta{transform:none}
 .tesvb-carga-icono{position:relative;width:92px;height:92px;margin:0 auto 18px}
-.tesvb-carga-aro{position:absolute;inset:0;border-radius:50%;border:3px solid #ecf3ff;border-top-color:rgb(70,95,255);
-  border-right-color:rgba(70,95,255,.45);animation:tesvb-carga-gira .9s linear infinite}
+.tesvb-carga-aro{position:absolute;inset:0;border-radius:50%;border:3px solid #f3e8ea;border-top-color:rgb(143,29,50);
+  border-right-color:rgba(143,29,50,.45);animation:tesvb-carga-gira .9s linear infinite}
 .tesvb-carga-logo{position:absolute;inset:8px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tesvb-carga-logo img{max-width:84%;max-height:84%;object-fit:contain}
-.tesvb-carga-logo span{width:14px;height:14px;border-radius:50%;background:rgb(70,95,255);animation:tesvb-carga-late 1.2s ease-in-out infinite}
-.tesvb-carga-titulo{margin:0 0 6px;font-size:16px;line-height:24px;font-weight:600;color:#1d2939}
-.tesvb-carga-texto{margin:0;font-size:14px;line-height:20px;color:#667085}
+.tesvb-carga-logo span{width:14px;height:14px;border-radius:50%;background:rgb(143,29,50);animation:tesvb-carga-late 1.2s ease-in-out infinite}
+.tesvb-carga-titulo{margin:0 0 6px;font-size:16px;line-height:24px;font-weight:600;color:#3a2328}
+.tesvb-carga-texto{margin:0;font-size:14px;line-height:20px;color:#665c5e}
 .tesvb-carga-puntos{display:flex;justify-content:center;gap:6px;margin-top:16px}
-.tesvb-carga-puntos i{width:6px;height:6px;border-radius:50%;background:rgb(70,95,255);opacity:.25;animation:tesvb-carga-punto 1.2s ease-in-out infinite}
+.tesvb-carga-puntos i{width:6px;height:6px;border-radius:50%;background:rgb(143,29,50);opacity:.25;animation:tesvb-carga-punto 1.2s ease-in-out infinite}
 .tesvb-carga-puntos i:nth-child(2){animation-delay:.15s}.tesvb-carga-puntos i:nth-child(3){animation-delay:.3s}
 .tesvb-carga-ocultar{display:none;margin:18px auto 0;cursor:pointer;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;font-weight:500;
-  color:#344054;background:#fff;box-shadow:inset 0 0 0 1px #d0d5dd,0 1px 2px rgba(16,24,40,.05)}
-.tesvb-carga-ocultar:hover{background:#f9fafb}
+  color:#3a2328;background:#fff;box-shadow:inset 0 0 0 1px #96878a,0 1px 2px rgba(58,35,40,.05)}
+.tesvb-carga-ocultar:hover{background:#fbf8f8;color:#6d1424}
 .tesvb-carga-capa.lenta .tesvb-carga-ocultar{display:inline-flex}
 .dark .tesvb-carga-capa{background:rgba(0,0,0,.45)}
 .dark .tesvb-carga-tarjeta{background:#1a2231;border-color:#344054}
 .dark .tesvb-carga-logo{background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-.dark .tesvb-carga-aro{border-color:rgba(70,95,255,.18);border-top-color:#7592ff;border-right-color:rgba(117,146,255,.45)}
+.dark .tesvb-carga-aro{border-color:rgba(143,29,50,.25);border-top-color:#e0798c;border-right-color:rgba(224,121,140,.45)}
 .dark .tesvb-carga-titulo{color:rgba(255,255,255,.9)}
 .dark .tesvb-carga-texto{color:#98a2b3}
 .dark .tesvb-carga-ocultar{color:#d0d5dd;background:#1d2939;box-shadow:inset 0 0 0 1px #475467}
@@ -60,7 +63,7 @@ const ESTILOS = `
   .tesvb-carga-barra,.tesvb-carga-capa,.tesvb-carga-tarjeta{transition:none}}
 `;
 
-let barra, capa, titulo, texto, tAnim, tTarjeta, tLento, ajaxActivas = 0, navegando = false;
+let barra, capa, titulo, texto, tAnim, tTarjeta, tLento, ajaxActivas = 0, navegando = false, enviando = null;
 
 function crear() {
     if (capa) return;
@@ -150,6 +153,7 @@ export function mostrar(mensaje = 'Cargando pantalla…', detalle = 'Estamos pre
 
 export function ocultar() {
     navegando = false;
+    if (enviando) { enviando.classList.remove('tw-enviando'); enviando.removeAttribute('aria-busy'); enviando = null; }
     ocultarTarjeta();
     if (ajaxActivas === 0) terminarBarra();
 }
@@ -180,6 +184,11 @@ function alEnviar(form, submitter) {
     const accion = (submitter && submitter.getAttribute && submitter.getAttribute('formaction')) || form.getAttribute('action') || location.href;
     if (!esNavegable(accion, destino)) return;
     mostrar(...mensajeFormulario(form));
+    if (submitter && submitter.tagName === 'BUTTON') {
+        enviando = submitter;
+        submitter.classList.add('tw-enviando');
+        submitter.setAttribute('aria-busy', 'true');
+    }
 }
 
 function iniciar() {

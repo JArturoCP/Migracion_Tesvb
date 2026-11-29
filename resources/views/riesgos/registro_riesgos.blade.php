@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Registro Riesgos')
-@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true])
+@include('partials.panel.recursos_app', ['vue' => true, 'axios' => true, 'datatables' => true])
 @section('content')
 <div class="tw-pantalla">
     <main class="tw:w-full tw:lg:w-full tw:px-2" id="contRegistroRiesgo" x-ignore data-carga-axios>
@@ -191,7 +191,7 @@
                 axios.get('/api/riesgos/registroriesgos')
                     .then(response => {
                        // console.log(response);
-                        this.tablaRiesgos = response.data;
+                        TesvbDataTables.actualizarVue(this, function () { this.tablaRiesgos = response.data; });
                     })
                     .catch(function () {
                         swal('No se puede conectar al servidor');

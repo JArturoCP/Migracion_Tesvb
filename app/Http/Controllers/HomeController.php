@@ -158,7 +158,7 @@ class HomeController extends Controller
 
                     $registrar=DB::selectOne('SELECT count(id_periodo_eval_anteproyecto) numero FROM resi_periodo_eval_anteproyecto WHERE fecha_inicio <= ?
                                                                                         AND fecha_final >= ? and estado_periodo = 1 and id_periodo = ? ', [(string) ($fecha), (string) ($fecha), $periodo_actual]);
-                    $registrar=$registrar->numero;
+                    $registrar=$registrar?->numero;
                     // dd($registrar);
                     if($registrar == 0)
                     {
@@ -179,14 +179,14 @@ class HomeController extends Controller
                     $anteproyecto=DB::selectOne('SELECT id_anteproyecto FROM resi_anteproyecto WHERE id_alumno = ? AND id_periodo = ? AND estado_enviado = 3 ', [$alumno, $periodo_actual]);
 
                     $anteproyecto_aceptado=DB::selectOne('SELECT count(id_anteproyecto) aceptado FROM resi_anteproyecto WHERE id_alumno = ? AND id_periodo = ? AND estado_enviado = 3 ', [$alumno, $periodo_actual]);
-                    $anteproyecto_aceptado=$anteproyecto_aceptado->aceptado;
+                    $anteproyecto_aceptado=$anteproyecto_aceptado?->aceptado;
                     if($anteproyecto == null)
                     {
 
                     }
                     else {
                         $registro_empresa = DB::selectOne('SELECT count(id_proy_empresa) registro FROM resi_proy_empresa WHERE id_anteproyecto = ?', [$anteproyecto->id_anteproyecto]);
-                        $registro_empresa = $registro_empresa->registro;
+                        $registro_empresa = $registro_empresa?->registro;
 
                         if ($registro_empresa == 1) {
                             Session::put('registro_empresa', true);
@@ -204,7 +204,7 @@ class HomeController extends Controller
             $id_alumno=$dat->id_alumno;
                 $seguimiento= DB::selectOne('SELECT COUNT(resi_anteproyecto.id_alumno) id_alumno from resi_anteproyecto,resi_asesores where resi_anteproyecto.id_anteproyecto=resi_asesores.id_anteproyecto
                                                                                            and resi_asesores.id_periodo= ? and resi_anteproyecto.id_alumno= ? ', [$periodo_actual, $id_alumno]);
-             $seguimiento=$seguimiento->id_alumno;
+             $seguimiento=$seguimiento?->id_alumno;
 //dd($seguimiento);
             if($seguimiento ==0)
             {
@@ -214,7 +214,7 @@ class HomeController extends Controller
                 Session::put('seguimiento_alumno',true);
             }
             $men=DB::selectOne('select men.des from men where men.id=1');
-            $men=$men->des;
+            $men=$men?->des;
 
             Session::put('men',$men);
 
@@ -354,7 +354,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                        Session::put('revisor',true);
                    }
                   $seguimiento_asesor=DB::selectOne('SELECT count(id_asesores)asesor FROM resi_asesores WHERE id_profesor = ? AND id_periodo = ?', [$persona->id_personal, $periodo_actual]);
-                   $seguimiento_asesor=$seguimiento_asesor->asesor;
+                   $seguimiento_asesor=$seguimiento_asesor?->asesor;
 
                    if($seguimiento_asesor == 0 )
                    {
@@ -382,7 +382,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                 ///////////// verificacion de encargado de un procedimiento de ambiental /////
                 $encargado_ambiental=DB::selectOne('SELECT COUNT(id_encargado) encargado
                FROM `amb_encargados` WHERE `id_personal` = ? ', [$persona->id_personal]);
-                $encargado_ambiental=$encargado_ambiental->encargado;
+                $encargado_ambiental=$encargado_ambiental?->encargado;
                 if($encargado_ambiental >=1){
 
                     Session::put('encargado_ambiental',true);
@@ -391,7 +391,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                 $nombre=DB::selectOne('select gnral_personales.nombre
                                         from gnral_personales
                                         where gnral_personales.id_personal= ?', [$persona->id_personal]);
-                $nombre=$nombre->nombre;
+                $nombre=$nombre?->nombre;
                 Session::put('nombre',$nombre);
 
                 $departamento=DB::selectOne('select gnral_personales.id_departamento, gnral_departamentos.nombre_departamento
@@ -469,7 +469,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                                 Session::put('permiso',$permiso);
                                 //Session::put('carrera',$carrera);
                                 $men=DB::selectOne('select men.des from men where men.id=1');
-                                $men=$men->des;
+                                $men=$men?->des;
                                  Session::put('men',$men);
                                  Session::put('profesor_men',true);
                                 Session::put('profesor_conact',true);
@@ -506,7 +506,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                             {
                                 //dd("soloprof");
                               $men=DB::selectOne('select men.des from men where men.id=1');
-                                $men=$men->des;
+                                $men=$men?->des;
                                  Session::put('men',$men);
                                 Session::put('profesor_sinact',true);
                                 return view('home');
@@ -536,7 +536,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                     Session::put('permiso',$permiso);
                     Session::put('directivo.',true);
                     $men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);
                     return view('home');
                 }
@@ -581,7 +581,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                                     Session::put('nombre_carrera',$nombre_carrera);
                                     Session::put('id_carrera', $jefe_division->id_carrera);
                                     $men=DB::selectOne('select men.des from men where men.id=1');
-                                    $men=$men->des;
+                                    $men=$men?->des;
                                      Session::put('men',$men);
                                     Session::put('jefe_division',true);
                                     return view('home');
@@ -592,7 +592,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                     Session::put('nombre_carrera',$nombre_departamento);
                     Session::put('consultas',true);
                     $men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);
                     return view('home');
                 }
@@ -600,7 +600,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                 {
                    Session::put('desa',true);
                     /*$men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);*/
                     Session::put('jefe_division',true);
                     Session::put('id_carrera',17);
@@ -611,7 +611,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                 {
                     Session::put('escolar',true);
                     $men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);
                     return view('home');
                 }
@@ -620,7 +620,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                 {
                     Session::put('personal',true);
                     $men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);
                     return view('home');
                 }
@@ -629,7 +629,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                 {
                     Session::put('computo',true);
                     $men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);
                     return view('home');
                 }
@@ -638,7 +638,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                 {
                     Session::put('residencia',true);
                     $men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);
                     return view('home');
                 }
@@ -647,7 +647,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
                 {
                     Session::put('titulacion',true);
                     $men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);
                     return view('home');
                 }
@@ -657,7 +657,7 @@ FROM `ti_requisitos_titulacion` WHERE `id_alumno` = ? AND `id_estado_enviado` = 
 
                     Session::put('finanzas',true);
                     $men=DB::selectOne('select men.des from men where men.id=1');
-                    $men=$men->des;
+                    $men=$men?->des;
                     Session::put('men',$men);
                     return view('home');
                 }
@@ -693,10 +693,10 @@ where in_profesores_ingles.id_tipo_usuario=users.id and in_profesores_ingles.id_
                 $nombre=$nombre_profesor->nombre.' '.$nombre_profesor->apellido_paterno.' '.$nombre_profesor->apellido_materno;
                 Session::put('nombre_ingles',$nombre);
                 Session::put('id_profesor_ingles',$nombre_profesor->id_profesores);
-               /// $nombre=$nombre->nombre;
+               /// $nombre=$nombre?->nombre;
                 //Session::put('nombre',$nombre);
                 $men=DB::selectOne('select men.des from men where men.id=1');
-                $men=$men->des;
+                $men=$men?->des;
                 Session::put('men',$men);
 
                 //dd($men);
@@ -742,7 +742,7 @@ from gnral_alumnos where gnral_alumnos.id_usuario= ?', [$id_usuario]);  ////////
                          Session::put('revisor',true);
                      }
                      $seguimiento_asesor=DB::selectOne('SELECT count(id_asesores)asesor FROM resi_asesores WHERE id_profesor = ? AND id_periodo = ?', [$persona->id_personal, $periodo_actual]);
-                     $seguimiento_asesor=$seguimiento_asesor->asesor;
+                     $seguimiento_asesor=$seguimiento_asesor?->asesor;
 
                      if($seguimiento_asesor == 0 )
                      {
@@ -760,7 +760,7 @@ from gnral_alumnos where gnral_alumnos.id_usuario= ?', [$id_usuario]);  ////////
              $anteproyecto=DB::selectOne('SELECT id_anteproyecto FROM resi_anteproyecto WHERE id_alumno = ? AND id_periodo = ? AND estado_enviado = 3 ', [$alumno, $periodo_actual]);
 
              $anteproyecto_aceptado=DB::selectOne('SELECT count(id_anteproyecto) aceptado FROM resi_anteproyecto WHERE id_alumno = ? AND id_periodo = ? AND estado_enviado = 3 ', [$alumno, $periodo_actual]);
-             $anteproyecto_aceptado=$anteproyecto_aceptado->aceptado;
+             $anteproyecto_aceptado=$anteproyecto_aceptado?->aceptado;
              if($anteproyecto == null)
              {
                  Session::put('registro_empresa', false);
@@ -768,7 +768,7 @@ from gnral_alumnos where gnral_alumnos.id_usuario= ?', [$id_usuario]);  ////////
              }
              else {
                  $registro_empresa = DB::selectOne('SELECT count(id_proy_empresa) registro FROM resi_proy_empresa WHERE id_anteproyecto = ?', [$anteproyecto->id_anteproyecto]);
-                 $registro_empresa = $registro_empresa->registro;
+                 $registro_empresa = $registro_empresa?->registro;
 
                  if ($registro_empresa == 1) {
                      Session::put('registro_empresa', true);
@@ -780,7 +780,7 @@ from gnral_alumnos where gnral_alumnos.id_usuario= ?', [$id_usuario]);  ////////
 
              }
              $seguimiento_al=DB::selectOne('SELECT count(id_alumno) contar from resi_asesores,resi_anteproyecto where resi_asesores.id_anteproyecto=resi_anteproyecto.id_anteproyecto and resi_asesores.id_periodo= ? and resi_anteproyecto.id_alumno= ?', [$periodo_actual, $alumno]);
-              $seguimiento_al=$seguimiento_al->contar;
+              $seguimiento_al=$seguimiento_al?->contar;
               if($seguimiento_al == 0){
 
               }else{
@@ -791,7 +791,7 @@ from gnral_alumnos where gnral_alumnos.id_usuario= ?', [$id_usuario]);  ////////
                FROM resi_periodo_eval_anteproyecto WHERE fecha_inicio <= ?
     AND fecha_final >= ? and estado_periodo = 1 and id_periodo = ?
        ', [(string) ($fecha), (string) ($fecha), $periodo_actual]);
-             $registrar=$registrar->numero;
+             $registrar=$registrar?->numero;
              // dd($registrar);
              if($registrar == 0)
              {
@@ -818,7 +818,7 @@ from gnral_alumnos where gnral_alumnos.id_usuario= ?', [$id_usuario]);  ////////
 
          if($sistema_tut == true){
              $persona=DB::selectOne('SELECT * FROM `gnral_personales` WHERE `tipo_usuario` = ?', [$id_usuario]);
-             $jef=DB::selectOne('SELECT *  FROM `gnral_jefes_periodos` WHERE `id_personal` = ? AND `id_periodo` = ?', [$persona->id_personal, $periodo_actual]);
+             $jef=DB::selectOne('SELECT *  FROM `gnral_jefes_periodos` WHERE `id_personal` = ? AND `id_periodo` = ?', [$persona?->id_personal, $periodo_actual]);
              if($jef != null){
 
 

@@ -131,7 +131,7 @@
           </thead>
 
           <tbody>
-            @forelse($docentes_registrados as $docente)
+            @foreach($docentes_registrados as $docente)
             <tr>
               <td class="tw:text-center">
                 {{ $loop->iteration }}
@@ -154,14 +154,7 @@
                 {{ $docente->nombre ?? 'Sin carrera asignada' }}
               </td>
             </tr>
-            @empty
-            <tr>
-              <td colspan="5" class="tw:text-center">
-                <i class="fa fa-info-circle tw:text-sky-600"></i>
-                No hay docentes registrados.
-              </td>
-            </tr>
-            @endforelse
+            @endforeach
           </tbody>
         </table>
       </div>
@@ -172,6 +165,7 @@
     $(document).ready(function() {
       // DataTable
       $('#tabla_docentes').DataTable({
+        language: { emptyTable: 'No hay docentes registrados.' },
         pageLength: 10,
         order: [
           [1, 'asc']

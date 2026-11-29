@@ -64,7 +64,7 @@ class validacion_de_cargaController extends Controller
           AND gnral_alumnos.id_carrera=gnral_carreras.id_carrera and gnral_alumnos.id_semestre = gnral_semestres.id_semestre', [$periodo]);
 
         $activar=DB::selectOne('SELECT eva_activa_evaluacion.estado FROM eva_activa_evaluacion WHERE eva_activa_evaluacion.id=2');
-        $activar=$activar->estado;
+        $activar=$activar?->estado;
         $activar_periodo_carga=DB::selectOne('SELECT * FROM eva_validacion_carga WHERE id_validacion_carga=1');
 
                 return view('evaluacion_docente.Admin.validacion_de_carga',

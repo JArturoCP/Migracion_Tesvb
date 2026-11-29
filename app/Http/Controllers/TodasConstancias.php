@@ -151,7 +151,7 @@ class TodasConstancias extends Controller
             //echo ($personaless[$i]->cuenta);
 
         $etiqueta=DB::selectOne('SELECT etiqueta.descripcion from etiqueta WHERE id_etiqueta=1');
-        $etiqueta=$etiqueta->descripcion;
+        $etiqueta=$etiqueta?->descripcion;
 
         $pdf=new PDFTodasConstancias($orientation='P',$unit='mm',$format='Letter');
             for ($i=0; $i<count($personaless);$i++)

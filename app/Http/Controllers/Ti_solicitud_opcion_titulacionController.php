@@ -140,7 +140,7 @@ class Ti_solicitud_opcion_titulacionController extends Controller
         $carrera=$alumno->carrera;
         $cuenta=$alumno->no_cuenta;
         $opcion_titulacion=DB::selectOne('SELECT * FROM `ti_opciones_titulacion` WHERE `id_opcion_titulacion` = ?', [$alumno->id_opcion_titulacion]);
-        $opcion_titulacion=$opcion_titulacion->opcion_titulacion;
+        $opcion_titulacion=$opcion_titulacion?->opcion_titulacion;
 
         $jefe_titulacion=$alumno->nombre_jefe_titulacion;
         $jefe_division=$alumno->nombre_jefe_division;

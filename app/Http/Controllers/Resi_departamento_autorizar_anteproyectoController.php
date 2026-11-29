@@ -729,7 +729,7 @@ and resi_anteproyecto.id_proyecto=resi_proyecto.id_proyecto and resi_anteproyect
                 $dat_ante['estado_empresa']=0;
             }else{
                 $checar_asesor=DB::selectOne('SELECT COUNT(id_anteproyecto)anteproyecto FROM resi_asesores WHERE `id_anteproyecto` = ?', [$autorizado->id_anteproyecto]);
-                $checar_asesor=$checar_asesor->anteproyecto;
+                $checar_asesor=$checar_asesor?->anteproyecto;
                 if($checar_asesor == 0){
                     $dat_ante['estado_empresa']=1;
                 }else{

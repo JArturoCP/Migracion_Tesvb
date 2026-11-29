@@ -1,116 +1,118 @@
-@extends('tutorias.app_tutorias')
+@extends('layouts.panel')
+@include('tutorias.partials.recursos_panel', ['graficas' => true])
 @section('content')
-    <div class="container" id="ind">
-        <div class="row" v-if="menu" >
-            <div class="col-12">
-                <div class="row">
-                    <div class="col-3" v-for="carrera in carreras">
-                        <div class="card">
-                            <div class="card-header text-center font-weight-bold"> @{{ carrera.nombre }}</div>
-                            <div class="card-body text-center">
-                                <a href="#" @click="getGeneracion(carrera)" class="btn btn-outline-primary">Ver</a>
+<div class="tw-pantalla">
+    <div class="tw:w-full" id="ind" x-ignore>
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-if="menu" >
+            <div class="tw:w-full tw:px-2">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:w-3/12 tw:px-2" v-for="carrera in carreras">
+                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:text-center tw:font-semibold"> @{{ carrera.nombre }}</div>
+                            <div class="tw:p-5 tw:sm:p-6 tw:text-center">
+                                <a href="#" @click="getGeneracion(carrera)" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="row" v-if="menucarrera" >
-            <div class="row">
-                <div class="col-12 pb-3">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-if="menucarrera" >
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:pb-4 tw:px-2">
                     <i class="fas fa-chevron-right h5"></i>
-                    <a href="{{url('/tutorias/revision')}}" class="font-weight-bold h6 pb-1">{{\Illuminate\Support\Facades\Session::get('coordinador')>1?'PROGRAMAS EDUCATIVOS':'PROGRAMAS EDUCATIVOS'}}</a>
+                    <a href="{{url('/tutorias/revision')}}" class="h6 tw:font-semibold tw:pb-1">{{\Illuminate\Support\Facades\Session::get('coordinador')>1?'PROGRAMAS EDUCATIVOS':'PROGRAMAS EDUCATIVOS'}}</a>
                     <i class="fas fa-chevron-right h5"></i>
-                    <a class="text-primary h6" v-if="menucarrera==true">PRINCIPAL</a>
+                    <a class="h6 tw:text-brand-500" v-if="menucarrera==true">PRINCIPAL</a>
                 </div>
             </div>
-            <div class="col-12">
-                <div class="card">
-                    <div class="card-header">@{{ nombrecarrera }}</div>
-                    <div class="card-body">
-                        <ul class="nav nav-tabs" id="myTab" role="tablist">
-                            <li class="nav-item">
+            <div class="tw:w-full tw:px-2">
+                <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4">@{{ nombrecarrera }}</div>
+                    <div class="tw:p-5 tw:sm:p-6">
+                        <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800" id="myTab" role="tablist">
+                            <li class="">
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" id="generacion-tab" data-toggle="tab" href="#generacion" role="tab"  aria-controls="generacion" aria-selected="false">Generacion</a>
+                            <li class="">
+                                <a class="tw-pestana" id="generacion-tab" data-toggle="tab" href="#generacion" role="tab"  aria-controls="generacion" aria-selected="false">Generacion</a>
                             </li>
                         </ul>
                         <div class="tab-content" id="myTabContent">
                             <div class="tab-pane fade show active" id="general" role="tabpanel" aria-labelledby="general-tab">
-                                <div class="row p-3">
-                                    <div class="col-12">
-                                        <div class="row">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:p-4">
+                                    <div class="tw:w-full tw:px-2">
+                                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade pt-4" id="generacion" role="tabpanel" aria-labelledby="generacion-tab">
-                                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
-                                    <li class="nav-item" v-for="gen in generaciones">
-                                        <a class="nav-link border m-1" @click="borrarAlumno(gen.generacion)" :id="'pills-'+gen.generacion+'-tab'" data-toggle="pill" :href="'#pills-'+gen.generacion" role="tab" :aria-controls="'pills-'+gen.generacion" aria-selected="true">@{{ gen.generacion }}</a>
+                            <div class="tab-pane fade tw:pt-6" id="generacion" role="tabpanel" aria-labelledby="generacion-tab">
+                                <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800 tw:mb-4" id="pills-tab" role="tablist">
+                                    <li class="" v-for="gen in generaciones">
+                                        <a class="tw-pestana tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:m-1" @click="borrarAlumno(gen.generacion)" :id="'pills-'+gen.generacion+'-tab'" data-toggle="pill" :href="'#pills-'+gen.generacion" role="tab" :aria-controls="'pills-'+gen.generacion" aria-selected="true">@{{ gen.generacion }}</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content" id="pills-tabContent">
-                                    <div class="tab-pane fade " v-for="gen in generaciones" :id="'pills-'+gen.generacion" role="tabpanel" :aria-labelledby="'pills-'+gen.generacion+'-tab'">
-                                        <ul class="nav nav-pills mb-3" id="grupo-tab" role="tablist">
-                                            <li class="nav-item btn-group" v-for="grupo in gen.grupos">
-                                                <a class="nav-link border m-1 "  @click="getAlumnosGrupo(grupo.id_asigna_generacion)" :id="'pills-'+grupo.id_asigna_generacion+'-tab'" data-toggle="pill" :href="'#pills-'+grupo.id_asigna_generacion" role="tab" :aria-controls="'pills-'+grupo.id_asigna_generacion">Grupo @{{ grupo.grupo }}</a>
+                                    <div class="tab-pane fade" v-for="gen in generaciones" :id="'pills-'+gen.generacion" role="tabpanel" :aria-labelledby="'pills-'+gen.generacion+'-tab'">
+                                        <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800 tw:mb-4" id="grupo-tab" role="tablist">
+                                            <li class="tw:inline-flex tw:gap-2" v-for="grupo in gen.grupos">
+                                                <a class="tw-pestana tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:m-1"  @click="getAlumnosGrupo(grupo.id_asigna_generacion)" :id="'pills-'+grupo.id_asigna_generacion+'-tab'" data-toggle="pill" :href="'#pills-'+grupo.id_asigna_generacion" role="tab" :aria-controls="'pills-'+grupo.id_asigna_generacion">Grupo @{{ grupo.grupo }}</a>
                                           </li>
                                         </ul>
                                         <div class="tab-content" id="grupo-tabContent" v-if="alumno.length>0">
-                                            <div class="row p-3">
-                                                <div class="col-12">
-                                                    <div class="row">
-                                                        <div class="col-6 pb-3" v-if="(alumno.length>0)">
+                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:p-4">
+                                                <div class="tw:w-full tw:px-2">
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                        <div class="tw:w-6/12 tw:pb-4 tw:px-2" v-if="(alumno.length>0)">
                                                             <form id="search">
-                                                                <div class="input-group">
-                                                                    <div class="input-group-prepend">
-                                                                        <span class="input-group-text" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
+                                                                <div class="tw:flex tw:w-full tw:items-stretch">
+                                                                    <div class="tw:flex">
+                                                                        <span class="tw:inline-flex tw:h-full tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400" id="inputGroupPrepend3"><i class="fas fa-search"></i></span>
                                                                     </div>
-                                                                    <input class="form-control" name="query" v-model="searchQuery" placeholder="Buscar">
+                                                                    <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="query" v-model="searchQuery" placeholder="Buscar">
                                                                 </div>
                                                             </form>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-12">
+                                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                <div class="tw:w-full tw:px-2">
                                                     <div class="tableFixHead">
-                                                        <data-table class=" col-12 table table-sm" :data="alumno" :columns-to-display="gridColumns1" :filter-key="searchQuery">
+                                                        <data-table class="tw:w-full tw-tabla tw-tabla-compacta tw:px-2" :data="alumno" :columns-to-display="gridColumns1" :filter-key="searchQuery">
                                                             <template slot="Fecha Inicio" scope="alumno">
-                                                                <div class="text-center">@{{ alumno.entry.fi_actividad }}</div>
+                                                                <div class="tw:text-center">@{{ alumno.entry.fi_actividad }}</div>
                                                             </template>
                                                             <template slot="Fecha Fin" scope="alumno">
-                                                                <div class="text-center">@{{ alumno.entry.ff_actividad }}</div>
+                                                                <div class="tw:text-center">@{{ alumno.entry.ff_actividad }}</div>
                                                             </template>
                                                             <template  slot="Decripción Actividad" scope="alumno">
-                                                                <div class="text-center">@{{ alumno.entry.desc_actividad }}</div>
+                                                                <div class="tw:text-center">@{{ alumno.entry.desc_actividad }}</div>
                                                             </template>
                                                             <template slot="Objetivo" scope="alumno">
-                                                                <div class="text-center">@{{ alumno.entry.objetivo_actividad }}</div>
+                                                                <div class="tw:text-center">@{{ alumno.entry.objetivo_actividad }}</div>
                                                             </template>
                                                             <template slot="Sugerencia" scope="alumno">
-                                                                <div class="text-center" v-if="alumno.entry.id_sugerencia==2">
-                                                                    <button class="btn btn-outline-primary m-1" @click="versugerencia(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Ver Sugerencia"><i class="far fa-eye"></i></button>
+                                                                <div class="tw:text-center" v-if="alumno.entry.id_sugerencia==2">
+                                                                    <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="versugerencia(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Ver Sugerencia"><i class="far fa-eye"></i></button>
                                                                 </div>
                                                             </template>
                                                             <template slot="Estrategia" scope="alumno">
-                                                                <div class="text-center" v-if="alumno.entry.id_estrategia==2">
-                                                                    <button class="btn btn-outline-primary m-1" @click="verestrategia(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Ver Estrategia"><i class="far fa-eye"></i></button>
+                                                                <div class="tw:text-center" v-if="alumno.entry.id_estrategia==2">
+                                                                    <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:m-1 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" @click="verestrategia(alumno.entry)" data-toggle="tooltip" data-placement="bottom" title="Ver Estrategia"><i class="far fa-eye"></i></button>
                                                                 </div>
                                                             </template>
                                                             <template slot="nodata">
-                                                                <div class=" alert font-weight-bold alert-danger text-center">Ningún dato encontrado</div>
+                                                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:font-semibold tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">Ningún dato encontrado</div>
                                                             </template>
                                                         </data-table>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="row" v-if="alumno.length==0 && clicgrupo==true">
-                                            <div class="col-12 border-danger">
-                                                <h5 class="font-weight-bold text-center alert alert-danger">No existen actividades con sugerencias en la planeacion</h5>
+                                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-if="alumno.length==0 && clicgrupo==true">
+                                            <div class="border-danger tw:w-full tw:px-2">
+                                                <h5 class="tw:font-semibold tw:text-center tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">No existen actividades con sugerencias en la planeacion</h5>
                                             </div>
                                         </div>
                                     </div>
@@ -1706,4 +1708,5 @@
         });
     </script>
 
+</div>
 @endsection

@@ -121,7 +121,7 @@ class JefaturaController extends Controller
         $id_periodo=Session::get('periodotrabaja');
 
         $periodo = DB::selectOne('select periodo from gnral_periodos where id_periodo= ?', [$id_periodo]);
-        $periodo=($periodo->periodo);
+        $periodo=$periodo?->periodo;
 
         $jefaturas = DB::select('select gnral_jefes_periodos.id_jefe_periodo,gnral_carreras.nombre carrera,
             gnral_personales.nombre, gnral_periodos.periodo ,gnral_jefes_periodos.tipo_cargo FROM

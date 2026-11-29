@@ -1,6 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'PIASE')
+@include('partials.panel.recursos_app')
 @section('content')
+<div class="tw-pantalla">
     {{-- PIASE-V3.9.9-ESTRELLAS-VISIBLES --}}
     <style>
         .piase-title-panel { margin-top: 10px; }
@@ -382,13 +384,13 @@
     ?>
 
     <div class="piase-main-wrap">
-        <div class="row piase-title-panel piase-cabecera-compacta">
-            <div class="col-md-10 col-xs-12 col-md-offset-1">
-                <div class="panel panel-info">
-                    <div class="panel-heading">
-                        <h3 class="panel-title text-center">PIASE</h3>
+        <div class="piase-title-panel piase-cabecera-compacta tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:text-center">PIASE</h3>
                     </div>
-                    <div class="panel-body text-center">
+                    <div class="tw:p-5 tw:sm:p-6 tw:text-center">
                         <strong>Programa Institucional de Atención y Seguimiento a Estudiantes</strong><br>
                         <span class="piase-muted">Atención, canalización, sesiones y seguimiento de estudiantes con problemas de reprobación.</span>
                     </div>
@@ -396,16 +398,16 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-10 col-xs-12 col-md-offset-1">
+        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+            <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
                 @if(session('success'))
-                    <div class="alert alert-success">{{ session('success') }}</div>
+                    <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:dark:bg-green-500/15 tw:text-green-800 tw:dark:text-green-300">{{ session('success') }}</div>
                 @endif
                 @if(session('error'))
-                    <div class="alert alert-danger">{{ session('error') }}</div>
+                    <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">{{ session('error') }}</div>
                 @endif
                 @if($errors->any())
-                    <div class="alert alert-danger">
+                    <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700">
                         <strong>Revisa la información:</strong>
                         <ul>
                             @foreach($errors->all() as $error)
@@ -418,33 +420,33 @@
         </div>
 
         @if(!$permitido)
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2">
-                    <div class="alert alert-danger text-center">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700 tw:text-center">
                         <h4>No se puede mostrar PIASE</h4>
                         <p>{{ $mensaje }}</p>
                     </div>
                 </div>
             </div>
         @else
-            <div class="row piase-responsable-compacto">
-                <div class="col-md-10 col-xs-12 col-md-offset-1">
-                    <div class="panel panel-default">
-                        <div class="panel-heading"><strong>Responsable de atención</strong></div>
-                        <div class="panel-body">
-                            <div class="row">
-                                <div class="col-md-4">
+            <div class="piase-responsable-compacto tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4"><strong>Responsable de atención</strong></div>
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                     <strong>Usuario:</strong><br>
                                     {{ $personal->nombre }}
                                 </div>
-                                <div class="col-md-4">
+                                <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                     <strong>Periodo:</strong><br>
                                     {{ $periodoSeleccionado ? $periodoSeleccionado->periodo : 'Sin periodo' }}
                                 </div>
-                                <div class="col-md-4">
+                                <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                     <strong>Área(s) asignada(s):</strong><br>
                                     @foreach($areasResponsable as $area)
-                                        <span class="label label-primary">{{ $area->nombre }}</span>
+                                        <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-brand-50 tw:text-brand-500">{{ $area->nombre }}</span>
                                     @endforeach
                                     @if($esResponsablePedagogia)
                                         <br><small class="piase-muted">Pedagogía puede ver todas las carreras y canalizar a cualquier área activa.</small>
@@ -456,17 +458,17 @@
                 </div>
             </div>
 
-            <div class="row piase-filtros-compactos">
-                <div class="col-md-10 col-xs-12 col-md-offset-1">
-                    <div class="panel panel-default">
-                        <div class="panel-heading"><strong>Filtros</strong></div>
-                        <div class="panel-body">
+            <div class="piase-filtros-compactos tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4"><strong>Filtros</strong></div>
+                        <div class="tw:p-5 tw:sm:p-6">
                             <form method="GET" action="{{ route('areas_atencion.mis_casos.index') }}">
                                 <input type="hidden" name="tab" class="piase-active-tab" value="{{ $tabActivo }}">
-                                <div class="row">
-                                    <div class="col-md-4">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                         <label>Periodo</label>
-                                        <select name="id_periodo" class="form-control" onchange="this.form.submit()">
+                                        <select name="id_periodo" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" onchange="this.form.submit()">
                                             @foreach($periodos as $periodo)
                                                 <option value="{{ $periodo->id_periodo }}" {{ (int)$filtros['id_periodo'] === (int)$periodo->id_periodo ? 'selected' : '' }}>
                                                     {{ $periodo->periodo }}
@@ -474,9 +476,9 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                         <label>Carrera</label>
-                                        <select name="id_carrera" class="form-control" onchange="this.form.submit()">
+                                        <select name="id_carrera" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" onchange="this.form.submit()">
                                             <option value="0">Todas las carreras</option>
                                             @foreach($resumenCarreras as $carrera)
                                                 <option value="{{ $carrera->id_carrera }}" {{ (int)$filtros['id_carrera'] === (int)$carrera->id_carrera ? 'selected' : '' }}>
@@ -485,9 +487,9 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-3" style="margin-top:24px;">
-                                        <button type="submit" class="btn btn-primary">
-                                            <span class="glyphicon glyphicon-search"></span> Consultar
+                                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2" style="margin-top: 24px">
+                                        <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+                                            <span class="fa fa-search"></span> Consultar
                                         </button>
                                     </div>
                                 </div>
@@ -498,29 +500,29 @@
             </div>
 
             @if($esResponsablePedagogia)
-                <div class="row piase-busqueda-compacta">
-                    <div class="col-md-10 col-xs-12 col-md-offset-1">
-                        <div class="panel panel-warning">
-                            <div class="panel-heading">
+                <div class="piase-busqueda-compacta tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
                                 <strong>Agregar canalización desde Pedagogía</strong>
                             </div>
-                            <div class="panel-body">
+                            <div class="tw:p-5 tw:sm:p-6">
                                 <p class="piase-muted">
                                     Busca al estudiante por nombre, apellidos o número de cuenta. Se listan estudiantes con carga académica en el periodo seleccionado, aunque no tengan asignaturas reprobadas.
                                 </p>
-                                <div class="row">
-                                    <div class="col-md-8">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:lg:w-8/12 tw:px-2">
                                         <label>Buscar estudiante</label>
                                         <div class="piase-search-box">
-                                            <input type="text" id="buscar_estudiante_piase" class="form-control" value="" placeholder="Nombre, apellidos o cuenta del estudiante" autocomplete="off">
+                                            <input type="text" id="buscar_estudiante_piase" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" value="" placeholder="Nombre, apellidos o cuenta del estudiante" autocomplete="off">
                                             <div id="resultado_estudiante_piase" class="resultado-estudiante-piase"></div>
                                         </div>
                                         <span class="piase-help">Escribe al menos 2 caracteres y selecciona al estudiante de la lista.</span>
-                                        <p class="help-block piase-estudiante-seleccionado" id="estudiante_seleccionado_piase">Selecciona un estudiante de la lista para iniciar la canalización.</p>
-                                        <div id="fechas_asignadas_estudiante_piase" class="piase-fechas-asignadas" style="display:none;"></div>
+                                        <p class="piase-estudiante-seleccionado tw:mt-1 tw:block tw:text-xs tw:text-gray-500 tw:dark:text-gray-400" id="estudiante_seleccionado_piase">Selecciona un estudiante de la lista para iniciar la canalización.</p>
+                                        <div id="fechas_asignadas_estudiante_piase" class="piase-fechas-asignadas" style="display: none"></div>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="alert alert-info" style="margin-top:24px;margin-bottom:0;">
+                                    <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
+                                        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800" style="margin-top: 24px">
                                             <strong>Funcionamiento:</strong><br>
                                             Al seleccionar un estudiante se abrirá el formulario para canalizarlo y asignar su primera sesión.
                                         </div>
@@ -531,15 +533,15 @@
                     </div>
                 </div>
 
-                <div class="row piase-resumen-compacto">
-                    <div class="col-md-10 col-xs-12 col-md-offset-1">
-                        <div class="panel panel-default">
-                            <div class="panel-heading"><strong>Estudiantes canalizados por carrera</strong></div>
-                            <div class="panel-body">
-                                <div class="row">
+                <div class="piase-resumen-compacto tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                    <div class="tw:lg:w-10/12 tw:w-full tw:lg:ml-[8.3333%] tw:px-2">
+                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4"><strong>Estudiantes canalizados por carrera</strong></div>
+                            <div class="tw:p-5 tw:sm:p-6">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                     @forelse($resumenCarreras as $carrera)
-                                        <div class="col-md-4 col-sm-6">
-                                            <a href="{{ route('areas_atencion.mis_casos.index', array('id_periodo' => $filtros['id_periodo'], 'id_carrera' => $carrera->id_carrera)) }}" style="text-decoration:none;color:inherit;">
+                                        <div class="tw:w-full tw:lg:w-4/12 tw:md:w-6/12 tw:px-2">
+                                            <a href="{{ route('areas_atencion.mis_casos.index', array('id_periodo' => $filtros['id_periodo'], 'id_carrera' => $carrera->id_carrera)) }}" style="text-decoration: none; color: inherit">
                                                 <div class="piase-card">
                                                     <span class="piase-card-number">{{ $carrera->total_estudiantes }}</span>
                                                     <strong>{{ $carrera->carrera }}</strong><br>
@@ -548,8 +550,8 @@
                                             </a>
                                         </div>
                                     @empty
-                                        <div class="col-md-12">
-                                            <div class="alert alert-info">Aún no hay estudiantes canalizados a Pedagogía para el periodo seleccionado.</div>
+                                        <div class="tw:w-full tw:lg:w-full tw:px-2">
+                                            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">Aún no hay estudiantes canalizados a Pedagogía para el periodo seleccionado.</div>
                                         </div>
                                     @endforelse
                                 </div>
@@ -559,9 +561,9 @@
                 </div>
             @endif
 
-            <div class="row piase-tabs">
-                <div class="col-md-12 col-xs-12">
-                    <ul class="nav nav-tabs" role="tablist" id="piaseTabs">
+            <div class="piase-tabs tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:lg:w-full tw:w-full tw:px-2">
+                    <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800" role="tablist" id="piaseTabs">
                         @if($esResponsablePedagogia)
                             <li role="presentation" class="{{ $tabActivo == 'tab-estudiantes' ? 'active' : '' }}"><a href="#tab-estudiantes" aria-controls="tab-estudiantes" role="tab" data-toggle="tab">Estudiantes</a></li>
                         @endif
@@ -571,37 +573,38 @@
                         <li role="presentation" class="{{ $tabActivo == 'tab-actividades' ? 'active' : '' }}"><a href="#tab-actividades" aria-controls="tab-actividades" role="tab" data-toggle="tab">Calificaciones de actividades</a></li>
                     </ul>
 
-                    <div class="tab-content" style="padding-top:15px;">
+                    <div class="tab-content" style="padding-top: 15px">
                         <div role="tabpanel" class="tab-pane {{ $tabActivo == 'tab-estudiantes' ? 'active' : '' }}" id="tab-estudiantes">
                             <div class="piase-buscador-tab" data-piase-buscador-tab="tab-estudiantes">
-                                <label for="buscador-tab-estudiantes" style="margin-bottom:6px;">Buscar estudiante:</label>
-                                <div class="input-group">
-                                    <span class="input-group-addon"><span class="glyphicon glyphicon-search"></span></span>
-                                    <input type="text" id="buscador-tab-estudiantes" class="form-control piase-busqueda-tab" data-target-tab="tab-estudiantes" placeholder="Buscar por estudiante, cuenta, carrera, asignatura, docente o estado...">
-                                    <span class="input-group-btn">
-                                        <button type="button" class="btn btn-default piase-limpiar-busqueda" data-target-tab="tab-estudiantes">Limpiar</button>
+                                <label for="buscador-tab-estudiantes" style="margin-bottom: 6px">Buscar estudiante:</label>
+                                <div class="tw:flex tw:w-full tw:items-stretch">
+                                    <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400"><span class="fa fa-search"></span></span>
+                                    <input type="text" id="buscador-tab-estudiantes" class="piase-busqueda-tab tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" data-target-tab="tab-estudiantes" placeholder="Buscar por estudiante, cuenta, carrera, asignatura, docente o estado...">
+                                    <span class="tw:inline-flex">
+                                        <button type="button" class="btn-default piase-limpiar-busqueda tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-target-tab="tab-estudiantes">Limpiar</button>
                                     </span>
                                 </div>
                                 <span class="piase-contador-tab" data-target-tab="tab-estudiantes"></span>
-                                <div class="alert alert-warning piase-sin-resultados-tab" data-target-tab="tab-estudiantes">No se encontraron registros con el texto capturado.</div>
+                                <div class="piase-sin-resultados-tab tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" data-target-tab="tab-estudiantes">No se encontraron registros con el texto capturado.</div>
                             </div>
                             @if(!$esResponsablePedagogia)
-                                <div class="alert alert-info">Esta pestaña es exclusiva para Pedagogía. Tu área verá los casos que Pedagogía te canalice en la pestaña <strong>Estudiantes canalizados</strong>.</div>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">Esta pestaña es exclusiva para Pedagogía. Tu área verá los casos que Pedagogía te canalice en la pestaña <strong>Estudiantes canalizados</strong>.</div>
                             @else
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-striped table-hover table-condensed piase-table">
+                                <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="piase-table tw-tabla tw-tabla-bordes tw-tabla-rayas tw-tabla-compacta">
                                         <thead>
-                                        <tr style="background:#dddddd;color:black;">
+                                        <tr class="tw:text-gray-800 tw:dark:text-white/90" style="background: #dddddd">
                                             <th class="piase-col-alumno">Nombre completo</th>
                                             <th class="piase-col-carrera">Carrera</th>
-                                            <th class="piase-col-semestre text-center">Sem.</th>
+                                            <th class="piase-col-semestre tw:text-center">Sem.</th>
                                             <th class="piase-col-asignatura">Asignatura</th>
                                             <th class="piase-col-docente">Docente</th>
                                             @foreach($unidades as $unidad)
-                                                <th class="piase-col-unidad text-center">U{{ $unidad }}</th>
+                                                <th class="piase-col-unidad tw:text-center">U{{ $unidad }}</th>
                                             @endforeach
-                                            <th class="piase-col-estado text-center">Estado</th>
-                                            <th class="piase-col-accion text-center">Acción</th>
+                                            <th class="piase-col-estado tw:text-center">Estado</th>
+                                            <th class="piase-col-accion tw:text-center">Acción</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -624,7 +627,7 @@
                                                             @endif
                                                         </td>
                                                         <td rowspan="{{ $rowspan }}" class="piase-wrap">{{ $base->carrera }}</td>
-                                                        <td rowspan="{{ $rowspan }}" class="text-center">{{ $base->id_semestre }}</td>
+                                                        <td rowspan="{{ $rowspan }}" class="tw:text-center">{{ $base->id_semestre }}</td>
                                                     @endif
                                                     <td class="piase-wrap">
                                                         <strong>{{ $fila->materia }}</strong><br>
@@ -632,7 +635,7 @@
                                                     </td>
                                                     <td class="piase-wrap">{{ isset($fila->docente_asignatura) ? $fila->docente_asignatura : 'Sin docente registrado' }}</td>
                                                     @foreach($unidades as $unidad)
-                                                        <td class="text-center">
+                                                        <td class="tw:text-center">
                                                             @if(isset($fila->calificaciones[$unidad]))
                                                                 @if((int)$fila->calificaciones[$unidad] >= 70)
                                                                     <span class="piase-cal piase-cal-ok">{{ $fila->calificaciones[$unidad] }}</span>
@@ -646,18 +649,18 @@
                                                     @endforeach
                                                     @if($primera)
                                                             <?php $labelEstado = $base->estado_caso == 'abierto' ? 'label-warning' : ($base->estado_caso == 'en_proceso' ? 'label-info' : ($base->estado_caso == 'cerrado' ? 'label-success' : 'label-default')); ?>
-                                                        <td rowspan="{{ $rowspan }}" class="text-center"><span class="label {{ $labelEstado }}">{{ $base->estado_caso }}</span></td>
-                                                        <td rowspan="{{ $rowspan }}" class="text-center piase-actions">
-                                                            <button type="button" class="btn btn-warning btn-sm"
+                                                        <td rowspan="{{ $rowspan }}" class="tw:text-center"><span class="{{ $labelEstado }} tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium">{{ $base->estado_caso }}</span></td>
+                                                        <td rowspan="{{ $rowspan }}" class="piase-actions tw:text-center">
+                                                            <button type="button" class="btn-warning tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                                                     data-id-periodo="{{ $base->id_periodo }}"
                                                                     data-id-caso="{{ $base->id_ar_caso }}"
                                                                     data-alumno="{{ e($base->alumno) }}"
                                                                     onclick="abrirModalCanalizar(this)"
                                                                     {{ $horariosDisponibles->isEmpty() ? 'disabled' : '' }}>
-                                                                <span class="glyphicon glyphicon-share-alt"></span> Canalizar
+                                                                <span class="fa fa-share"></span> Canalizar
                                                             </button>
                                                             @if($horariosDisponibles->isEmpty())
-                                                                <br><small class="text-danger">Sin horarios disponibles</small>
+                                                                <br><small class="tw:text-red-600 tw:dark:text-red-400">Sin horarios disponibles</small>
                                                             @endif
                                                         </td>
                                                             <?php $primera = false; ?>
@@ -666,42 +669,44 @@
                                             @endforeach
                                         @empty
                                             <tr>
-                                                <td colspan="{{ 7 + count($unidades) }}" class="text-center">No hay estudiantes pendientes de canalizar en Pedagogía para el periodo seleccionado.</td>
+                                                <td colspan="{{ 7 + count($unidades) }}" class="tw:text-center">No hay estudiantes pendientes de canalizar en Pedagogía para el periodo seleccionado.</td>
                                             </tr>
                                         @endforelse
                                         </tbody>
                                     </table>
+</div>
                                 </div>
                             @endif
                         </div>
 
                         <div role="tabpanel" class="tab-pane {{ $tabActivo == 'tab-canalizados' ? 'active' : '' }}" id="tab-canalizados">
                             <div class="piase-buscador-tab" data-piase-buscador-tab="tab-canalizados">
-                                <label for="buscador-tab-canalizados" style="margin-bottom:6px;">Buscar estudiante canalizado:</label>
-                                <div class="input-group">
-                                    <span class="input-group-addon"><span class="glyphicon glyphicon-search"></span></span>
-                                    <input type="text" id="buscador-tab-canalizados" class="form-control piase-busqueda-tab" data-target-tab="tab-canalizados" placeholder="Buscar por estudiante, cuenta, carrera, área, responsable, sesión, estado o asignatura...">
-                                    <span class="input-group-btn">
-                                        <button type="button" class="btn btn-default piase-limpiar-busqueda" data-target-tab="tab-canalizados">Limpiar</button>
+                                <label for="buscador-tab-canalizados" style="margin-bottom: 6px">Buscar estudiante canalizado:</label>
+                                <div class="tw:flex tw:w-full tw:items-stretch">
+                                    <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400"><span class="fa fa-search"></span></span>
+                                    <input type="text" id="buscador-tab-canalizados" class="piase-busqueda-tab tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" data-target-tab="tab-canalizados" placeholder="Buscar por estudiante, cuenta, carrera, área, responsable, sesión, estado o asignatura...">
+                                    <span class="tw:inline-flex">
+                                        <button type="button" class="btn-default piase-limpiar-busqueda tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-target-tab="tab-canalizados">Limpiar</button>
                                     </span>
                                 </div>
                                 <span class="piase-contador-tab" data-target-tab="tab-canalizados"></span>
-                                <div class="alert alert-warning piase-sin-resultados-tab" data-target-tab="tab-canalizados">No se encontraron registros con el texto capturado.</div>
+                                <div class="piase-sin-resultados-tab tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" data-target-tab="tab-canalizados">No se encontraron registros con el texto capturado.</div>
                             </div>
-                            <div class="table-responsive">
-                                <table class="table table-bordered table-striped table-hover table-condensed piase-table">
+                            <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="piase-table tw-tabla tw-tabla-bordes tw-tabla-rayas tw-tabla-compacta">
                                     <thead>
-                                    <tr style="background:#dddddd;color:black;">
+                                    <tr class="tw:text-gray-800 tw:dark:text-white/90" style="background: #dddddd">
 
                                         <th class="piase-col-asignatura">Asignatura</th>
                                         <th class="piase-col-docente">Docente</th>
                                         @foreach($unidades as $unidad)
-                                            <th class="piase-col-unidad text-center">U{{ $unidad }}</th>
+                                            <th class="piase-col-unidad tw:text-center">U{{ $unidad }}</th>
                                         @endforeach
 
-                                        <th class="piase-col-responsable-sesiones text-center">Responsable / sesiones</th>
+                                        <th class="piase-col-responsable-sesiones tw:text-center">Responsable / sesiones</th>
 
-                                        <th class="piase-col-accion text-center">Acción</th>
+                                        <th class="piase-col-accion tw:text-center">Acción</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -727,8 +732,8 @@
                                                 </div>
                                                 <div class="piase-student-meta">Cuenta: {{ $base->cuenta }}</div>
                                                 <div class="piase-student-tags">
-                                                    <span class="label label-default">{{ $base->carrera }}</span>
-                                                    <span class="label label-info">{{ $base->estado_caso }}</span>
+                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300">{{ $base->carrera }}</span>
+                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-600">{{ $base->estado_caso }}</span>
                                                 </div>
                                                 @foreach($grupo['canalizaciones'] as $canalizacionObservacion)
                                                     @if(isset($canalizacionObservacion->observaciones_canalizacion) && trim((string)$canalizacionObservacion->observaciones_canalizacion) !== '')
@@ -748,7 +753,7 @@
                                                 </td>
                                                 <td class="piase-wrap">{{ isset($fila->docente_asignatura) ? $fila->docente_asignatura : 'Sin docente registrado' }}</td>
                                                 @foreach($unidades as $unidad)
-                                                    <td class="text-center">
+                                                    <td class="tw:text-center">
                                                         @if(isset($fila->calificaciones[$unidad]))
                                                             @if((int)$fila->calificaciones[$unidad] >= 70)
                                                                 <span class="piase-cal piase-cal-ok">{{ $fila->calificaciones[$unidad] }}</span>
@@ -777,7 +782,7 @@
                                                                             <small class="piase-agenda-line"><strong>{{ $citaCanalizada->area_destino }}</strong> · {{ $citaCanalizada->responsable_destino }}</small>
                                                                             <small class="piase-agenda-line">{{ isset($diasSemanaPIASE[(int)$citaCanalizada->dia_semana]) ? $diasSemanaPIASE[(int)$citaCanalizada->dia_semana] : '' }} | Sesión {{ $citaCanalizada->numero_sesion }}</small>
                                                                             <?php $estadoCitaCanalizada = isset($citaCanalizada->estado_cita) ? $citaCanalizada->estado_cita : $citaCanalizada->estado; ?>
-                                                                            <span class="piase-agenda-line"><span class="label {{ $claseEstadoCitaPIASE($estadoCitaCanalizada) }}">{{ $estadoCitaCanalizada }}</span></span>
+                                                                            <span class="piase-agenda-line"><span class="{{ $claseEstadoCitaPIASE($estadoCitaCanalizada) }} tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium">{{ $estadoCitaCanalizada }}</span></span>
                                                                             <?php
                                                                                 $totalSesionCanalizada = isset($citaCanalizada->total_actividades) ? (int)$citaCanalizada->total_actividades : 0;
                                                                                 $cumplidasSesionCanalizada = isset($citaCanalizada->actividades_con_evidencia) ? (int)$citaCanalizada->actividades_con_evidencia : 0;
@@ -794,7 +799,7 @@
                                                                             <small class="piase-agenda-place">{{ $citaCanalizada->lugar }}</small>
                                                                             @if((int)$citaCanalizada->id_personal_responsable_destino === (int)$personal->id_personal)
                                                                                 <span class="piase-agenda-actions">
-                                                                                    <button type="button" class="btn btn-primary btn-xs"
+                                                                                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs"
                                                                                             data-id-periodo="{{ $citaCanalizada->id_periodo }}"
                                                                                             data-id-cita="{{ $citaCanalizada->id_ar_cita }}"
                                                                                             data-alumno="{{ e($citaCanalizada->alumno) }}"
@@ -806,13 +811,13 @@
                                                                                             data-return-tab="tab-canalizados"
                                                                                             onclick="abrirModalEditarSesion(this)">Editar sesión</button>
                                                                                     @if(!in_array($estadoCitaCanalizada, array('cancelada', 'cancelado')))
-                                                                                        <button type="button" class="btn btn-success btn-xs"
+                                                                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs"
                                                                                                 data-id-periodo="{{ $citaCanalizada->id_periodo }}"
                                                                                                 data-id-cita="{{ $citaCanalizada->id_ar_cita }}"
                                                                                                 data-alumno="{{ e($citaCanalizada->alumno) }}"
                                                                                                 data-return-tab="tab-canalizados"
                                                                                                 onclick="abrirModalActividad(this)">Agregar actividad</button>
-                                                                                        <form method="POST" action="{{ route('piase.sesion.cancelar') }}" style="display:inline;" onsubmit="return TNotify.confirmAction(event, this, '¿Deseas cancelar esta cita? La cita quedará en historial como cancelada.');">
+                                                                                        <form method="POST" action="{{ route('piase.sesion.cancelar') }}" onsubmit="return TNotify.confirmAction(event, this, '¿Deseas cancelar esta cita? La cita quedará en historial como cancelada.');" style="display: inline">
                                                                                             {{ csrf_field() }}
                                                                                             <input type="hidden" name="id_periodo" value="{{ $citaCanalizada->id_periodo }}">
                                                                                             <input type="hidden" name="id_ar_cita" value="{{ $citaCanalizada->id_ar_cita }}">
@@ -823,7 +828,7 @@
                                                                                             <input type="hidden" name="focus" value="cita-{{ $citaCanalizada->id_ar_cita }}">
                                                                                             <input type="hidden" name="id_carrera" value="{{ $filtros['id_carrera'] }}">
                                                                                             <input type="hidden" name="filtro_id_carrera" value="{{ $filtros['id_carrera'] }}">
-                                                                                            <button type="submit" class="btn btn-danger btn-xs">Cancelar cita</button>
+                                                                                            <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs">Cancelar cita</button>
                                                                                         </form>
                                                                                     @endif
                                                                                 </span>
@@ -836,15 +841,15 @@
                                                             <br><small class="piase-muted">Sin sesiones registradas.</small>
                                                         @endif
                                                     </td>
-                                                    <td rowspan="{{ $rowspan }}" class="text-center piase-actions">
-                                                        <button type="button" class="btn btn-info btn-sm"
+                                                    <td rowspan="{{ $rowspan }}" class="piase-actions tw:text-center">
+                                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                                                 data-id-caso="{{ $base->id_ar_caso }}"
                                                                 data-alumno="{{ e($base->alumno) }}"
                                                                 onclick="abrirRutaVisual(this)">
-                                                            <span class="glyphicon glyphicon-road"></span> Ver ruta
+                                                            <span class="fa fa-road"></span> Ver ruta
                                                         </button>
                                                         @if($esResponsablePedagogia)
-                                                            <button type="button" class="btn btn-primary btn-sm"
+                                                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                                                     data-id-periodo="{{ $base->id_periodo }}"
                                                                     data-id-caso="{{ $base->id_ar_caso }}"
                                                                     data-id-canalizacion="{{ $base->id_ar_caso_canalizacion }}"
@@ -852,19 +857,19 @@
                                                                     data-area="{{ e($base->area_destino) }}"
                                                                     data-alumno="{{ e($base->alumno) }}"
                                                                     onclick="abrirModalSesion(this)">
-                                                                <span class="glyphicon glyphicon-plus"></span> Agregar sesión
+                                                                <span class="fa fa-plus"></span> Agregar sesión
                                                             </button>
                                                         @else
-                                                            <span class="label label-default">Solo Pedagogía general puede asignar sesiones</span>
+                                                            <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300">Solo Pedagogía general puede asignar sesiones</span>
                                                         @endif
 
                                                         @if($esResponsablePedagogia)
-                                                            <button type="button" class="btn btn-success btn-sm"
+                                                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                                                     data-id-periodo="{{ $base->id_periodo }}"
                                                                     data-id-caso="{{ $base->id_ar_caso }}"
                                                                     data-alumno="{{ e($base->alumno) }}"
                                                                     onclick="abrirModalCerrar(this)">
-                                                                <span class="glyphicon glyphicon-ok"></span> Cerrar caso
+                                                                <span class="fa fa-check"></span> Cerrar caso
                                                             </button>
                                                         @endif
                                                     </td>
@@ -874,60 +879,61 @@
                                         @endforeach
                                     @empty
                                         <tr>
-                                            <td colspan="{{ 4 + count($unidades) }}" class="text-center">No hay estudiantes canalizados para el periodo seleccionado.</td>
+                                            <td colspan="{{ 4 + count($unidades) }}" class="tw:text-center">No hay estudiantes canalizados para el periodo seleccionado.</td>
                                         </tr>
                                     @endforelse
                                     </tbody>
                                 </table>
+</div>
                             </div>
                         </div>
 
                         <div role="tabpanel" class="tab-pane {{ $tabActivo == 'tab-citas' ? 'active' : '' }}" id="tab-citas">
                             <div class="piase-buscador-tab" data-piase-buscador-tab="tab-citas">
-                                <label for="buscador-tab-citas" style="margin-bottom:6px;">Buscar cita:</label>
-                                <div class="input-group">
-                                    <span class="input-group-addon"><span class="glyphicon glyphicon-search"></span></span>
-                                    <input type="text" id="buscador-tab-citas" class="form-control piase-busqueda-tab" data-target-tab="tab-citas" placeholder="Buscar por estudiante, cuenta, carrera, área, estado, fecha, horario o actividad...">
-                                    <span class="input-group-btn">
-                                        <button type="button" class="btn btn-default piase-limpiar-busqueda" data-target-tab="tab-citas">Limpiar</button>
+                                <label for="buscador-tab-citas" style="margin-bottom: 6px">Buscar cita:</label>
+                                <div class="tw:flex tw:w-full tw:items-stretch">
+                                    <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400"><span class="fa fa-search"></span></span>
+                                    <input type="text" id="buscador-tab-citas" class="piase-busqueda-tab tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" data-target-tab="tab-citas" placeholder="Buscar por estudiante, cuenta, carrera, área, estado, fecha, horario o actividad...">
+                                    <span class="tw:inline-flex">
+                                        <button type="button" class="btn-default piase-limpiar-busqueda tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-target-tab="tab-citas">Limpiar</button>
                                     </span>
                                 </div>
                                 <span class="piase-contador-tab" data-target-tab="tab-citas"></span>
-                                <div class="alert alert-warning piase-sin-resultados-tab" data-target-tab="tab-citas">No se encontraron registros con el texto capturado.</div>
+                                <div class="piase-sin-resultados-tab tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" data-target-tab="tab-citas">No se encontraron registros con el texto capturado.</div>
                             </div>
-                            <div class="alert alert-info">
+                            <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">
                                 En esta pestaña cada responsable ve únicamente sus citas asignadas. La información se presenta en modo agenda y se agrupa por estudiante para evitar repetir datos.
                             </div>
 
 
                             @forelse($gruposCitas as $grupoCita)
                                     <?php $baseCita = $grupoCita['base']; ?>
-                                <div class="panel panel-default piase-student-panel piase-cita-grupo" data-focus-id="caso-{{ $baseCita->id_ar_caso }}" data-search="{{ e(strtolower($baseCita->alumno.' '.$baseCita->cuenta.' '.$baseCita->carrera.' '.$baseCita->area_destino)) }}">
-                                    <div class="panel-heading">
-                                        <div class="row">
-                                            <div class="col-md-5">
+                                <div class="piase-student-panel piase-cita-grupo tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]" data-focus-id="caso-{{ $baseCita->id_ar_caso }}" data-search="{{ e(strtolower($baseCita->alumno.' '.$baseCita->cuenta.' '.$baseCita->carrera.' '.$baseCita->area_destino)) }}">
+                                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                            <div class="tw:w-full tw:lg:w-5/12 tw:px-2">
                                                 <strong>{{ $baseCita->alumno }}</strong><br>
                                                 <small>Cuenta: {{ $baseCita->cuenta }} | Semestre: {{ $baseCita->id_semestre }}</small>
                                             </div>
-                                            <div class="col-md-4">
+                                            <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                                 <strong>Carrera:</strong> {{ $baseCita->carrera }}<br>
                                                 <small>Área: {{ $baseCita->area_destino }}</small>
                                             </div>
-                                            <div class="col-md-3 text-right">
-                                                <button type="button" class="btn btn-info btn-sm"
+                                            <div class="tw:w-full tw:lg:w-3/12 tw:text-right tw:px-2">
+                                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                                         data-id-caso="{{ $baseCita->id_ar_caso }}"
                                                         data-alumno="{{ e($baseCita->alumno) }}"
                                                         onclick="abrirRutaVisual(this)">
-                                                    <span class="glyphicon glyphicon-road"></span> Ver ruta
+                                                    <span class="fa fa-road"></span> Ver ruta
                                                 </button>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="panel-body">
-                                        <div class="row">
+                                    <div class="tw:p-5 tw:sm:p-6">
+                                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                             @foreach($grupoCita['citas'] as $cita)
                                                     <?php $fechaTs = strtotime($cita->fecha_cita); $mesNum = $fechaTs ? (int)date('n', $fechaTs) : 0; ?>
-                                                <div class="col-md-4 col-sm-6">
+                                                <div class="tw:w-full tw:lg:w-4/12 tw:md:w-6/12 tw:px-2">
                                                     <div class="piase-agenda-card" data-focus-id="cita-{{ $cita->id_ar_cita }}">
                                                         <span class="piase-agenda-date">
                                                             <span class="piase-agenda-day">{{ $fechaTs ? date('d', $fechaTs) : '--' }}</span>
@@ -936,8 +942,8 @@
                                                         <span class="piase-agenda-body">
                                                             <span class="piase-agenda-time">{{ substr($cita->hora_inicio_cita,0,5) }} - {{ substr($cita->hora_fin_cita,0,5) }}</span><br>
                                                             <?php $estadoCitaAgenda = isset($cita->estado_cita) ? $cita->estado_cita : $cita->estado; ?>
-                                                            <span class="label label-info">Sesión {{ $cita->numero_sesion }}</span>
-                                                            <span class="label {{ $claseEstadoCitaPIASE($estadoCitaAgenda) }}">{{ $estadoCitaAgenda }}</span><br>
+                                                            <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-600">Sesión {{ $cita->numero_sesion }}</span>
+                                                            <span class="{{ $claseEstadoCitaPIASE($estadoCitaAgenda) }} tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium">{{ $estadoCitaAgenda }}</span><br>
                                                             <?php
                                                                 $totalSesionCita = isset($cita->total_actividades) ? (int)$cita->total_actividades : 0;
                                                                 $cumplidasSesionCita = isset($cita->actividades_con_evidencia) ? (int)$cita->actividades_con_evidencia : 0;
@@ -952,9 +958,9 @@
                                                             <a class="piase-link-actividades" href="{{ route('areas_atencion.mis_casos.index', array('id_periodo' => $filtros['id_periodo'], 'id_carrera' => $filtros['id_carrera'], 'tab' => 'tab-actividades', 'focus' => 'caso-' . $baseCita->id_ar_caso)) }}#tab-actividades">Ver actividades asignadas</a><br>
                                                             <small class="piase-agenda-place">{{ $cita->lugar }}</small>
                                                         </span>
-                                                        <div class="text-center piase-actions" style="margin-top:8px;">
+                                                        <div class="piase-actions tw:text-center" style="margin-top: 8px">
                                                             @if(!$esResponsablePedagogia)
-                                                                <button type="button" class="btn btn-primary btn-xs"
+                                                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs"
                                                                         data-id-periodo="{{ $cita->id_periodo }}"
                                                                         data-id-cita="{{ $cita->id_ar_cita }}"
                                                                         data-alumno="{{ e($cita->alumno) }}"
@@ -969,7 +975,7 @@
                                                                 </button>
                                                             @endif
                                                             @if(!$esResponsablePedagogia && !in_array($estadoCitaAgenda, array('cancelada', 'cancelado')))
-                                                                <button type="button" class="btn btn-success btn-xs"
+                                                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs"
                                                                         data-id-periodo="{{ $cita->id_periodo }}"
                                                                         data-id-cita="{{ $cita->id_ar_cita }}"
                                                                         data-alumno="{{ e($cita->alumno) }}"
@@ -978,7 +984,7 @@
                                                                     Agregar actividad
                                                                 </button>
                                                                 @if(!$esResponsablePedagogia)
-                                                                    <form method="POST" action="{{ route('piase.sesion.cancelar') }}" style="display:inline;" onsubmit="return TNotify.confirmAction(event, this, '¿Deseas cancelar esta cita? La cita quedará en historial como cancelada.');">
+                                                                    <form method="POST" action="{{ route('piase.sesion.cancelar') }}" onsubmit="return TNotify.confirmAction(event, this, '¿Deseas cancelar esta cita? La cita quedará en historial como cancelada.');" style="display: inline">
                                                                         {{ csrf_field() }}
                                                                         <input type="hidden" name="id_periodo" value="{{ $cita->id_periodo }}">
                                                                         <input type="hidden" name="id_ar_cita" value="{{ $cita->id_ar_cita }}">
@@ -988,7 +994,7 @@
                                                                         <input type="hidden" name="active_focus" value="cita-{{ $cita->id_ar_cita }}">
                                                                         <input type="hidden" name="focus" value="cita-{{ $cita->id_ar_cita }}">
                                                                         <input type="hidden" name="id_carrera" value="{{ $filtros['id_carrera'] }}">
-                                                                        <button type="submit" class="btn btn-danger btn-xs">Cancelar cita</button>
+                                                                        <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs">Cancelar cita</button>
                                                                     </form>
                                                                 @endif
                                                             @endif
@@ -1000,38 +1006,39 @@
                                     </div>
                                 </div>
                             @empty
-                                <div class="alert alert-warning text-center">No tienes citas asignadas para el periodo seleccionado.</div>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800 tw:text-center">No tienes citas asignadas para el periodo seleccionado.</div>
                             @endforelse
                         </div>
 
                         <div role="tabpanel" class="tab-pane {{ $tabActivo == 'tab-cerrados' ? 'active' : '' }}" id="tab-cerrados">
                             <div class="piase-buscador-tab" data-piase-buscador-tab="tab-cerrados">
-                                <label for="buscador-tab-cerrados" style="margin-bottom:6px;">Buscar caso cerrado:</label>
-                                <div class="input-group">
-                                    <span class="input-group-addon"><span class="glyphicon glyphicon-search"></span></span>
-                                    <input type="text" id="buscador-tab-cerrados" class="form-control piase-busqueda-tab" data-target-tab="tab-cerrados" placeholder="Buscar por estudiante, cuenta, carrera, asignatura, docente, resultado o estado...">
-                                    <span class="input-group-btn">
-                                        <button type="button" class="btn btn-default piase-limpiar-busqueda" data-target-tab="tab-cerrados">Limpiar</button>
+                                <label for="buscador-tab-cerrados" style="margin-bottom: 6px">Buscar caso cerrado:</label>
+                                <div class="tw:flex tw:w-full tw:items-stretch">
+                                    <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400"><span class="fa fa-search"></span></span>
+                                    <input type="text" id="buscador-tab-cerrados" class="piase-busqueda-tab tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" data-target-tab="tab-cerrados" placeholder="Buscar por estudiante, cuenta, carrera, asignatura, docente, resultado o estado...">
+                                    <span class="tw:inline-flex">
+                                        <button type="button" class="btn-default piase-limpiar-busqueda tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-target-tab="tab-cerrados">Limpiar</button>
                                     </span>
                                 </div>
                                 <span class="piase-contador-tab" data-target-tab="tab-cerrados"></span>
-                                <div class="alert alert-warning piase-sin-resultados-tab" data-target-tab="tab-cerrados">No se encontraron registros con el texto capturado.</div>
+                                <div class="piase-sin-resultados-tab tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" data-target-tab="tab-cerrados">No se encontraron registros con el texto capturado.</div>
                             </div>
-                            <div class="table-responsive">
-                                <table class="table table-bordered table-striped table-hover table-condensed piase-table">
+                            <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="piase-table tw-tabla tw-tabla-bordes tw-tabla-rayas tw-tabla-compacta">
                                     <thead>
-                                    <tr style="background:#dddddd;color:black;">
+                                    <tr class="tw:text-gray-800 tw:dark:text-white/90" style="background: #dddddd">
                                         <th class="piase-col-alumno">Nombre completo</th>
                                         <th class="piase-col-carrera">Carrera</th>
                                         <th class="piase-col-asignatura">Asignatura</th>
                                         <th class="piase-col-docente">Docente</th>
                                         @foreach($unidades as $unidad)
-                                            <th class="piase-col-unidad text-center">U{{ $unidad }}</th>
+                                            <th class="piase-col-unidad tw:text-center">U{{ $unidad }}</th>
                                         @endforeach
-                                        <th class="text-center">Fecha cierre</th>
-                                        <th class="text-center">Resultado</th>
-                                        <th class="text-center">Ruta</th>
-                                        <th class="text-center">Gráfica</th>
+                                        <th class="tw:text-center">Fecha cierre</th>
+                                        <th class="tw:text-center">Resultado</th>
+                                        <th class="tw:text-center">Ruta</th>
+                                        <th class="tw:text-center">Gráfica</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -1045,12 +1052,12 @@
                                                         <small>Cuenta: {{ $base->cuenta }}</small>
                                                     </td>
                                                     <td rowspan="{{ $rowspan }}" class="piase-wrap">{{ $base->carrera }}</td>
-                                                    <td rowspan="{{ $rowspan }}" class="text-center">{{ $base->id_semestre }}</td>
+                                                    <td rowspan="{{ $rowspan }}" class="tw:text-center">{{ $base->id_semestre }}</td>
                                                 @endif
                                                 <td class="piase-wrap"><strong>{{ $fila->materia }}</strong><br><small>{{ $fila->clave_materia }}</small></td>
                                                 <td class="piase-wrap">{{ isset($fila->docente_asignatura) ? $fila->docente_asignatura : 'Sin docente registrado' }}</td>
                                                 @foreach($unidades as $unidad)
-                                                    <td class="text-center">
+                                                    <td class="tw:text-center">
                                                         @if(isset($fila->calificaciones[$unidad]))
                                                             @if((int)$fila->calificaciones[$unidad] >= 70)
                                                                 <span class="piase-cal piase-cal-ok">{{ $fila->calificaciones[$unidad] }}</span>
@@ -1063,19 +1070,19 @@
                                                     </td>
                                                 @endforeach
                                                 @if($primera)
-                                                    <td rowspan="{{ $rowspan }}" class="text-center">{{ $base->fecha_cierre }}</td>
+                                                    <td rowspan="{{ $rowspan }}" class="tw:text-center">{{ $base->fecha_cierre }}</td>
                                                     <td rowspan="{{ $rowspan }}" class="piase-wrap">{{ $base->resultado_cierre }}</td>
-                                                    <td rowspan="{{ $rowspan }}" class="text-center">
-                                                        <button type="button" class="btn btn-primary btn-sm"
+                                                    <td rowspan="{{ $rowspan }}" class="tw:text-center">
+                                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                                                 data-id-caso="{{ $base->id_ar_caso }}"
                                                                 data-alumno="{{ e($base->alumno) }}"
                                                                 onclick="abrirRutaVisual(this)">
-                                                            <span class="glyphicon glyphicon-road"></span> Ver ruta
+                                                            <span class="fa fa-road"></span> Ver ruta
                                                         </button>
                                                     </td>
-                                                    <td rowspan="{{ $rowspan }}" class="text-center">
-                                                        <button type="button" class="btn btn-info btn-sm" onclick="abrirGrafica({{ $base->id_ar_caso }})">
-                                                            <span class="glyphicon glyphicon-stats"></span> Ver evolución
+                                                    <td rowspan="{{ $rowspan }}" class="tw:text-center">
+                                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" onclick="abrirGrafica({{ $base->id_ar_caso }})">
+                                                            <span class="fa fa-bar-chart"></span> Ver evolución
                                                         </button>
                                                     </td>
                                                         <?php $primera = false; ?>
@@ -1084,75 +1091,77 @@
                                         @endforeach
                                     @empty
                                         <tr>
-                                            <td colspan="{{ 10 + count($unidades) }}" class="text-center">No hay casos cerrados para el periodo seleccionado.</td>
+                                            <td colspan="{{ 10 + count($unidades) }}" class="tw:text-center">No hay casos cerrados para el periodo seleccionado.</td>
                                         </tr>
                                     @endforelse
                                     </tbody>
                                 </table>
+</div>
                             </div>
                         </div>
 
                         <div role="tabpanel" class="tab-pane {{ $tabActivo == 'tab-actividades' ? 'active' : '' }}" id="tab-actividades">
                             <div class="piase-buscador-tab" data-piase-buscador-tab="tab-actividades">
-                                <label for="buscador-tab-actividades" style="margin-bottom:6px;">Buscar actividad asignada/calificación:</label>
-                                <div class="input-group">
-                                    <span class="input-group-addon"><span class="glyphicon glyphicon-search"></span></span>
-                                    <input type="text" id="buscador-tab-actividades" class="form-control piase-busqueda-tab" data-target-tab="tab-actividades" placeholder="Buscar por estudiante, cuenta, carrera, área, categoría, actividad asignada, evidencia, archivo, estado o estrellas...">
-                                    <span class="input-group-btn">
-                                        <button type="button" class="btn btn-default piase-limpiar-busqueda" data-target-tab="tab-actividades">Limpiar</button>
+                                <label for="buscador-tab-actividades" style="margin-bottom: 6px">Buscar actividad asignada/calificación:</label>
+                                <div class="tw:flex tw:w-full tw:items-stretch">
+                                    <span class="tw:inline-flex tw:items-center tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-3 tw:text-sm tw:text-gray-600 tw:dark:text-gray-400"><span class="fa fa-search"></span></span>
+                                    <input type="text" id="buscador-tab-actividades" class="piase-busqueda-tab tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" data-target-tab="tab-actividades" placeholder="Buscar por estudiante, cuenta, carrera, área, categoría, actividad asignada, evidencia, archivo, estado o estrellas...">
+                                    <span class="tw:inline-flex">
+                                        <button type="button" class="btn-default piase-limpiar-busqueda tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-target-tab="tab-actividades">Limpiar</button>
                                     </span>
                                 </div>
                                 <span class="piase-contador-tab" data-target-tab="tab-actividades"></span>
-                                <div class="alert alert-warning piase-sin-resultados-tab" data-target-tab="tab-actividades">No se encontraron actividades asignadas con el texto capturado.</div>
+                                <div class="piase-sin-resultados-tab tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" data-target-tab="tab-actividades">No se encontraron actividades asignadas con el texto capturado.</div>
                             </div>
                             @forelse($gruposActividadesCarreras as $grupoCarreraActividad)
-                                <div class="panel panel-primary piase-career-panel" data-search="{{ e(strtolower($grupoCarreraActividad['carrera'])) }}">
-                                    <div class="panel-heading" style="background:#337ab7;border-color:#337ab7;">
-                                        <div class="row">
-                                            <div class="col-md-8">
+                                <div class="piase-career-panel tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]" data-search="{{ e(strtolower($grupoCarreraActividad['carrera'])) }}">
+                                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4" style="background: #337ab7; border-color: #337ab7">
+                                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                            <div class="tw:w-full tw:lg:w-8/12 tw:px-2">
                                                 <strong>{{ $grupoCarreraActividad['carrera'] }}</strong>
                                             </div>
-                                            <div class="col-md-4 text-right">
-                                                <span class="label label-info">{{ $grupoCarreraActividad['total_actividades'] }} actividad(es)</span>
+                                            <div class="tw:w-full tw:lg:w-4/12 tw:text-right tw:px-2">
+                                                <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-600">{{ $grupoCarreraActividad['total_actividades'] }} actividad(es)</span>
                                                 @if($grupoCarreraActividad['total_sin_evidencia'] > 0)
-                                                    <span class="label label-warning">{{ $grupoCarreraActividad['total_sin_evidencia'] }} sin evidencia</span>
+                                                    <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-700">{{ $grupoCarreraActividad['total_sin_evidencia'] }} sin evidencia</span>
                                                 @endif
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="panel-body" style="background:#f7fbff;">
+                                    <div class="tw:p-5 tw:sm:p-6" style="background: #f7fbff">
                                         @foreach($grupoCarreraActividad['estudiantes'] as $grupoActividad)
                                                 <?php $baseActividad = $grupoActividad['base']; ?>
-                                            <div class="panel panel-default piase-student-panel" data-focus-id="caso-{{ $baseActividad->id_ar_caso }}" data-search="{{ e(strtolower($baseActividad->alumno.' '.$baseActividad->cuenta.' '.$baseActividad->carrera)) }}">
-                                                <div class="panel-heading">
-                                                    <div class="row">
-                                                        <div class="col-md-8">
+                                            <div class="piase-student-panel tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]" data-focus-id="caso-{{ $baseActividad->id_ar_caso }}" data-search="{{ e(strtolower($baseActividad->alumno.' '.$baseActividad->cuenta.' '.$baseActividad->carrera)) }}">
+                                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                                                    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                                        <div class="tw:w-full tw:lg:w-8/12 tw:px-2">
                                                             <strong>{{ $baseActividad->alumno }}</strong><br>
                                                             <small>Cuenta: {{ $baseActividad->cuenta }}</small>
                                                         </div>
-                                                        <div class="col-md-4 text-right">
-                                                            <button type="button" class="btn btn-info btn-sm"
+                                                        <div class="tw:w-full tw:lg:w-4/12 tw:text-right tw:px-2">
+                                                            <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
                                                                     data-id-caso="{{ $baseActividad->id_ar_caso }}"
                                                                     data-alumno="{{ e($baseActividad->alumno) }}"
                                                                     onclick="abrirRutaVisual(this)">
-                                                                <span class="glyphicon glyphicon-road"></span> Ver ruta
+                                                                <span class="fa fa-road"></span> Ver ruta
                                                             </button>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="table-responsive">
-                                                    <table class="table table-bordered table-striped table-hover table-condensed piase-table" style="margin-bottom:0;">
+                                                <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="piase-table tw-tabla tw-tabla-bordes tw-tabla-rayas tw-tabla-compacta">
                                                         <thead>
-                                                        <tr style="background:#dddddd;color:black;">
+                                                        <tr class="tw:text-gray-800 tw:dark:text-white/90" style="background: #dddddd">
                                                             <th>Área</th>
                                                             <th>Categoría</th>
                                                             <th>Actividad asignada</th>
-                                                            <th class="text-center">Fecha límite</th>
+                                                            <th class="tw:text-center">Fecha límite</th>
                                                             <th>Actividad entregada por el estudiante</th>
-                                                            <th class="text-center">Archivo</th>
-                                                            <th class="text-center">Estrellas</th>
-                                                            <th class="text-center">Estado entrega</th>
-                                                            <th class="text-center">Acciones</th>
+                                                            <th class="tw:text-center">Archivo</th>
+                                                            <th class="tw:text-center">Estrellas</th>
+                                                            <th class="tw:text-center">Estado entrega</th>
+                                                            <th class="tw:text-center">Acciones</th>
                                                         </tr>
                                                         </thead>
                                                         <tbody>
@@ -1170,44 +1179,44 @@
                                                                     @if(trim((string)$actividad->descripcion) != '')
                                                                         <small>{{ $actividad->descripcion }}</small>
                                                                     @else
-                                                                        <small class="text-muted">Sin descripción capturada por el responsable.</small>
+                                                                        <small class="tw:text-gray-500 tw:dark:text-gray-400">Sin descripción capturada por el responsable.</small>
                                                                     @endif
                                                                 </td>
-                                                                <td class="text-center">
+                                                                <td class="tw:text-center">
                                                                     @if($actividad->fecha_limite)
                                                                         {{ $actividad->fecha_limite }}
                                                                     @else
-                                                                        <span class="text-muted">Sin fecha límite</span>
+                                                                        <span class="tw:text-gray-500 tw:dark:text-gray-400">Sin fecha límite</span>
                                                                     @endif
                                                                 </td>
                                                                 <td class="piase-wrap">
                                                                     @if($tieneEvidencia)
                                                                         <strong>Entregada:</strong> {{ $actividad->fecha_entrega }}<br>
                                                                         @if(trim((string)$actividad->texto_evidencia) != '')
-                                                                            <div style="background:#f5f9ff;border:1px solid #c9def5;border-radius:4px;padding:7px;margin-top:5px;">
+                                                                            <div style="background: #f5f9ff; border: 1px solid #c9def5; border-radius: 4px; padding: 7px; margin-top: 5px">
                                                                                 {{ $actividad->texto_evidencia }}
                                                                             </div>
                                                                         @else
-                                                                            <span class="text-muted">El estudiante entregó archivo sin descripción adicional.</span>
+                                                                            <span class="tw:text-gray-500 tw:dark:text-gray-400">El estudiante entregó archivo sin descripción adicional.</span>
                                                                         @endif
                                                                     @else
-                                                                        <span class="label label-warning">Sin evidencia</span><br>
-                                                                        <small class="text-muted">La actividad ya está asignada, pero el estudiante todavía no ha cargado evidencia.</small>
+                                                                        <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-700">Sin evidencia</span><br>
+                                                                        <small class="tw:text-gray-500 tw:dark:text-gray-400">La actividad ya está asignada, pero el estudiante todavía no ha cargado evidencia.</small>
                                                                     @endif
                                                                 </td>
-                                                                <td class="text-center">
+                                                                <td class="tw:text-center">
                                                                     @if($tieneEvidencia && $actividad->ruta_archivo)
-                                                                        <a href="{{ asset($actividad->ruta_archivo) }}" target="_blank" class="btn btn-default btn-xs">
-                                                                            <span class="glyphicon glyphicon-paperclip"></span> Ver evidencia
+                                                                        <a href="{{ asset($actividad->ruta_archivo) }}" target="_blank" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-1 tw:px-2 tw:py-1 tw:text-xs">
+                                                                            <span class="fa fa-paperclip"></span> Ver evidencia
                                                                         </a>
-                                                                        <br><small class="text-muted">{{ basename($actividad->ruta_archivo) }}</small>
+                                                                        <br><small class="tw:text-gray-500 tw:dark:text-gray-400">{{ basename($actividad->ruta_archivo) }}</small>
                                                                     @elseif($tieneEvidencia)
-                                                                        <span class="label label-info">Solo texto</span>
+                                                                        <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-600">Solo texto</span>
                                                                     @else
-                                                                        <span class="label label-warning">Sin evidencia</span>
+                                                                        <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-700">Sin evidencia</span>
                                                                     @endif
                                                                 </td>
-                                                                <td class="text-center">
+                                                                <td class="tw:text-center">
                                                                     @if($estrellasActuales > 0)
                                                                         <span class="piase-stars" title="Última revisión #{{ $idRevisionActual }}">
                                                                             @for($i = 1; $i <= 5; $i++)
@@ -1215,24 +1224,24 @@
                                                                             @endfor
                                                                         </span>
                                                                         <br>
-                                                                        <small class="text-muted">{{ $estrellasActuales }}/5</small>
+                                                                        <small class="tw:text-gray-500 tw:dark:text-gray-400">{{ $estrellasActuales }}/5</small>
                                                                     @elseif($tieneEvidencia)
-                                                                        <span class="label label-warning">Sin calificar</span>
+                                                                        <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-700">Sin calificar</span>
                                                                     @else
-                                                                        <span class="text-muted">No aplica</span>
+                                                                        <span class="tw:text-gray-500 tw:dark:text-gray-400">No aplica</span>
                                                                     @endif
                                                                 </td>
-                                                                <td class="text-center">
+                                                                <td class="tw:text-center">
                                                                     @if($tieneEvidencia)
-                                                                        <span class="label label-default">{{ $actividad->estado_entrega }}</span>
+                                                                        <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-gray-100 tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300">{{ $actividad->estado_entrega }}</span>
                                                                     @else
-                                                                        <span class="label label-warning">Sin evidencia</span>
+                                                                        <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-700">Sin evidencia</span>
                                                                     @endif
                                                                 </td>
-                                                                <td class="text-center piase-actions">
+                                                                <td class="piase-actions tw:text-center">
                                                                     @if($tieneEvidencia)
                                                                         @if(!$actividad->calificacion_estrellas)
-                                                                            <button type="button" class="btn btn-warning btn-xs piase-btn-stars"
+                                                                            <button type="button" class="btn-warning piase-btn-stars tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs"
                                                                                     data-id-periodo="{{ $actividad->id_periodo }}"
                                                                                     data-id-entrega="{{ $actividad->id_ar_entrega }}"
                                                                                     data-id-actividad="{{ $actividad->id_ar_actividad }}"
@@ -1242,7 +1251,7 @@
                                                                                     data-comentarios="{{ e($actividad->comentarios_revision ? $actividad->comentarios_revision : '') }}"
                                                                                     onclick="abrirModalRevisarEvidencia(this)">Calificar ★★★★★</button>
                                                                         @else
-                                                                            <button type="button" class="btn btn-default btn-xs piase-btn-stars"
+                                                                            <button type="button" class="btn-default piase-btn-stars tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-1 tw:px-2 tw:py-1 tw:text-xs"
                                                                                     data-id-periodo="{{ $actividad->id_periodo }}"
                                                                                     data-id-entrega="{{ $actividad->id_ar_entrega }}"
                                                                                     data-id-actividad="{{ $actividad->id_ar_actividad }}"
@@ -1253,20 +1262,21 @@
                                                                                     onclick="abrirModalRevisarEvidencia(this)">Actualizar calificación</button>
                                                                         @endif
                                                                     @else
-                                                                        <span class="label label-warning">Pendiente de evidencia</span>
+                                                                        <span class="tw:inline-flex tw:items-center tw:rounded-full tw:px-2.5 tw:py-0.5 tw:text-xs tw:font-medium tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-700">Pendiente de evidencia</span>
                                                                     @endif
                                                                 </td>
                                                             </tr>
                                                         @endforeach
                                                         </tbody>
                                                     </table>
+</div>
                                                 </div>
                                             </div>
                                         @endforeach
                                     </div>
                                 </div>
                             @empty
-                                <div class="alert alert-warning text-center">No hay actividades asignadas para el periodo seleccionado.</div>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800 tw:text-center">No hay actividades asignadas para el periodo seleccionado.</div>
                             @endforelse
                         </div>
                     </div>
@@ -1289,77 +1299,75 @@
                 <input type="hidden" name="mantener_modal" value="1">
                 <input type="hidden" name="hora_inicio_slot" id="nuevo_hora_inicio_slot">
                 <input type="hidden" name="hora_fin_slot" id="nuevo_hora_fin_slot">
-                <div class="modal fade piase-modal" id="modalNuevoCanalizar" tabindex="-1" role="dialog">
-                    <div class="modal-dialog" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header bg-warning">
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                                <h4 class="modal-title">Agregar canalización desde Pedagogía</h4>
+                <x-panel.modal id="modalNuevoCanalizar" tamano="md" sin-relleno clase-cerrar="close">
+                            <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                                
+                                <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Agregar canalización desde Pedagogía</h4>
                             </div>
-                            <div class="modal-body">
-                                <div class="alert alert-info">
+                            <div class="tw-modal-cuerpo">
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">
                                     Al guardar se registrará el caso, la canalización y la primera sesión/cita con el responsable seleccionado.
                                 </div>
                                 <p><strong>Estudiante:</strong> <span id="nuevo_alumno"></span></p>
-                                <div id="nuevo_fechas_previas_box" class="piase-fechas-asignadas" style="display:none;margin-bottom:12px;"></div>
-                                <div class="row">
-                                    <div class="col-md-6">
+                                <div id="nuevo_fechas_previas_box" class="piase-fechas-asignadas" style="display: none; margin-bottom: 12px"></div>
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Área destino</label>
-                                        <select name="id_area_destino" id="nuevo_area" class="form-control" required onchange="actualizarResponsables('nuevo')">
+                                        <select name="id_area_destino" id="nuevo_area" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="actualizarResponsables('nuevo')">
                                             <option value="">Selecciona...</option>
                                             @foreach($areasActivas as $area)
                                                 <option value="{{ $area->id_area_atencion }}">{{ $area->nombre }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Responsable</label>
-                                        <select name="id_area_responsable_periodo_destino" id="nuevo_responsable" class="form-control" required onchange="actualizarHorarios('nuevo')">
+                                        <select name="id_area_responsable_periodo_destino" id="nuevo_responsable" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="actualizarHorarios('nuevo')">
                                             <option value="">Selecciona área primero</option>
                                         </select>
                                     </div>
                                 </div>
-                                <div class="row" style="margin-top:10px;">
-                                    <div class="col-md-6">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Día de atención</label>
                                         <div class="piase-dias-box" id="nuevo_dias_box">
                                             <strong>Antes de elegir la fecha puedes seleccionar:</strong><br>
                                             <span id="nuevo_dias_lista" class="piase-dia-pendiente">Selecciona área y responsable para ver los días permitidos.</span>
                                         </div>
-                                        <input type="date" name="fecha_cita" id="nuevo_fecha" class="form-control" required disabled min="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_inicio) && $periodoSeleccionado->fecha_inicio ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_inicio)) : '' }}" max="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_termino) && $periodoSeleccionado->fecha_termino ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_termino)) : '' }}" onchange="actualizarHorarios('nuevo')">
+                                        <input type="date" name="fecha_cita" id="nuevo_fecha" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required disabled min="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_inicio) && $periodoSeleccionado->fecha_inicio ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_inicio)) : '' }}" max="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_termino) && $periodoSeleccionado->fecha_termino ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_termino)) : '' }}" onchange="actualizarHorarios('nuevo')">
                                         <span class="piase-help" id="nuevo_dias_disponibles">Selecciona área y responsable para conocer días disponibles.</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Horario disponible</label>
-                                        <select name="id_area_responsable_horario" id="nuevo_horario" class="form-control" required onchange="seleccionarSlot('nuevo')">
+                                        <select name="id_area_responsable_horario" id="nuevo_horario" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="seleccionarSlot('nuevo')">
                                             <option value="">Selecciona responsable y día</option>
                                         </select>
-                                        <div class="alert alert-warning piase-slot-warning" id="nuevo_warning"></div>
+                                        <div class="piase-slot-warning tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" id="nuevo_warning"></div>
                                     </div>
                                 </div>
-                                <div class="row" style="margin-top:10px;">
-                                    <div class="col-md-12">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px">
+                                    <div class="tw:w-full tw:lg:w-full tw:px-2">
                                         <label>Observaciones</label>
-                                        <textarea name="observaciones" class="form-control" rows="3" maxlength="500"></textarea>
+                                        <textarea name="observaciones" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="3" maxlength="500"></textarea>
                                     </div>
                                 </div>
-                                <div class="alert alert-success" id="nuevo_ajax_ok" style="display:none;margin-top:12px;"></div>
-                                <div class="alert alert-danger" id="nuevo_ajax_error" style="display:none;margin-top:12px;"></div>
-                                <div class="panel panel-info" id="nuevo_citas_box" style="display:none;margin-top:12px;">
-                                    <div class="panel-heading"><strong>Citas agendadas en esta captura</strong></div>
-                                    <div class="panel-body" style="padding:10px 15px;">
-                                        <ul id="nuevo_citas_lista" style="margin-bottom:6px;"></ul>
-                                        <small class="text-muted">El modal permanecerá abierto para que puedas agregar otra fecha. Usa <strong>Cerrar citas</strong> cuando termines.</small>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:dark:bg-green-500/15 tw:text-green-800 tw:dark:text-green-300" id="nuevo_ajax_ok" style="display: none; margin-top: 12px"></div>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700" id="nuevo_ajax_error" style="display: none; margin-top: 12px"></div>
+                                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]" id="nuevo_citas_box" style="display: none; margin-top: 12px">
+                                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4"><strong>Citas agendadas en esta captura</strong></div>
+                                    <div class="tw:p-5 tw:sm:p-6" style="padding: 10px 15px">
+                                        <ul id="nuevo_citas_lista" style="margin-bottom: 6px"></ul>
+                                        <small class="tw:text-gray-500 tw:dark:text-gray-400">El modal permanecerá abierto para que puedas agregar otra fecha. Usa <strong>Cerrar citas</strong> cuando termines.</small>
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar citas</button>
-                                <button type="submit" class="btn btn-warning" id="nuevo_btn_guardar">Guardar canalización</button>
+                            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                                <button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar citas</button>
+                                <button type="submit" class="btn-warning tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="nuevo_btn_guardar">Guardar canalización</button>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                        
+                    
+                </x-panel.modal>
             </form>
 
             <form method="POST" action="{{ route('piase.canalizar') }}" id="formCanalizar" data-url-primera="{{ route('piase.canalizar') }}" data-url-sesion="{{ route('piase.sesion') }}">
@@ -1376,76 +1384,74 @@
                 <input type="hidden" name="mantener_modal" value="1">
                 <input type="hidden" name="hora_inicio_slot" id="canalizar_hora_inicio_slot">
                 <input type="hidden" name="hora_fin_slot" id="canalizar_hora_fin_slot">
-                <div class="modal fade piase-modal" id="modalCanalizar" tabindex="-1" role="dialog">
-                    <div class="modal-dialog" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header bg-warning">
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                                <h4 class="modal-title">Canalizar estudiante</h4>
+                <x-panel.modal id="modalCanalizar" tamano="md" sin-relleno clase-cerrar="close">
+                            <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                                
+                                <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Canalizar estudiante</h4>
                             </div>
-                            <div class="modal-body">
-                                <div class="alert alert-info">
+                            <div class="tw-modal-cuerpo">
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800">
                                     Al guardar se registrará la canalización y la primera sesión/cita con el responsable seleccionado.
                                 </div>
                                 <p><strong>Estudiante:</strong> <span id="canalizar_alumno"></span></p>
-                                <div class="row">
-                                    <div class="col-md-6">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Área destino</label>
-                                        <select name="id_area_destino" id="canalizar_area" class="form-control" required onchange="actualizarResponsables('canalizar')">
+                                        <select name="id_area_destino" id="canalizar_area" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="actualizarResponsables('canalizar')">
                                             <option value="">Selecciona...</option>
                                             @foreach($areasActivas as $area)
                                                 <option value="{{ $area->id_area_atencion }}">{{ $area->nombre }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Responsable</label>
-                                        <select name="id_area_responsable_periodo_destino" id="canalizar_responsable" class="form-control" required onchange="actualizarHorarios('canalizar')">
+                                        <select name="id_area_responsable_periodo_destino" id="canalizar_responsable" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="actualizarHorarios('canalizar')">
                                             <option value="">Selecciona área primero</option>
                                         </select>
                                     </div>
                                 </div>
-                                <div class="row" style="margin-top:10px;">
-                                    <div class="col-md-6">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Día de atención</label>
                                         <div class="piase-dias-box" id="canalizar_dias_box">
                                             <strong>Antes de elegir la fecha puedes seleccionar:</strong><br>
                                             <span id="canalizar_dias_lista" class="piase-dia-pendiente">Selecciona área y responsable para ver los días permitidos.</span>
                                         </div>
-                                        <input type="date" name="fecha_cita" id="canalizar_fecha" class="form-control" required disabled min="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_inicio) && $periodoSeleccionado->fecha_inicio ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_inicio)) : '' }}" max="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_termino) && $periodoSeleccionado->fecha_termino ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_termino)) : '' }}" onchange="actualizarHorarios('canalizar')">
+                                        <input type="date" name="fecha_cita" id="canalizar_fecha" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required disabled min="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_inicio) && $periodoSeleccionado->fecha_inicio ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_inicio)) : '' }}" max="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_termino) && $periodoSeleccionado->fecha_termino ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_termino)) : '' }}" onchange="actualizarHorarios('canalizar')">
                                         <span class="piase-help" id="canalizar_dias_disponibles">Selecciona área y responsable para conocer días disponibles.</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Horario disponible</label>
-                                        <select name="id_area_responsable_horario" id="canalizar_horario" class="form-control" required onchange="seleccionarSlot('canalizar')">
+                                        <select name="id_area_responsable_horario" id="canalizar_horario" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="seleccionarSlot('canalizar')">
                                             <option value="">Selecciona responsable y día</option>
                                         </select>
-                                        <div class="alert alert-warning piase-slot-warning" id="canalizar_warning"></div>
+                                        <div class="piase-slot-warning tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" id="canalizar_warning"></div>
                                     </div>
                                 </div>
-                                <div class="row" style="margin-top:10px;">
-                                    <div class="col-md-12">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px">
+                                    <div class="tw:w-full tw:lg:w-full tw:px-2">
                                         <label>Observaciones</label>
-                                        <textarea name="observaciones" class="form-control" rows="3" maxlength="500"></textarea>
+                                        <textarea name="observaciones" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="3" maxlength="500"></textarea>
                                     </div>
                                 </div>
-                                <div class="alert alert-success" id="canalizar_ajax_ok" style="display:none;margin-top:12px;"></div>
-                                <div class="alert alert-danger" id="canalizar_ajax_error" style="display:none;margin-top:12px;"></div>
-                                <div class="panel panel-info" id="canalizar_citas_box" style="display:none;margin-top:12px;">
-                                    <div class="panel-heading"><strong>Citas agendadas en esta captura</strong></div>
-                                    <div class="panel-body" style="padding:10px 15px;">
-                                        <ul id="canalizar_citas_lista" style="margin-bottom:6px;"></ul>
-                                        <small class="text-muted">El modal permanecerá abierto para que puedas agregar otra fecha. Usa <strong>Cerrar citas</strong> cuando termines.</small>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:dark:bg-green-500/15 tw:text-green-800 tw:dark:text-green-300" id="canalizar_ajax_ok" style="display: none; margin-top: 12px"></div>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:dark:bg-red-500/15 tw:text-red-700" id="canalizar_ajax_error" style="display: none; margin-top: 12px"></div>
+                                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]" id="canalizar_citas_box" style="display: none; margin-top: 12px">
+                                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4"><strong>Citas agendadas en esta captura</strong></div>
+                                    <div class="tw:p-5 tw:sm:p-6" style="padding: 10px 15px">
+                                        <ul id="canalizar_citas_lista" style="margin-bottom: 6px"></ul>
+                                        <small class="tw:text-gray-500 tw:dark:text-gray-400">El modal permanecerá abierto para que puedas agregar otra fecha. Usa <strong>Cerrar citas</strong> cuando termines.</small>
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar citas</button>
-                                <button type="submit" class="btn btn-warning" id="canalizar_btn_guardar">Guardar canalización</button>
+                            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                                <button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar citas</button>
+                                <button type="submit" class="btn-warning tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="canalizar_btn_guardar">Guardar canalización</button>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                        
+                    
+                </x-panel.modal>
             </form>
 
             <form method="POST" action="{{ route('piase.sesion') }}" id="formSesion">
@@ -1461,67 +1467,65 @@
                 <input type="hidden" name="id_ar_caso_canalizacion" id="sesion_id_canalizacion">
                 <input type="hidden" name="hora_inicio_slot" id="sesion_hora_inicio_slot">
                 <input type="hidden" name="hora_fin_slot" id="sesion_hora_fin_slot">
-                <div class="modal fade piase-modal" id="modalSesion" tabindex="-1" role="dialog">
-                    <div class="modal-dialog" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header bg-primary">
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                                <h4 class="modal-title">Agregar sesión</h4>
+                <x-panel.modal id="modalSesion" tamano="md" sin-relleno clase-cerrar="close">
+                            <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                                
+                                <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Agregar sesión</h4>
                             </div>
-                            <div class="modal-body">
+                            <div class="tw-modal-cuerpo">
                                 <p><strong>Estudiante:</strong> <span id="sesion_alumno"></span></p>
-                                <div class="alert alert-info" style="margin-bottom:12px;">
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800" style="margin-bottom: 12px">
                                     Pedagogía general puede agregar una nueva sesión en cualquier área activa. Selecciona el área, responsable, fecha y horario disponible.
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-6">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Área destino</label>
-                                        <select name="id_area_destino" id="sesion_area" class="form-control" required onchange="actualizarResponsables('sesion')">
+                                        <select name="id_area_destino" id="sesion_area" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="actualizarResponsables('sesion')">
                                             <option value="">Selecciona...</option>
                                             @foreach($areasActivas as $area)
                                                 <option value="{{ $area->id_area_atencion }}">{{ $area->nombre }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Responsable</label>
-                                        <select name="id_area_responsable_periodo_destino" id="sesion_responsable" class="form-control" required onchange="actualizarHorarios('sesion')">
+                                        <select name="id_area_responsable_periodo_destino" id="sesion_responsable" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="actualizarHorarios('sesion')">
                                             <option value="">Selecciona área primero</option>
                                         </select>
                                     </div>
                                 </div>
-                                <div class="row" style="margin-top:10px;">
-                                    <div class="col-md-6">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Día de atención</label>
                                         <div class="piase-dias-box" id="sesion_dias_box">
                                             <strong>Antes de elegir la fecha puedes seleccionar:</strong><br>
                                             <span id="sesion_dias_lista" class="piase-dia-pendiente">Selecciona área y responsable para ver los días permitidos.</span>
                                         </div>
-                                        <input type="date" name="fecha_cita" id="sesion_fecha" class="form-control" required disabled min="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_inicio) && $periodoSeleccionado->fecha_inicio ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_inicio)) : '' }}" max="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_termino) && $periodoSeleccionado->fecha_termino ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_termino)) : '' }}" onchange="actualizarHorarios('sesion')">
+                                        <input type="date" name="fecha_cita" id="sesion_fecha" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required disabled min="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_inicio) && $periodoSeleccionado->fecha_inicio ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_inicio)) : '' }}" max="{{ $periodoSeleccionado && isset($periodoSeleccionado->fecha_termino) && $periodoSeleccionado->fecha_termino ? date('Y-m-d', strtotime($periodoSeleccionado->fecha_termino)) : '' }}" onchange="actualizarHorarios('sesion')">
                                         <span class="piase-help" id="sesion_dias_disponibles">Selecciona responsable para conocer días disponibles.</span>
                                     </div>
                                 </div>
-                                <div class="row" style="margin-top:10px;">
-                                    <div class="col-md-6">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Horario disponible</label>
-                                        <select name="id_area_responsable_horario" id="sesion_horario" class="form-control" required onchange="seleccionarSlot('sesion')">
+                                        <select name="id_area_responsable_horario" id="sesion_horario" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required onchange="seleccionarSlot('sesion')">
                                             <option value="">Selecciona responsable y día</option>
                                         </select>
-                                        <div class="alert alert-warning piase-slot-warning" id="sesion_warning"></div>
+                                        <div class="piase-slot-warning tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" id="sesion_warning"></div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                                         <label>Observaciones</label>
-                                        <textarea name="observaciones" class="form-control" rows="2" maxlength="500"></textarea>
+                                        <textarea name="observaciones" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="2" maxlength="500"></textarea>
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                                <button type="submit" class="btn btn-primary">Guardar sesión</button>
+                            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                                <button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar sesión</button>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                        
+                    
+                </x-panel.modal>
             </form>
 
             <form method="POST" action="{{ route('piase.cerrar') }}" id="formCerrar">
@@ -1534,58 +1538,56 @@
                 <input type="hidden" name="buscar_estudiante" value="{{ e($buscarEstudianteValor) }}">
                 <input type="hidden" name="id_periodo" id="cerrar_id_periodo" value="{{ $filtros['id_periodo'] }}">
                 <input type="hidden" name="id_ar_caso" id="cerrar_id_caso">
-                <div class="modal fade" id="modalCerrar" tabindex="-1" role="dialog">
-                    <div class="modal-dialog" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header bg-success">
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                                <h4 class="modal-title">Cerrar caso</h4>
+                <x-panel.modal id="modalCerrar" tamano="md" sin-relleno clase-cerrar="close">
+                            <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                                
+                                <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Cerrar caso</h4>
                             </div>
-                            <div class="modal-body">
+                            <div class="tw-modal-cuerpo">
                                 <p><strong>Estudiante:</strong> <span id="cerrar_alumno"></span></p>
 
-                                <div class="alert alert-info" style="margin-bottom:12px;">
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800" style="margin-bottom: 12px">
                                     El cierre del caso se realizará con un diagnóstico final. La última canalización solo se registrará como recomendación, no generará citas ni seguimiento adicional.
                                 </div>
 
-                                <div class="form-group">
-                                    <label>Diagnóstico de cierre <span class="text-danger">*</span></label>
-                                    <textarea name="resultado_cierre" id="cerrar_resultado_cierre" class="form-control" rows="4" maxlength="1000" required placeholder="Describe el diagnóstico final, avances observados, conclusión y recomendaciones generales."></textarea>
+                                <div class="tw:mb-4">
+                                    <label>Diagnóstico de cierre <span class="tw:text-red-600 tw:dark:text-red-400">*</span></label>
+                                    <textarea name="resultado_cierre" id="cerrar_resultado_cierre" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="4" maxlength="1000" required placeholder="Describe el diagnóstico final, avances observados, conclusión y recomendaciones generales."></textarea>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="tw:mb-4">
                                     <label>¿Requiere una última canalización como recomendación?</label><br>
-                                    <label class="radio-inline">
+                                    <label class="tw:mr-4 tw:inline-flex tw:cursor-pointer tw:items-center tw:gap-2 tw:text-sm tw:text-gray-700 tw:dark:text-gray-300">
                                         <input type="radio" name="requiere_canalizacion_final" value="no" checked onchange="toggleCanalizacionFinal()"> No
                                     </label>
-                                    <label class="radio-inline">
+                                    <label class="tw:mr-4 tw:inline-flex tw:cursor-pointer tw:items-center tw:gap-2 tw:text-sm tw:text-gray-700 tw:dark:text-gray-300">
                                         <input type="radio" name="requiere_canalizacion_final" value="si" onchange="toggleCanalizacionFinal()"> Sí
                                     </label>
                                 </div>
 
-                                <div id="cerrar_canalizacion_final_box" class="well" style="display:none; margin-bottom:0;">
-                                    <div class="form-group">
+                                <div id="cerrar_canalizacion_final_box" class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:p-5" style="display: none">
+                                    <div class="tw:mb-4">
                                         <label>Área sugerida para canalización final</label>
-                                        <select name="id_area_canalizacion_final" id="cerrar_area_final" class="form-control">
+                                        <select name="id_area_canalizacion_final" id="cerrar_area_final" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11">
                                             <option value="">Selecciona...</option>
                                             @foreach($areasActivas as $area)
                                                 <option value="{{ $area->id_area_atencion }}">{{ $area->nombre }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="form-group" style="margin-bottom:0;">
+                                    <div class="tw:mb-4">
                                         <label>Motivo / indicaciones de la recomendación</label>
-                                        <textarea name="motivo_canalizacion_final" id="cerrar_motivo_final" class="form-control" rows="3" maxlength="1000" placeholder="Indica por qué se recomienda esta canalización final. Esta recomendación no genera cita."></textarea>
+                                        <textarea name="motivo_canalizacion_final" id="cerrar_motivo_final" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="3" maxlength="1000" placeholder="Indica por qué se recomienda esta canalización final. Esta recomendación no genera cita."></textarea>
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                                <button type="submit" class="btn btn-success">Cerrar caso</button>
+                            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                                <button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Cerrar caso</button>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                        
+                    
+                </x-panel.modal>
             </form>
 
             <form method="POST" action="{{ route('piase.sesion.editar') }}" id="formEditarSesion" data-piase-tab-forzar="tab-citas">
@@ -1601,13 +1603,12 @@
                 <input type="hidden" name="estado_cita" id="edit_sesion_estado_hidden">
                 <input type="hidden" name="hora_inicio_slot" id="edit_sesion_hora_inicio_slot">
                 <input type="hidden" name="hora_fin_slot" id="edit_sesion_hora_fin_slot">
-                <div class="modal fade piase-modal" id="modalEditarSesion" tabindex="-1" role="dialog">
-                    <div class="modal-dialog" role="document"><div class="modal-content">
-                            <div class="modal-header bg-info"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Editar sesión</h4></div>
-                            <div class="modal-body">
+                <x-panel.modal id="modalEditarSesion" tamano="md" sin-relleno clase-cerrar="close">
+                            <div class="tw:px-6 tw:pt-6 tw:pr-14"><h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Editar sesión</h4></div>
+                            <div class="tw-modal-cuerpo">
                                 <p><strong>Estudiante:</strong> <span id="edit_sesion_alumno"></span></p>
-                                <div class="row">
-                                    <div class="col-md-5"><label>Horario del responsable</label><select name="id_area_responsable_horario" id="edit_sesion_horario" class="form-control" required>
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:lg:w-5/12 tw:px-2"><label>Horario del responsable</label><select name="id_area_responsable_horario" id="edit_sesion_horario" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required>
                                             <option value="">Selecciona horario</option>
                                             @foreach($horariosDisponibles as $h)
                                                 @if((int)$h->id_personal === (int)$personal->id_personal)
@@ -1615,17 +1616,17 @@
                                                 @endif
                                             @endforeach
                                         </select><small class="piase-help">El horario completo se ocupa para un solo estudiante por fecha.</small></div>
-                                    <div class="col-md-3"><label>Fecha</label><input type="date" name="fecha_cita" id="edit_sesion_fecha" class="form-control" required></div>
-                                    <div class="col-md-4"><label>Estado</label><select name="estado" id="edit_sesion_estado" class="form-control" required><option value="programada">Programada</option><option value="en_atencion">En atención</option><option value="atendida">Atendida</option><option value="cancelada">Cancelada</option></select></div>
+                                    <div class="tw:w-full tw:lg:w-3/12 tw:px-2"><label>Fecha</label><input type="date" name="fecha_cita" id="edit_sesion_fecha" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required></div>
+                                    <div class="tw:w-full tw:lg:w-4/12 tw:px-2"><label>Estado</label><select name="estado" id="edit_sesion_estado" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required><option value="programada">Programada</option><option value="en_atencion">En atención</option><option value="atendida">Atendida</option><option value="cancelada">Cancelada</option></select></div>
                                 </div>
-                                <div class="row" style="margin-top:10px;"><div class="col-md-6"><label>Lugar</label><input type="text" name="lugar" id="edit_sesion_lugar" class="form-control"></div><div class="col-md-6"><label>Observaciones / motivo de cancelación</label><textarea name="observaciones" id="edit_sesion_observaciones" class="form-control" rows="2"></textarea></div></div>
-                                <div class="alert alert-warning" style="margin-top:10px;margin-bottom:0;">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px"><div class="tw:w-full tw:lg:w-6/12 tw:px-2"><label>Lugar</label><input type="text" name="lugar" id="edit_sesion_lugar" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"></div><div class="tw:w-full tw:lg:w-6/12 tw:px-2"><label>Observaciones / motivo de cancelación</label><textarea name="observaciones" id="edit_sesion_observaciones" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="2"></textarea></div></div>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-amber-200 tw:bg-amber-50 tw:dark:bg-amber-500/15 tw:text-amber-800" style="margin-top: 10px">
                                     Para cancelar una cita, cambia el estado a <strong>Cancelada</strong> y guarda la sesión. La cita permanecerá visible como historial.
                                 </div>
                             </div>
-                            <div class="modal-footer"><button type="submit" class="btn btn-primary">Guardar sesión</button></div>
-                        </div></div>
-                </div>
+                            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6"><button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar sesión</button></div>
+                        
+                </x-panel.modal>
             </form>
 
             <form method="POST" action="{{ route('piase.actividad.guardar') }}" id="formActividad">
@@ -1638,24 +1639,23 @@
                 <input type="hidden" name="buscar_estudiante" value="{{ e($buscarEstudianteValor) }}">
                 <input type="hidden" name="id_periodo" id="actividad_id_periodo">
                 <input type="hidden" name="id_ar_cita" id="actividad_id_cita">
-                <div class="modal fade piase-modal" id="modalActividad" tabindex="-1" role="dialog">
-                    <div class="modal-dialog" role="document"><div class="modal-content">
-                            <div class="modal-header bg-success"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Agregar actividad</h4></div>
-                            <div class="modal-body">
+                <x-panel.modal id="modalActividad" tamano="md" sin-relleno clase-cerrar="close">
+                            <div class="tw:px-6 tw:pt-6 tw:pr-14"><h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Agregar actividad</h4></div>
+                            <div class="tw-modal-cuerpo">
                                 <p><strong>Estudiante:</strong> <span id="actividad_alumno"></span></p>
                                 <label>Actividad del catálogo</label>
-                                <select name="id_actividad_catalogo" class="form-control" required>
+                                <select name="id_actividad_catalogo" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required>
                                     <option value="">Selecciona actividad</option>
                                     @foreach($catalogoActividades as $act)
                                         <option value="{{ $act->id_actividad_catalogo }}">{{ $act->categoria }} - {{ $act->nombre }}</option>
                                     @endforeach
                                 </select>
-                                <div class="row" style="margin-top:10px;"><div class="col-md-4"><label>Fecha límite</label><input type="date" name="fecha_limite" class="form-control"></div><div class="col-md-8"><label>Indicaciones</label><textarea name="descripcion" class="form-control" rows="3"></textarea></div></div>
-                                <div class="alert alert-info" style="margin-top:10px;">La actividad quedará ligada a la cita seleccionada y solo podrá calificarla el responsable que la asignó.</div>
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px"><div class="tw:w-full tw:lg:w-4/12 tw:px-2"><label>Fecha límite</label><input type="date" name="fecha_limite" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"></div><div class="tw:w-full tw:lg:w-8/12 tw:px-2"><label>Indicaciones</label><textarea name="descripcion" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="3"></textarea></div></div>
+                                <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:dark:bg-sky-500/10 tw:text-sky-800" style="margin-top: 10px">La actividad quedará ligada a la cita seleccionada y solo podrá calificarla el responsable que la asignó.</div>
                             </div>
-                            <div class="modal-footer"><button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-success">Guardar actividad</button></div>
-                        </div></div>
-                </div>
+                            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6"><button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button><button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar actividad</button></div>
+                        
+                </x-panel.modal>
             </form>
 
             <form method="POST" action="{{ route('piase.actividad.actualizar') }}" id="formEditarActividad">
@@ -1668,22 +1668,21 @@
                 <input type="hidden" name="buscar_estudiante" value="{{ e($buscarEstudianteValor) }}">
                 <input type="hidden" name="id_periodo" id="edit_actividad_id_periodo">
                 <input type="hidden" name="id_ar_actividad" id="edit_actividad_id">
-                <div class="modal fade piase-modal" id="modalEditarActividad" tabindex="-1" role="dialog">
-                    <div class="modal-dialog" role="document"><div class="modal-content">
-                            <div class="modal-header bg-info"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Editar actividad</h4></div>
-                            <div class="modal-body">
+                <x-panel.modal id="modalEditarActividad" tamano="md" sin-relleno clase-cerrar="close">
+                            <div class="tw:px-6 tw:pt-6 tw:pr-14"><h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Editar actividad</h4></div>
+                            <div class="tw-modal-cuerpo">
                                 <label>Actividad del catálogo</label>
-                                <select name="id_actividad_catalogo" id="edit_actividad_catalogo" class="form-control" required>
+                                <select name="id_actividad_catalogo" id="edit_actividad_catalogo" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required>
                                     @foreach($catalogoActividades as $act)
                                         <option value="{{ $act->id_actividad_catalogo }}">{{ $act->categoria }} - {{ $act->nombre }}</option>
                                     @endforeach
                                 </select>
-                                <div class="row" style="margin-top:10px;"><div class="col-md-4"><label>Fecha límite</label><input type="date" name="fecha_limite" id="edit_actividad_fecha_limite" class="form-control"></div><div class="col-md-4"><label>Estado</label><select name="estado" id="edit_actividad_estado" class="form-control"><option value="asignada">Asignada</option><option value="en_proceso">En proceso</option><option value="entregada">Entregada</option><option value="revisada">Revisada</option><option value="cancelada">Cancelada</option></select></div></div>
-                                <label style="margin-top:10px;">Indicaciones</label><textarea name="descripcion" id="edit_actividad_descripcion" class="form-control" rows="3"></textarea>
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="margin-top: 10px"><div class="tw:w-full tw:lg:w-4/12 tw:px-2"><label>Fecha límite</label><input type="date" name="fecha_limite" id="edit_actividad_fecha_limite" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"></div><div class="tw:w-full tw:lg:w-4/12 tw:px-2"><label>Estado</label><select name="estado" id="edit_actividad_estado" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"><option value="asignada">Asignada</option><option value="en_proceso">En proceso</option><option value="entregada">Entregada</option><option value="revisada">Revisada</option><option value="cancelada">Cancelada</option></select></div></div>
+                                <label style="margin-top: 10px">Indicaciones</label><textarea name="descripcion" id="edit_actividad_descripcion" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="3"></textarea>
                             </div>
-                            <div class="modal-footer"><button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Actualizar actividad</button></div>
-                        </div></div>
-                </div>
+                            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6"><button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button><button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Actualizar actividad</button></div>
+                        
+                </x-panel.modal>
             </form>
 
             <form method="POST" action="{{ route('piase.evidencia.revisar') }}" id="formRevisarEvidencia">
@@ -1696,82 +1695,77 @@
                 <input type="hidden" name="buscar_estudiante" value="{{ e($buscarEstudianteValor) }}">
                 <input type="hidden" name="id_periodo" id="revision_id_periodo">
                 <input type="hidden" name="id_ar_entrega" id="revision_id_entrega">
-                <div class="modal fade piase-modal" id="modalRevisarEvidencia" tabindex="-1" role="dialog">
-                    <div class="modal-dialog" role="document"><div class="modal-content">
-                            <div class="modal-header bg-warning"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Calificar evidencia</h4></div>
-                            <div class="modal-body">
+                <x-panel.modal id="modalRevisarEvidencia" tamano="md" sin-relleno clase-cerrar="close">
+                            <div class="tw:px-6 tw:pt-6 tw:pr-14"><h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Calificar evidencia</h4></div>
+                            <div class="tw-modal-cuerpo">
                                 <p><strong>Actividad:</strong> <span id="revision_actividad"></span></p>
-                                <div class="row">
-                                    <div class="col-md-8">
+                                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                    <div class="tw:w-full tw:lg:w-8/12 tw:px-2">
                                         <label>Estrellas</label>
                                         <div id="revision_rating_buttons" class="piase-rating">
-                                            <label class="btn btn-default btn-sm piase-rating-btn" data-value="1" onclick="seleccionarEstrellasRevision(1)">
-                                                <input type="radio" name="calificacion_estrellas" value="1" autocomplete="off" style="display:none;"> ★☆☆☆☆
+                                            <label class="btn-default piase-rating-btn tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" data-value="1" onclick="seleccionarEstrellasRevision(1)">
+                                                <input type="radio" name="calificacion_estrellas" value="1" autocomplete="off" style="display: none"> ★☆☆☆☆
                                             </label>
-                                            <label class="btn btn-default btn-sm piase-rating-btn" data-value="2" onclick="seleccionarEstrellasRevision(2)">
-                                                <input type="radio" name="calificacion_estrellas" value="2" autocomplete="off" style="display:none;"> ★★☆☆☆
+                                            <label class="btn-default piase-rating-btn tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" data-value="2" onclick="seleccionarEstrellasRevision(2)">
+                                                <input type="radio" name="calificacion_estrellas" value="2" autocomplete="off" style="display: none"> ★★☆☆☆
                                             </label>
-                                            <label class="btn btn-default btn-sm piase-rating-btn" data-value="3" onclick="seleccionarEstrellasRevision(3)">
-                                                <input type="radio" name="calificacion_estrellas" value="3" autocomplete="off" style="display:none;"> ★★★☆☆
+                                            <label class="btn-default piase-rating-btn tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" data-value="3" onclick="seleccionarEstrellasRevision(3)">
+                                                <input type="radio" name="calificacion_estrellas" value="3" autocomplete="off" style="display: none"> ★★★☆☆
                                             </label>
-                                            <label class="btn btn-default btn-sm piase-rating-btn" data-value="4" onclick="seleccionarEstrellasRevision(4)">
-                                                <input type="radio" name="calificacion_estrellas" value="4" autocomplete="off" style="display:none;"> ★★★★☆
+                                            <label class="btn-default piase-rating-btn tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" data-value="4" onclick="seleccionarEstrellasRevision(4)">
+                                                <input type="radio" name="calificacion_estrellas" value="4" autocomplete="off" style="display: none"> ★★★★☆
                                             </label>
-                                            <label class="btn btn-default btn-sm piase-rating-btn" data-value="5" onclick="seleccionarEstrellasRevision(5)">
-                                                <input type="radio" name="calificacion_estrellas" value="5" autocomplete="off" style="display:none;"> ★★★★★
+                                            <label class="btn-default piase-rating-btn tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" data-value="5" onclick="seleccionarEstrellasRevision(5)">
+                                                <input type="radio" name="calificacion_estrellas" value="5" autocomplete="off" style="display: none"> ★★★★★
                                             </label>
                                         </div>
                                         <strong id="revision_rating_text" class="piase-rating-text">Sin seleccionar</strong>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                         <label>Estado</label>
-                                        <select name="estado_revision" id="revision_estado_revision" class="form-control" required>
+                                        <select name="estado_revision" id="revision_estado_revision" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required>
                                             <option value="revisada">Revisada</option>
                                             <option value="requiere_correccion">Requiere corrección</option>
                                             <option value="validada">Validada</option>
                                         </select>
                                     </div>
                                 </div>
-                                <label style="margin-top:10px;">Comentarios / recomendaciones</label><textarea name="comentarios" id="revision_comentarios" class="form-control" rows="3"></textarea>
+                                <label style="margin-top: 10px">Comentarios / recomendaciones</label><textarea name="comentarios" id="revision_comentarios" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="3"></textarea>
                             </div>
-                            <div class="modal-footer"><button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-warning" id="btnGuardarRevision">Guardar calificación</button></div>
-                        </div></div>
-                </div>
+                            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6"><button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button><button type="submit" class="btn-warning tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="btnGuardarRevision">Guardar calificación</button></div>
+                        
+                </x-panel.modal>
             </form>
 
 
-            <div class="modal fade piase-ruta-modal" id="modalRutaVisual" tabindex="-1" role="dialog">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header" style="background:#337ab7;color:#fff;">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color:#fff;opacity:.9;"><span aria-hidden="true">&times;</span></button>
-                            <h4 class="modal-title"><span class="glyphicon glyphicon-road"></span> Ruta de atención PIASE</h4>
+            <x-panel.modal id="modalRutaVisual" tamano="md" sin-relleno clase-cerrar="close">
+                        <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                            
+                            <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><span class="fa fa-road"></span> Ruta de atención PIASE</h4>
                         </div>
-                        <div class="modal-body">
-                            <h4 id="ruta_visual_alumno" style="margin-top:0;"></h4>
+                        <div class="tw-modal-cuerpo">
+                            <h4 id="ruta_visual_alumno"></h4>
                             <div id="contenidoRutaVisual" class="piase-ruta-road"></div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                        <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                            <button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
                         </div>
-                    </div>
-                </div>
-            </div>
+                    
+                
+            </x-panel.modal>
 
-            <div class="modal fade" id="modalGrafica" tabindex="-1" role="dialog">
-                <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header bg-info">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                            <h4 class="modal-title"><span class="glyphicon glyphicon-stats"></span> Evolución del caso PIASE</h4>
+            <x-panel.modal id="modalGrafica" tamano="lg" sin-relleno clase-cerrar="close">
+                        <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                            
+                            <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><span class="fa fa-bar-chart"></span> Evolución del caso PIASE</h4>
                         </div>
-                        <div class="modal-body" id="contenidoGrafica"></div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                        <div class="tw-modal-cuerpo" id="contenidoGrafica"></div>
+                        <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                            <button type="button" class="btn-default tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
                         </div>
-                    </div>
-                </div>
-            </div>
+                    
+                
+            </x-panel.modal>
 
             <script>
                 var horariosPIASE = {!! $horariosDisponiblesJson !!};
@@ -3130,5 +3124,6 @@
             </script>
         @endif
     </div>
+</div>
 @endsection
 

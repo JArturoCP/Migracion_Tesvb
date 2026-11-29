@@ -290,7 +290,7 @@
                 var id_semestre = $("#id_semestre").val();
                 if(id_semestre != null) {
                     $("#enviar").attr("disabled", true);
-                    window.location.href = '/beca_estimulo/enviar_solicitud/{{$datosalumno[0]->id_alumno}}/{{$descuento_estimulo}}/{{$promedio_final}}/' + id_semestre;
+                    TesvbPost.ir('/beca_estimulo/enviar_solicitud/{{$datosalumno[0]->id_alumno}}/{{$descuento_estimulo}}/{{$promedio_final}}/' + id_semestre);
 
                 }else{
                     swal({

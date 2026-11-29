@@ -165,7 +165,7 @@ oc_oficio.fecha_salida,oc_oficio.fecha_regreso,oc_oficio.hora_s,oc_oficio.hora_r
 from oc_oficio,oc_oficio_personal WHERE oc_oficio.id_oficio=oc_oficio_personal.id_oficio and oc_oficio_personal.id_oficio_personal= ?', [$id_oficio]);
         $numero=($oficios->numero);
         $contar_estado=DB::selectOne('SELECT COUNT(id_depend_domicilio) dep FROM oc_depend_domicilio WHERE id_oficio = ?', [$oficios->id_oficio]);
-       $contar_estado=$contar_estado->dep;
+       $contar_estado=$contar_estado?->dep;
         $dependencias=DB::select('SELECT oc_depend_domicilio.*,gnral_municipios.nombre_municipio,gnral_estados.nombre_estado,gnral_estados.id_estado
        FROM oc_depend_domicilio,gnral_municipios,gnral_estados
 WHERE oc_depend_domicilio.id_municipio=gnral_municipios.id_municipio
@@ -574,7 +574,7 @@ else{
         $cons=($consulta->num);
         if ($cons == 0 || $cons == 2) {
             $jefe_p=DB::selectOne('SELECT COUNT(oc_oficio_personal.id_personal)num FROM gnral_unidad_personal,oc_oficio_personal WHERE oc_oficio_personal.id_personal=gnral_unidad_personal.id_personal and oc_oficio_personal.id_oficio_personal= ?', [$id_oficio]);
-            $jefe_p=$jefe_p->num;
+            $jefe_p=$jefe_p?->num;
             if ($jefe_p == 1)
             {
              $personal = DB::selectOne('select gnral_personales.nombre nombre,gnral_unidad_administrativa.jefe_descripcion departamento,abreviaciones.titulo profesion FROM gnral_personales,gnral_unidad_personal,gnral_unidad_administrativa,abreviaciones_prof,abreviaciones,oc_oficio_personal where abreviaciones_prof.id_abreviacion=abreviaciones.id_abreviacion AND abreviaciones_prof.id_personal=gnral_personales.id_personal and gnral_personales.id_personal=oc_oficio_personal.id_personal and oc_oficio_personal.id_personal=gnral_unidad_personal.id_personal and gnral_unidad_personal.id_unidad_admin=gnral_unidad_administrativa.id_unidad_admin and oc_oficio_personal.id_oficio_personal= ?', [$id_oficio]);
@@ -692,7 +692,7 @@ else{
 
             $adcripcion= DB::selectOne('select gnral_unidad_personal.id_unidad_admin FROM gnral_unidad_personal, adscripcion_personal WHERE gnral_unidad_personal.id_unidad_persona=adscripcion_personal.id_unidad_persona and adscripcion_personal.id_personal= ?', [$id_personas]);
 
-            $adcripcion=$adcripcion->id_unidad_admin;
+            $adcripcion=$adcripcion?->id_unidad_admin;
 
 
 
@@ -703,7 +703,7 @@ else{
             if ($adcripcion == 22  ) {
 
                 $adcripcion = DB::selectOne('SELECT gnral_unidad_administrativa.jefe_descripcion nombre from gnral_unidad_administrativa  WHERE gnral_unidad_administrativa.id_unidad_admin= ?', [$adcripcion]);
-                $adcripcion = $adcripcion->nombre;
+                $adcripcion = $adcripcion?->nombre;
                 $pdf->Ln(10);
                 $pdf->SetFont('Arial', '', '7');
                 $pdf->Cell(60, 10, utf8_decode('FIRMA DE AUTORIZACIÓN'), 0, 0, 'C');
@@ -723,9 +723,9 @@ else{
 
             } else {
                 $finanzas= DB::selectOne('SELECT gnral_unidad_personal.id_unidad_admin from gnral_unidad_personal,gnral_personales where gnral_unidad_personal.id_personal=gnral_personales.id_personal and gnral_personales.tipo_usuario= ?', [$id_usuario]);
-                $finanzas=$finanzas->id_unidad_admin;
+                $finanzas=$finanzas?->id_unidad_admin;
                 $adcripcion = DB::selectOne('SELECT gnral_unidad_administrativa.jefe_descripcion nombre from gnral_unidad_administrativa  WHERE gnral_unidad_administrativa.id_unidad_admin= ?', [$adcripcion]);
-                $adcripcion = $adcripcion->nombre;
+                $adcripcion = $adcripcion?->nombre;
                 if($finanzas == 22)
                 {
 
@@ -836,12 +836,12 @@ and abreviaciones_prof.id_personal = gnral_personales.id_personal AND gnral_pers
         }
         if($jefess == 0) {
             $chofer=DB::selectOne('SELECT COUNT(oc_oficio_personal.id_personal) chofer FROM oc_oficio_personal WHERE   oc_oficio_personal.id_oficio_personal= ? and   oc_oficio_personal.id_personal=270', [$id_oficio]);
-            $chofer=$chofer->chofer;
+            $chofer=$chofer?->chofer;
             $chofer1=DB::selectOne('SELECT COUNT(oc_oficio_personal.id_personal) chofer FROM oc_oficio_personal WHERE   oc_oficio_personal.id_oficio_personal= ? and   oc_oficio_personal.id_personal=277', [$id_oficio]);
-            $chofer1=$chofer1->chofer;
+            $chofer1=$chofer1?->chofer;
             if ($chofer == 1 || $chofer1 == 1){
                $departamento = DB::selectOne('SELECT gnral_unidad_administrativa.jefe_descripcion nombre from gnral_unidad_administrativa  WHERE gnral_unidad_administrativa.id_unidad_admin=25');
-               $departamento = $departamento->nombre;
+               $departamento = $departamento?->nombre;
                $recursos= DB::selectOne('SELECT gnral_personales.nombre,abreviaciones.titulo FROM gnral_unidad_personal,gnral_personales,abreviaciones_prof,abreviaciones WHERE gnral_unidad_personal.id_personal=gnral_personales.id_personal and gnral_personales.id_personal=abreviaciones_prof.id_personal and abreviaciones.id_abreviacion=abreviaciones_prof.id_abreviacion and gnral_unidad_personal.id_unidad_admin=25');
                $titulo=$recursos->titulo;
                $nombres=$recursos->nombre;
@@ -874,7 +874,7 @@ and abreviaciones_prof.id_personal = gnral_personales.id_personal AND gnral_pers
 
 
                $departamento = DB::selectOne('SELECT gnral_unidad_personal.id_unidad_admin from gnral_personales,gnral_unidad_personal WHERE gnral_personales.id_personal =gnral_unidad_personal.id_personal and gnral_personales.tipo_usuario= ?', [$id_usuario]);
-               $departamento = $departamento->id_unidad_admin;
+               $departamento = $departamento?->id_unidad_admin;
                $usuario = DB::selectOne('select gnral_personales.nombre, abreviaciones.titulo from gnral_personales,abreviaciones_prof,abreviaciones,gnral_unidad_personal where abreviaciones_prof.id_abreviacion=abreviaciones.id_abreviacion and abreviaciones_prof.id_personal=gnral_personales.id_personal and gnral_unidad_personal.id_personal=gnral_personales.id_personal and gnral_unidad_personal.id_unidad_admin= ?', [$departamento]);
 
 
@@ -883,7 +883,7 @@ and abreviaciones_prof.id_personal = gnral_personales.id_personal AND gnral_pers
                if ($departamento == 22) {
 
                    $departamento = DB::selectOne('SELECT gnral_unidad_administrativa.jefe_descripcion nombre from gnral_unidad_administrativa  WHERE gnral_unidad_administrativa.id_unidad_admin= ?', [$departamento]);
-                   $departamento = $departamento->nombre;
+                   $departamento = $departamento?->nombre;
                    $pdf->Ln(10);
                    $pdf->SetFont('Arial', '', '7');
                    $pdf->Cell(60, 10, utf8_decode('FIRMA DE AUTORIZACIÓN'), 0, 0, 'C');
@@ -905,7 +905,7 @@ and abreviaciones_prof.id_personal = gnral_personales.id_personal AND gnral_pers
                    $personal = DB::selectOne('select gnral_personales.id_personal FROM gnral_personales,oc_oficio_personal where oc_oficio_personal.id_personal=gnral_personales.id_personal and oc_oficio_personal.id_oficio_personal= ?', [$id_oficio]);
                    if ($personal->id_personal == 212) {
                        $departamento = DB::selectOne('SELECT gnral_unidad_administrativa.jefe_descripcion nombre from gnral_unidad_administrativa  WHERE gnral_unidad_administrativa.id_unidad_admin= ?', [$departamento]);
-                       $departamento = $departamento->nombre;
+                       $departamento = $departamento?->nombre;
                        $pdf->Ln(10);
                        $pdf->SetFont('Arial', '', '7');
                        $pdf->Cell(60, 10, utf8_decode('FIRMA DE AUTORIZACIÓN'), 0, 0, 'C');
@@ -925,7 +925,7 @@ and abreviaciones_prof.id_personal = gnral_personales.id_personal AND gnral_pers
                    } else {
 
                        $departamento = DB::selectOne('SELECT gnral_unidad_administrativa.jefe_descripcion nombre from gnral_unidad_administrativa  WHERE gnral_unidad_administrativa.id_unidad_admin= ?', [$departamento]);
-                       $departamento = $departamento->nombre;
+                       $departamento = $departamento?->nombre;
                        if($personal->id_personal == 139 ||  $personal->id_personal == 276 || $personal->id_personal == 203 || $personal->id_personal == 212 || $personal->id_personal == 215 ){
                            $pdf->Ln(10);
                            $pdf->SetFont('Arial', '', '7');

@@ -1,42 +1,37 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 @section('title', 'Titulacion')
+@include('partials.panel.recursos_app', ['datatables' => true])
 @section('content')
-    <div class="row">
-        <div class="col-md-10 col-xs-10 col-md-offset-1">
+<div class="tw-pantalla">
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:lg:w-10/12 tw:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
             <p>
-                <span class="glyphicon glyphicon-arrow-right"></span>
+                <span class="fa fa-arrow-right"></span>
                 <a href="{{url("/titulacion/registro_alumnos_titulacion")}}">Programas de Estudios</a>
-                <span class="glyphicon glyphicon-chevron-right"></span>
+                <span class="fa fa-chevron-right"></span>
                 <span>Estudiantes de Titulación </span>
 
             </p>
             <br>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-10 col-xs-10 col-md-offset-1">
-            <div class="panel panel-info">
-                <div class="panel-heading">
-                    <h3 class="panel-title text-center">Registrar alumnos para titulación <br> (CARRERA: {{$carrera->nombre}})  </h3>
-                </div>
-            </div>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:lg:w-10/12 tw:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
+            <x-panel.encabezado titulo="Registrar alumnos para titulación (CARRERA: {{$carrera->nombre}})" :migas="['Titulación' => null]" />
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-4 col-md-offset-1">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="panel panel-success">
-                        <div class="panel-heading">
-                            <h3 class="panel-title text-center">Estudiantes de la carrera  </h3>
-                        </div>
-                    </div>
+    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+        <div class="tw:w-full tw:lg:w-4/12 tw:lg:ml-[8.3333%] tw:px-2">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-full tw:px-2">
+                    <x-panel.encabezado titulo="Estudiantes de la carrera" :migas="['Titulación' => null]" />
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <table id="tabla_alumnos" class="table table-bordered " Style="background: white;" >
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-full tw:px-2">
+                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table id="tabla_alumnos" class="tw-tabla tw-tabla-bordes" Style="background: white;" >
                     <thead>
                 <tr>
                     <th>NO. CUENTA</th>
@@ -50,7 +45,7 @@
                     <tr>
                         <td>{{$alumno->cuenta }} </td>
                         <td>{{$alumno->nombre }} {{ $alumno->apaterno }}  {{ $alumno->amaterno }}</td>
-                        <td><button type="button" class="btn btn-success agregar_alumno" data-id="{{ $alumno->id_alumno }}">Agregar</button></td>
+                        <td><button type="button" class="agregar_alumno tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="{{ $alumno->id_alumno }}">Agregar</button></td>
                     </tr>
                 @endforeach
 
@@ -58,22 +53,20 @@
 
                 </tbody>
             </table>
+</div>
                 </div>
             </div>
         </div>
-        <div class="col-md-7">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="panel panel-success">
-                        <div class="panel-heading">
-                            <h3 class="panel-title text-center">Estudiantes registrados para Titulación  </h3>
-                        </div>
-                    </div>
+        <div class="tw:w-full tw:lg:w-7/12 tw:px-2">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-full tw:px-2">
+                    <x-panel.encabezado titulo="Estudiantes registrados para Titulación" :migas="['Titulación' => null]" />
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-            <table id="tabla_titulacion" class="table table-bordered " Style="background: white;" >
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                <div class="tw:w-full tw:lg:w-full tw:px-2">
+            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table id="tabla_titulacion" class="tw-tabla tw-tabla-bordes" Style="background: white;" >
                 <thead>
                 <tr>
                     <th>NO. CUENTA</th>
@@ -93,113 +86,106 @@
                         <td>{{ $titulacion->tipo_desc }}</td>
                         <td>{{ $titulacion->telefono }}</td>
                         @if($titulacion->id_liberado )
-                            <td><button type="button" class="btn btn-primary ver_alumno" data-id="{{ $titulacion->id_descuento_alum }}">Ver datos</button></td>
+                            <td><button type="button" class="ver_alumno tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="{{ $titulacion->id_descuento_alum }}">Ver datos</button></td>
                             <td>Ya entrego documentación</td>
                             <td>Autorizado(a)</td>
                             @else
-                            <td><button type="button" class="btn btn-primary ver_alumno" data-id="{{ $titulacion->id_descuento_alum }}">Ver datos</button></td>
-                            <td><button type="button" class="btn btn-warning editar_alumno" data-id="{{ $titulacion->id_descuento_alum }}">Editar</button></td>
-                        <td><button type="button" class="btn btn-danger eliminar_alumno" data-id="{{ $titulacion->id_descuento_alum }}">Eliminar</button></td>
+                            <td><button type="button" class="ver_alumno tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="{{ $titulacion->id_descuento_alum }}">Ver datos</button></td>
+                            <td><button type="button" class="editar_alumno tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="{{ $titulacion->id_descuento_alum }}">Editar</button></td>
+                        <td><button type="button" class="eliminar_alumno tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="{{ $titulacion->id_descuento_alum }}">Eliminar</button></td>
                         @endif
                     </tr>
                 @endforeach
 
                 </tbody>
             </table>
+</div>
                 </div>
             </div>
         </div>
     </div>
     {{--Modal de agregar--}}
-    <div class="modal fade" id="modal_agregar" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Agregar estudiante</h4>
+    <x-panel.modal id="modal_agregar" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Agregar estudiante</h4>
                 </div>
-                <form id="form_agregar_alumno" class="form" action="{{url("/titulacion/guardar_datos_alumno/")}}" role="form" method="POST" >
+                <form id="form_agregar_alumno" class="" action="{{url("/titulacion/guardar_datos_alumno/")}}" role="form" method="POST" >
                     {{ csrf_field() }}
-                <div class="modal-body">
+                <div class="tw-modal-cuerpo">
 
                     <div id="contenedor_agregar">
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button  id="guardar_registro" type="button" style="" class="btn btn-primary"  >Guardar</button>
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                    <button  id="guardar_registro" type="button" style="" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"  >Guardar</button>
                 </div>
                 </form>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
     {{--Modal de editar--}}
-    <div class="modal fade" id="modal_editar" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Editar datos del o de la estudiante</h4>
+    <x-panel.modal id="modal_editar" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Editar datos del o de la estudiante</h4>
                 </div>
-                <form id="form_editar_alumno" class="form" action="{{url("/titulacion/guardar_edicion_datos_alumno/")}}" role="form" method="POST" >
+                <form id="form_editar_alumno" class="" action="{{url("/titulacion/guardar_edicion_datos_alumno/")}}" role="form" method="POST" >
                     {{ csrf_field() }}
-                    <div class="modal-body">
+                    <div class="tw-modal-cuerpo">
 
                         <div id="contenedor_editar">
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                        <button  id="guardar_editar" type="button" style="" class="btn btn-primary"  >guardar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                        <button  id="guardar_editar" type="button" style="" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"  >guardar</button>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
 
     {{--Modal de eliminar--}}
-    <div class="modal fade" id="modal_eliminar" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-danger">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Eliminar datos del o de la estudiante</h4>
+    <x-panel.modal id="modal_eliminar" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Eliminar datos del o de la estudiante</h4>
                 </div>
-                <form id="form_eliminar_alumno" class="form" action="{{url("/titulacion/eliminacion_edicion_datos_alumno/")}}" role="form" method="POST" >
+                <form id="form_eliminar_alumno" class="" action="{{url("/titulacion/eliminacion_edicion_datos_alumno/")}}" role="form" method="POST" >
                     {{ csrf_field() }}
-                    <div class="modal-body">
+                    <div class="tw-modal-cuerpo">
 
                         <div id="contenedor_eliminar">
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                        <button  id="guardar_eliminar" type="button" style="" class="btn btn-primary"  >Aceptar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                        <button  id="guardar_eliminar" type="button" style="" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"  >Aceptar</button>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
     {{--Modal ver--}}
-    <div class="modal fade" id="modal_ver_datos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title text-center" id="myModalLabel">Ver datos registrados del o de la estudiante</h4>
+    <x-panel.modal id="modal_ver_datos" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
+                <div class="tw:px-6 tw:pt-6 tw:pr-14">
+                    
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Ver datos registrados del o de la estudiante</h4>
                 </div>
-                    <div class="modal-body">
+                    <div class="tw-modal-cuerpo">
 
                         <div id="contenedor_ver_datos">
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:dark:bg-gray-800 tw:text-gray-700 tw:dark:text-gray-300 tw:ring-1 tw:ring-gray-300 tw:dark:ring-gray-700 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
                               </div>
 
-            </div>
-        </div>
-    </div>
+            
+        
+    </x-panel.modal>
     <script type="text/javascript">
 
 
@@ -313,4 +299,5 @@
 
     </script>
 
+</div>
 @endsection

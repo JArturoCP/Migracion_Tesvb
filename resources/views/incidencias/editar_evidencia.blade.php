@@ -89,7 +89,7 @@
 $(document).ready(function(){
 
     $("#enviar_evid").click(function (){
-        window.location.href='/incidencias/enviar_evidencia_fecha/{{$evidencia->id_evid}}';
+        TesvbPost.ir('/incidencias/enviar_evidencia_fecha/{{$evidencia->id_evid}}');
     });
   $(".editar_evid").click(function(){
         //TNotify.alert("HOLA");

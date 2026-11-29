@@ -1,22 +1,25 @@
-@extends('layouts.app')
+@extends('layouts.panel')
+@include('partials.panel.recursos_app')
 @section('content')
+<div class="tw-pantalla">
     <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 
     <form action="{{route('canalizados.update',$plan->id_canalizacion)}}" method="post">
         @csrf
         @method('PUT')
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header"></div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-12 ">
-                                    <table class="table table-bordered">
+        <div class="tw:w-full">
+            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:justify-center">
+                <div class="tw:w-full tw:lg:w-full tw:px-2">
+                    <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                        <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4"></div>
+                        <div class="tw:p-5 tw:sm:p-6">
+                            <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
+                                <div class="tw:w-full tw:lg:w-full tw:px-2">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                         <thead>
                                         <tr>
-                                            <th scope="col" colspan="4" class="text-center">DATOS DEL ESTUDIANTE</th>
+                                            <th scope="col" colspan="4" class="tw:text-center">DATOS DEL ESTUDIANTE</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -31,7 +34,7 @@
                                                     {{$dato->descripcion}}
                                                 @endforeach
                                             </td>
-                                            <td scope="col" >FECHA CITA ANTERIOR: <input type="date" class="form-control" id="fecha_canalizacion_anterior" name="fecha_canalizacion_anterior" value="{{$plan->fecha_canalizacion_anterior}}"></td>
+                                            <td scope="col" >FECHA CITA ANTERIOR: <input type="date" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="fecha_canalizacion_anterior" name="fecha_canalizacion_anterior" value="{{$plan->fecha_canalizacion_anterior}}"></td>
                                         </tr>
                                         <tr>
                                             <td scope="row" colspan="3">NOMBRE DEL ESTUDIANTE:
@@ -44,7 +47,7 @@
                                                     {{$dato->grupo}}
                                                 @endforeach
                                             </td>
-                                            <td scope="col" >FECHA CITA: <input type="date" class="form-control" id="fecha_canalizacion" name="fecha_canalizacion" value="{{$plan->fecha_canalizacion}}"></td>
+                                            <td scope="col" >FECHA CITA: <input type="date" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="fecha_canalizacion" name="fecha_canalizacion" value="{{$plan->fecha_canalizacion}}"></td>
                                         </tr>
                                         <tr>
                                             <td scope="row" colspan="3">NOMBRE DEL TUTOR:
@@ -52,24 +55,26 @@
                                                     {{$dato->nombre}}
                                                 @endforeach
                                             </td>
-                                            <td>HORA: <input type="time" class="form-control" id="hora" name="hora" value="{{$plan->hora}}"></td>
+                                            <td>HORA: <input type="time" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="hora" name="hora" value="{{$plan->hora}}"></td>
                                             </td>
-                                            <td scope="col" >FECHA DE SIGUIENTE CITA: <input type="date" class="form-control" id="fecha_canalizacion_siguiente" name="fecha_canalizacion_siguiente" value="{{$plan->fecha_canalizacion_siguiente}}"></td>
+                                            <td scope="col" >FECHA DE SIGUIENTE CITA: <input type="date" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" id="fecha_canalizacion_siguiente" name="fecha_canalizacion_siguiente" value="{{$plan->fecha_canalizacion_siguiente}}"></td>
                                         </tr>
                                         </tbody>
                                     </table>
+</div>
 
-                                    <table class="table table-bordered">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                         <thead>
                                         <tr>
-                                            <th scope="col" colspan="4" class="text-center">OBSERVACIONES</th>
-                                            <th scope="col" class="text-center">OBSERVACIONES GENERALES</th>
+                                            <th scope="col" colspan="4" class="tw:text-center">OBSERVACIONES</th>
+                                            <th scope="col" class="tw:text-center">OBSERVACIONES GENERALES</th>
                                         </tr>
                                         </thead>
                                         <tbody>
                                         <tr>
                                             <th scope="row" colspan="3" >Aspectos sociológicos</th>
-                                            <th scope="row" colspan="6" rowspan="9" ><textarea type="text" id="observaciones" name="observaciones" class="form-control">{{$plan->observaciones}}</textarea></th>
+                                            <th scope="row" colspan="6" rowspan="9" ><textarea type="text" id="observaciones" name="observaciones" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500">{{$plan->observaciones}}</textarea></th>
                                         </tr>
                                         <tr>
                                             <td>Indisciplina:</td>
@@ -124,12 +129,14 @@
                                         </tr>
 
                                         <tr>
-                                            <th scope="row" colspan="3">OTROS (especifique):<br><textarea type="text" id="otros" name="otros" class="form-control">{{$plan->otros}}</textarea></th>
+                                            <th scope="row" colspan="3">OTROS (especifique):<br><textarea type="text" id="otros" name="otros" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500">{{$plan->otros}}</textarea></th>
                                         </tr>
                                         </tbody>
                                     </table>
+</div>
 
-                                    <table class="table table-bordered">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                         <thead>
                                         <tr>
                                             <th scope="col" colspan="2">¿EL TUTOR REQUIERE NOTIFICACIÓN PERIÓDICA DE LOS AVANCES DEL CASO?</th>
@@ -139,7 +146,7 @@
                                         <tbody>
                                         <tr>
                                             <td>
-                                                <select name="notificacion" id="notificacion" class="custom-select custom-select-md">
+                                                <select name="notificacion" id="notificacion" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11">
                                                     @if($plan->notificacion !=null)
                                                         @if($plan->notificacion ==1)
                                                             <option value="">Elija Opcion</option>
@@ -163,34 +170,34 @@
                                             </td>
                                             <td>
                                                 @if($plan->status ==0)
-                                                    <div class="form-check">
-                                                        <input type="radio" class="form-check-input" id="status" name="status" value="0" checked>
-                                                        <label class="form-check-label" for="materialGroupExample2">En Proceso</label>
+                                                    <div class="tw:flex tw:items-center tw:gap-2">
+                                                        <input type="radio" class="tw:size-4 tw:shrink-0 tw:cursor-pointer tw:accent-brand-500" id="status" name="status" value="0" checked>
+                                                        <label class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-300" for="materialGroupExample2">En Proceso</label>
                                                     </div>
-                                                    <div class="form-check">
-                                                        <input type="radio" class="form-check-input" id="status" name="status" value="1">
-                                                        <label class="form-check-label" for="materialGroupExample3">Terminado</label>
+                                                    <div class="tw:flex tw:items-center tw:gap-2">
+                                                        <input type="radio" class="tw:size-4 tw:shrink-0 tw:cursor-pointer tw:accent-brand-500" id="status" name="status" value="1">
+                                                        <label class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-300" for="materialGroupExample3">Terminado</label>
                                                     </div>
                                                 @else
                                                     @if($plan->status ==1)
-                                                        <div class="form-check">
-                                                            <input type="radio" class="form-check-input" id="status" name="status" value="0">
-                                                            <label class="form-check-label" for="materialGroupExample2">En Proceso</label>
+                                                        <div class="tw:flex tw:items-center tw:gap-2">
+                                                            <input type="radio" class="tw:size-4 tw:shrink-0 tw:cursor-pointer tw:accent-brand-500" id="status" name="status" value="0">
+                                                            <label class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-300" for="materialGroupExample2">En Proceso</label>
                                                         </div>
 
-                                                        <div class="form-check">
-                                                            <input type="radio" class="form-check-input" id="status" name="status" value="1" checked>
-                                                            <label class="form-check-label" for="materialGroupExample3">Terminado</label>
+                                                        <div class="tw:flex tw:items-center tw:gap-2">
+                                                            <input type="radio" class="tw:size-4 tw:shrink-0 tw:cursor-pointer tw:accent-brand-500" id="status" name="status" value="1" checked>
+                                                            <label class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-300" for="materialGroupExample3">Terminado</label>
                                                         </div>
                                                     @else
-                                                        <div class="form-check">
-                                                            <input type="radio" class="form-check-input" id="status" name="status" value="0">
-                                                            <label class="form-check-label" for="materialGroupExample2">En Proceso</label>
+                                                        <div class="tw:flex tw:items-center tw:gap-2">
+                                                            <input type="radio" class="tw:size-4 tw:shrink-0 tw:cursor-pointer tw:accent-brand-500" id="status" name="status" value="0">
+                                                            <label class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-300" for="materialGroupExample2">En Proceso</label>
                                                         </div>
 
-                                                        <div class="form-check">
-                                                            <input type="radio" class="form-check-input" id="status" name="status" value="1">
-                                                            <label class="form-check-label" for="materialGroupExample3">Terminado</label>
+                                                        <div class="tw:flex tw:items-center tw:gap-2">
+                                                            <input type="radio" class="tw:size-4 tw:shrink-0 tw:cursor-pointer tw:accent-brand-500" id="status" name="status" value="1">
+                                                            <label class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-300" for="materialGroupExample3">Terminado</label>
                                                         </div>
                                                     @endif
                                                 @endif
@@ -198,8 +205,10 @@
                                         </tr>
                                         </tbody>
                                     </table>
+</div>
 
-                                    <table class="table table-bordered">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
                                         <thead>
                                         <tr>
                                             <th scope="col" colspan="3">Área a canalizar tutorado</th>
@@ -208,7 +217,7 @@
                                         <tbody>
                                         <tr>
                                             <td>
-                                                <select name="id_area" id="id_area" class="custom-select custom-select-md">
+                                                <select name="id_area" id="id_area" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11">
                                                     <option value="" selected>Elija área a canalizar</option>
                                                     @foreach ($areas as $dato)
                                                         @if($plan->id_area ==$dato->id_area)
@@ -222,12 +231,13 @@
                                         </tr>
                                         </tbody>
                                     </table>
+</div>
                                     <div style="display: none">
                                         @foreach ($alumno as $al)
-                                            <input type="number" class="form-control"  id="id_alumno" name="id_alumno" value="{{$al->id_alumno}}">
+                                            <input type="number" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="id_alumno" name="id_alumno" value="{{$al->id_alumno}}">
                                         @endforeach
                                         @foreach ($prof as $dato)
-                                            <input type="number" class="form-control"  id="id_personal" name="id_personal" value="{{$dato->id_personal}}">
+                                            <input type="number" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"  id="id_personal" name="id_personal" value="{{$dato->id_personal}}">
                                         @endforeach
                                     </div>
                                     <div align="center">
@@ -241,4 +251,5 @@
             </div>
         </div>
     </form>
+</div>
 @endsection

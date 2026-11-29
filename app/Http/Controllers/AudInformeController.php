@@ -83,10 +83,14 @@ class AudInformeController extends Controller
         // no existe $auditEx
         $auditoresEx=null;
         $esLider=false;
-        if ($idLider = AudAuditores::where('id_categoria',1)->get()[0]->id_personal==Session::get('id_perso'))
-            $esLider=true;$idLider = AudAuditores::where('id_categoria',1)->get()[0];
+        $idLider = AudAuditores::where('id_categoria',1)->first();
+        if ($idLider && $idLider->id_personal==Session::get('id_perso'))
+            $esLider=true;
 
-        $personas=AudInforme::getPersonas($id);
+        // getPersonas requiere el auditor líder de la auditoría; sin él no hay lista de presentes.
+        $personas=AudAuditorAuditoria::where('id_auditoria',$id)->where('id_categoria','1')->exists()
+            ? AudInforme::getPersonas($id)->filter()->values()
+            : collect();
         $noConformidad=AudInforme::getDatosInforme($id,1);
         $fortalezas=AudInforme::getDatosInforme($id,5);
         $oportunidades=AudInforme::getDatosInforme($id,2);

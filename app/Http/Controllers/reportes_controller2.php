@@ -349,7 +349,7 @@ if ($condi == 3)
             $criterios=DB::selectOne('select count(id_criterio) numero from eva_criterio');
             $suma=0;
             $contador_cri=0;
-            $criterios=($criterios->numero);
+            $criterios=$criterios?->numero;
             for ($i=1; $i <$criterios+1; $i++)
             {
                 //i==1
@@ -452,21 +452,21 @@ if ($condi == 3)
         $sum=0;
         for ($i=0; $i <count($preguntas) ; $i++) {
 
-            $preguntas[$i]->id_criterio=$arresumap[$i];
+            $preguntas[$i]->id_criterio=$arresumap[$i] ?? 0;
             if($preguntas[$i]->id_criterio>=0 && $preguntas[$i]->id_criterio<3)
 
             {
                 $ii=$i+1;
                 $observacioncad=DB::selectOne('select eva_pregunta.recomendaciones from eva_pregunta where eva_pregunta.no_pregunta= ?', [$ii]);
 
-                $preguntas[$i]->observacion=$observacioncad->recomendaciones;
+                $preguntas[$i]->observacion=$observacioncad?->recomendaciones;
             }
             else
             {
                 $ii=$i+1;
                 $observacioncad=DB::selectOne('select eva_pregunta.felicitaciones from eva_pregunta where eva_pregunta.no_pregunta= ?', [$ii]);
 
-                $preguntas[$i]->observacion=$observacioncad->felicitaciones;
+                $preguntas[$i]->observacion=$observacioncad?->felicitaciones;
             }
             $sum=0;
         }

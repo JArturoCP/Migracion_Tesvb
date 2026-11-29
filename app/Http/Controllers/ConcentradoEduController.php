@@ -19,7 +19,7 @@ class ConcentradoEduController extends Controller
         $total_g=0;
         $id_periodo=Session::get('periodotrabaja');
         $periodo = DB::selectOne('select gnral_periodos.periodo from gnral_periodos where gnral_periodos.id_periodo= ?', [$id_periodo]);
-        $periodo=($periodo->periodo);
+        $periodo=$periodo?->periodo;
 
         $totales = DB::selectOne('select COUNT(hrs_rhps.id_rhps) todas from
             hrs_rhps,gnral_horas_profesores,gnral_horarios,gnral_periodos,gnral_periodo_carreras where
@@ -28,7 +28,7 @@ class ConcentradoEduController extends Controller
             gnral_horarios.id_horario_profesor=gnral_horas_profesores.id_horario_profesor AND
             gnral_horarios.id_periodo_carrera=gnral_periodo_carreras.id_periodo_carrera AND
             gnral_periodo_carreras.id_periodo=gnral_periodos.id_periodo ', [$id_periodo]);
-        $totales=($totales->todas);
+        $totales=$totales?->todas;
 
         $carreras = DB::select('select *from gnral_carreras where gnral_carreras.id_carrera <> 11 order by nombre');
         $datos_carreras=array();

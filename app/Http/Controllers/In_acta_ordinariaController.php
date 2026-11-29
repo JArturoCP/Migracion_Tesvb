@@ -63,7 +63,7 @@ class In_acta_ordinariaController extends Controller
         $periodo_ingles = Session::get('periodo_ingles');
         $id_profesor=DB::selectOne('SELECT * FROM `in_hrs_ingles_profesor` WHERE `id_grupo` = ?
         AND `id_nivel` = ? AND `id_periodo` = ? ORDER BY `id_grupo` ASC', [$id_grupo, $id_nivel, $periodo_ingles]);
-        $id_profesor=$id_profesor->id_profesor;
+        $id_profesor=$id_profesor?->id_profesor;
         $nombre_profesor=DB::selectOne('SELECT * FROM in_profesores_ingles WHERE id_profesores = ? ', [$id_profesor]);
         $nombre_profesor=  mb_strtoupper($nombre_profesor->nombre, 'utf-8') . " " . mb_strtoupper($nombre_profesor->apellido_paterno, 'utf-8') . " " . mb_strtoupper($nombre_profesor->apellido_materno, 'utf-8');
 
@@ -113,7 +113,7 @@ from in_cal_periodo where
  in_cal_periodo.id_grupo= ? and
  in_cal_periodo.id_periodo= ? and
  in_cal_periodo.evaluada=1', [$id_nivel, $id_grupo, $periodo_ingles]);
-            $unidad_maxima = $unidad_maxima->unidad;
+            $unidad_maxima = $unidad_maxima?->unidad;
 
             $array_calificaciones = array();
             $reprobacion1 = 0;
@@ -247,7 +247,7 @@ from in_cal_periodo where
                 $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=1 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                 if ($fecha_unidad1 == 0) {
                     $calificar_unidad['unidad1'] = 9;
 
@@ -272,7 +272,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                 $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=2 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                 if ($fecha_unidad1 == 0) {
                     $calificar_unidad['unidad1'] = 10;
                 } else {
@@ -296,7 +296,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                 $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=3 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                 if ($fecha_unidad1 == 0) {
                     $calificar_unidad['unidad1'] = 11;
                 } else {
@@ -322,7 +322,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
                 $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=4 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-                $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+                $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
                 if ($fecha_unidad1 == 0) {
                     $calificar_unidad['unidad1'] = 12;
                 } else {
@@ -605,7 +605,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
         $periodo_ingles = Session::get('periodo_ingles');
         $id_profesor=DB::selectOne('SELECT * FROM `in_hrs_ingles_profesor` WHERE `id_grupo` = ?
         AND `id_nivel` = ? AND `id_periodo` = ? ORDER BY `id_grupo` ASC', [$id_grupo, $id_nivel, $periodo_ingles]);
-        $id_profesor=$id_profesor->id_profesor;
+        $id_profesor=$id_profesor?->id_profesor;
         $nombre_profesor=DB::selectOne('SELECT * FROM in_profesores_ingles WHERE id_profesores = ? ', [$id_profesor]);
         $nombre_profesor=  mb_strtoupper($nombre_profesor->nombre, 'utf-8') . " " . mb_strtoupper($nombre_profesor->apellido_paterno, 'utf-8') . " " . mb_strtoupper($nombre_profesor->apellido_materno, 'utf-8');
 
@@ -655,7 +655,7 @@ from in_cal_periodo where
  in_cal_periodo.id_grupo= ? and
  in_cal_periodo.id_periodo= ? and
  in_cal_periodo.evaluada=1', [$id_nivel, $id_grupo, $periodo_ingles]);
-        $unidad_maxima = $unidad_maxima->unidad;
+        $unidad_maxima = $unidad_maxima?->unidad;
 
         $array_calificaciones = array();
         $reprobacion1 = 0;
@@ -789,7 +789,7 @@ from in_cal_periodo where
             $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=1 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-            $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+            $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
             if ($fecha_unidad1 == 0) {
                 $calificar_unidad['unidad1'] = 9;
 
@@ -814,7 +814,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
             $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=2 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-            $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+            $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
             if ($fecha_unidad1 == 0) {
                 $calificar_unidad['unidad1'] = 10;
             } else {
@@ -838,7 +838,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
             $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=3 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-            $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+            $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
             if ($fecha_unidad1 == 0) {
                 $calificar_unidad['unidad1'] = 11;
             } else {
@@ -864,7 +864,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
             $fecha_unidad1 = DB::selectOne('SELECT count(id_cal_periodo)contar_periodo
 FROM in_cal_periodo WHERE id_unidad=4 and id_nivel= ? and id_grupo= ?
 and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
-            $fecha_unidad1 = $fecha_unidad1->contar_periodo;
+            $fecha_unidad1 = $fecha_unidad1?->contar_periodo;
             if ($fecha_unidad1 == 0) {
                 $calificar_unidad['unidad1'] = 12;
             } else {
@@ -1146,7 +1146,7 @@ and id_periodo= ?', [$id_nivel, $id_grupo, $periodo_ingles]);
         $periodo_ingles = Session::get('periodo_ingles');
         $id_profesor=DB::selectOne('SELECT * FROM `in_hrs_ingles_profesor` WHERE `id_grupo` = ?
         AND `id_nivel` = ? AND `id_periodo` = ? ORDER BY `id_grupo` ASC', [$id_grupo, $id_nivel, $periodo_ingles]);
-        $id_profesor=$id_profesor->id_profesor;
+        $id_profesor=$id_profesor?->id_profesor;
         $nombre_profesor=DB::selectOne('SELECT * FROM in_profesores_ingles WHERE id_profesores = ? ', [$id_profesor]);
         $nombre_profesor=  mb_strtoupper($nombre_profesor->nombre, 'utf-8') . " " . mb_strtoupper($nombre_profesor->apellido_paterno, 'utf-8') . " " . mb_strtoupper($nombre_profesor->apellido_materno, 'utf-8');
         $nivel = DB::table('in_niveles_ingles')

@@ -1917,6 +1917,10 @@
                     <?php $tipo_p = Session::get('tipo_persona'); ?>
 
                     <?php $semestre = Session::get('semestre');?>
+                        <li><a href="{{ route('alumno.horario') }}" class="tw:group tw:menu-item tw:menu-item-inactive" data-panel-enlace>
+@include('partials.panel.iconos.calendario')
+<span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Mi horario</span>
+</a></li>
 
                         <li>
 

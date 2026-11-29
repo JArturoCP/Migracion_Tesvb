@@ -17,7 +17,7 @@ class Resi_Registrar_alcancesController extends Controller
 
         $sin_alcances=DB::selectOne('SELECT count(resi_alcances.id_alcances) numero from resi_alcances WHERE resi_alcances.id_anteproyecto= ?', [$anteproyecto->id_anteproyecto]);
 
-        $sin_alcances=$sin_alcances->numero;
+        $sin_alcances=$sin_alcances?->numero;
         if($sin_alcances ==0){
             $alcance=" ";
             $limitacion=" ";
@@ -31,7 +31,7 @@ class Resi_Registrar_alcancesController extends Controller
 
         }
         $enviado_anteproyecto=DB::selectOne('select resi_anteproyecto.estado_enviado proy from resi_anteproyecto where resi_anteproyecto.id_alumno= ? and resi_anteproyecto.id_periodo= ?', [$alumno, $periodo]);
-        $enviado_anteproyecto=$enviado_anteproyecto->proy;
+        $enviado_anteproyecto=$enviado_anteproyecto?->proy;
         return view('residencia.partials.alcances',compact('alcance','limitacion','sin_alcances','enviado_anteproyecto'));
     }
     public function  store(Request $request){

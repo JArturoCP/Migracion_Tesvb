@@ -4,7 +4,12 @@ function longitudCoincidencia(enlace, pagina) {
     const href = enlace.getAttribute('href')?.trim();
     if (!href || href.startsWith('#')) return 0;
 
-    const destino = new URL(href, pagina);
+    let destino;
+    try {
+        destino = new URL(href, pagina);
+    } catch {
+        return 0;
+    }
     if (destino.origin !== pagina.origin || destino.protocol !== pagina.protocol) return 0;
 
     const ruta = normalizarRuta(destino.pathname);

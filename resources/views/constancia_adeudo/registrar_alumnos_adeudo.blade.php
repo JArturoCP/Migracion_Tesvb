@@ -195,7 +195,7 @@
                    $("#aceptar_registro").attr("disabled", true);
                    var id_alumno = $("#id_alumno").val();
                    var id_carrera = $("#id_carrera").val();
-                   window.location.href='/registrar_alumno_adeudo/'+id_carrera+"/"+id_alumno+"/"+comentario;
+                   TesvbPost.ir('/registrar_alumno_adeudo/'+id_carrera+"/"+id_alumno+"/"+comentario);
                }
             });
 

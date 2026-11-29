@@ -8,7 +8,9 @@
    <?php $jefe_division=session()->has('jefe_division')?session()->has('jefe_division'):false;
  $directivo=session()->has('directivo')?session()->has('directivo'):false;
  $consultas=session()->has('consultas')?session()->has('consultas'):false;
-    $jefe_personal=session()->has('personal')?session()->has('personal'):false;?>
+    $jefe_personal=session()->has('personal')?session()->has('personal'):false;
+    // Con perfil general (directivo/consultas/personal) se usa su tabla aunque la sesión también tenga jefe_division.
+    $vista_jefe=$jefe_division && !($directivo || $consultas || $jefe_personal);?>
 
 
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
@@ -35,7 +37,7 @@
                   <th >Ingreso al TESVB</th>
                   <th >RFC</th>
                   <th >Fecha de Contratación</th>
-                  @if($jefe_division!=null)
+                  @if($vista_jefe)
                   <th >Materias Perfil</th>
                   <th >Agregar Materias/Perfil</th>
                   @endif
@@ -100,7 +102,7 @@
             </tr>
           @endforeach
         @endif
-          @if($jefe_division!=null)
+          @if($vista_jefe)
             @foreach($docentesss as $docente)
                               <tr>  
                 <td>{{ $docente["clave"]}}</td>              
@@ -240,7 +242,7 @@ var hmi=$("#caja-error13").val(); //hrs_max_ingles
 var hm=$("#caja-error12").val(); //hrs_maximas
 var cargo=$("#selectCargo").val();
 
-      window.location.href='/modifica_datos/'+cargo+'/'+hm+'/'+hmi;
+      TesvbPost.ir('/modifica_datos/'+cargo+'/'+hm+'/'+hmi);
 });
 
   $('#paginar_table').DataTable();

@@ -6,6 +6,7 @@ import selectorPeriodo from './panel/periodos';
 import registrarModalPeriodoIngles from './panel/modal_periodo_ingles';
 import iniciarGraficas from './panel/graficas';
 import sidebar from './panel/sidebar';
+import iniciarAnimaciones from './panel/animaciones';
 import './carga'; // Indicador de carga al cambiar de pantalla o enviar formularios.
 
 Alpine.data('dropdown', dropdown);
@@ -19,3 +20,6 @@ Alpine.start();
 
 // Gráficas del dashboard (solo si la página tiene elementos [data-grafica]).
 iniciarGraficas();
+
+// Contadores de las métricas y transición al cambiar de modo claro/oscuro.
+iniciarAnimaciones();

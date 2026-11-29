@@ -40,7 +40,7 @@ class Pres_aut_req_solicitudes_autController extends Controller
 
 
        $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-       $estado_solicitud=$estado_solicitud->contar;
+       $estado_solicitud=$estado_solicitud?->contar;
 
        if($estado_solicitud == 0){
            $estado_solicitud =0;
@@ -98,7 +98,7 @@ class Pres_aut_req_solicitudes_autController extends Controller
     }
     public function registrar_requisicion($id_solicitud){
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
         if($estado_solicitud == 0){
             $estado_solicitud =0;
         }else{
@@ -148,7 +148,7 @@ class Pres_aut_req_solicitudes_autController extends Controller
     }
     public function registrar_agregar_anexo1($id_solicitud){
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
         if($estado_solicitud == 0){
             $estado_solicitud =0;
         }else{
@@ -197,7 +197,7 @@ class Pres_aut_req_solicitudes_autController extends Controller
     }
     public function registrar_oficio_suficiencia($id_solicitud){
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
         if($estado_solicitud == 0){
             $estado_solicitud =0;
         }else{
@@ -246,7 +246,7 @@ class Pres_aut_req_solicitudes_autController extends Controller
     }
     public function registrar_justificacion($id_solicitud){
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
         if($estado_solicitud == 0){
             $estado_solicitud =0;
         }else{
@@ -336,7 +336,7 @@ class Pres_aut_req_solicitudes_autController extends Controller
     }
     public function registrar_cotizacion($id_solicitud){
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
         if($estado_solicitud == 0){
             $estado_solicitud =0;
         }else{

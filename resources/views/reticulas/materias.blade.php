@@ -27,7 +27,7 @@
                                   <option disabled selected>Selecciona carrera...</option>
                                     @foreach($carreras as $carrera)
                                       @if($carrera->id_carrera==$id_carrera2)
-                                            <option value="{{$id_carrera}}" selected="selected">{{$carrera->nombre}}</option>
+                                            <option value="{{$carrera->id_carrera}}" selected="selected">{{$carrera->nombre}}</option>
                                       @else
                                         <option value="{{$carrera->id_carrera}}" >{{$carrera->nombre}}</option>
                                       @endif
@@ -305,7 +305,7 @@ $("#guarda_reticula").click(function(){
   if($("#reti").valid())
   {
     var retii= $("#reti").val();
-          window.location.href='/agrega/reticulas/'+retii;
+          TesvbPost.ir('/agrega/reticulas/'+retii);
   }
         });
 

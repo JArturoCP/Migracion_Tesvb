@@ -250,7 +250,7 @@ class checar_cargaController extends Controller
 
         // Adeudo
         $adeudo_departamento = DB::selectOne('SELECT COUNT(id_adeudo_departamento) AS adeudo FROM adeudo_departamento WHERE id_alumno = ?', [$alumno]);
-        $adeudo_departamento = $adeudo_departamento->adeudo;
+        $adeudo_departamento = $adeudo_departamento?->adeudo;
 
         if ($adeudo_departamento == 0) {
             $adeudo = 0;
@@ -289,7 +289,7 @@ class checar_cargaController extends Controller
 
         // Estado semestre
         $estado_sem_act = DB::selectOne('SELECT COUNT(id_semestres_al) AS contar FROM eva_semestre_alumno WHERE id_alumno = ?', [$alumno]);
-        $estado_sem_act = $estado_sem_act->contar;
+        $estado_sem_act = $estado_sem_act?->contar;
 
         $periodos = DB::select('SELECT * FROM gnral_periodos WHERE id_periodo >= 13 ORDER BY id_periodo ASC');
         $semestres = DB::select('SELECT * FROM gnral_semestres ORDER BY id_semestre ASC');
@@ -407,7 +407,7 @@ class checar_cargaController extends Controller
         $periodo=Session::get('periodo_actual');
         ////////////recargar los datos de la vista
         $id_alu=DB::selectOne('SELECT gnral_alumnos.id_alumno FROM gnral_alumnos WHERE gnral_alumnos.cuenta=?', [(string) ($usuario)]);
-        $id_alu=($id_alu->id_alumno);
+        $id_alu=$id_alu?->id_alumno;
         //dd($id_alu);
         $usuarios=1;
         $des=DB::selectOne('SELECT eva_validacion_de_cargas.descripcion FROM eva_validacion_de_cargas WHERE eva_validacion_de_cargas.id_alumno=? AND eva_validacion_de_cargas.id_periodo= ?', [(string) ($id_alu), $periodo]);

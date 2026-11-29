@@ -1,6 +1,8 @@
-@extends('ingles.inicio_ingles.layout_ingles')
+@extends('layouts.panel')
 @section('title', 'Cargar vouchers de pago')
+@include('partials.panel.recursos_app')
 @section('content')
+<div class="tw-pantalla">
     @include('ingles.alumno_ingles.estilos')
     <main class="ingles-estudiante ingles-voucher">
         <h1 class="ingles-titulo">Cargar voucher de pago</h1>
@@ -14,7 +16,7 @@
                         @csrf
                         <div class="ingles-campo">
                             <label for="voucher">Comprobante de pago</label>
-                            <input type="file" id="voucher" name="voucher" class="form-control" accept="application/pdf" aria-describedby="ayuda-voucher" required/>
+                            <input type="file" id="voucher" name="voucher" class="tw:h-11 tw:w-full tw:overflow-hidden tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:text-sm tw:text-gray-500 tw:dark:text-gray-400 tw:shadow-theme-xs tw:file:mr-5 tw:file:border-0 tw:file:border-r tw:file:border-solid tw:file:border-gray-200 tw:file:bg-gray-50 tw:file:py-3 tw:file:pr-3 tw:file:pl-3.5 tw:file:text-sm tw:file:text-gray-700 tw:hover:file:bg-gray-100 tw:focus:outline-hidden" accept="application/pdf" aria-describedby="ayuda-voucher" required/>
                             <p class="ingles-ayuda" id="ayuda-voucher">Archivo PDF de hasta 10 MB.</p>
                         </div>
     <script>
@@ -41,28 +43,28 @@
                         </script>
                         <div class="ingles-campo">
                             <label for="val_linea_voucher">Ingresa la línea de captura de tu voucher de pago</label>
-                            <input type="text" id="val_linea_voucher" name="val_linea_voucher" placeholder="¡¡¡Ingrese los 27 digitos de su linea de captura!!!" class="form-control" required/>
+                            <input type="text" id="val_linea_voucher" name="val_linea_voucher" placeholder="¡¡¡Ingrese los 27 digitos de su linea de captura!!!" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required/>
 
                         </div>
                         <div class="ingles-campo">
                             <label for="fecha_cambio">Fecha de cambio del recibo</label>
-                            <input type="date" id="fecha_cambio" name="fecha_cambio" class="form-control" {{--value="{{$fecha->format('Y-m-d')}}" readonly--}} required/>
+                            <input type="date" id="fecha_cambio" name="fecha_cambio" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" {{--value="{{$fecha->format('Y-m-d')}}" readonly--}} required/>
 
                         </div>
-                        <input id="linea_captura" type="hidden" class="form-control" name="linea_captura" value="">
-                        <input id="id_tipo_voucher" type="hidden" class="form-control" name="id_tipo_voucher" value="">
+                        <input id="linea_captura" type="hidden" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="linea_captura" value="">
+                        <input id="id_tipo_voucher" type="hidden" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="id_tipo_voucher" value="">
                     </form>
                     <div class="ingles-acciones">
-                        <button type="button" id="boton_rojo" class="btn ingles-boton ingles-boton--rojo">Cargar sello rojo (original)</button>
-                        <button type="button" id="boton_azul" class="btn ingles-boton ingles-boton--azul">Cargar sello azul (copia)</button>
+                        <button type="button" id="boton_rojo" class="ingles-boton ingles-boton--rojo tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Cargar sello rojo (original)</button>
+                        <button type="button" id="boton_azul" class="ingles-boton ingles-boton--azul tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Cargar sello azul (copia)</button>
                     </div>
                 </div>
             @endif
         @elseif($id_estado_carga_voucher==1)
             @if($dato_voucher->id_estado_valida_voucher==1)
-                <p class="ingles-aviso ">Ya se envió tu voucher al Departamento de Actividades Complementarias.</p>
+                <p class="ingles-aviso">Ya se envió tu voucher al Departamento de Actividades Complementarias.</p>
                 <div class="ingles-acciones">
-                    <a class="btn ingles-boton" onclick="window.open('{{url($ruta)  }}')" href="#">Ver voucher</a>
+                    <a class="ingles-boton tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url($ruta)  }}')" href="#">Ver voucher</a>
                 </div>
             @elseif($dato_voucher->id_estado_valida_voucher==3)
                 <p class="ingles-aviso ingles-aviso--error"><strong>Comentario de rechazo</strong><br>
@@ -72,7 +74,7 @@
                         @csrf
                         <div class="ingles-campo">
                             <label for="voucher_mod">Comprobante de pago</label>
-                            <input type="file" id="voucher_mod" name="voucher_mod" class="form-control" accept="application/pdf" aria-describedby="ayuda-voucher_mod" required/>
+                            <input type="file" id="voucher_mod" name="voucher_mod" class="tw:h-11 tw:w-full tw:overflow-hidden tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:text-sm tw:text-gray-500 tw:dark:text-gray-400 tw:shadow-theme-xs tw:file:mr-5 tw:file:border-0 tw:file:border-r tw:file:border-solid tw:file:border-gray-200 tw:file:bg-gray-50 tw:file:py-3 tw:file:pr-3 tw:file:pl-3.5 tw:file:text-sm tw:file:text-gray-700 tw:hover:file:bg-gray-100 tw:focus:outline-hidden" accept="application/pdf" aria-describedby="ayuda-voucher_mod" required/>
                             <p class="ingles-ayuda" id="ayuda-voucher_mod">Archivo PDF de hasta 10 MB.</p>
                         </div>
     <script>
@@ -99,20 +101,20 @@
                         </script>
                         <div class="ingles-campo">
                             <label for="val_linea_voucher_mod">Ingresa la línea de captura de tu voucher de pago</label>
-                            <input type="text" id="val_linea_voucher_mod" name="val_linea_voucher_mod" placeholder="¡¡¡Ingrese los 27 digitos de su linea de captura!!!" value="{{$dato_voucher->linea_captura}}" class="form-control" required/>
+                            <input type="text" id="val_linea_voucher_mod" name="val_linea_voucher_mod" placeholder="¡¡¡Ingrese los 27 digitos de su linea de captura!!!" value="{{$dato_voucher->linea_captura}}" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" required/>
 
                         </div>
                         <div class="ingles-campo">
                             <label for="fecha_cambio_mod">Fecha de cambio del recibo</label>
-                            <input type="date" id="fecha_cambio_mod" name="fecha_cambio_mod" class="form-control" value="{{$dato_voucher->fecha_cambio}}" required/>
+                            <input type="date" id="fecha_cambio_mod" name="fecha_cambio_mod" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" value="{{$dato_voucher->fecha_cambio}}" required/>
 
                         </div>
-                        <input id="linea_captura_mod" type="hidden" class="form-control" name="linea_captura_mod" value="{{$dato_voucher->linea_captura}}">
-                        <input id="id_tipo_voucher_mod" type="hidden" class="form-control" name="id_tipo_voucher_mod" value="">
+                        <input id="linea_captura_mod" type="hidden" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="linea_captura_mod" value="{{$dato_voucher->linea_captura}}">
+                        <input id="id_tipo_voucher_mod" type="hidden" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="id_tipo_voucher_mod" value="">
                     </form>
                     <div class="ingles-acciones">
-                        <button type="button" id="boton_rojo_mod" class="btn ingles-boton ingles-boton--rojo">Cargar sello rojo (original)</button>
-                        <button type="button" id="boton_azul_mod" class="btn ingles-boton ingles-boton--azul">Cargar sello azul (copia)</button>
+                        <button type="button" id="boton_rojo_mod" class="ingles-boton ingles-boton--rojo tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Cargar sello rojo (original)</button>
+                        <button type="button" id="boton_azul_mod" class="ingles-boton ingles-boton--azul tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Cargar sello azul (copia)</button>
                     </div>
                 </div>
             @elseif($dato_voucher->id_estado_valida_voucher==2)
@@ -388,4 +390,5 @@
         
         
     </script>
+</div>
 @endsection

@@ -55,7 +55,7 @@ class Dual_AlumnoController extends Controller
 
 
         $estado_periodo=DB::selectOne('SELECT count(id_periodo)contar FROM gnral_periodos WHERE estado = 1 and id_periodo= ?', [$id_periodo]);
-        $estado_periodo=$estado_periodo->contar;
+        $estado_periodo=$estado_periodo?->contar;
 
 
         // La carrera la fija el jefe de carrera al elegirla en el menú (HomeController@recargapersonal).

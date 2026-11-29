@@ -125,7 +125,7 @@ foreach ($alumnos as $alu)
 
 $alumnoss=$alumnos;
 $activa_eva=DB::selectOne('select eva_activa_evaluacion.estado from eva_activa_evaluacion WHERE eva_activa_evaluacion.id=1');
-$activa_eva=$activa_eva->estado;
+$activa_eva=$activa_eva?->estado;
 
 
 

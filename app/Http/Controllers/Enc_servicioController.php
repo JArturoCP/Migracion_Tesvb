@@ -11,7 +11,7 @@ class Enc_servicioController extends Controller
         Session::put('historial_enc_s',0);
          $year =  date("Y");
          $total_periodos=DB::selectOne('SELECT COUNT(id_periodo_serv)contar from enc_periodo_servicio where year= ?', [$year]);
-         $total_periodos=$total_periodos->contar;
+         $total_periodos=$total_periodos?->contar;
        //  dd($total_periodos);
 
        $periodos= DB::select('SELECT *from enc_periodo_servicio where year= ?', [$year]);
@@ -66,17 +66,17 @@ public function registrar_periodo_year(Request $request){
 
         $encuestas_enviadas=DB::selectOne('SELECT COUNT(id_servicio) contar   FROM enc_servicio_social
         WHERE id_estado = 0 AND mes = ? AND year = ? ', [$mes, $year]);
-        $encuestas_enviadas=$encuestas_enviadas->contar;
+        $encuestas_enviadas=$encuestas_enviadas?->contar;
 
         $encuestas_contestadas=DB::selectOne('SELECT COUNT(id_servicio) contar   FROM enc_servicio_social
         WHERE id_estado = 1 AND mes = ? AND year = ? ', [$mes, $year]);
 
-        $encuestas_contestadas=$encuestas_contestadas->contar;
+        $encuestas_contestadas=$encuestas_contestadas?->contar;
 
         $encuestas_rechazadas =DB::selectOne('SELECT COUNT(id_servicio) contar   FROM enc_servicio_social
         WHERE id_estado = 3 AND mes = ? AND year = ? ', [$mes, $year]);
 
-        $encuestas_rechazadas=$encuestas_rechazadas->contar;
+        $encuestas_rechazadas=$encuestas_rechazadas?->contar;
 
         $periodo=DB::selectOne('SELECT * FROM `enc_periodo_servicio`
         WHERE `year` = ? AND `mes` = ?', [$year, $mes]);
@@ -103,13 +103,13 @@ public function registrar_periodo_year(Request $request){
         FROM enc_servicio_social, gnral_alumnos
         WHERE  enc_servicio_social.id_estado = 1 AND enc_servicio_social.mes = ? AND year = ?
         and enc_servicio_social.id_alumno = gnral_alumnos.id_alumno and gnral_alumnos.id_carrera = ? ', [$mes, $year, $id_carrera]);
-        $encuestas_contestadas=$encuestas_contestadas->contar;
+        $encuestas_contestadas=$encuestas_contestadas?->contar;
 
         $encuestas_rechazadas =DB::selectOne('SELECT COUNT(enc_servicio_social.id_servicio) contar
         FROM enc_servicio_social, gnral_alumnos
         WHERE  enc_servicio_social.id_estado = 3 AND enc_servicio_social.mes = ? AND year = ?
         and enc_servicio_social.id_alumno = gnral_alumnos.id_alumno and gnral_alumnos.id_carrera = ? ', [$mes, $year, $id_carrera]);
-        $encuestas_rechazadas=$encuestas_rechazadas->contar;
+        $encuestas_rechazadas=$encuestas_rechazadas?->contar;
 
         $carrera=DB::selectOne('SELECT gnral_carreras.* from gnral_carreras where gnral_carreras.id_carrera = ?', [$id_carrera]);
 
@@ -1821,7 +1821,7 @@ ORDER BY `gnral_alumnos`.`apaterno` ASC,`gnral_alumnos`.`amaterno` ASC,`gnral_al
     public function menu_historial_servicio_s_year($year){
         Session::put('historial_enc_s',1);
         $total_periodos=DB::selectOne('SELECT COUNT(id_periodo_serv)contar from enc_periodo_servicio where year= ?', [$year]);
-        $total_periodos=$total_periodos->contar;
+        $total_periodos=$total_periodos?->contar;
         //  dd($total_periodos);
 
         $periodos= DB::select('SELECT *from enc_periodo_servicio where year= ?', [$year]);

@@ -446,7 +446,7 @@ class Pres_historial_proyecto_autorizadoController extends Controller
            and pres_aut_solicitudes_partidas.id_solicitud = ?', [$id_solicitud]);
 
         $estado_solicitud=DB::selectOne('SELECT COUNT(id_solicitud) contar from pres_aut_solicitudes_documentos WHERE id_solicitud = ?', [$id_solicitud]);
-        $estado_solicitud=$estado_solicitud->contar;
+        $estado_solicitud=$estado_solicitud?->contar;
         if($estado_solicitud == 0){
             $estado_solicitud =0;
             $documentos=0;

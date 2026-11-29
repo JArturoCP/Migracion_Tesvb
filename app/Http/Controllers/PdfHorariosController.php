@@ -983,7 +983,7 @@ hrs_horario_extra_clase.id_aula=hrs_aulas.id_aula', [$id_periodo, $id_profesor, 
 
 //////////////////////////////////
         $fecha_nuevo = DB::selectOne('select gp.fecha_inicio from gnral_periodos gp WHERE gp.id_periodo= ?', [$id_periodo]);
-        $fecha_nuevo=($fecha_nuevo->fecha_inicio);
+        $fecha_nuevo=$fecha_nuevo?->fecha_inicio;
 
         $docentes= DB::select('select DISTINCT h.id_personal, h.id_horario_profesor, p.nombre, h.aprobado,
             p.rfc, p.clave,p.fch_ingreso_tesvb,gf.descripcion,fch_recontratacion
@@ -1787,11 +1787,11 @@ select DISTINCT hrs_actividades_extras.id_hrs_actividad_extra idmat,hrs_horario_
         $id_periodo=Session::get('periodotrabaja');
         $id_carrera=Session::get('carrera');
         $carrera=DB::selectOne('select gnral_carreras.nombre from gnral_carreras where id_carrera= ?', [$id_carrera]);
-        $carrera=($carrera->nombre);
+        $carrera=$carrera?->nombre;
 
         $periodo=DB::selectOne('select gnral_periodos.periodo fecha,gnral_periodos.fecha_inicio,
         gnral_periodos.fecha_termino from gnral_periodos where id_periodo= ?', [$id_periodo]);
-        $periodo=($periodo->fecha);
+        $periodo=$periodo?->fecha;
 
         $pdf=new PDF_PdfHorariosController($orientation='L',$unit='mm',$format='Letter');
         $pdf_aux=new PDF_PdfHorariosController($orientation='L',$unit='mm',$format='Letter');

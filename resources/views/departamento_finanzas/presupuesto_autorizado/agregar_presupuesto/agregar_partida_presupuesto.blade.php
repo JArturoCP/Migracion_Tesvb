@@ -75,8 +75,8 @@
                 <th class="tw:bg-sky-100 tw:dark:bg-sky-500/15 tw:text-gray-800 tw:dark:text-white/90">Noviembre</th>
                 <th class="tw:bg-sky-100 tw:dark:bg-sky-500/15 tw:text-gray-800 tw:dark:text-white/90">Diciembre</th>
                 @if($estado_presupuesto == 0)
-                <th></th>
-                <th></th>
+                <th>Editar</th>
+                <th>Eliminar</th>
                 @endif
             </tr>
 
@@ -97,29 +97,10 @@
                 <th class="tw:text-right">{{number_format($total_octubre, 2, '.', ',') }}</th>
                 <th class="tw:text-right">{{number_format($total_noviembre, 2, '.', ',') }}</th>
                 <th class="tw:text-right">{{number_format($total_diciembre, 2, '.', ',') }}</th>
-            </tr>
-            <tr>
-
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
-                <td class="tw:text-right"></td>
                 @if($estado_presupuesto == 0)
-                <td class="tw:text-center">Editar</td>
-                <td class="tw:text-center">Eliminar</td>
-                    @else
-                    @endif
+                    <th></th>
+                    <th></th>
+                @endif
             </tr>
             @foreach($array_partidas as $partida)
             <tr>

@@ -1,7 +1,10 @@
-@extends('tutorias.app_tutorias')
+@extends('layouts.panel')
+@include('tutorias.partials.recursos_panel', ['graficas' => true])
 @section('content')
+<div class="tw-pantalla">
 <form>
-    <table class="table table-bordered">
+    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
         <thead>
             <th>Total alumnos</th>
             <th>Hombres</th>
@@ -23,13 +26,17 @@
             <td>{{$datos_a->etina}}</td>
         </tbody>
     </table>
-    <table class="table table-bordered">
+</div>
+    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-bordes">
         <tr>
             <th><label for="busqueda">Buscar:</label></th>
             <td><input type="text" id="busqueda" name="busqueda" value="" oninput="buscar()"></td>
         </tr>
     </table>
-    <table  class="table table-bordered">
+</div>
+    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table  class="tw-tabla tw-tabla-bordes">
         <thead>
             <th>Genero </th>
             <th>Discapacidad</th>
@@ -37,7 +44,7 @@
         </thead>
         <tbody>
             <td>
-                <table class="table table-borderless">
+                <table class="table-borderless tw-tabla">
                     <thead>
                         <th>M</th>
                         <th>F</th>
@@ -51,9 +58,11 @@
                         </td>
                     </tbody>
                 </table>
+</div>
             </td>
             <td>
-                <table class="table table-borderless">
+                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="table-borderless tw-tabla">
                     <thead>
                     <th>Si</th>
                     <th>No</th>
@@ -67,10 +76,12 @@
                     </td>
                     </tbody>
                 </table>
+</div>
             </td>
 
             <td>
-                <table class="table table-borderless">
+                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table class="table-borderless tw-tabla">
                     <thead>
                     <th>SOLTERO</th>
                     <th>CASADO</th>
@@ -92,13 +103,15 @@
                     </td>
                     </tbody>
                 </table>
+</div>
             </td>
         </tbody>
     </table>
 
         {{--<button type="button" onclick="buscar()">Buscar</button>--}}
 	</form>
-	<table id="tabla" class='table table-bordered table-responsive-lg'>
+	<div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+<table id="tabla" class='table-responsive-lg tw-tabla tw-tabla-bordes'>
 		<thead>
 			<tr>
                 <th>Cuenta</th>
@@ -116,6 +129,7 @@
 			<!-- Los resultados de la búsqueda se mostrarán aquí -->
 		</tbody>
 	</table>
+</div>
 <script type="text/javascript">
 var cadena = '{{$json}}';
 cadena = cadena.replace(/&quot;/g,'"');
@@ -238,6 +252,7 @@ function buscaFiltros(datos){
 buscar();
 </script>
 
+</div>
 @endsection
 
 

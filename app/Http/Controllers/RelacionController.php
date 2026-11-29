@@ -19,7 +19,7 @@ class RelacionController extends Controller
     {
         $id_periodo=Session::get('periodotrabaja');
         $periodo=DB::selectOne('select gnral_periodos.periodo from gnral_periodos where gnral_periodos.id_periodo= ?', [$id_periodo]);
-        $periodo=($periodo->periodo);
+        $periodo=$periodo?->periodo;
 
         $jefe_division=session()->has('jefe_division')?session()->has('jefe_division'):false;
         $directivo=session()->has('directivo')?session()->has('directivo'):false;
@@ -50,9 +50,9 @@ class RelacionController extends Controller
         $id_periodo=Session::get('periodotrabaja');
 
         $periodo=DB::selectOne('select gnral_periodos.periodo from gnral_periodos where gnral_periodos.id_periodo= ?', [$id_periodo]);
-        $periodo=($periodo->periodo);
+        $periodo=$periodo?->periodo;
         $ncarrera=DB::selectOne('select gnral_carreras.nombre from gnral_carreras where gnral_carreras.id_carrera= ?', [$id_carrera]);
-        $ncarrera=($ncarrera->nombre);
+        $ncarrera=$ncarrera?->nombre;
 
         $docentes=DB::select('select DISTINCT gnral_horarios.id_personal,gnral_personales.clave,gnral_personales.nombramiento,gnral_personales.fch_ingreso_tesvb,  gnral_horarios.id_horario_profesor, gnral_personales.nombre,gnral_personales.horas_maxima,hrs_situaciones.abrevia,hrs_rhps.id_cargo
             FROM gnral_horarios, gnral_horas_profesores, hrs_rhps, gnral_personales,gnral_periodo_carreras,gnral_periodos,gnral_carreras,hrs_situaciones
@@ -191,7 +191,7 @@ class RelacionController extends Controller
                             hrs_horario_extra_clase.id_extra_clase=hrs_extra_clase.id_extra_clase AND
                             hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
                             hrs_act_extra_clases.id_hrs_actividad_extra=hrs_actividades_extras.id_hrs_actividad_extra ', [$id_periodo, $id_carrera, $materia->mpf, $docente->id_personal]);
-                        $hrs_extra=($hrs_extra->T);
+                        $hrs_extra=$hrs_extra?->T;
                         $materia->T=$hrs_extra;
 
 
@@ -236,7 +236,7 @@ class RelacionController extends Controller
                 if($casoc->caso==0)
                     $casoc=" ";
                 else
-                $casoc=($casoc->caso);
+                $casoc=$casoc?->caso;
 
                 if($causac->id==0)
                     $causac=" ";
@@ -248,12 +248,12 @@ class RelacionController extends Controller
                 if($casoc->caso=="")
                 {
                     $casoc="0";
-                    $causac=($causac->id);
+                    $causac=$causac?->id;
                 }
                 else
                 {
-                    $casoc=($casoc->caso);
-                    $causac=($causac->id);
+                    $casoc=$casoc?->caso;
+                    $causac=$causac?->id;
                 }
             }
 
@@ -280,6 +280,10 @@ class RelacionController extends Controller
             else if($docente->id_cargo==11)
             {
                 $nombre['codigo']='E13012';
+            }
+            else
+            {
+                $nombre['codigo']='';
             }
 
             $nombre['clave']= $docente->clave;
@@ -317,12 +321,12 @@ else if($directivo==true)
             {
                 $id_periodo=Session::get('periodotrabaja');
                 $periodo = DB::selectOne('select gnral_periodos.periodo from gnral_periodos where gnral_periodos.id_periodo= ?', [$id_periodo]);
-                $periodo=($periodo->periodo);
+                $periodo=$periodo?->periodo;
 
                 $id_carrera=Session::get('carrera_aa');
 
                 $ncarrera=DB::selectOne('select gnral_carreras.nombre from gnral_carreras where gnral_carreras.id_carrera= ?', [$id_carrera]);
-                $ncarrera=($ncarrera->nombre);
+                $ncarrera=$ncarrera?->nombre;
 
                $docentes=DB::select('select DISTINCT gnral_horarios.id_personal,gnral_personales.clave,gnral_personales.nombramiento,gnral_personales.fch_ingreso_tesvb,  gnral_horarios.id_horario_profesor, gnral_personales.nombre,gnral_personales.horas_maxima,hrs_situaciones.abrevia,hrs_rhps.id_cargo
             FROM gnral_horarios, gnral_horas_profesores, hrs_rhps, gnral_personales,gnral_periodo_carreras,gnral_periodos,gnral_carreras,hrs_situaciones
@@ -439,7 +443,7 @@ else if($directivo==true)
                             hrs_horario_extra_clase.id_extra_clase=hrs_extra_clase.id_extra_clase AND
                             hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
                             hrs_act_extra_clases.id_hrs_actividad_extra=hrs_actividades_extras.id_hrs_actividad_extra ', [$id_periodo, $id_carrera, $materia->mpf, $docente->id_personal]);
-                        $hrs_extra=($hrs_extra->T);
+                        $hrs_extra=$hrs_extra?->T;
                         $materia->T=$hrs_extra;
 
                         $grupos=DB::select('select DISTINCT hrs_extra_clase.grupo
@@ -482,7 +486,7 @@ else if($directivo==true)
                 if($casoc->caso==0)
                     $casoc=" ";
                 else
-                $casoc=($casoc->caso);
+                $casoc=$casoc?->caso;
 
                 if($causac->id==0)
                     $causac=" ";
@@ -512,6 +516,10 @@ else if($directivo==true)
             else if($docente->id_cargo==11)
             {
                 $nombre['codigo']='E13012';
+            }
+            else
+            {
+                $nombre['codigo']='';
             }
 
 
