@@ -132,7 +132,7 @@ it('el botón de periodo del header aparece solo con las condiciones del menú o
     'residencias con unidad 5' => ['residencias', ['unidad' => 5], false],
 ]);
 
-it('el botón de periodo muestra el periodo abreviado y abre el modal', function () {
+it('el botón de periodo muestra el periodo abreviado y abre el menú de periodos', function () {
     $this->actingAs(EscenariosPanel::preparar('directivo', []));
     session(['nombre_periodo' => 'AGOSTO 2026-ENERO 2027']);
 
@@ -140,5 +140,8 @@ it('el botón de periodo muestra el periodo abreviado y abre el modal', function
 
     expect($header)->toContain('AGO 2026 – ENE 2027')
         ->toContain('title="Cambiar periodo"')
-        ->toContain("\$dispatch('abrir-periodos')");
+        // desde 4f45d59 (selector de periodos) el botón abre un menú desplegable en lugar del modal
+        ->toContain('aria-controls="panel-periodos-menu"')
+        ->toContain('id="panel-periodos-menu"')
+        ->toMatch('/href="[^"]*\/periodo\/\d+"/');
 });
