@@ -172,6 +172,11 @@
   --color-brand-900: #3a0b16;
   --color-brand-950: #22050c;
 
+  /* Colores exactos del logo del TESVB (public/img/TESVB.png): guinda y dorado. El guinda claro es para modo oscuro. */
+  --color-tesvb-guinda: #a11d35;
+  --color-tesvb-guinda-claro: #c2304f;
+  --color-tesvb-dorado: #cd9856;
+
   --shadow-theme-md:
     0px 4px 8px -2px rgba(16, 24, 40, 0.1),
     0px 2px 4px -2px rgba(16, 24, 40, 0.06);

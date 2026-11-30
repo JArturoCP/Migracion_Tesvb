@@ -3,7 +3,7 @@
     Finanzas, Titulación, Residencias, Centro de Cómputo y Recursos Humanos. Datos: App\Services\Panel\DatosEscolares
     (vía PanelInicioComposer), en $tablero. Todo es del PERIODO seleccionado. Solo conteos y agregados por estado,
     carrera, semestre y periodo: sin nombres, cuentas, CURP ni otros datos de los alumnos.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/escolar/encabezado).
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/escolar/encabezado).
     Ver docs/DASHBOARD_ESCOLARES.md.
 --}}
 @if($tablero === null)

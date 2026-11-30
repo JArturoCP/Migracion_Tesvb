@@ -2,7 +2,7 @@
     Dashboard de RESIDENCIAS PROFESIONALES (sesión "residencia"). Mismo acomodo y parciales que los de Planeación y
     Consultas, Finanzas y Titulación. Datos: App\Services\Panel\DatosResidencia (vía PanelInicioComposer), en $tablero.
     Todo es del PERIODO seleccionado. Sin datos personales de alumnos, asesores ni empresas: solo conteos y agregados.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/residencia/encabezado).
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/residencia/encabezado).
     Ver docs/DASHBOARD_RESIDENCIA.md.
 --}}
 @if($tablero === null)

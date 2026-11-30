@@ -3,7 +3,7 @@
     dashboards del personal. Datos: App\Services\Panel\DatosDesarrollo (vía PanelInicioComposer), en $tablero. Todo es
     del PERIODO seleccionado. Solo conteos y agregados: el AVANCE de la evaluación docente (cuántos alumnos evaluaron),
     nunca resultados ni comentarios de un docente; sin nombres de alumnos ni detalle de los casos de PIASE.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/desarrollo/encabezado); el aviso
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/desarrollo/encabezado); el aviso
     de retícula de $jefe_division sigue en el bloque de avisos. Ver docs/DASHBOARD_DESARROLLO.md.
 --}}
 @if($tablero === null)

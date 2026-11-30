@@ -3,7 +3,7 @@
     Finanzas, Titulación y Residencias. Datos: App\Services\Panel\DatosComputo (vía PanelInicioComposer), en $tablero.
     Calificar y laboratorios son del PERIODO seleccionado; apartados y mantenimiento, del AÑO en curso; las cuentas, del
     total. Sin datos personales (ni correos ni nombres): solo conteos y agregados.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/computo/encabezado).
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/computo/encabezado).
     Ver docs/DASHBOARD_COMPUTO.md.
 --}}
 @if($tablero === null)

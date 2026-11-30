@@ -141,6 +141,9 @@
 		@php($encabezadoPersonal = in_array($perfilTablero, ['consultas', 'finanzas', 'titulacion', 'residencia', 'computo', 'rh', 'escolar', 'desarrollo', 'jefe_division', 'docente'], true))
 		@if($encabezadoPersonal)
 			@include('panel.dashboard.' . $perfilTablero . '.encabezado')
+		@elseif($perfilTablero === 'directivo')
+			{{-- Directivo: mismo encabezado; conserva debajo sus avisos (retícula y mensaje general) como antes. --}}
+			@include('panel.dashboard.directivo.encabezado')
 		@else
 			@include('panel.dashboard.bienvenida', ['nombre' => Session::get('nombre'), 'periodo' => 'Periodo actual: ' . Session::get('nombre_periodo')])
 		@endif

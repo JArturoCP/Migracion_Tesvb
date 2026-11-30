@@ -1,7 +1,7 @@
 {{--
     Dashboard de PLANEACIÓN Y CONSULTAS (sesión "consultas"). Mismo acomodo y parciales que el del directivo.
     Datos: App\Services\Panel\DatosConsultas (vía App\View\Composers\PanelInicioComposer), en $tablero.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/consultas/encabezado).
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/consultas/encabezado).
     Las celdas van directo dentro del grid de panel/inicio.blade.php. Ver docs/DASHBOARD_CONSULTAS.md.
 --}}
 @if($tablero === null)

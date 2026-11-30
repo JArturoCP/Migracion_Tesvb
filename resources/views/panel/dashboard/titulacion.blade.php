@@ -3,7 +3,7 @@
     Datos: App\Services\Panel\DatosTitulacion (vía App\View\Composers\PanelInicioComposer), en $tablero.
     Los pendientes y las etapas son el estado actual del proceso (las tablas ti_* no tienen periodo escolar); las gráficas por
     mes usan el año calendario. Sin datos personales de los alumnos: solo conteos y agregados.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/titulacion/encabezado).
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/titulacion/encabezado).
     Ver docs/DASHBOARD_TITULACION.md.
 --}}
 @if($tablero === null)

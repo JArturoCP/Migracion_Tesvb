@@ -5,7 +5,7 @@
     (catálogos) y el AVANCE de su evaluación: sin nombres, cuentas ni calificaciones por alumno.
     Los accesos rápidos siguen las MISMAS condiciones del sidebar (p. ej. con id_unidad_admin no aparecen Calificaciones,
     Resultados de evaluación ni Tutorías). La sección de tutor solo se dibuja si es tutor en el periodo.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/docente/encabezado); los avisos
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/docente/encabezado); los avisos
     (men, fecha de complementarias, PIASE) siguen en el bloque de avisos. Ver docs/DASHBOARD_DOCENTE.md.
 --}}
 @if($tablero === null)
