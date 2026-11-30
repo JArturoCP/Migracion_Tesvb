@@ -2,9 +2,11 @@
     Tarjetas de métricas (TailAdmin: ecommerce-metrics.html).
     $metricas: lista de ['etiqueta', 'valor' (int|null), 'anterior' (int|null), 'periodo_anterior', 'icono', 'clave'].
     El porcentaje compara con el periodo anterior solo si ese valor existe y es mayor que 0.
-    Opcional: 'formato' => 'moneda' muestra el valor (y el anterior) como pesos con 2 decimales ($1,234.50).
+    Opcional: 'formato' => 'moneda' muestra el valor (y el anterior) como pesos con 2 decimales ($1,234.50);
+    'formato' => 'decimal', con un decimal (74.4). 'texto' (string) se muestra en lugar de un número (p. ej. un nombre) y
+    'nota' (string) es una línea pequeña bajo el valor. Sin estas claves, la tarjeta es la de siempre.
 --}}
-<?php $formatoMetrica = fn ($m, $v) => ($m['formato'] ?? null) === 'moneda' ? '$' . number_format($v, 2) : number_format($v); ?>
+<?php $formatoMetrica = fn ($m, $v) => match ($m['formato'] ?? null) { 'moneda' => '$' . number_format($v, 2), 'decimal' => number_format($v, 1), default => number_format($v) }; ?>
 <div class="tw:grid tw:grid-cols-1 tw:gap-4 tw:sm:grid-cols-2 tw:md:gap-6">
     @foreach($metricas as $m)
         <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:p-5 tw:md:p-6 tw:dark:border-gray-800 tw:dark:bg-white/3" data-panel-metrica="{{ $m['clave'] }}">
@@ -15,10 +17,15 @@
             <div class="tw:mt-5 tw:flex tw:items-end tw:justify-between tw:gap-3">
                 <div>
                     <span class="tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">{{ $m['etiqueta'] }}</span>
-                    @if($m['valor'] === null)
+                    @if(isset($m['texto']))
+                        <h4 class="tw:mt-2 tw:text-lg tw:font-bold tw:leading-snug tw:text-gray-800 tw:dark:text-white/90" data-panel-valor>{{ $m['texto'] }}</h4>
+                    @elseif($m['valor'] === null)
                         <h4 class="tw:mt-2 tw:text-title-sm tw:font-bold tw:text-gray-400 tw:dark:text-gray-500" data-panel-valor>Sin datos</h4>
                     @else
                         <h4 class="tw:mt-2 tw:text-title-sm tw:font-bold tw:text-gray-800 tw:dark:text-white/90" data-panel-valor>{{ $formatoMetrica($m, $m['valor']) }}</h4>
+                    @endif
+                    @if(isset($m['nota']))
+                        <p class="tw:mt-1 tw:text-xs tw:text-gray-500 tw:dark:text-gray-400" data-panel-nota>{{ $m['nota'] }}</p>
                     @endif
                 </div>
 

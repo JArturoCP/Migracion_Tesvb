@@ -103,9 +103,13 @@
     <div class="tw:grid tw:grid-cols-12 tw:gap-4 tw:md:gap-6">
 
         @if($profesor_ingles)
-            <div class="ingles-estudiante tw:col-span-12">
-                @include('ingles.inicio_ingles.partials.bienvenida', ['nombre' => session('nombre_ingles')])
-            </div>
+            {{-- Profesor de inglés: el encabezado común de los dashboards (panel/dashboard/encabezado) con sus mismos datos. --}}
+            @include('panel.dashboard.encabezado', [
+                'tituloId' => 'ingles-bienvenida',
+                'nombreEncabezado' => session('nombre_ingles'),
+                'identidad' => 'Profesor de Inglés',
+                'meta' => ['Periodo de Inglés' => filled($nombre_periodo) ? $nombre_periodo : 'No disponible'],
+            ])
         @else
             @include('panel.dashboard.bienvenida', [
                 'nombre' => ($palumno || $unidad == 19) ? $nombre : null,

@@ -185,7 +185,81 @@ const opcionesDona = ({ etiquetas, valores }) => ({
     tooltip: { y: { formatter: (val) => Number(val).toLocaleString('es-MX') } },
 });
 
-const constructores = { barras: opcionesBarras, radial: opcionesRadial, linea: (d) => opcionesLinea(d), dona: opcionesDona };
+// Barras HORIZONTALES (dashboard del alumno): para nombres largos (materias). El nombre completo va a la izquierda en
+// varias líneas (sin girar, cortar ni scroll horizontal); el valor, al final de la barra. Mismo guinda que "barras";
+// en modo oscuro, un guinda más claro. datos: { serie, categorias, valores, maximo? (tope del eje, p. ej. 100) }.
+const lineasEtiqueta = (texto, ancho = 20) => {
+    const lineas = [];
+    String(texto).split(/\s+/).forEach((palabra) => {
+        const ultima = lineas[lineas.length - 1];
+        if (ultima !== undefined && (ultima + ' ' + palabra).length <= ancho) {
+            lineas[lineas.length - 1] = ultima + ' ' + palabra;
+        } else {
+            lineas.push(palabra);
+        }
+    });
+    return lineas;
+};
+
+const opcionesBarrasH = ({ serie, categorias, valores, maximo }) => {
+    const etiquetas = categorias.map((c) => lineasEtiqueta(c));
+    const renglones = etiquetas.reduce((total, l) => total + Math.max(l.length, 2), 0);
+    const [claro, oscuro] = esOscuro() ? ['#E8B4BE', '#C25A6D'] : ['#C25A6D', '#8F1D32'];
+    return {
+        colors: [oscuro],
+        chart: { fontFamily: fuente, animations: animaciones, type: 'bar', height: Math.max(180, renglones * 17 + 50), toolbar: { show: false } },
+        plotOptions: {
+            bar: { horizontal: true, barHeight: '62%', borderRadius: 6, borderRadiusApplication: 'end', dataLabels: { position: 'top' } },
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: (val) => numero(val),
+            offsetX: 30,
+            style: { fontSize: '12px', fontFamily: fuente, fontWeight: 500, colors: [esOscuro() ? '#E5E7EB' : '#364153'] },
+            dropShadow: { enabled: false },
+        },
+        stroke: { show: false },
+        series: [{ name: serie, data: valores }],
+        xaxis: {
+            categories: etiquetas,
+            min: 0,
+            // 12 % de aire a la derecha para que el valor de la barra más larga no se corte.
+            max: (maximo ?? Math.max(...valores)) * 1.12 || 1,
+            tickAmount: 4,
+            axisBorder: { show: false },
+            axisTicks: { show: false },
+            labels: { show: false },
+        },
+        yaxis: {
+            labels: {
+                maxWidth: 240,
+                offsetX: -4,
+                style: { fontSize: '12px', fontFamily: fuente, colors: [esOscuro() ? '#D1D5DB' : '#364153'] },
+            },
+        },
+        legend: { show: false },
+        grid: {
+            borderColor: esOscuro() ? '#2A2A2E' : '#F3F4F6',
+            strokeDashArray: 0,
+            padding: { left: 12, right: 44 },
+            xaxis: { lines: { show: true } },
+            yaxis: { lines: { show: false } },
+        },
+        fill: {
+            type: 'gradient',
+            gradient: {
+                type: 'horizontal', shadeIntensity: 1, opacityFrom: 1, opacityTo: 1, stops: [0, 100],
+                colorStops: [{ offset: 0, color: claro, opacity: 1 }, { offset: 100, color: oscuro, opacity: 1 }],
+            },
+        },
+        tooltip: {
+            x: { formatter: (val, { dataPointIndex }) => categorias[dataPointIndex] ?? val },
+            y: { formatter: (val) => numero(val) },
+        },
+    };
+};
+
+const constructores = { barras: opcionesBarras, 'barras-h': opcionesBarrasH, radial: opcionesRadial, linea: (d) => opcionesLinea(d), dona: opcionesDona };
 
 export default async function iniciarGraficas() {
     const contenedores = document.querySelectorAll('[data-grafica]');

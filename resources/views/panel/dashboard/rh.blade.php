@@ -3,7 +3,7 @@
     Consultas, Finanzas, Titulación, Residencias y Centro de Cómputo. Datos: App\Services\Panel\DatosRecursosHumanos (vía
     PanelInicioComposer), en $tablero. Oficios, incidencias y evidencias son del AÑO en curso (las bandejas por validar,
     de todo lo pendiente); personal y plantilla, del estado actual. Solo conteos y agregados por catálogo: sin nombres,
-    RFC, domicilios ni otros datos personales. El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php
+    RFC, domicilios ni otros datos personales. El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php
     (panel/dashboard/rh/encabezado). Ver docs/DASHBOARD_RH.md.
 --}}
 @if($tablero === null)

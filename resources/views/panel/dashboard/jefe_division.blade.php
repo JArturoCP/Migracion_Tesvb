@@ -3,7 +3,7 @@
     que los demás dashboards del personal. Datos: App\Services\Panel\DatosJefeDivision (vía PanelInicioComposer), en
     $tablero: SOLO de su carrera (session('carrera'), validada contra gnral_jefes_periodos) y del PERIODO seleccionado.
     Solo conteos y porcentajes: sin nombres, calificaciones individuales ni resultados de la evaluación de un docente.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/jefe_division/encabezado); el aviso
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/jefe_division/encabezado); el aviso
     de retícula y el aviso general siguen en el bloque de avisos. Ver docs/DASHBOARD_JEFE_DIVISION.md.
 --}}
 @if($tablero === null)

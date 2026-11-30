@@ -1,10 +1,10 @@
 {{--
     Encabezado del dashboard del JEFE DE DIVISIÓN: el encabezado común del personal
-    (panel/dashboard/personal/encabezado → x-panel.hero, el mismo de los demás dashboards) con los datos de este rol,
+    (panel/dashboard/encabezado → x-panel.hero-institucional, el mismo de los demás dashboards) con los datos de este rol,
     incluida la carrera de la sesión (session('nombre_carrera'), la misma que muestran sus módulos y el selector).
     $encabezadoPerfil: ['cargo', 'unidad', 'departamento'] de App\Services\Panel\EncabezadoPersonal (vía PanelInicioComposer).
 --}}
-@include('panel.dashboard.personal.encabezado', [
+@include('panel.dashboard.encabezado', [
     'tituloId' => 'jefe-division-saludo',
     'identidad' => ($encabezadoPerfil['departamento'] ?? null) ?: 'Jefatura de División',
     'meta' => [

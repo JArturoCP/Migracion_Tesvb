@@ -3,7 +3,7 @@
     Datos: App\Services\Panel\DatosFinanzas (vía App\View\Composers\PanelInicioComposer), en $tablero.
     Base temporal: el EJERCICIO FISCAL ($tablero['anio'] = date('Y'); anteproyecto = año + 1), igual que las pantallas
     de presupuesto; no depende del periodo escolar. Montos en pesos (MXN) con 2 decimales.
-    El encabezado (x-panel.hero) va arriba, en panel/inicio.blade.php (panel/dashboard/finanzas/encabezado).
+    El encabezado (x-panel.hero-institucional) va arriba, en panel/inicio.blade.php (panel/dashboard/finanzas/encabezado).
     Ver docs/DASHBOARD_FINANZAS.md.
 --}}
 @if($tablero === null)
