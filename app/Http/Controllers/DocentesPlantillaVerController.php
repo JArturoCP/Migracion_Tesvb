@@ -198,48 +198,15 @@ class DocentesPlantillaVerController extends Controller
         hrs_horario_extra_clase.id_aula=hrs_aulas.id_aula', [$id_periodo, $id_profesor, $id_periodo, $id_profesor, $id_periodo, $id_profesor, $id_periodo, $id_profesor]);
         //dd($horarios_doc);
 
-        $vista_clase=DB::statement('create or replace view clase as (select COUNT(gnral_carreras.id_carrera)num,
-        gnral_carreras.nombre,gnral_carreras.id_carrera
-        FROM gnral_horarios,gnral_horas_profesores,gnral_materias_perfiles,hrs_rhps,gnral_materias,gnral_periodo_carreras,
-        gnral_periodos,gnral_carreras WHERE
-        gnral_periodos.id_periodo= ? AND
-        gnral_horarios.id_personal= ? AND
-        gnral_periodo_carreras.id_periodo_carrera=gnral_horarios.id_periodo_carrera AND
-        gnral_carreras.id_carrera=gnral_periodo_carreras.id_carrera AND
-        gnral_periodos.id_periodo=gnral_periodo_carreras.id_periodo AND
-        hrs_rhps.id_hrs_profesor=gnral_horas_profesores.id_hrs_profesor AND
-        gnral_horarios.id_horario_profesor=gnral_horas_profesores.id_horario_profesor AND
-        gnral_materias_perfiles.id_materia_perfil=gnral_horas_profesores.id_materia_perfil AND
-        gnral_materias_perfiles.id_materia=gnral_materias.id_materia group by gnral_carreras.id_carrera,nombre) ', [$id_periodo, $id_profesor]);
+        $ver_totales = collect($horarios_doc)->groupBy('id_carrera')->map(function ($horas, $idCarrera) {
+            return (object) [
+                'id_carrera' => $idCarrera,
+                'nombre' => $horas->first()->carrera,
+                'sumaa' => $horas->count(),
+            ];
+        })->values()->all();
+        $ssuma = count($horarios_doc);
 
-        $vista_extra=DB::statement('create or replace view extra_clase as
-            (select COUNT(gnral_carreras.id_carrera) num,gnral_carreras.nombre carrera,gnral_carreras.id_carrera FROM
-                gnral_horarios,hrs_extra_clase,hrs_horario_extra_clase,hrs_act_extra_clases,gnral_periodos,
-                gnral_periodo_carreras,gnral_carreras WHERE gnral_periodos.id_periodo= ? AND
-                gnral_horarios.id_personal= ? AND
-                hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
-                hrs_extra_clase.id_horario_profesor=gnral_horarios.id_horario_profesor AND
-                gnral_carreras.id_carrera=gnral_periodo_carreras.id_carrera AND
-                gnral_periodo_carreras.id_periodo_carrera=gnral_horarios.id_periodo_carrera AND
-                gnral_periodos.id_periodo=gnral_periodo_carreras.id_periodo AND
-                hrs_horario_extra_clase.id_extra_clase=hrs_extra_clase.id_extra_clase
-                group by gnral_carreras.id_carrera,nombre)', [$id_periodo, $id_profesor]);
-
-        $ver_totales=DB::select('select clase.id_carrera,clase.nombre, (clase.num+extra_clase.num)sumaa
-            from clase JOIN extra_clase ON clase.id_carrera=extra_clase.id_carrera
-            UNION select clase.id_carrera,clase.nombre, (clase.num+0)sumaa from
-            clase LEFT OUTER JOIN extra_clase ON clase.id_carrera=extra_clase.id_carrera WHERE
-            clase.id_carrera not in (select extra_clase.id_carrera from extra_clase)
-            UNION select extra_clase.id_carrera,extra_clase.carrera, (extra_clase.num+0)sumaa from
-            extra_clase LEFT OUTER JOIN clase ON clase.id_carrera=extra_clase.id_carrera WHERE
-            extra_clase.id_carrera not in (select clase.id_carrera from clase) ');
-
-            $tam=count($ver_totales);
-            $ssuma=0;
-            for ($i=0; $i < $tam; $i++)
-            {
-                $ssuma+=$ver_totales[$i]->sumaa;
-            }
             return view('plantilla.partialsh.partial_ver_horarios',
                 compact('ssuma','ver_totales','horarios_doc','semanas','nombre'));
     }

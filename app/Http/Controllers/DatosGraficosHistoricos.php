@@ -17,66 +17,27 @@ class DatosGraficosHistoricos extends Controller
 
     public function index()
     {
-        $periodo=Session::get('periodo_actual');
-        $carreras=DB::select('select gnral_carreras.nombre from gnral_carreras');
+        $periodo = Session::get('periodo_actual');
+        $carreras = DB::table('gnral_carreras')->orderBy('id_carrera')->get(['id_carrera', 'nombre']);
+        $registros = DB::table('actcomple_registro_alumnos as registro')
+            ->join('gnral_alumnos as alumno', 'alumno.cuenta', '=', 'registro.cuenta')
+            ->join('actcomple_docente_actividad as asignacion', 'asignacion.id_docente_actividad', '=', 'registro.id_docente_actividad')
+            ->where('registro.id_periodo', $periodo)
+            ->where('asignacion.id_periodo', $periodo)
+            ->where('registro.liberacion', 1)
+            ->selectRaw('alumno.id_carrera, alumno.genero, COUNT(DISTINCT registro.id_registro_alumno) AS total')
+            ->groupBy('alumno.id_carrera', 'alumno.genero')
+            ->get()
+            ->keyBy(fn ($registro) => $registro->id_carrera . $registro->genero);
 
-        $numero_carreras=count($carreras);
-        $arregloF="[";
-        $arregloM="[";
-        for ($i=0; $i < $numero_carreras ; $i++)
-        {
-            $carrera=$carreras[$i]->nombre;
-                $f="F";
-                $M="M";
-
-                $datos_mujeres=DB::selectOne('select DISTINCT count(datos_gra_historicos.id_registro_alumno) numero
-                                                from datos_gra_historicos,actividades_complementarias,actcomple_docente_actividad,actcomple_registro_alumnos,gnral_carreras,gnral_periodos,gnral_alumnos
-                                                where gnral_alumnos.genero=?
-                                                and actcomple_docente_actividad.id_actividad_comple=actividades_complementarias.id_actividad_comple
-                                                and actcomple_registro_alumnos.id_docente_actividad=actcomple_docente_actividad.id_docente_actividad
-                                                and actcomple_registro_alumnos.id_registro_alumno=datos_gra_historicos.id_registro_alumno
-                                                and actcomple_registro_alumnos.id_periodo=gnral_periodos.id_periodo
-                                                 and actcomple_docente_actividad.id_periodo= ?
-                                                and datos_gra_historicos.cuenta=gnral_alumnos.cuenta
-                                                and gnral_carreras.id_carrera=gnral_alumnos.id_carrera
-                                                and gnral_periodos.id_periodo= ?
-                                                and gnral_carreras.nombre=?
-                                                GROUP BY(datos_gra_historicos.genero)', [(string) ($f), $periodo, $periodo, (string) ($carrera)]);
-
-
-                $datos_hombres=DB::selectOne('select DISTINCT count(datos_gra_historicos.id_registro_alumno) numero
-                                                from datos_gra_historicos,actividades_complementarias,actcomple_docente_actividad,actcomple_registro_alumnos,gnral_carreras,gnral_periodos,gnral_alumnos
-                                                where gnral_alumnos.genero=?
-                                                and actcomple_docente_actividad.id_actividad_comple=actividades_complementarias.id_actividad_comple
-                                                and actcomple_registro_alumnos.id_docente_actividad=actcomple_docente_actividad.id_docente_actividad
-                                                and actcomple_registro_alumnos.id_registro_alumno=datos_gra_historicos.id_registro_alumno
-                                                and actcomple_registro_alumnos.id_periodo=gnral_periodos.id_periodo
-                                                 and actcomple_docente_actividad.id_periodo= ?
-                                                and datos_gra_historicos.cuenta=gnral_alumnos.cuenta
-                                                and gnral_carreras.id_carrera=gnral_alumnos.id_carrera
-                                                and gnral_periodos.id_periodo= ?
-                                                and gnral_carreras.nombre=?
-                                                GROUP BY(datos_gra_historicos.genero)', [(string) ($M), $periodo, $periodo, (string) ($carrera)]);
-
-
-        $numeromu=isset($datos_mujeres->numero)?$datos_mujeres->numero:0;
-        $numerohombres=isset($datos_hombres->numero)?$datos_hombres->numero:0;
-
-
-        $arregloF.=$numeromu.",";
-        $arregloM.=$numerohombres.",";
-
-        }
-        $arregloF.="]";
-        $arregloM.="]";
-
-
-
-
-        return view('actividades_complementarias.subdireccion.datos_graficos_historicos',
-            compact('carreras','datos_hombres','datos_mujeres','arregloM','arregloF','numero_carreras'));
-
+        return view('actividades_complementarias.subdireccion.datos_graficos_historicos', [
+            'carreras' => $carreras,
+            'numero_carreras' => $carreras->count(),
+            'arregloF' => $carreras->map(fn ($carrera) => (int) ($registros[$carrera->id_carrera . 'F']->total ?? 0))->toJson(),
+            'arregloM' => $carreras->map(fn ($carrera) => (int) ($registros[$carrera->id_carrera . 'M']->total ?? 0))->toJson(),
+        ]);
     }
+
     public function create()
     {
         //

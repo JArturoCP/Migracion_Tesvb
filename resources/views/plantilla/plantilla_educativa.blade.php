@@ -72,6 +72,10 @@
 
  @if(isset($ver))
 
+@if (empty($docentes))
+    <x-panel.vacio titulo="Sin personal asignado para esta carrera y cargo en el periodo seleccionado" />
+@endif
+
 @foreach($docentes as $docente)
 <div class="plantilla_c tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2" id="accordion">
   <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">

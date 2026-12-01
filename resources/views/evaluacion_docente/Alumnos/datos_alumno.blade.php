@@ -208,60 +208,9 @@
                         <h3 class="tw:border-t tw:border-gray-100 tw:pt-4 tw:text-sm tw:font-semibold tw:text-gray-900 tw:dark:border-gray-800 tw:dark:text-white/90">Contacto del estudiante</h3>
                         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4">
                             <div class="tw:min-w-0 tw:w-full tw:sm:w-1/2 tw:lg:w-3/12 tw:px-2">
-                                <h4 class="tw:mb-1.5 tw:text-sm tw:font-medium tw:text-gray-800 tw:dark:text-gray-200">Estado civil<b class="tw:text-red-600 tw:dark:text-red-400">*</b></h4>
-                                <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:dark:border-gray-700 tw:dark:bg-gray-900 tw:dark:text-gray-100 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"placeholder="Selecciona una opción" name="estadoalu" >
-                                    @if($existe==0)
-                                        <option disabled selected hidden>Selecciona una opción</option>
-                                        <option  value="SOLTERO">SOLTERO</option>
-                                        <option  value="CASADO">CASADO</option>
-                                        <option  value="DIVORCIADO">DIVORCIADO</option>
-                                        <option  value="UNION LIBRE">UNION LIBRE</option>
-                                        <option  value="VIUDO">VIUDO</option>
-                                    @else
-                                        @if($datos->edo_civil == null)
-                                            <option disabled selected hidden>Selecciona una opción</option>
-                                            <option  value="SOLTERO">SOLTERO</option>
-                                            <option  value="CASADO">CASADO</option>
-                                            <option  value="DIVORCIADO">DIVORCIADO</option>
-                                            <option  value="UNION LIBRE">UNION LIBRE</option>
-                                            <option  value="VIUDO">VIUDO</option>
-
-                                        @elseif($datos->edo_civil=="SOLTERO")
-                                            <option  value="SOLTERO" selected="selected">SOLTERO</option>
-                                            <option  value="CASADO">CASADO</option>
-                                            <option  value="DIVORCIADO">DIVORCIADO</option>
-                                            <option  value="UNION LIBRE">UNION LIBRE</option>
-                                            <option  value="VIUDO">VIUDO</option>
-                                        @endif
-                                        @if($datos->edo_civil=="CASADO")
-                                            <option  value="SOLTERO" >SOLTERO</option>
-                                            <option  value="CASADO" selected="selected">CASADO</option>
-                                            <option  value="DIVORCIADO">DIVORCIADO</option>
-                                            <option  value="UNION LIBRE">UNION LIBRE</option>
-                                            <option  value="VIUDO">VIUDO</option>
-                                        @endif
-                                        @if($datos->edo_civil=="DIVORCIADO")
-                                            <option  value="SOLTERO" >SOLTERO</option>
-                                            <option  value="CASADO" >CASADO</option>
-                                            <option  value="DIVORCIADO" selected="selected">DIVORCIADO</option>
-                                            <option  value="UNION LIBRE">UNION LIBRE</option>
-                                            <option  value="VIUDO">VIUDO</option>
-                                        @endif
-                                        @if($datos->edo_civil=="UNION LIBRE")
-                                            <option  value="SOLTERO" >SOLTERO</option>
-                                            <option  value="CASADO" >CASADO</option>
-                                            <option  value="DIVORCIADO" >DIVORCIADO</option>
-                                            <option  value="UNION LIBRE" selected="selected">UNION LIBRE</option>
-                                            <option  value="VIUDO">VIUDO</option>
-                                        @endif
-                                        @if($datos->edo_civil=="VIUDO")
-                                            <option  value="SOLTERO" >SOLTERO</option>
-                                            <option  value="CASADO" >CASADO</option>
-                                            <option  value="DIVORCIADO" >DIVORCIADO</option>
-                                            <option  value="UNION LIBRE" >UNION LIBRE</option>
-                                            <option  value="VIUDO" selected="selected">VIUDO</option>
-                                        @endif
-                                    @endif
+                                <label for="estadoalu" class="tw:mb-1.5 tw:text-sm tw:font-medium tw:text-gray-800 tw:dark:text-gray-200">Estado civil<b class="tw:text-red-600 tw:dark:text-red-400">*</b></label>
+                                <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:dark:border-gray-700 tw:dark:bg-gray-900 tw:dark:text-gray-100 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="estadoalu" id="estadoalu" required>
+                                    @include('evaluacion_docente.Alumnos.partials.opciones_estado_civil', ['estadoCivil' => old('estadoalu', $datos->edo_civil)])
                                 </select>
 
                             </div>
@@ -726,64 +675,9 @@
                             </select>
                         </div>
                         <div class="tw:min-w-0 tw:w-full tw:sm:w-1/2 tw:lg:w-3/12 tw:px-2">
-                            <h4 class="tw:mb-1.5 tw:text-sm tw:font-medium tw:text-gray-800 tw:dark:text-gray-200">Estado civil<b class="tw:text-red-600 tw:dark:text-red-400">*</b></h4>
-                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:dark:border-gray-700 tw:dark:bg-gray-900 tw:dark:text-gray-100 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11"placeholder="Selecciona una opción" name="estado_civ_t" id="estado_civ_t" >
-                                @if($existe==0)
-                                    <option disabled selected hidden>Selecciona una opción</option>
-                                    <option  value="SOLTERO">SOLTERO</option>
-                                    <option  value="CASADO">CASADO</option>
-                                    <option  value="DIVORCIADO">DIVORCIADO</option>
-                                    <option  value="UNION LIBRE">UNION LIBRE</option>
-                                    <option  value="VIUDO">VIUDO</option>
-                                @else
-                                    @if($datos_t->edo_civil_t == null)
-                                        <option disabled selected hidden>Selecciona una opción</option>
-                                        <option  value="SOLTERO">SOLTERO</option>
-                                        <option  value="CASADO">CASADO</option>
-                                        <option  value="DIVORCIADO">DIVORCIADO</option>
-                                        <option  value="UNION LIBRE">UNION LIBRE</option>
-                                        <option  value="VIUDO">VIUDO</option>
-                                   @elseif($datos_t->edo_civil_t=="SOLTERO")
-                                       <option  value="SOLTERO" selected="selected">SOLTERO</option>
-                                       <option  value="CASADO">CASADO</option>
-                                       <option  value="DIVORCIADO">DIVORCIADO</option>
-                                       <option  value="UNION LIBRE">UNION LIBRE</option>
-                                       <option  value="VIUDO">VIUDO</option>
-                                   @else
-                                       @if($datos_t->edo_civil_t=="CASADO")
-                                           <option  value="SOLTERO" >SOLTERO</option>
-                                           <option  value="CASADO" selected="selected">CASADO</option>
-                                           <option  value="DIVORCIADO">DIVORCIADO</option>
-                                           <option  value="UNION LIBRE">UNION LIBRE</option>
-                                           <option  value="VIUDO">VIUDO</option>
-                                       @else
-                                           @if($datos_t->edo_civil_t=="UNION LIBRE")
-                                               <option  value="SOLTERO" >SOLTERO</option>
-                                               <option  value="CASADO" >CASADO</option>
-                                               <option  value="DIVORCIADO" >DIVORCIADO</option>
-                                               <option  value="UNION LIBRE" selected="selected">UNION LIBRE</option>
-                                               <option  value="VIUDO">VIUDO</option>
-
-                                           @else
-                                               @if($datos_t->edo_civil_t=="DIVORCIADO")
-                                                <option  value="SOLTERO" >SOLTERO</option>
-                                                <option  value="CASADO" >CASADO</option>
-                                                <option  value="DIVORCIADO" selected="selected">DIVORCIADO</option>
-                                                <option  value="UNION LIBRE">UNION LIBRE</option>
-                                                <option  value="VIUDO">VIUDO</option>
-                                                @else
-                                                    @if($datos_t->edo_civil_t=="VIUDO")
-                                                        <option  value="SOLTERO" >SOLTERO</option>
-                                                        <option  value="CASADO" >CASADO</option>
-                                                        <option  value="DIVORCIADO" >DIVORCIADO</option>
-                                                        <option  value="UNION LIBRE" >UNION LIBRE</option>
-                                                        <option  value="VIUDO" selected="selected">VIUDO</option>
-                                                    @endif
-                                                @endif
-                                            @endif
-                                        @endif
-                                    @endif
-                                @endif
+                            <label for="estado_civ_t" class="tw:mb-1.5 tw:text-sm tw:font-medium tw:text-gray-800 tw:dark:text-gray-200">Estado civil<b class="tw:text-red-600 tw:dark:text-red-400">*</b></label>
+                            <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:dark:border-gray-700 tw:dark:bg-gray-900 tw:dark:text-gray-100 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="estado_civ_t" id="estado_civ_t" required>
+                                @include('evaluacion_docente.Alumnos.partials.opciones_estado_civil', ['estadoCivil' => old('estado_civ_t', $datos_t->edo_civil_t)])
                             </select>
                         </div>
                         <div class="tw:min-w-0 tw:w-full tw:sm:w-1/2 tw:lg:w-3/12 tw:px-2">
