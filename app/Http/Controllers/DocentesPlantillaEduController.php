@@ -20,7 +20,7 @@ class DocentesPlantillaEduController extends Controller
         $id_carrera=0;
         $id_cargo=0;
         $carreras = DB::select('select *from gnral_carreras order by nombre');
-        $cargos = DB::select('select *from gnral_cargos order by cargo');
+        $cargos = Gnral_Cargos::opcionesPlantilla();
         $docentes=array();
         return view('plantilla.plantilla_educativa',compact('carreras','cargos','id_carrera','id_cargo','docentes'));
     }
@@ -338,11 +338,16 @@ class DocentesPlantillaEduController extends Controller
 
     public function show($carrera,$id_cargo)
     {
+        $id_cargo = DB::table('gnral_cargos')
+            ->whereRaw('id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL, [$id_cargo])
+            ->min('id_cargo');
+        abort_if($id_cargo === null, 404);
+
         $id_periodo=Session::get('periodotrabaja');
         $id_carrera=$carrera;
         Session::put('carrera_g',$id_carrera);
         $carreras = DB::select('select *from gnral_carreras order by nombre');
-        $cargos = DB::select('select *from gnral_cargos order by cargo');
+        $cargos = Gnral_Cargos::opcionesPlantilla();
 
          $docentes= DB::select('select DISTINCT gnral_horarios.id_personal,gnral_horarios.id_horario_profesor,
             gnral_personales.nombre,
@@ -356,7 +361,7 @@ class DocentesPlantillaEduController extends Controller
             gnral_periodo_carreras.id_carrera=gnral_carreras.id_carrera AND
             gnral_periodo_carreras.id_periodo=gnral_periodos.id_periodo AND
             gnral_carreras.id_carrera= ? AND gnral_periodos.id_periodo= ?
-            AND hrs_rhps.id_cargo= ?
+            AND hrs_rhps.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . '
             AND gnral_horarios.id_personal=gnral_personales.id_personal
             UNION
             SELECT DISTINCT gnral_horarios.id_personal,gnral_horarios.id_horario_profesor,gnral_personales.nombre,
@@ -371,7 +376,7 @@ class DocentesPlantillaEduController extends Controller
             gnral_periodo_carreras.id_periodo=gnral_periodos.id_periodo AND
             gnral_horarios.id_personal=gnral_personales.id_personal AND
             gnral_carreras.id_carrera= ? AND gnral_periodos.id_periodo= ?
-            AND gnral_cargos.id_cargo= ? order by nombre ', [$carrera, $id_periodo, $id_cargo, $carrera, $id_periodo, $id_cargo]);
+            AND gnral_cargos.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . ' order by nombre ', [$carrera, $id_periodo, $id_cargo, $carrera, $id_periodo, $id_cargo]);
 
 
         $datos_docente=array();
@@ -406,7 +411,7 @@ class DocentesPlantillaEduController extends Controller
             hrs_extra_clase,gnral_horarios,gnral_periodo_carreras,hrs_horario_extra_clase,gnral_carreras,gnral_periodos WHERE
             gnral_carreras.id_carrera= ? AND
             gnral_periodos.id_periodo= ? AND gnral_horarios.id_personal= ? AND
-            hrs_horario_extra_clase.id_cargo= ? AND
+            hrs_horario_extra_clase.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . ' AND
             hrs_act_extra_clases.id_hrs_actividad_extra=hrs_actividades_extras.id_hrs_actividad_extra AND
             hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
             hrs_extra_clase.id_horario_profesor=gnral_horarios.id_horario_profesor AND
@@ -436,7 +441,7 @@ class DocentesPlantillaEduController extends Controller
             gnral_materias_perfiles.id_personal= ? AND
             gnral_carreras.id_carrera= ? AND
             gnral_periodos.id_periodo= ? AND
-            hrs_rhps.id_cargo= ? AND
+            hrs_rhps.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . ' AND
             gnral_materias_perfiles.id_materia=gnral_materias.id_materia AND
             gnral_horas_profesores.id_materia_perfil=gnral_materias_perfiles.id_materia_perfil AND
             gnral_horas_profesores.id_horario_profesor=gnral_horarios.id_horario_profesor AND
@@ -502,7 +507,7 @@ class DocentesPlantillaEduController extends Controller
                 gnral_horarios.id_personal= ? AND
                 gnral_periodo_carreras.id_periodo= ? AND gnral_periodo_carreras.id_carrera= ?
                 AND hrs_act_extra_clases.id_hrs_actividad_extra=20005
-                AND hrs_horario_extra_clase.id_cargo= ?
+                AND hrs_horario_extra_clase.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . '
                 AND gnral_horarios.id_periodo_carrera=gnral_periodo_carreras.id_periodo_carrera AND
                 hrs_extra_clase.id_horario_profesor=gnral_horarios.id_horario_profesor
                 AND hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
@@ -522,7 +527,7 @@ class DocentesPlantillaEduController extends Controller
                 gnral_periodo_carreras.id_periodo= ? AND
                 gnral_periodo_carreras.id_carrera= ?
                 AND hrs_act_extra_clases.id_hrs_actividad_extra=20003
-                AND hrs_horario_extra_clase.id_cargo= ?
+                AND hrs_horario_extra_clase.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . '
                 AND hrs_extra_clase.id_horario_profesor=gnral_horarios.id_horario_profesor
                 AND gnral_horarios.id_periodo_carrera=gnral_periodo_carreras.id_periodo_carrera
                 AND hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
@@ -540,7 +545,7 @@ class DocentesPlantillaEduController extends Controller
                 gnral_horarios.id_personal= ? AND
                 gnral_periodo_carreras.id_periodo= ? AND gnral_periodo_carreras.id_carrera= ?
                 AND hrs_act_extra_clases.id_hrs_actividad_extra=20001
-                AND hrs_horario_extra_clase.id_cargo= ?
+                AND hrs_horario_extra_clase.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . '
                 AND gnral_horarios.id_periodo_carrera=gnral_periodo_carreras.id_periodo_carrera
                 AND hrs_extra_clase.id_horario_profesor=gnral_horarios.id_horario_profesor
                 AND hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
@@ -557,7 +562,7 @@ class DocentesPlantillaEduController extends Controller
                 gnral_horarios.id_personal= ? AND
                 gnral_periodo_carreras.id_periodo= ? AND gnral_periodo_carreras.id_carrera= ?
                 AND hrs_act_extra_clases.id_hrs_actividad_extra=20002
-                AND hrs_horario_extra_clase.id_cargo= ? AND
+                AND hrs_horario_extra_clase.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . ' AND
                 hrs_extra_clase.id_horario_profesor=gnral_horarios.id_horario_profesor AND
                 hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND
                 hrs_horario_extra_clase.id_extra_clase=hrs_extra_clase.id_extra_clase AND
@@ -574,7 +579,7 @@ class DocentesPlantillaEduController extends Controller
                 gnral_horarios.id_personal= ? AND
                 gnral_periodo_carreras.id_periodo= ? AND gnral_periodo_carreras.id_carrera= ?
                 AND hrs_act_extra_clases.id_hrs_actividad_extra=20006
-                AND hrs_horario_extra_clase.id_cargo= ?
+                AND hrs_horario_extra_clase.id_cargo IN ' . Gnral_Cargos::IDS_EQUIVALENTES_SQL . '
                 AND gnral_horarios.id_periodo_carrera=gnral_periodo_carreras.id_periodo_carrera
                 AND hrs_extra_clase.id_horario_profesor=gnral_horarios.id_horario_profesor
                 AND hrs_extra_clase.id_act_extra_clase=hrs_act_extra_clases.id_act_extra_clase AND

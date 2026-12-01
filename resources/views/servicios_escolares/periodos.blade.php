@@ -17,6 +17,9 @@
                         <div class="tw:w-full tw:lg:w-4/12 tw:lg:grow tw:px-2 tw:text-center" >
                             <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:text-center">Periodos para evaluar unidades</h3>
                         </div>
+                        <div class="tw:w-full tw:lg:w-2/12 tw:lg:grow tw:px-2 tw:text-right">
+                            <x-panel.boton variante="secundario" :href="url('servicios_escolares/acciones', [$id_docente, $tot_unidades->id_materia, $id_grupo, $id_carrera])">Ver evaluaciones</x-panel.boton>
+                        </div>
 
                     </div>
 
@@ -67,19 +70,23 @@
                                                                                                     ($periodo['id_unidad']==15 ? 'XV' : ' ' )))))))))))))))}}
                                         </strong></td>
 
-                                    @if($periodo['status']==1)
-                                        <?php  $fecha_periodo=date("d-m-Y ",strtotime($periodo['fecha'])) ?>
-                                        <td><strong>{{$fecha_periodo}} </strong>{!! $hoy==$periodo['fecha'] ? '<span class="oi oi-info tooltip-options link tw:text-white tw:bg-orange-700 tw:text-white tw:rounded-full tw:p-1.25" data-toggle="tooltip" data-placement="top" title="La fecha para registrar calificaciones finaliza hoy"></span>' : ''  !!} </td>
-
-                                        @if($periodo['evaluada']==1)
-                                            <td><a href="#!" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" title="Evaluación realizada"><span class="oi oi-check tw:p-1"></span></a></td>
-                                        @elseif($periodo['evaluada']==0)
-                                            <td><a href="#!" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" title="Evaluación pendiente"><span class="oi oi-clock"></span></a></td>
+                                    @php
+                                        $asignado = $periodo['status'] == 1;
+                                        $evaluado = $asignado && $periodo['evaluada'] == 1;
+                                        $estado = !$asignado ? 'Sin fecha asignada' : ($evaluado ? 'Evaluación realizada' : 'Evaluación pendiente');
+                                    @endphp
+                                    <td>
+                                        <strong>{{ $asignado ? date('d-m-Y', strtotime($periodo['fecha'])) : 'No asignado' }}</strong>
+                                        @if ($asignado && $hoy == $periodo['fecha'])
+                                            <small class="tw:text-amber-700 tw:dark:text-amber-400">La captura vence hoy</small>
                                         @endif
-                                    @else
-                                        <td class="tw:text-center"><strong>No asignado</strong></td>
-                                        <td><a href="#!" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" title="Aun no se ha asignado la fecha de evaluación"><span class="oi oi-warning tw:p-1"></span></a></td>
-                                    @endif
+                                    </td>
+                                    <td>
+                                        <span class="tw:inline-flex tw:items-center tw:gap-2 tw:rounded-lg tw:px-2 tw:py-1 tw:text-sm {{ !$asignado ? 'tw:bg-amber-50 tw:text-amber-800 tw:dark:bg-amber-500/15 tw:dark:text-amber-300' : ($evaluado ? 'tw:bg-green-50 tw:text-green-700 tw:dark:bg-green-500/15 tw:dark:text-green-300' : 'tw:bg-red-50 tw:text-red-700 tw:dark:bg-red-500/15 tw:dark:text-red-300') }}">
+                                            <span aria-hidden="true">{{ !$asignado ? '!' : ($evaluado ? '✓' : '○') }}</span>
+                                            {{ $estado }}
+                                        </span>
+                                    </td>
                                 </tr>
                             @endforeach
                             </tbody>

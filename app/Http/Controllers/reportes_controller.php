@@ -215,7 +215,7 @@ $conta=0;
                 $promedios[$conta]+=$nu;
                 //echo $promedios[$conta]."--";
 
-                $conta=++$conta==10?0:$conta++;
+                $conta++;
                // echo $conta."--".$nu."</br>";
 
 

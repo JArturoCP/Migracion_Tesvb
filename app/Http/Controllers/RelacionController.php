@@ -99,7 +99,7 @@ class RelacionController extends Controller
                 $casos=array(
                     'id_horario'=>$docente->id_horario_profesor,
                     'caso'=>0,
-                    'id_caso_factibilidad' =>0);
+                    'id_caso_factibilidad' => null);
                  $agrega_caso=Hrs_Personal_Docentes::create($casos);
             }
 

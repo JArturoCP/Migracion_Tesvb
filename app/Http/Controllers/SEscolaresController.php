@@ -463,17 +463,19 @@ public function indice_reprobacion_semestre_materia($id_carrera,$id_semestre){
                 $dat_ind_materias['docente']=$materia_ind->nombrepro;
                 $dat_ind_materias['grupo']=$materia_ind->grupo;
 
+                $codigoGrupo = $this->codigoGrupoEvaluacion($id_semestre, $materia_ind->grupo);
                 $cargas_academicas=DB::select('SELECT eva_carga_academica.id_carga_academica
                             from gnral_alumnos,eva_carga_academica,eva_validacion_de_cargas
                             where
-                          eva_carga_academica.grupo= ?
+                          (eva_carga_academica.grupo = (SELECT id_grupo FROM gnral_grupos WHERE grupo = ? LIMIT 1)
+                           OR (eva_carga_academica.grupo = ? AND (gnral_alumnos.grupo = ? OR gnral_alumnos.grupo IS NULL)))
                           and gnral_alumnos.id_alumno=eva_carga_academica.id_alumno
                           and eva_carga_academica.id_materia= ?
                           and eva_carga_academica.id_status_materia=1
                           and eva_carga_academica.id_periodo= ?
                           and eva_validacion_de_cargas.id_alumno=gnral_alumnos.id_alumno
                           and eva_validacion_de_cargas.id_periodo=eva_carga_academica.id_periodo
-                          and eva_validacion_de_cargas.estado_validacion in (2,9)', [$materia_ind->grupo, $materia_ind->id_materia, $periodo]);
+                          and eva_validacion_de_cargas.estado_validacion in (2,9)', [$codigoGrupo, $materia_ind->grupo, $codigoGrupo, $materia_ind->id_materia, $periodo]);
 
 
               //  dd($cargas_academicas);
@@ -567,14 +569,14 @@ public function indice_reprobacion_semestre_materia($id_carrera,$id_semestre){
         }
         $array_perio = array_merge($array_periodos, $array_peri);
         $nom_carrera=$carrera->nombre;;
-        $grupo=$tot_unidades->id_semestre.'0'.$id_grupo;
+        $grupo=$this->codigoGrupoEvaluacion($tot_unidades->id_semestre, $id_grupo);
 
 
 
 
 
 
-        return view('servicios_escolares.periodos',compact('grupo','nom_docente','nom_carrera','id_grupo','array_perio','tot_unidades','id_carrera'));
+        return view('servicios_escolares.periodos',compact('grupo','nom_docente','nom_carrera','id_docente','id_grupo','array_perio','tot_unidades','id_carrera'));
     }
     public function acciones($id_docente,$id_materia,$id_grupo,$id_carrera)
     {
@@ -583,7 +585,7 @@ public function indice_reprobacion_semestre_materia($id_carrera,$id_semestre){
         $periodo = Session::get('periodo_actual');
         $mat = DB::selectOne('SELECT  *FROM gnral_materias WHERE id_materia = ?', [$id_materia]);
 
-        $grupo = $mat->id_semestre.'0'.$id_grupo ;
+        $grupo = $this->codigoGrupoEvaluacion($mat->id_semestre, $id_grupo);
         $nom_docente = DB::table('gnral_personales')->select('nombre')->where('id_personal', '=', $id_docente)->first();
         $nom_docente = $nom_docente->{'nombre'};
         $carrera= DB::selectOne('SELECT gnral_carreras.nombre from gnral_carreras,gnral_reticulas,gnral_materias WHERE gnral_carreras.id_carrera=gnral_reticulas.id_carrera and gnral_reticulas.id_reticula=gnral_materias.id_reticula and gnral_materias.id_materia= ?', [$id_materia]);
@@ -617,7 +619,10 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
     WHERE
         gnral_periodos.id_periodo = ?
         AND gnral_materias.id_materia = ?
-        AND eva_carga_academica.grupo = ?
+        AND (
+            eva_carga_academica.grupo = (SELECT id_grupo FROM gnral_grupos WHERE grupo = ? LIMIT 1)
+            OR (eva_carga_academica.grupo = ? AND (gnral_alumnos.grupo = ? OR gnral_alumnos.grupo IS NULL))
+        )
         AND eva_carga_academica.id_status_materia = 1
         AND eva_carga_academica.id_materia = gnral_materias.id_materia
         AND eva_tipo_curso.id_tipo_curso = eva_carga_academica.id_tipo_curso
@@ -637,7 +642,7 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
         gnral_alumnos.apaterno,
         gnral_alumnos.amaterno,
         gnral_alumnos.nombre
-', [$periodo, $id_materia, $id_grupo]);
+', [$periodo, $id_materia, $grupo, $id_grupo, $grupo]);
 //dd($alumnos);
             $array_alumnos = array();
             $num_alumnos = 0;
@@ -792,7 +797,10 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
     WHERE
         gnral_periodos.id_periodo = ?
         AND gnral_materias.id_materia = ?
-        AND eva_carga_academica.grupo = ?
+        AND (
+            eva_carga_academica.grupo = (SELECT id_grupo FROM gnral_grupos WHERE grupo = ? LIMIT 1)
+            OR (eva_carga_academica.grupo = ? AND (gnral_alumnos.grupo = ? OR gnral_alumnos.grupo IS NULL))
+        )
         AND eva_carga_academica.id_status_materia = 1
         AND eva_carga_academica.id_materia = gnral_materias.id_materia
         AND eva_tipo_curso.id_tipo_curso = eva_carga_academica.id_tipo_curso
@@ -812,7 +820,7 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
         gnral_alumnos.apaterno,
         gnral_alumnos.amaterno,
         gnral_alumnos.nombre
-', [$periodo, $id_materia, $id_grupo]);
+', [$periodo, $id_materia, $grupo, $id_grupo, $grupo]);
 //dd($alumnos);
             $array_alumnos=array();
             $num_alumnos=0;
@@ -1475,7 +1483,7 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
         $periodo = Session::get('periodo_actual');
         $mat = DB::selectOne('SELECT  *FROM gnral_materias WHERE id_materia = ?', [$id_materia]);
 
-        $grupo = $mat->id_semestre.'0'.$id_grupo ;
+        $grupo = $this->codigoGrupoEvaluacion($mat->id_semestre, $id_grupo);
         $nom_docente = DB::table('gnral_personales')->select('nombre')->where('id_personal', '=', $id_docente)->first();
         $nom_docente = $nom_docente->{'nombre'};
         $carrera= DB::selectOne('SELECT gnral_carreras.nombre from gnral_carreras,gnral_reticulas,gnral_materias WHERE gnral_carreras.id_carrera=gnral_reticulas.id_carrera and gnral_reticulas.id_reticula=gnral_materias.id_reticula and gnral_materias.id_materia= ?', [$id_materia]);
@@ -1494,7 +1502,10 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
                 from gnral_alumnos,gnral_materias,eva_carga_academica, gnral_periodos,eva_tipo_curso,eva_validacion_de_cargas
                 where gnral_periodos.id_periodo= ?
                 and gnral_materias.id_materia= ?
-                and eva_carga_academica.grupo= ?
+                and (
+                    eva_carga_academica.grupo = (SELECT id_grupo FROM gnral_grupos WHERE grupo = ? LIMIT 1)
+                    or (eva_carga_academica.grupo = ? and (gnral_alumnos.grupo = ? or gnral_alumnos.grupo is null))
+                )
                 and eva_carga_academica.id_status_materia=1
                 and eva_carga_academica.id_materia=gnral_materias.id_materia
                 and eva_tipo_curso.id_tipo_curso=eva_carga_academica.id_tipo_curso
@@ -1504,7 +1515,7 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
                 and eva_validacion_de_cargas.estado_validacion in (2,9,10)
                 and eva_validacion_de_cargas.id_periodo= eva_validacion_de_cargas.id_periodo
                 and eva_validacion_de_cargas.id_periodo=gnral_periodos.id_periodo
-                ORDER BY gnral_alumnos.apaterno,gnral_alumnos.amaterno,gnral_alumnos.nombre', [$periodo, $id_materia, $id_grupo]);
+                ORDER BY gnral_alumnos.apaterno,gnral_alumnos.amaterno,gnral_alumnos.nombre', [$periodo, $id_materia, $grupo, $id_grupo, $grupo]);
 //dd($alumnos);
            $array_alumnos=array();
            $num_alumnos=0;
@@ -1650,6 +1661,19 @@ WHERE `id_materia` = ? AND `id_grupo` = ? AND `id_estado` = 1 AND `id_periodo` =
            }
        }
        return view ('servicios_escolares.evaluaciones_sumativas',compact('estado_sumativa','nom_docente','nom_carrera','grupo','mat','id_carrera','imp_porcentaje','id_grupo','id_docente','id_materia'))->with(['alumnos'=>$array_alumnos,'porcentajes'=>$array_porcentajes]);
+    }
+
+    private function codigoGrupoEvaluacion($semestre, $grupo)
+    {
+        $codigo = $semestre . '0' . $grupo;
+        if (DB::table('gnral_grupos')->where('grupo', $codigo)->exists()) {
+            return $codigo;
+        }
+
+        $codigoCatalogo = DB::table('gnral_grupos')->where('id_grupo', $grupo)->value('grupo');
+        return $codigoCatalogo !== null && intdiv((int) $codigoCatalogo, 100) === (int) $semestre
+            ? $codigoCatalogo
+            : $codigo;
     }
 
     /**
