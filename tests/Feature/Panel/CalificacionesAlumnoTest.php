@@ -254,3 +254,47 @@ it('requiere el rol de control escolar para consultar un historial y controla fi
         ->get("/servicios_escolares/historial_academico/pdf_historial_academico/$alumno/Plan/Especialidad/1")
         ->assertOk()->assertHeader('Content-Type', 'application/pdf');
 });
+
+it('resume el periodo sin contar calificaciones ambiguas ni cambiar el módulo original', function ($notas, $avance, $promedio, $mensaje) {
+    Schema::table('gnral_grupos', fn (Blueprint $tabla) => $tabla->integer('grupo')->nullable());
+    Schema::table('exp_asigna_generacion', fn (Blueprint $tabla) => $tabla->integer('grupo')->nullable());
+    Schema::table('cal_actividades_complementarias', function (Blueprint $tabla) {
+        $tabla->string('cal')->nullable();
+        $tabla->string('clave')->nullable();
+    });
+    DB::table('cal_actividades_complementarias')->insert([
+        'id_alumno' => $this->idAlumnoCalificaciones, 'cal' => 'OTRO', 'clave' => 'OTRA',
+    ]);
+    materiaDePrueba($this->idAlumnoCalificaciones, $notas);
+    // Una segunda fila válida para la carga no convierte la misma inscripción en dos materias.
+    DB::table('eva_validacion_de_cargas')->insert([
+        'id_alumno' => $this->idAlumnoCalificaciones, 'id_periodo' => 10, 'estado_validacion' => 8,
+    ]);
+    $this->actingAs($this->alumnoCalificaciones)->get('/inicio?alumno=999&grupo=2&periodo=11')
+        ->assertOk()
+        ->assertSeeText('Mi resumen académico')
+        ->assertSeeText('Periodo seleccionado · AGO-DIC 2026')
+        ->assertSee('value="'.$avance.'" max="3"', false)
+        ->assertSeeText($promedio)
+        ->assertSeeText($mensaje)
+        ->assertSeeText('Sin tutor asignado en el periodo seleccionado.')
+        ->assertSeeText('La acreditación complementaria requiere validación.')
+        ->assertDontSeeText('Calificaciones por unidad');
+})->with([
+    'completas' => [[[57, 100, 0], [92, 70, 0], [34, 81, 0]], 3, '84.0', 'Sin unidades reprobadas registradas.'],
+    'parciales' => [[[57, 88, 0]], 1, '88.0', 'Hay calificaciones pendientes.'],
+    'reprobada' => [[[57, 69, 0]], 1, '0.0', 'Tienes 1 unidad reprobada registrada.'],
+    'nulas o duplicadas' => [[[92, 80, 0], [92, 85, 0], [34, null, 0], [57, 75, 0]], 1, 'Por verificar', 'Hay registros de calificación por verificar.'],
+    'sin calificaciones' => [[], 0, 'Sin calificaciones', 'Sin calificaciones por unidad disponibles.'],
+]);
+
+it('distingue una carga vacía de un error de consulta', function () {
+    Schema::table('gnral_grupos', fn (Blueprint $tabla) => $tabla->integer('grupo')->nullable());
+    Schema::table('exp_asigna_generacion', fn (Blueprint $tabla) => $tabla->integer('grupo')->nullable());
+    $this->actingAs($this->alumnoCalificaciones)->get('/inicio')->assertOk()
+        ->assertSeeText('Aún no tienes carga académica validada en este periodo.');
+    $this->travel(11)->minutes();
+    Schema::drop('gnral_materias');
+    $this->get('/inicio')->assertOk()
+        ->assertSeeText('No se pudo consultar el resumen académico.');
+});

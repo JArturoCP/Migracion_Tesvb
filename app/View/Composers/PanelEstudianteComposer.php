@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use App\Services\Panel\AgendaAcademica;
 use App\Services\Panel\DatosAlumno;
 use App\Services\Panel\DatosEstudiante;
 use Illuminate\Support\Facades\Auth;
@@ -17,8 +18,10 @@ use Illuminate\View\View;
  */
 class PanelEstudianteComposer
 {
-    public function __construct(private readonly DatosEstudiante $datos)
-    {
+    public function __construct(
+        private readonly DatosEstudiante $datos,
+        private readonly AgendaAcademica $agenda,
+    ) {
     }
 
     public function compose(View $view): void
@@ -36,6 +39,7 @@ class PanelEstudianteComposer
         }
 
         $view->with('tablero', $tablero)
+            ->with('agenda', $this->agenda->paraHorario($tablero['horario'] ?? null))
             ->with('accesosAlumno', is_array($estudiante) && ! $vistaPrevia ? $this->accesos($estudiante) : []);
     }
 
@@ -52,7 +56,6 @@ class PanelEstudianteComposer
             ['titulo' => 'Calificaciones', 'detalle' => 'Calificaciones por unidad del periodo', 'icono' => 'tablas', 'url' => $base['Calificaciones'] ?? null],
             ['titulo' => 'Mi horario', 'detalle' => 'Tus clases y aulas', 'icono' => 'calendario', 'url' => $base['Horario'] ?? null],
             ['titulo' => 'Ver carga académica', 'detalle' => 'Tus materias del periodo', 'icono' => 'formularios', 'url' => $base['Materias'] ?? null],
-            ['titulo' => 'Promedio', 'detalle' => 'Tu historial académico', 'icono' => 'graficas', 'url' => url('/alumno/academico/cal')],
             ['titulo' => 'Tutorías', 'detalle' => 'Tu acompañamiento académico', 'icono' => 'usuario', 'url' => $base['Tutorías'] ?? null],
             ['titulo' => 'Complementarias', 'detalle' => 'Registro de actividades', 'icono' => 'cuadricula', 'url' => url('/consulta_actividades')],
             // Sidebar: "Evaluación docente" solo con session('ver_eva'); "Inglés" con session('palumno') (menu_ingles).

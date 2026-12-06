@@ -193,7 +193,7 @@ class HomeController2 extends Controller
                 }
             }
 
-            $progreso = app(ProgresoAcademico::class)->paraFichaVerificada((int) $ficha->id_alumno);
+            $progreso = app(ProgresoAcademico::class)->paraFichaVerificada($ficha);
 
             return view('panel.dashboard.estudiante.inicio', compact('estudiante', 'novedades', 'progreso'));
         }
