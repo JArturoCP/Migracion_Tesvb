@@ -1,6 +1,7 @@
 @extends('layouts.panel')
 @section('title', 'Estímulo al Desempeño escolar')
 @push('cabeza')
+    @include('beca_estimulo.partials.avisos-estilos')
     <script src="{{ asset('js/jquery.min.js') }}"></script>
 @endpush
 
@@ -23,7 +24,7 @@
             </p>
             <p>En caso de que te declares como un estudiante con una condición de vulnerabilidad tal como se establece en el articulo 3 de estos criterios, deberas presentar la documentaciòn oficial que justifique dicha condición en la Subdirección de Estudios Profesionales en las fechas señaladas en la convocatoria.
             </p>
-            <x-panel.alerta tipo="advertencia">Nota: También igual checa los demás requisitos que debes cumplir para el Estímulo al Desempeño Escolar en la convocatoria.</x-panel.alerta>
+            <x-panel.alerta titulo="Consulta los requisitos de la convocatoria" data-aviso-beca="info">Revisa los demás requisitos del Estímulo al Desempeño Escolar.</x-panel.alerta>
             <fieldset class="tw:space-y-2">
                 <legend class="tw:mb-2 tw:font-semibold">Selecciona una respuesta por favor, para verificar si eres estudiante vulnerable:</legend>
                 <label class="tw:flex tw:min-h-11 tw:items-center tw:gap-2"><input type="radio" name="pregunta1" data-panel-etiqueta="una respuesta" required id="pregunta1" value="1">Eres madre de familia</label>
