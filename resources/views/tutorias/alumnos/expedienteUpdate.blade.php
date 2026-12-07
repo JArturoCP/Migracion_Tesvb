@@ -192,7 +192,7 @@
                                             <small class="tw:mt-1 tw:block tw:text-xs tw:text-red-600 tw:dark:text-red-400" v-if="alu.generales.nivel_economico==null">Completa el cuestionario</small>
                                         </div>
                                         <div class="tw:w-1/12 tw:text-left tw:pt-4 tw:px-2" v-if="alu.generales.nivel_economico==null">
-                                            <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:dark:bg-white/3"  data-toggle="modal" data-target="#modalNSE"><i class="fa fa-file" aria-hidden="true"></i><span class="tw:sr-only">Responder el cuestionario</span></button>
+                                            <button class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"  data-toggle="modal" data-target="#modalNSE"><i class="fa fa-file" aria-hidden="true"></i><span class="tw:sr-only">Responder el cuestionario</span></button>
                                         </div>
                                         <div class="tw:w-full tw:md:w-4/12 tw:px-2">
                                             <label for="trabaja">Trabaja *</label>
@@ -1026,7 +1026,7 @@
                                     </div>
                                 </div>
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:pt-12">
-                                    <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:w-full tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:px-2 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:dark:bg-white/3" @click="updateDatos()">Actualizar datos</button>
+                                    <button class="tw:w-full tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" @click="updateDatos()">Actualizar datos</button>
                                 </div>
 
                             </div>

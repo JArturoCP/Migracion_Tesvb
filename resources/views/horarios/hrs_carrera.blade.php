@@ -22,7 +22,7 @@
     @if($ver == 1)
     <x-panel.tarjeta sin-relleno>
         <div class="tw:max-w-full tw:overflow-x-auto">
-            <table class="tw-tabla tw-tabla-bordes">
+            <table class="tw-tabla tw-tabla-rayas tw-tabla-bordes">
                 <tr>
                     <th rowspan="2" class="tw:text-center">CARRERA</th>
                     <th rowspan="2">HRS.CLASE</th>

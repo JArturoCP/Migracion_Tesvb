@@ -41,18 +41,6 @@
                 <ul class="tw:mb-6 tw:flex tw:flex-col tw:gap-1" data-panel-menu>
 @if(!empty($vistaPreviaDashboard))
     @include('partials.panel.sidebar-preview')
-@elseif(Auth::guest())
-    <li>
-        <a href="{{ url('/login') }}" class="tw:menu-item {{ request()->is('login') ? 'tw:menu-item-active' : 'tw:menu-item-inactive' }}" @if(request()->is('login')) aria-current="page" @endif>Iniciar sesión</a>
-    </li>
-    <li>
-        <a href="{{ url('/register') }}" class="tw:menu-item {{ request()->is('register') ? 'tw:menu-item-active' : 'tw:menu-item-inactive' }}" @if(request()->is('register')) aria-current="page" @endif>Registrarse</a>
-    </li>
-    @hasSection('guia_registro')
-        <li>
-            <button type="button" class="tw:menu-item tw:menu-item-inactive" data-toggle="modal" data-target="#modal_guia" aria-haspopup="dialog" aria-controls="modal_guia">Guía de registro</button>
-        </li>
-    @endif
 @else
 {{-- [menu_admin L2-290] Banderas, variables y consultas: copia literal. --}}
 <?php
@@ -2706,7 +2694,7 @@
     </div>
 </aside>
 
-@if(empty($vistaPreviaDashboard) && Auth::check())
+@empty($vistaPreviaDashboard)
 {{-- [menu_admin L2507-2531] Modal "Modificar periodo" (perfil de inglés): mismo formulario POST con CSRF y mismos
      ids (#modal_modificar_periodo, #contenedor_modificar_periodo). El original lo abría con jQuery al hacer clic
      en .periodo_ingles (GET /profesores_ingles/periodos/{id}); ahora lo hace resources/js/panel/modal_periodo_ingles.js.
@@ -2737,7 +2725,7 @@
                 </div>
                 <div class="tw:mt-6 tw:flex tw:justify-end">
                     <button type="button" @click="cerrar()"
-                        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:border tw:border-gray-300 tw:bg-white tw:px-4 tw:py-2.5 tw:text-sm tw:font-medium tw:text-gray-700 tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:border-gray-700 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:hover:bg-white/3">
+                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
                         Cancelar
                     </button>
                 </div>
@@ -2745,4 +2733,4 @@
         </div>
     </div>
 </div>
-@endif
+@endempty

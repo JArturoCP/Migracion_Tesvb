@@ -41,7 +41,7 @@
 @if(isset($ver))
 <x-panel.tarjeta sin-relleno class="tabla-grande">
   <div class="tw:max-w-full tw:overflow-x-auto">
-<table class="tw-tabla tw-tabla-bordes tw-tabla-compacta tabla-grande3">
+<table class="tw-tabla tw-tabla-rayas tw-tabla-bordes tw-tabla-compacta tabla-grande3">
 <thead>
 <tr>
         <th rowspan="3">NO CONTROL</th>

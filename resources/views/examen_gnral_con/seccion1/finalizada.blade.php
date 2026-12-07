@@ -1,37 +1,32 @@
 @extends('layouts.panel')
+@section('title', 'Sección finalizada')
 
 @include('partials.panel.recursos_app')
 @section('content')
 <div class="tw-pantalla">
 
-<x-panel.encabezado :titulo="'Sección '.$id_seccion.' finalizada'" :migas="['Examen general de conocimientos' => null]" />
-    <div class="tw:w-full" style="margin-top: 60px; max-width: 600px;">
+    <x-panel.encabezado :titulo="'Sección '.$id_seccion.' finalizada'" :migas="['Examen general de conocimientos' => route('examen_conocimientos')]" />
+    <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Tus respuestas de esta sección quedaron registradas.</p>
 
-    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:text-center">
-        
-        
-
-        <div class="tw:p-5 tw:sm:p-6">
-
-            <h4 class="tw:text-green-600 tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:mb-5" >
-                Has completado correctamente la sección del examen.
-            </h4>
-
-            <p style="font-size: 15px;">
-                Tus respuestas han sido registradas correctamente.
-            </p>
-
-            <hr>
-
-            <a href="{{ url('/examen_conocimientos') }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">
-                <i class="fa fa-home"></i>
-                Regresar al menú principal
-            </a>
-
+    <x-panel.tarjeta titulo="Sección completada" class="tw:max-w-2xl">
+        <x-panel.alerta tipo="exito" titulo="Has completado correctamente la sección del examen.">
+            Tus respuestas han sido registradas correctamente.
+        </x-panel.alerta>
+        <div class="tw:mt-4">
+            <x-panel.boton href="{{ url('/examen_conocimientos') }}"><i class="fa fa-home"></i> Regresar al menú principal</x-panel.boton>
         </div>
-    </div>
+    </x-panel.tarjeta>
 
-</div>
+    {{-- Aviso al terminar la sección --}}
+    <x-panel.modal id="modal_seccion_finalizada" titulo="Sección finalizada" tamano="sm" estatico>
+        <x-panel.alerta tipo="exito">Has completado correctamente la sección del examen. Tus respuestas han sido registradas.</x-panel.alerta>
+        <x-slot:pie>
+            <x-panel.boton href="{{ url('/examen_conocimientos') }}"><i class="fa fa-home"></i> Regresar al menú principal</x-panel.boton>
+        </x-slot:pie>
+    </x-panel.modal>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () { window.PanelModal.abrir('modal_seccion_finalizada'); });
+    </script>
 
 </div>
 @endsection

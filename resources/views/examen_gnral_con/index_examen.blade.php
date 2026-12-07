@@ -138,120 +138,51 @@ if ($docente) {
 }
 @endphp
 
-<style>
-body { background-color: #f5f7fa; }
+<x-panel.encabezado titulo="Secciones del examen" :migas="['Examen general de conocimientos' => route('examen_conocimientos')]" />
+<p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Resuelve las secciones del cuadernillo en orden. Cada sección se habilita al terminar la anterior.</p>
 
-.main { padding: 40px 0; }
+{{-- ================= MENSAJE ================= --}}
+@if(!$enAplicacion)
+    <x-panel.alerta tipo="advertencia" titulo="Examen no disponible" class="tw:mb-6">El examen no está disponible en este momento.</x-panel.alerta>
+@endif
 
-.exam-panel {
-    border: none;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
-}
+{{-- ================= SECCIONES ================= --}}
+<div class="tw:grid tw:grid-cols-1 tw:gap-4 tw:md:grid-cols-2">
+    @foreach($secciones as $index => $seccion)
+        @php
+            $completada = $estados[$seccion->id_seccion] ?? false;
 
-.exam-panel:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
+            $bloqueada = false;
 
-.exam-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: #337ab7;
-    margin-bottom: 10px;
-}
+            if ($index > 0) {
+                $prev = $secciones[$index - 1];
+                $bloqueada = !($estados[$prev->id_seccion] ?? false);
+            }
+        @endphp
 
-.exam-section {
-    color: #5cb85c;
-    margin-bottom: 15px;
-}
-
-.btn-exam {
-    border-radius: 20px;
-    padding: 6px 18px;
-}
-
-.locked {
-    opacity: 0.7;
-}
-</style>
-
-<div class="main tw:w-full">
-
-    {{-- ================= MENSAJE ================= --}}
-    @if(!$enAplicacion)
-        <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:text-center"
-            >
-            ⚠️ El examen no está disponible en este momento.
-        </div>
-    @endif
-
-    {{-- ================= SECCIONES ================= --}}
-    <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-
-        @foreach($secciones as $index => $seccion)
-
-            @php
-                $completada = $estados[$seccion->id_seccion] ?? false;
-
-                $bloqueada = false;
-
-                if ($index > 0) {
-                    $prev = $secciones[$index - 1];
-                    $bloqueada = !($estados[$prev->id_seccion] ?? false);
-                }
-            @endphp
-
-            <div class="tw:w-full tw:md:w-6/12 tw:px-2">
-
-                <div class="exam-panel {{ $completada ? 'locked' : '' }} tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-
-                    <div class="tw:p-5 tw:sm:p-6 tw:text-center">
-
-                        <div class="exam-title">Examen General de Conocimientos</div>
-
-                        <div class="exam-section">
-                            Cuadernillo - Sección {{ $index + 1 }}
-                        </div>
-
-                        {{-- ================= BOTONES ================= --}}
-                        @if($completada)
-
-                            <button class="btn-exam tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" disabled>
-                                🔒 Sección finalizada
-                            </button>
-
-                        @elseif($bloqueada)
-
-                            <button class="btn-exam tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" disabled>
-                                ⛔ Bloqueada
-                            </button>
-
-                        @elseif(!$enAplicacion)
-
-                            <button class="btn-exam tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" disabled>
-                                ⏳ Fuera de periodo
-                            </button>
-
-                        @else
-
-                            <a href="{{ route('examen_general.seccion', $seccion->id_seccion) }}"
-                               class="btn-exam tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">
-                                📘 Iniciar Sección
-                            </a>
-
-                        @endif
-
-                    </div>
+        <x-panel.tarjeta @class(['tw:opacity-70' => $completada])>
+            <div class="tw:flex tw:flex-col tw:items-center tw:gap-3 tw:text-center">
+                <span class="tw:flex tw:size-12 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-50 tw:text-brand-500 tw:dark:bg-brand-500/15 tw:dark:text-brand-400" aria-hidden="true">
+                    <i class="fa fa-book tw:text-xl"></i>
+                </span>
+                <div>
+                    <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Cuadernillo: sección {{ $index + 1 }}</h3>
+                    <p class="tw:mt-1 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Examen general de conocimientos</p>
                 </div>
 
+                {{-- ================= BOTONES ================= --}}
+                @if($completada)
+                    <x-panel.badge tono="exito"><i class="fa fa-check"></i> Sección finalizada</x-panel.badge>
+                @elseif($bloqueada)
+                    <x-panel.badge tono="advertencia"><i class="fa fa-lock"></i> Bloqueada</x-panel.badge>
+                @elseif(!$enAplicacion)
+                    <x-panel.badge tono="gris"><i class="fa fa-clock-o"></i> Fuera de periodo</x-panel.badge>
+                @else
+                    <x-panel.boton href="{{ route('examen_general.seccion', $seccion->id_seccion) }}"><i class="fa fa-play"></i> Iniciar sección</x-panel.boton>
+                @endif
             </div>
-
-        @endforeach
-
-    </div>
+        </x-panel.tarjeta>
+    @endforeach
 </div>
-
 </div>
 @endsection

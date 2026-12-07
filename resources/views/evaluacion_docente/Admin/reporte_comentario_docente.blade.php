@@ -11,8 +11,8 @@
         <div class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:px-2">
             <div class="tw:w-full" id="semes_box">
                 @foreach($semestres as $semestre)
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                        <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                        <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                             <h4 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">
                                 <a class="tw:text-brand-500 tw:hover:underline" data-toggle="collapse" href="#semestre_{{$semestre->id_semestre}}_materia_{{$loop->index}}">
                                     {{ $semestre->semestre }} - {{ $semestre->materia }}
@@ -28,7 +28,7 @@
                                     </ul>
                                     <div class="tab-content">
                                         <div id="materia{{$semestre->id_semestre}}">
-                                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 <table id="table_mate{{$semestre->id_semestre}}" class="tw-tabla tw-tabla-bordes">
                                                 <thead>
                                                 <tr>

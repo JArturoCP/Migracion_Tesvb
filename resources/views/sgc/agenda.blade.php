@@ -9,22 +9,13 @@ setlocale(LC_ALL, 'es_ES');
 @include('partials.panel.recursos_app', ['selectorHora' => true])
 @section('content')
 <div class="tw-pantalla">
-    <x-panel.encabezado titulo="Agenda de auditoría" :migas="['Sistema de gestión de calidad' => null]" />
+    <x-panel.encabezado titulo="Agenda de auditoría" :migas="['Sistema de gestión de calidad' => null, 'Planes de auditoría' => url('/sgc/auditorias'), 'Detalles del plan' => url('sgc/ver_plan_auditoria/'.optional(collect($auditorias)->first())->id_auditoria)]" />
+    <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Actividades del día por hora, proceso, área responsable y auditor.</p>
     <main class="tw:w-full tw:lg:w-full tw:px-2">
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:px-2">
-                <p>
-                    <span class="fa fa-arrow-right"></span>
-                    <a class="tw:text-brand-500 tw:hover:underline" href="{{url('/sgc/auditorias')}}">Planes de auditorias</a>
-                    <span class="fa fa-chevron-right"></span>
-                    @foreach($auditorias as $auditoria)
-                        <a class="tw:text-brand-500 tw:hover:underline" href="{{url('sgc/ver_plan_auditoria')}}/{{$auditoria->id_auditoria}}">Detalles del Plan</a>
-                    @endforeach
-                    <span class="fa fa-chevron-right"></span>
-                    <span>Agenda</span>
-                </p>
-                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                    <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                         <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
@@ -38,7 +29,7 @@ setlocale(LC_ALL, 'es_ES');
                                     </a>
                                 </div>
                                 <div class="tw:w-full tw:lg:w-4/12 tw:text-center tw:px-2">
-                                    Agenda de la auditoria
+                                    Agenda de la auditoría
                                 </div>
                             </div>
                         </h3>
@@ -56,15 +47,15 @@ setlocale(LC_ALL, 'es_ES');
                                 <div class="tab-content">
                                     @foreach($fechas as $dia)
                                         <div class="tab-pane {{$dia==Session::get('dateUsed')?'active':''}}" id="{{$dia}}">
-                                            <a href="#!" class="btn-add-agenda tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-fecha="{{$dia}}" data-toggle="tooltip" title="Agregar evento"><span class="fa fa-plus"></span></a>
-                                            <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300">Agenda del día {{$dia}}</h5>
-                                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla">
+                                            <a href="#!" class="btn-add-agenda tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-fecha="{{$dia}}" data-toggle="tooltip" title="Agregar evento"><span class="fa fa-plus"></span></a>
+                                            <h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Agenda del día {{$dia}}</h5>
+                                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                                                 <thead>
                                                     <tr>
                                                         <th class="tw:w-full tw:lg:w-1/12 tw:text-center tw:px-2">Hora</th>
                                                         <th class="tw:w-full tw:lg:w-5/12 tw:text-center tw:px-2">Procesos</th>
-                                                        <th class="tw:w-full tw:lg:w-3/12 tw:text-center tw:px-2">Area responsable</th>
+                                                        <th class="tw:w-full tw:lg:w-3/12 tw:text-center tw:px-2">Área responsable</th>
                                                         <th class="tw:w-full tw:lg:w-2/12 tw:text-center tw:px-2">Auditor</th>
                                                         <th class="tw:w-full tw:lg:w-1/12 tw:text-center tw:px-2">Acciones</th>
                                                     </tr>
@@ -78,7 +69,7 @@ setlocale(LC_ALL, 'es_ES');
                                                             <td>{{$evento['procesos']}}</td>
                                                             <td>{{$evento['area']}}</td>
                                                             <td>{{$evento['auditor']}}</td>
-                                                            <td class="tw:text-center"><a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" href="{{url('/sgc/hoja_trabajo')}}/{{$evento['id_agenda']}}"><span class="fa fa-files-o" data-toggle="tooltip" title="Hoja de trabajo"></span></a></td>
+                                                            <td class="tw:text-center"><a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" href="{{url('/sgc/hoja_trabajo')}}/{{$evento['id_agenda']}}"><span class="fa fa-files-o" data-toggle="tooltip" title="Hoja de trabajo"></span></a></td>
                                                         </tr>
                                                         @endif
                                                         @endif
@@ -154,9 +145,9 @@ setlocale(LC_ALL, 'es_ES');
                             @endif
                         </div>
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cancelar</button>
-                        <input type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" value="Guardar"/>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <input type="submit" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Guardar"/>
                     </div>
                 </form>
             </x-panel.modal>
@@ -180,9 +171,9 @@ setlocale(LC_ALL, 'es_ES');
                             @endforeach
                         </select>
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cancelar</button>
-                        <input type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" value="Ok"/>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <input type="submit" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Ok"/>
                     </div>
                 </form>
             </x-panel.modal>

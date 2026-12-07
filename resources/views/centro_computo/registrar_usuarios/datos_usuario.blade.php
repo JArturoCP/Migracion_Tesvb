@@ -3,7 +3,7 @@
         <div class="tw:mb-4">
         <input type="hidden" id="id" name="id" value="{{ $usuario->id }}">
         </div>
-        <h3 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" >Correo electronico: {{ $usuario->email }}</h3>
+        <h3 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Correo electronico: {{ $usuario->email }}</h3>
     </div>
 </div>
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">

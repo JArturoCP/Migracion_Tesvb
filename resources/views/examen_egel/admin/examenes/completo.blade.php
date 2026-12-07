@@ -52,7 +52,7 @@ let indexSeccion = 0;
 function agregarSeccion() {
 
     let html = `
-    <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:p-4 tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+    <div class="tw:p-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
         <input type="text" name="secciones[${indexSeccion}][nombre]"
         placeholder="Nombre sección" class="${campo} tw:mb-3">
 

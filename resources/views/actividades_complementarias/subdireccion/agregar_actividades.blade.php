@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="ACTIVIDADES REGISTRADAS" />
+    <x-panel.encabezado titulo="Actividades registradas" />
 
     <x-panel.tarjeta sin-relleno>
         <x-slot:acciones>
@@ -39,7 +39,7 @@
                         </a>
                     </td>
                     <td class="tw:text-center">
-                        <a class="elimina tw:inline-flex tw:size-8 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:text-red-500 tw:hover:bg-red-50" id="{{$n->id_actividad_comple}}" title="Eliminar">
+                        <a class="elimina tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{$n->id_actividad_comple}}" title="Eliminar">
                             <span class="fa fa-trash em" aria-hidden="true"></span>
                         </a>
                     </td>
@@ -55,7 +55,7 @@
 
 <x-panel.modal id="agrega_actsub" tamano="lg" sin-relleno aria-labelledby="myModalLabel">
     <x-slot:encabezado>
-        <h3 id="myModalLabel" class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Registro de Actividad</h3>
+        <h3 id="myModalLabel" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Registro de Actividad</h3>
     </x-slot:encabezado>
 
     <form method="POST" role="form" id="agregar_actividad" action="/nueva_actividad"
@@ -69,7 +69,7 @@
                 <div>
                     <div class="tw:flex tw:flex-wrap tw:items-baseline tw:justify-between tw:gap-x-2">
                         <x-panel.etiqueta for="categoria_sub">Categoría</x-panel.etiqueta>
-                        <x-panel.boton variante="contorno-primario" tamano="sm" class="tw:mb-1.5 tw:px-2 tw:py-1 tw:text-xs"
+                        <x-panel.boton variante="contorno-primario" tamano="sm" class="tw:mb-1.5"
                                        data-target="#agrega_cat" data-toggle="modal">+ Nueva Categoría</x-panel.boton>
                     </div>
                     <x-panel.select name="categoria_sub" id="categoria_sub" :error="$errors->first('categoria_sub')">
@@ -104,7 +104,7 @@
 
 <x-panel.modal id="agrega_cat" sin-relleno aria-labelledby="myModalLabelCat">
     <x-slot:encabezado>
-        <h3 id="myModalLabelCat" class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Nueva Categoría</h3>
+        <h3 id="myModalLabelCat" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Nueva Categoría</h3>
     </x-slot:encabezado>
 
     <form role="form" id="agregar_categoria" class="tw:[&_label.error]:mt-1.5 tw:[&_label.error]:block tw:[&_label.error]:text-sm tw:[&_label.error]:text-red-600 tw:dark:[&_label.error]:text-red-400">
@@ -123,7 +123,7 @@
 
 <x-panel.modal id="modal_elimina" tamano="sm" sin-relleno aria-labelledby="mySmallModalLabel">
     <x-slot:encabezado>
-        <h3 id="mySmallModalLabel" class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Eliminar actividad</h3>
+        <h3 id="mySmallModalLabel" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Eliminar actividad</h3>
     </x-slot:encabezado>
 
     <form action="" method="POST" role="form" id="form_delete">

@@ -1,7 +1,7 @@
 
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
     <div class="tw:w-full tw:px-2">
-        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
             <div class="tw:p-5 tw:sm:p-6">
                 <label>No. Cuenta : {{ $registro_tipo_empresa[0]->cuenta }}</label>
@@ -17,7 +17,7 @@
         {{ csrf_field() }}
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_carta_aceptacion == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -58,7 +58,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_anexo_tecnico == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -96,7 +96,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_curp  == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -140,7 +140,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_carnet == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -180,7 +180,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_constancia_creditos == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -219,7 +219,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_solicitud_reg_autori == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -260,7 +260,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" >
             <div class="tw:w-full tw:px-2">
-                <button  id="aceptar_empresa_privada"  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" >Enviar</button>
+                <button  id="aceptar_empresa_privada"  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" >Enviar</button>
             </div>
             <p class="tw:w-full"></p>
         </div>
@@ -271,7 +271,7 @@
         {{ csrf_field() }}
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_curp  == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -315,7 +315,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_carnet == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -355,7 +355,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_constancia_creditos == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -394,7 +394,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:w-full tw:p-5 tw:sm:p-6">
                         @if($documentacion[0]->est_solicitud_reg_autori  == 2)
                             <div class="tw:w-full tw:px-2 tw:text-red-600 tw:dark:text-red-400">
@@ -436,7 +436,7 @@
 
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" >
             <div class="tw:w-full tw:px-2">
-                <button  id="aceptar_empresa_publica"  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" >Enviar</button>
+                <button  id="aceptar_empresa_publica"  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" >Enviar</button>
             </div>
             <p class="tw:w-full"></p>
         </div>

@@ -16,7 +16,7 @@
 
     <x-panel.modal id="myModal">
         <x-slot:encabezado>
-            <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="tituloEvento"></h5>
+            <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="tituloEvento"></h5>
         </x-slot:encabezado>
         <ul class="tw:divide-y tw:divide-gray-100 tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:dark:divide-gray-800">
             <li class="tw:px-4 tw:py-3">

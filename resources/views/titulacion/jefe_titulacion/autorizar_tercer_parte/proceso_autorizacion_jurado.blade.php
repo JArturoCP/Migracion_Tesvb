@@ -44,7 +44,7 @@
                             <br>
 
                             <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="tabla_revicion">
+<table class="tw-tabla tw-tabla-rayas" id="tabla_revicion">
                                 <thead>
                                 <tr>
                                     <th>No. CUENTA</th>

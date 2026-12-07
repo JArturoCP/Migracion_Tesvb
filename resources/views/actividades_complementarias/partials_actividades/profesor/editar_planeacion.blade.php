@@ -2,7 +2,7 @@
 
 <x-panel.modal id="modal_edit_planeacion" tamano="lg" sin-relleno aria-label="Modificación de Planeación">
     <x-slot:encabezado>
-        <h3 id="myModalLabel" class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Modificación de Planeación</h3>
+        <h3 id="myModalLabel" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Modificación de Planeación</h3>
     </x-slot:encabezado>
 
     <form id="modificar_planeacion" role="form" method="POST" action="/planeacion_actividad/{{ $planeacion->id_reg_coordinador}}" enctype="multipart/form-data"

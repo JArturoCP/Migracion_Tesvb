@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="CONSTANCIA GENERAL" />
+    <x-panel.encabezado titulo="Constancia general" />
 
     <x-panel.tarjeta class="tw:mx-auto tw:max-w-4xl" sin-relleno>
         <x-panel.tabla id="paginacion">

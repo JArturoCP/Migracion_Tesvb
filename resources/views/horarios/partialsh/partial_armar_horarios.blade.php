@@ -1,6 +1,6 @@
 <div class="tw:w-full tw:md:max-w-md tw:px-2">
       <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
-<table class="chica tw-tabla tw-tabla-bordes">
+<table class="chica tw-tabla tw-tabla-rayas">
                           <tbody>
                             @foreach($ver_totales as $totaless)
                             <tr>
@@ -21,7 +21,7 @@
 
         <div class="tw:w-full tw:md:max-w-md tw:px-2">
 
-        <button class="crear tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="modal" data-target="#modal_periodo_change"><span class="fa fa-print"  aria-hidden="true"></span> Imprimir</button>
+        <button class="crear tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="modal" data-target="#modal_periodo_change"><span class="fa fa-print"  aria-hidden="true"></span> Imprimir</button>
                         </div>
 
 
@@ -42,7 +42,7 @@
 </div>
 
 <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes tw:text-center tw:table-fixed tw:min-w-[850px]">
+<table class="tw-tabla tw-tabla-rayas tw:text-center tw:table-fixed tw:min-w-[850px]">
     <thead>
         <tr>
           <th>Hora/Día</th>

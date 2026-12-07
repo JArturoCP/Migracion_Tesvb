@@ -26,8 +26,8 @@
 
                         <div class="tw:w-full tw:px-2">
 
-                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="autorizar_servicio">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas" id="autorizar_servicio">
                                 <thead>
                                 <tr>
                                     <th>No. CUENTA</th>
@@ -66,8 +66,8 @@
                     <div role="tabpanel" class="tab-pane" id="dos">
                         <div class="tw:w-full tw:px-2">
 
-                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="modificar_servicio">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas" id="modificar_servicio">
                                 <thead>
                                 <tr>
                                     <th>NO. CUENTA</th>
@@ -102,8 +102,8 @@
                     <div role="tabpanel" class="tab-pane" id="tres">
                         <div class="tw:w-full tw:px-2">
 
-                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="documentacion_autorizada">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas" id="documentacion_autorizada">
                                 <thead>
                                 <tr>
                                     <th>NO. CUENTA</th>

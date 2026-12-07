@@ -17,9 +17,9 @@
 <main class="tw:w-full tw:lg:w-full tw:px-2">
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 	<div class="tw:w-full tw:px-2">
-		<div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
-	  		<div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4 tw:dark:bg-white/3 tw:dark:border-gray-800">
-	    		<h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center tw:dark:text-white/90">Plantilla Educativa</h3>
+		<div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+	  		<div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+	    		<h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Plantilla Educativa</h3>
 	  		</div>
 	  					              <div class="tw:grid tw:grid-cols-1 tw:gap-4 tw:p-5 tw:sm:grid-cols-2 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-5/12 tw:md:w-6/12 tw:lg:ml-[8.3333%] tw:px-2">
@@ -78,8 +78,8 @@
 
 @foreach($docentes as $docente)
 <div class="plantilla_c tw:w-full tw:lg:w-8/12 tw:lg:ml-[16.6667%] tw:px-2" id="accordion">
-  <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
-    <div class="link horario tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4 tw:dark:bg-white/3 tw:dark:border-gray-800" style="color:<?php if($docente["aprobado"]==0){echo "#e05c5c";}else{echo "#409e45";} ?>">
+  <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+    <div class="link horario tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" style="color:<?php if($docente["aprobado"]==0){echo "#e05c5c";}else{echo "#409e45";} ?>">
       <h4 class="v{{$docente["id_horario"]}} tw:flex tw:flex-wrap tw:items-center tw:gap-3 tw:text-base tw:font-medium">
         <a data-toggle="collapse" data-parent="#accordion" href="#per_{{ $docente ["id_personal"]}}">{{ $docente ["nombre"]}}</a>
         <a class = "tooltip-options link em cont graficas" id="{{ $docente["id_personal"]}}" data-toggle="tooltip" data-placement="top" title ="GRÁFICA"><span class="fa fa-tasks" aria-hidden="true"></span></a>
@@ -103,7 +103,7 @@
 <div class="tab-content">
 @if($docente["clases"]=="true")
   <div id="clase{{ $docente["id_horario"] }}" class="tab-pane fade tw:text-center"> <!-- hrs_clase -->
-    <h4>Aprobar Horario</h4>
+    <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Aprobar Horario</h4>
     @if($docente["apro_h"]==1)
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
           <div class="switch-p">
@@ -121,8 +121,8 @@
     @endif
     <p>Total de Hrs :<strong>{{ $docente["h_total"] }}</strong></p>
     <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
-<table class="tw-tabla">
+      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                           <thead>
                             <tr>
                                 <th class="tw:text-center">Asignatura</th>
@@ -152,7 +152,7 @@
 @endif
 
   <div id="act_20005{{ $docente["id_horario"] }}" class="tab-pane fade tw:text-center"> <!-- gestion -->
-    <h4>Aprobar Horario</h4>
+    <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Aprobar Horario</h4>
     @if($docente["apro_g"]==1)
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
           <div class="switch-p">
@@ -170,8 +170,8 @@
     @endif
     <p>Total de Hrs :<strong>{{ $docente["g_total"] }}</strong></p>
     <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
-<table class="tw-tabla">
+      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                           <thead>
                             <tr>
                                 <th class="tw:text-center">Actividad</th>
@@ -194,7 +194,7 @@
   </div>
 
   <div id="act_20003{{ $docente["id_horario"] }}" class="tab-pane fade tw:text-center"><!-- investigacion -->
-        <h4>Aprobar Horario</h4>
+        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Aprobar Horario</h4>
             @if($docente["apro_i"]==1)
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
           <div class="switch-p">
@@ -212,8 +212,8 @@
     @endif
     <p>Total de Hrs :<strong>{{ $docente["i_total"] }}</strong></p>
     <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
-<table class="tw-tabla">
+      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                           <thead>
                             <tr>
                                 <th class="tw:text-center">Actividad</th>
@@ -234,7 +234,7 @@
   </div>
 
     <div id="act_20006{{ $docente["id_horario"] }}" class="tab-pane fade tw:text-center"><!--vinculacion -->
-        <h4>Aprobar Horario</h4>
+        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Aprobar Horario</h4>
         @if($docente["apro_v"]==1)
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
           <div class="switch-p">
@@ -252,8 +252,8 @@
     @endif
     <p>Total de Hrs :<strong>{{ $docente["v_total"] }}</strong></p>
     <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
-<table class="tw-tabla">
+      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                           <thead>
                             <tr>
                                 <th class="tw:text-center">Actividad</th>
@@ -274,7 +274,7 @@
   </div>
 
     <div id="act_20001{{ $docente["id_horario"] }}" class="tab-pane fade tw:text-center"><!-- residencia -->
-            <h4>Aprobar Horario</h4>
+            <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Aprobar Horario</h4>
             @if($docente["apro_r"]==1)
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
           <div class="switch-p">
@@ -292,8 +292,8 @@
     @endif
     <p>Total de Hrs :<strong>{{ $docente["r_total"] }}</strong></p>
     <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
-<table class="tw-tabla">
+      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                           <thead>
                             <tr>
                                 <th class="tw:text-center">Actividad</th>
@@ -314,7 +314,7 @@
   </div>
 
     <div id="act_20002{{ $docente["id_horario"] }}" class="tab-pane fade tw:text-center"><!-- tutorias -->
-            <h4>Aprobar Horario</h4>
+            <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Aprobar Horario</h4>
             @if($docente["apro_t"]==1)
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
           <div class="switch-p">
@@ -332,8 +332,8 @@
     @endif
     <p>Total de Hrs :<strong>{{ $docente["t_total"] }}</strong></p>
     <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
-<table class="tw-tabla">
+      <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                           <thead>
                             <tr>
                                 <th class="tw:text-center">Grupos</th>
@@ -370,7 +370,7 @@
 <x-panel.modal id="modal_graficas" tamano="lg" sin-relleno clase-cerrar="close" id-cerrar="acepta2" aria-labelledby="myModalLabel">
         <div class="tw:px-6 tw:pt-6 tw:pr-14">
           
-          <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">HISTORIAL DE HORAS DOCENTE</h4>
+          <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">Historial de horas docente</h4>
         </div>
         <div class="tw-modal-cuerpo">
           {{ csrf_field() }}
@@ -391,7 +391,7 @@
           </div>
         </div>
                       <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-              <button id="acepta" type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Aceptar</button>
+              <button id="acepta" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Aceptar</button>
           </div>
     
   

@@ -16,7 +16,7 @@
         @if($estado_solicitud == 0 and $fecha > 0)
             <form id="form_solicitud_prorroga" action="{{url("/solicitud/enviar_solicitud_prorroga/".$id_alumno)}}"class="" role="form" method="POST">
                 {{ csrf_field() }}
-                <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>L. C. MA. ESTHER RODRIGUEZ GÓMEZ</p>
+                <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>L. C. MA. ESTHER RODRIGUEZ GÓMEZ</p>
                                 <p>DIRECTORA GENERAL DEL TECNOLÓGICO</p>
                                 <p>DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</p>
                                 <p><BR></p>
@@ -50,7 +50,7 @@
                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
 
                     <div class="m tw:w-full tw:px-2">
-                        <button  type="button" id="enviar_prorroga" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Enviar solicitud</button>
+                        <button  type="button" id="enviar_prorroga" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Enviar solicitud</button>
                     </div>
                     <p class="tw:w-full"><br></p>
                 </div>
@@ -60,7 +60,7 @@
         @elseif($estado_solicitud == 1)
             <x-panel.alerta tipo="error" class="tw:mb-4"><br>Tu solicitud de prórroga se envió correctamente. <br><br></x-panel.alerta>
 
-                <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>L. C. MA. ESTHER RODRIGUEZ GÓMEZ</p>
+                <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>L. C. MA. ESTHER RODRIGUEZ GÓMEZ</p>
                                 <p>DIRECTORA GENERAL DEL TECNOLÓGICO</p>
                                 <p>DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</p>
                                 <p><BR></p>

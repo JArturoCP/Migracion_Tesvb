@@ -13,9 +13,10 @@
 
 @section('content')
     <x-panel.encabezado
-        titulo="HISTORIAL DE DOCUMENTACIÓN AMBIENTAL"
-        :migas="['Procedimiento Ambiental' => url('/ambiental/enviar_documentacion')]"
+        titulo="Historial de documentación ambiental"
+        :migas="['Gestión ambiental' => null]"
     />
+    <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Procedimientos de periodos anteriores y la documentación que enviaste.</p>
 
     <div id="periodoss_ver" class="tw:space-y-6" x-ignore v-cloak>
         <x-panel.tarjeta titulo="Consultar historial por periodo">
@@ -57,7 +58,7 @@
                             <td>@{{ procedimiento.nombre }}</td>
                             <td v-if="procedimiento.estado_envio_doc == 0">No ha enviado su documentación</td>
                             <td v-if="procedimiento.estado_envio_doc == 1">Envio su documentación al departamento</td>
-                            <td v-if="procedimiento.estado_envio_doc == 2">En estado de modificacion</td>
+                            <td v-if="procedimiento.estado_envio_doc == 2">En estado de modificación</td>
                             <td v-if="procedimiento.estado_envio_doc == 3">Envio su documentación al departamento</td>
                             <td v-if="procedimiento.estado_envio_doc == 4">
                                 <x-panel.boton variante="exito" tamano="sm" v-on:click="abrirdocumentos_ver(procedimiento);">

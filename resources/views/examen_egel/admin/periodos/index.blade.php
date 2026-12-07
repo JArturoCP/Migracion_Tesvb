@@ -99,7 +99,7 @@
                                           method="POST" class="tw:inline-block">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="tw:inline-flex tw:size-8 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:text-red-500 tw:hover:bg-red-50 tw:dark:hover:bg-red-500/15" title="Eliminar" aria-label="Eliminar periodo"
+                                        <button type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" title="Eliminar" aria-label="Eliminar periodo"
                                                 onclick="return TNotify.confirmAction(event, this, '¿Deseas eliminar este periodo?')">
                                             <span class="fa fa-trash" aria-hidden="true"></span>
                                         </button>

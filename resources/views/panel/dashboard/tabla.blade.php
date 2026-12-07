@@ -4,10 +4,10 @@
     ['principal', 'secundario'] o ['insignia' => texto|null, 'tono' => verde|ambar|rojo|gris] o ['enlace' => texto, 'url' => url] (enlace a una pantalla existente).
     $enlace: ['texto', 'url'] opcional (botón "ver todo" hacia una pantalla existente).
 --}}
-<div class="tw:overflow-hidden tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:px-4 tw:pt-4 tw:pb-3 tw:sm:px-6 tw:dark:border-gray-800 tw:dark:bg-white/3" data-panel-bloque="tabla">
+<div class="tw:overflow-hidden tw:px-4 tw:pt-4 tw:pb-3 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]" data-panel-bloque="tabla">
     <div class="tw:mb-4 tw:flex tw:flex-col tw:gap-2 tw:sm:flex-row tw:sm:items-center tw:sm:justify-between">
         <div>
-            <h3 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
+            <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
             <p class="tw:mt-1 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">{{ $subtitulo }}</p>
         </div>
         @isset($enlace)

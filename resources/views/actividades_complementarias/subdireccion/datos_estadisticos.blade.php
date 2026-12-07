@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="DATOS ESTADÍSTICOS" />
+    <x-panel.encabezado titulo="Datos estadísticos" />
 
     <x-panel.tarjeta sin-relleno class="tw:p-6">
         <div id="grafica" class="tw:min-h-[400px]"></div>

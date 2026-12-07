@@ -73,7 +73,7 @@ $alumno = DB::table('gnral_alumnos')
     {{-- ================= MENSAJE GLOBAL ================= --}}
     @if(!$enAplicacion)
         <x-panel.alerta tipo="error" class="tw:mb-5">
-            ⚠️ El examen no está disponible en este momento (fuera del periodo de aplicación).
+            El examen no está disponible en este momento (fuera del periodo de aplicación).
         </x-panel.alerta>
     @endif
 
@@ -84,14 +84,14 @@ $alumno = DB::table('gnral_alumnos')
         {{-- MENSAJE SI NO ESTÁ EN PERIODO DE PUBLICACIÓN --}}
         @if(!$enPublicacion)
             <x-panel.alerta tipo="advertencia" class="tw:mb-5">
-                ⚠️ Los resultados aún no están disponibles. Espere a que el periodo de publicación inicie.
+                Los resultados aún no están disponibles. Espere a que el periodo de publicación inicie.
             </x-panel.alerta>
         @endif
 
         {{-- RESULTADO --}}
         @if($enPublicacion)
             <x-panel.tarjeta class="tw:mb-6 tw:text-center">
-                <h3 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">📊 Resultado EGEL</h3>
+                <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Resultado EGEL</h3>
 
                 @if($resultado)
                     <p class="tw:my-4 tw:text-6xl tw:font-bold tw:text-brand-500">
@@ -106,11 +106,11 @@ $alumno = DB::table('gnral_alumnos')
 
                 <div class="tw:mt-5 tw:flex tw:flex-wrap tw:justify-center tw:gap-3">
                     <x-panel.boton variante="info" tamano="lg" href="{{ route('egel.resultados.dashboard') }}">
-                        📈 Ver resultados detallados
+                        <i class="fa fa-bar-chart"></i> Ver resultados detallados
                     </x-panel.boton>
 
                     <x-panel.boton variante="exito" tamano="lg" href="{{ route('egel.resultados.reporte') }}">
-                        📄 Reporte final
+                        <i class="fa fa-file-text-o"></i> Reporte final
                     </x-panel.boton>
                 </div>
             </x-panel.tarjeta>
@@ -150,26 +150,26 @@ $alumno = DB::table('gnral_alumnos')
                 {{-- ================= BOTONES ================= --}}
                 @if($completada)
 
-                    <x-panel.boton variante="secundario" class="tw:rounded-full" disabled>
-                        🔒 Sección finalizada
+                    <x-panel.boton variante="secundario" disabled>
+                        <i class="fa fa-lock"></i> Sección finalizada
                     </x-panel.boton>
 
                 @elseif($bloqueada)
 
-                    <x-panel.boton variante="advertencia" class="tw:rounded-full" disabled>
-                        ⛔ Bloqueada
+                    <x-panel.boton variante="advertencia" disabled>
+                        <i class="fa fa-ban"></i> Bloqueada
                     </x-panel.boton>
 
                 @elseif(!$enAplicacion)
 
-                    <x-panel.boton variante="secundario" class="tw:rounded-full" disabled>
+                    <x-panel.boton variante="secundario" disabled>
                         ⏳ Fuera de periodo
                     </x-panel.boton>
 
                 @else
 
-                    <x-panel.boton class="tw:rounded-full" href="{{ route('egel.seccion', $seccion->id_seccion) }}">
-                        📘 Iniciar Sección
+                    <x-panel.boton href="{{ route('egel.seccion', $seccion->id_seccion) }}">
+                        <i class="fa fa-play"></i> Iniciar sección
                     </x-panel.boton>
 
                 @endif

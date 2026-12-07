@@ -44,7 +44,7 @@
       <x-panel.badge tono="gris">Cantidad Total de Alumnos: {{ $t_alum }}</x-panel.badge>
   </x-slot:acciones>
   <div class="tw:max-w-full tw:overflow-x-auto">
-  <table class="tw-tabla tw-tabla-bordes tw-tabla-compacta tabla-grande3">
+  <table class="tw-tabla tw-tabla-rayas tw-tabla-bordes tw-tabla-compacta tabla-grande3">
   <thead>
   <tr>
     <th rowspan="2">SEMESTRE</th>

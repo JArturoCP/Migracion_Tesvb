@@ -5,7 +5,7 @@
     <x-panel.encabezado titulo="Programas de estudio" :migas="['Jefatura de división' => null]" />
     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
         <div class="tw:w-full tw:px-2">
-            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                 
                 <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:p-5 tw:sm:p-6">
                     @if($carreras!=null)
@@ -37,9 +37,9 @@
                             @foreach($carreras as $carrera)
                                 @foreach($carrera['docentes'] as $docente)
                                     <div id="{{$carrera ["id_carrera"] }}doc_{{$docente ["id_personal"] }}" class="tab-pane">
-                                        <h4><label class="label tw:bg-green-50 tw:text-green-700">{{ $docente['nombre'] }}</label></h4>
-                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla-centrada border-table tw-tabla tw:my-0">
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><label class="label tw:bg-green-50 tw:text-green-700">{{ $docente['nombre'] }}</label></h4>
+                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla-centrada border-table tw-tabla tw-tabla-rayas tw:my-0">
                                             <thead>
                                             <tr class="tw:text-center">
                                                 <th class="tw:text-center">NP.</th>
@@ -55,7 +55,7 @@
                                                     <td><label for="" class="border-success tw:rounded-lg tw:px-4 tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:text-green-600"><strong>{{$materia["nombre_materia"]}}</strong></label></td>
                                                     <td>{{$materia['nombre_semestre']}}</td>
                                                     <td>
-                                                        <span data-toggle="modal" data-target="#modal_grupos_{{$materia['id_materia']}}_{{$docente ["id_personal"] }}" data-id=""><a href="#!" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" title="ver"><span class="oi oi-eye"></span></a></span>
+                                                        <span data-toggle="modal" data-target="#modal_grupos_{{$materia['id_materia']}}_{{$docente ["id_personal"] }}" data-id=""><a href="#!" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="tooltip" data-placement="top" title="ver"><span class="oi oi-eye"></span></a></span>
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -88,8 +88,8 @@
                                     <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">{{$materia['nombre_materia']}}</h4>
                                 </div>
                                 <div class="tw-modal-cuerpo">
-                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla-centrada border-table tw-tabla tw:my-0">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla-centrada border-table tw-tabla tw-tabla-rayas tw:my-0">
                                         <thead>
                                         <tr class="tw:text-center">
                                             <th class="tw:text-center">Grupo</th>
@@ -101,10 +101,10 @@
                                             <tr>
                                                 <td>{{$grupo['grupos']}}</td>
                                                 <td>
-                                                    <a href="/j_carrera/periodos/{{$docente['id_personal']}}/{{$materia['id_materia']}}/{{$grupo['id_grupo']}}" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" title="Periodos"><span class="oi oi-calendar"></span></a>
-                                                    <a href="/j_carrera/acciones/calificaciones/{{$docente['id_personal']}}/{{$materia['id_materia']}}/{{$grupo['id_grupo']}}" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" title="Evaluaciones"><span class="oi oi-pencil"></span></a>
+                                                    <a href="/j_carrera/periodos/{{$docente['id_personal']}}/{{$materia['id_materia']}}/{{$grupo['id_grupo']}}" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="tooltip" data-placement="top" title="Periodos"><span class="oi oi-calendar"></span></a>
+                                                    <a href="/j_carrera/acciones/calificaciones/{{$docente['id_personal']}}/{{$materia['id_materia']}}/{{$grupo['id_grupo']}}" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="tooltip" data-placement="top" title="Evaluaciones"><span class="oi oi-pencil"></span></a>
                                                     @if($periodo_sumativas != null ||  $grupo['estado_sumativa'] == true )
-                                                        <a href="/j_carrera/{{$docente['id_personal']}}/{{$materia['id_materia']}}/{{$materia ['id_semestre']}}/{{$grupo['id_grupo']}}/{{$carrera['nombre_carrera']}}/sumativas" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" title="Evaluación sumativa de complementación"><span class="oi oi-pencil"></span></a>
+                                                        <a href="/j_carrera/{{$docente['id_personal']}}/{{$materia['id_materia']}}/{{$materia ['id_semestre']}}/{{$grupo['id_grupo']}}/{{$carrera['nombre_carrera']}}/sumativas" class="tooltip-options link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="tooltip" data-placement="top" title="Evaluación sumativa de complementación"><span class="oi oi-pencil"></span></a>
                                                     @else
                                                     @endif
                                                 </td>
@@ -114,7 +114,7 @@
                                     </table>
 </div>
                                 </div>
-                                <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
                                 </div>
                             </x-panel.modal>
                 @endforeach

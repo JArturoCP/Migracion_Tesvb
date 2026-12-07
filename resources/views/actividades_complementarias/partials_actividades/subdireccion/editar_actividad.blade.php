@@ -1,6 +1,6 @@
 <x-panel.modal id="modal_edit_activad" tamano="lg" sin-relleno aria-labelledby="titulo_editar_actividad">
     <x-slot:encabezado>
-        <h3 id="titulo_editar_actividad" class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Modificación de Actividad</h3>
+        <h3 id="titulo_editar_actividad" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Modificación de Actividad</h3>
     </x-slot:encabezado>
 
     <form id="modificar_actividad" role="form" method="POST" action="/nueva_actividad/{{ $actividad->id_actividad_comple}}" novalidate

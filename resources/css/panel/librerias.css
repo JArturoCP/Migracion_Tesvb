@@ -170,6 +170,59 @@
 .tw-modulo .tw-tabla-contenedor .dataTables_wrapper .tw-tabla {
   border-top: 1px solid var(--tw-color-gray-100);
 }
+/*
+ * Formato único de las tablas con DataTables (tesvb-datatables.js agrega .tesvb-dt-tabla):
+ * solo líneas horizontales y filas alternas, sin importar las clases que traiga la vista.
+ */
+.tw-modulo table.tesvb-dt-tabla {
+  width: 100% !important;
+  margin: 0;
+  border-bottom: 1px solid var(--tw-color-gray-100);
+}
+.tw-modulo table.tesvb-dt-tabla th {
+  border: 0;
+  border-bottom: 1px solid var(--tw-color-gray-200);
+}
+.tw-modulo table.tesvb-dt-tabla td {
+  border: 0;
+  border-top: 1px solid var(--tw-color-gray-100);
+}
+.tw-modulo table.tesvb-dt-tabla tbody tr:first-child > td {
+  border-top: 0;
+}
+.tw-modulo table.tesvb-dt-tabla tbody tr:nth-of-type(odd) > td {
+  background-color: var(--tw-color-gray-50);
+}
+.tw-modulo table.tesvb-dt-tabla tbody tr:hover > td {
+  background-color: var(--tw-color-gray-100);
+}
+/* Pantallas angostas: selector de registros y buscador uno debajo del otro, a todo lo ancho. */
+@media (max-width: 640px) {
+  .tw-modulo .dataTables_length,
+  .tw-modulo .dataTables_filter,
+  .tw-modulo .dataTables_info,
+  .tw-modulo .dataTables_paginate {
+    float: none;
+    text-align: left;
+  }
+  .tw-modulo .dataTables_filter {
+    padding-top: 0;
+  }
+  .tw-modulo .dataTables_filter label {
+    display: flex;
+  }
+  .tw-modulo .dataTables_filter input {
+    flex: 1;
+    width: auto;
+  }
+  .tw-modulo .dataTables_paginate {
+    justify-content: center;
+  }
+  .tw-modulo .dataTables_info {
+    text-align: center;
+    padding-bottom: 0;
+  }
+}
 
 /* ---------- FullCalendar 3 ---------- */
 .tw-modulo .tw-calendario.fc {

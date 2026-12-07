@@ -27,7 +27,7 @@
         <div class="tw:mb-4 tw:text-right">
 
             <button type="button"
-                    class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
+                    class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                     data-toggle="modal"
                     data-target="#myModal">
 
@@ -43,25 +43,25 @@
     {{-- ============================= --}}
     {{-- TABLA --}}
     {{-- ============================= --}}
-    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
-        <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+        <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
             <strong>
                 <span class="fa fa-list"></span>
                 Mentores asignados
             </strong>
         </div>
 
-        <div class="tw:p-5 tw:sm:p-6">
+        <div>
 
             <div>
 
-                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw-tabla-contenedor tw:overflow-x-auto">
 <table id="paginar_table"
-                       class="tw-tabla tw-tabla-bordes tw-tabla-rayas">
+                       class="tw-tabla tw-tabla-rayas">
 
                     <thead>
-                    <tr class="tw:bg-sky-50">
+                    <tr>
 
                         <th>Nombre del Docente</th>
                         <th>No. Cuenta</th>
@@ -103,7 +103,7 @@
 
                                 @if($estado_periodo == 1)
 
-                                    <a class="elimina tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base"
+                                    <a class="elimina tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"
                                        data-id_duales_actuales="{{ $dato->id_duales_actuales }}"><span class="fa fa-trash tw:text-lg tw:text-red-600"></span></a>
 
                                 @else
@@ -144,7 +144,7 @@
 
                 
 
-                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+                <h4 class="tw:mb-3 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
                     <span class="fa fa-graduation-cap"></span>
                     Agregar Mentor Dual
                 </h4>
@@ -235,10 +235,10 @@
             </div>
 
 
-            <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+            <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
 
                 <button type="button"
-                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
+                        class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                         id="btn_guardar">
 
                     <span class="fa fa-floppy-o"></span>
@@ -247,7 +247,7 @@
                 </button>
 
                 <button type="button"
-                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
+                        class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                         data-dismiss="modal">
 
                     <span class="fa fa-times"></span>
@@ -291,10 +291,10 @@
                     </strong>
 
 
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
 
                         <button type="button"
-                                class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
+                                class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                 data-dismiss="modal">
 
                             <span class="fa fa-times"></span>
@@ -304,7 +304,7 @@
 
                         <button id="confirma_elimina"
                                 type="button"
-                                class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">
+                                class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
 
                             <span class="fa fa-check"></span>
                             Aceptar
@@ -319,7 +319,7 @@
 
         </x-panel.modal>
 
-</main> <script> $(document).ready(function () { /* |-------------------------------------------------------------------------- | DATATABLE |-------------------------------------------------------------------------- */ $('#paginar_table').DataTable({ pageLength: 10, language: { search: "Buscar:", lengthMenu: "Mostrar _MENU_ registros", info: "Mostrando _START_ a _END_ de _TOTAL_ registros", infoEmpty: "No hay registros", zeroRecords: "No se encontraron registros", paginate: { first: "Primero", last: "Último", next: "Siguiente", previous: "Anterior" } } }); /* |-------------------------------------------------------------------------- | GUARDAR MENTOR |-------------------------------------------------------------------------- */ $("#btn_guardar").click(function () { var id_profesor = $("#id_profesor").val(); var id_alumno = $("#id_alumno").val(); if (!id_profesor) { swal({ position: "top", type: "warning", title: "Selecciona un docente", showConfirmButton: false, timer: 2500 }); return false; } if (!id_alumno) { swal({ position: "top", type: "warning", title: "Selecciona un alumno", showConfirmButton: false, timer: 2500 }); return false; } $("#btn_guardar").prop("disabled", true); $("#form_guardar_dual").submit(); }); /* |-------------------------------------------------------------------------- | ABRIR MODAL ELIMINAR |-------------------------------------------------------------------------- */ $("#paginar_table").on("click", ".elimina", function () { var id_duales_actuales = $(this).data("id_duales_actuales"); $("#eliminar_alumno").val(id_duales_actuales); $("#modal_elimina").modal("show"); }); /* |-------------------------------------------------------------------------- | CONFIRMAR ELIMINACIÓN |-------------------------------------------------------------------------- */ $("#confirma_elimina").click(function () { var eliminar_alumno = $("#eliminar_alumno").val(); if (!eliminar_alumno) { return false; } $("#confirma_elimina").prop("disabled", true); $("#form_delete") .attr( "action", "/duales/eliminacion_dual/" + eliminar_alumno ); $("#form_delete").submit(); }); }); </script>
+</main> <script> $(document).ready(function () { /* |-------------------------------------------------------------------------- | DATATABLE |-------------------------------------------------------------------------- */ $('#paginar_table').DataTable({ pageLength: 10 }); /* |-------------------------------------------------------------------------- | GUARDAR MENTOR |-------------------------------------------------------------------------- */ $("#btn_guardar").click(function () { var id_profesor = $("#id_profesor").val(); var id_alumno = $("#id_alumno").val(); if (!id_profesor) { swal({ position: "top", type: "warning", title: "Selecciona un docente", showConfirmButton: false, timer: 2500 }); return false; } if (!id_alumno) { swal({ position: "top", type: "warning", title: "Selecciona un alumno", showConfirmButton: false, timer: 2500 }); return false; } $("#btn_guardar").prop("disabled", true); $("#form_guardar_dual").submit(); }); /* |-------------------------------------------------------------------------- | ABRIR MODAL ELIMINAR |-------------------------------------------------------------------------- */ $("#paginar_table").on("click", ".elimina", function () { var id_duales_actuales = $(this).data("id_duales_actuales"); $("#eliminar_alumno").val(id_duales_actuales); $("#modal_elimina").modal("show"); }); /* |-------------------------------------------------------------------------- | CONFIRMAR ELIMINACIÓN |-------------------------------------------------------------------------- */ $("#confirma_elimina").click(function () { var eliminar_alumno = $("#eliminar_alumno").val(); if (!eliminar_alumno) { return false; } $("#confirma_elimina").prop("disabled", true); $("#form_delete") .attr( "action", "/duales/eliminacion_dual/" + eliminar_alumno ); $("#form_delete").submit(); }); }); </script>
 
 </div>
 @endsection

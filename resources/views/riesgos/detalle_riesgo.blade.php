@@ -3,56 +3,49 @@
 @include('partials.panel.recursos_app', ['validacion' => true, 'datepicker' => true])
 @section('content')
 <div class="tw-pantalla">
-    <x-panel.encabezado titulo="Detalle del riesgo" :migas="['Riesgos y oportunidades' => null]" />
+    <x-panel.encabezado titulo="Detalle del riesgo" :migas="['Riesgos y oportunidades' => null, 'Procesos' => url('/riesgos/proceso'), 'Partes interesadas' => url('/riesgos/add_partes/'.(isset($datos_registro_riesgo[0]->riesgos[0]->getRequisito[0]) ? $datos_registro_riesgo[0]->riesgos[0]->getRequisito[0]->partes[0]->id_proceso : ''))]" />
+    <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Evaluación del riesgo del requisito, sus factores y controles.</p>
 
     @include("riesgos.partials.msg_ok")
 
     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
         <div class="tw:flex tw:flex-wrap tw:gap-y-4 tw:w-full tw:px-2">
-            <p class="tw:w-full">
-                <span class="fa fa-arrow-right"></span>
-                <a class="tw:text-brand-500 tw:hover:underline" href="{{url("/riesgos/proceso")}}">Registro Procesos</a>
-                <span class="fa fa-chevron-right"></span>
-                <a class="tw:text-brand-500 tw:hover:underline" href="{{url("/riesgos/add_partes")."/".(isset($datos_registro_riesgo[0]->riesgos[0]->getRequisito[0])?$datos_registro_riesgo[0]->riesgos[0]->getRequisito[0]->partes[0]->id_proceso:"")}}">Partes interesadas</a>
-                <span class="fa fa-chevron-right"></span>
-                <span>Riesgos del requisito</span>
-            </p>
-            <div class="tw:w-full tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:lg:w-full tw:px-2">
-                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4 tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:px-2">Riesgo del requisito {{isset($datos_registro_riesgo[0]->riesgos[0]->getRequisito[0])?$datos_registro_riesgo[0]->riesgos[0]->getRequisito[0]->des_requisito:""}} </h3>
+            <div class="tw:w-full tw:mb-4 tw:lg:w-full tw:px-2 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                    <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:px-2 tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Riesgo del requisito {{isset($datos_registro_riesgo[0]->riesgos[0]->getRequisito[0])?$datos_registro_riesgo[0]->riesgos[0]->getRequisito[0]->des_requisito:""}} </h3>
                 </div>
                 <div class="tw:p-5 tw:sm:p-6">
                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                         <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
-                            Numero de riesgo
+                            Número de riesgo
                             <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><strong>{{isset($datos_registro_riesgo[0]->numero)?$datos_registro_riesgo[0]->numero:""}}</strong></h4>
                         </div>
                         <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                             Unidad administrativa
-                            <h5 class="tw:pl-4 tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300"><strong>{{isset($datos_registro_riesgo[0]->unidadAdmin[0])?$datos_registro_riesgo[0]->unidadAdmin[0]->nom_departamento:""}}</strong></h5>
+                            <h5 class="tw:pl-4 tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><strong>{{isset($datos_registro_riesgo[0]->unidadAdmin[0])?$datos_registro_riesgo[0]->unidadAdmin[0]->nom_departamento:""}}</strong></h5>
                         </div>
                         <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                             Nombre del riesgo
-                            <h5 class="tw:pl-4 tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300"><strong>{{(isset($datos_registro_riesgo[0]->riesgos[0])?$datos_registro_riesgo[0]->riesgos[0]->des_riesgo:"")}}</strong></h5>
+                            <h5 class="tw:pl-4 tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><strong>{{(isset($datos_registro_riesgo[0]->riesgos[0])?$datos_registro_riesgo[0]->riesgos[0]->des_riesgo:"")}}</strong></h5>
                         </div>
                     </div>
                     <div>
                         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 Posibles efectos del riesgo
-                                <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300">
+                                <h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
                                    <strong>{{isset($datos_registro_riesgo[0]->valEfectos[0])?$datos_registro_riesgo[0]->valEfectos[0]->efecto:""}}</strong>
                                 </h5>
-                                {{--<span data-toggle="modal" data-target="#modal_efectos" class=""><a href="#!" class="h-primary_m tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:px-12 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar</a></span>--}}
-                                <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300"><a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" href="#!" data-toggle="modal" data-target="#modal_efectos"><span class="fa fa-cog"></span></a></h5>
+                                {{--<span data-toggle="modal" data-target="#modal_efectos" class=""><a href="#!" class="h-primary_m tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Modificar</a></span>--}}
+                                <h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" href="#!" data-toggle="modal" data-target="#modal_efectos"><span class="fa fa-cog"></span></a></h5>
                             </div>
                             <div class="tw:w-full tw:lg:w-8/12 tw:px-2">
-                                Descripcion del riesgo
-                                <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300">
+                                Descripción del riesgo
+                                <h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
                                     <strong>{{$datos_registro_riesgo[0]->descip_riesgo}}</strong>
                                 </h5>
-                                <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300">
-                                    <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" href="#!" data-toggle="modal" data-target="#modal_modi_descRiesgo"><span class="fa fa-cog"></span></a>
+                                <h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+                                    <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" href="#!" data-toggle="modal" data-target="#modal_modi_descRiesgo"><span class="fa fa-cog"></span></a>
                                 </h5>
                                 {{---
                                 @section('modal_modi_descRiesgo')
@@ -64,14 +57,14 @@
                     </div>
                 </div>
 
-                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4 tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                    <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:px-2">Valoracion inicial y estrategia</h3>
+                <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                    <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:px-2 tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Valoración inicial y estrategia</h3>
                 </div>
                 <div class="tw:p-5 tw:sm:p-6">
                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                         <div class="tw:w-full tw:lg:w-full tw:px-2">
-                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla-centrada border-table tw-tabla">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla-centrada border-table tw-tabla tw-tabla-rayas">
                                 <thead class="tw:text-center">
                                 <tr class="table-active">
                                     <th class="tw:w-full tw:text-center tw:lg:w-5/12 tw:px-2">Grado de impacto</th>
@@ -102,7 +95,7 @@
                                 <li class="tw:block tw:px-4 tw:py-3">
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:lg:w-10/12 tw:px-2">
-                                <h5 class="estrategia_r tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300">{{$estrategia->getEstrategia[0]->descripcion}}</h5>
+                                <h5 class="estrategia_r tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{$estrategia->getEstrategia[0]->descripcion}}</h5>
                                 </div>
                                 </div>
                                 </li>
@@ -119,19 +112,19 @@
 
             @if(((strtolower($datos_registro_riesgo[0]->estrategiaRiesgo[0]->getEstrategia[0]->descripcion)!="asumir el riesgo")&&(strtoupper($datos_registro_riesgo[0]->riesgos[0]->getRequisito[0]->partes[0]->proceso[0]->sistema[0]->desc_sistema)=="SGOE"))||(strtoupper($datos_registro_riesgo[0]->riesgos[0]->getRequisito[0]->partes[0]->proceso[0]->sistema[0]->desc_sistema)=="COCODI"))
 
-                    <div class="adicionales tw:w-full tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:lg:w-full tw:px-2">
-                        <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4 tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                            <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:px-2">Factores</h3>
+                    <div class="adicionales tw:w-full tw:mb-4 tw:lg:w-full tw:px-2 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                            <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:px-2 tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Factores</h3>
                         </div>
                         <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800">
                             <div class="tab-content">
                                 <div class="tab-pane fade active in tw:text-center" id="factores">
-                                    <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300"><a href="#" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="modal" data-target="#modal_riesgos"><span class="fa fa-plus" data-toggle="tooltip" title="Agregar factor"></span></a></h5>
+                                    <h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><a href="#" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="modal" data-target="#modal_riesgos"><span class="fa fa-plus" data-toggle="tooltip" title="Agregar factor"></span></a></h5>
                                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                         <div class="col-12 col-auto tw:w-full">
                                             <div>
-                                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla">
+                                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                                                     <thead class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                                     <th class="tw:w-full tw:lg:w-1/12 tw:xl:w-1/12 tw:text-center tw:px-2">No. de factor</th>
                                                     <th class="tw:w-full tw:lg:w-4/12 tw:xl:w-4/12 tw:text-center tw:px-2">Descripción</th>
@@ -146,8 +139,8 @@
                                                 <div id="accordion" role="tablist" aria-multiselectable="true">
                                                     {{Session::put('controlado','SI')}}
                                                     @foreach($datos_registro_riesgo[0]->factorRiesgo as $ri_factor)
-                                                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                                                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4" role="tab" id="heading{{$ri_factor->id_factor}}">
+                                                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                                            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="heading{{$ri_factor->id_factor}}">
                                                                 <h5 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">
                                                                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                                                         <div class="tw:w-full tw:lg:w-1/12 tw:xl:w-1/12 tw:text-center tw:px-2">{{(explode("-",$datos_registro_riesgo[0]->numero)[1]).".".$ri_factor->no_factor}}</div>
@@ -166,8 +159,8 @@
                                                                             {{Session::put('controlado','NO')}}
                                                                         @endif
                                                                         <div class="tw:w-full tw:lg:w-1/12 tw:xl:w-1/12 tw:text-center tw:px-2">
-                                                                            <a href="#!" class="btn_delete_element_riesgo tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-id="{{$ri_factor->id_factor}}" data-url="{{url("riesgos/reg_factor")}}" data-placement="top" title="Eliminar"><span class="fa fa-trash"></span></a>
-                                                                            <a href="#!" class="btn_edit_factor tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="modal" data-target="#modal_edit_factor" data-id="{{$ri_factor->id_factor}}" data-url="{{url('riesgos/reg_factor')}}" data-descripcion="{{$ri_factor->descripcion_f}}" data-clasificacion="{{$ri_factor->id_cl_f}}" data-tipo="{{$ri_factor->id_tipo_f}}" data-controles="{{$ri_factor->tiene_controles}}" data-toggle="tooltip" data-placement="top" title="modificar"><span class="fa fa-cog"></span></a>
+                                                                            <a href="#!" class="btn_delete_element_riesgo tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="tooltip" data-id="{{$ri_factor->id_factor}}" data-url="{{url("riesgos/reg_factor")}}" data-placement="top" title="Eliminar"><span class="fa fa-trash"></span></a>
+                                                                            <a href="#!" class="btn_edit_factor tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="modal" data-target="#modal_edit_factor" data-id="{{$ri_factor->id_factor}}" data-url="{{url('riesgos/reg_factor')}}" data-descripcion="{{$ri_factor->descripcion_f}}" data-clasificacion="{{$ri_factor->id_cl_f}}" data-tipo="{{$ri_factor->id_tipo_f}}" data-controles="{{$ri_factor->tiene_controles}}" data-toggle="tooltip" data-placement="top" title="modificar"><span class="fa fa-cog"></span></a>
                                                                         </div>
                                                                     </div>
                                                                 </h5>
@@ -200,16 +193,16 @@
 
         <div class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                     <div class="tw:w-full tw:px-2">
-                        <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4 tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                            <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:px-2">Valoracion final</h3>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                            <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:px-2 tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Valoración final</h3>
                         </div>
                         <div class="tw:p-5 tw:sm:p-6">
-                            <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300"><a href="#!" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="modal" data-target="#modal_efectos_final"><span class="fa fa-cog"></span></a></h5>
+                            <h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><a href="#!" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="modal" data-target="#modal_efectos_final"><span class="fa fa-cog"></span></a></h5>
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 @if($datos_registro_riesgo[0]->valEfectos[0]->impacto_final!=0 && $datos_registro_riesgo[0]->valEfectos[0]->ocurrencia_final!=0)
                                     <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla-centrada border-table tw-tabla">
+                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla-centrada border-table tw-tabla tw-tabla-rayas">
                                             <thead class="tw:text-center">
                                             <tr class="table-active">
                                                 <th class="tw:w-full tw:text-center tw:lg:w-5/12 tw:px-2">Grado impacto</th>
@@ -237,13 +230,13 @@
 </div>
                                     </div>
                                 @else
-                                    <strong>No se ha asignado la valoracion final</strong>
+                                    <strong>No se ha asignado la valoración final</strong>
 
                                 @endif
                             </div>
                         </div>
-                        <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4 tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                            <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:px-2">Riesgo Controlado Suficientemente</h3>
+                        <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                            <h3 class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:lg:w-full tw:px-2 tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Riesgo controlado suficientemente</h3>
                         </div>
                         <div class="tw:p-5 tw:sm:p-6">
                             @if(Session::get('controlado')=="NO")
@@ -316,9 +309,9 @@
                             </select>
                         </div>
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="h-secondary_m tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="h-primary_m tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Aceptar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="h-secondary_m tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="h-primary_m tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Aceptar</button>
                     </div>
                 </form>
             </x-panel.modal>

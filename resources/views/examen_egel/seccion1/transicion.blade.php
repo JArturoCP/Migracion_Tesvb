@@ -14,7 +14,7 @@
             Has concluido el área: <strong>{{ $moduloActual->nombre }}</strong>
         </x-panel.alerta>
 
-        <h4 class="tw:mt-6 tw:mb-5 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+        <h4 class="tw:mt-6 tw:mb-5 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
             Prepárate para comenzar la siguiente área
         </h4>
 

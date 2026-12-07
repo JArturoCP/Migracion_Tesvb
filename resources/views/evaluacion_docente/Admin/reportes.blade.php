@@ -453,7 +453,7 @@ $('#exportar').click(function(){
 
 </script>
 
-    <x-panel.encabezado titulo="REPORTE EVALUACIÓN DOCENTE" :migas="['Profesores' => url('/buscar_profesores')]" />
+    <x-panel.encabezado titulo="Reporte evaluación docente" :migas="['Profesores' => url('/buscar_profesores')]" />
 
 <div class="tw-pantalla tw:space-y-6">
 
@@ -473,9 +473,9 @@ $('#exportar').click(function(){
 
             <div class="tw:space-y-3" id="accordion">
               @foreach($carreras as $carrera)
-              <div class="tw:overflow-hidden tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
+              <div class="tw:overflow-hidden tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:px-5 tw:py-4">
-                        <h4 class="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:text-sm">
+                        <h4 class="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">
                             <a data-toggle="collapse" data-parent="#accordion" href="#{{ $carrera ["id_carrera"] }}" class="tw:inline-flex tw:items-center tw:gap-2 tw:text-gray-800 tw:hover:text-brand-500 tw:dark:text-white/90"><span class="fa fa-chevron-down tw:text-xs tw:text-gray-400 tw:dark:text-gray-500" aria-hidden="true">
                             </span>{{$carrera["nombre_carrera"]}}</a> <a href="/promedio_carrera/{{$carrera["id_carrera"]}},{{$solo_id_profesor}}" class="tw:text-brand-500" title="Gráfica de la carrera"><span class="fa fa-list-alt 5em" aria-hidden="true" ></span></a>
                         </h4>

@@ -5,49 +5,43 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <style>
-        .seguimiento-container { max-width: 1600px; margin: 0 auto; }
-        .seguimiento-title { margin-top: 10px; margin-bottom: 20px; font-weight: 700; color: #1f4e79; }
-        .auditor-panel { border: 1px solid #c7d7e2; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-bottom: 18px; background: #fff; }
-        .auditor-heading { background: #1f4e79 !important; color: #fff !important; padding: 14px 16px; cursor: pointer; border-bottom: 1px solid #173b5c; }
-        .auditor-heading:hover { background: #173b5c !important; }
-        .auditor-heading small { color: #e8f2fa; font-weight: 600; }
-        .auditor-nombre { font-size: 16px; font-weight: 700; }
-        .auditor-detalle { display: none; background: #f8fbfd; padding: 15px; }
+        .seguimiento-container { max-width: 1600px; margin: 0 auto}
+        .seguimiento-title { margin-top: 10px; margin-bottom: 20px}
+        .auditor-panel { overflow: hidden; margin-bottom: 18px}
+        .auditor-heading { padding: 14px 16px; cursor: pointer}
+        .auditor-detalle { display: none; padding: 15px}
         .icono-auditor { font-size: 18px; margin-left: 8px; }
-        .nota-responsable-box { border-left: 5px solid #1f4e79; background: #f4f8fb; padding: 10px 12px; margin-bottom: 14px; border-radius: 4px; }
-        .nota-responsable-box .responsable-actual { font-size: 13px; }
-        .nota-responsable-box .btn-toggle-cambio-responsable { margin-top: -2px; }
-        .form-cambio-responsable { display: none; margin-top: 10px; padding: 12px; border: 1px dashed #b9cbd8; background: #fff; border-radius: 4px; }
-        .resultado-personal-lista { max-height: 190px; overflow-y: auto; border: 1px solid #d8e2ea; border-radius: 4px; background: #fff; margin-top: 6px; display: none; }
-        .resultado-personal-item { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #eef2f5; background: #fff; padding: 7px 10px; font-size: 12px; color: #333; }
-        .resultado-personal-item:hover { background: #eef5fa; color: #1f4e79; }
-        .resultado-personal-item:last-child { border-bottom: 0; }
-        .resultado-personal-vacio { padding: 8px 10px; font-size: 12px; color: #777; }
-        .responsable-seleccionado-box { display: none; margin-top: 8px; padding: 7px 9px; border-left: 4px solid #5cb85c; background: #f4fbf4; border-radius: 4px; font-size: 12px; }
-        .btn-guardar-responsable:disabled { opacity: .55; cursor: not-allowed; }
-        .auditoria-panel { border: 1px solid #d8e2ea; border-radius: 6px; margin-bottom: 18px; background: #fff; }
-        .auditoria-heading { background: #eef5fa !important; color: #1f4e79 !important; font-weight: 700; padding: 10px 13px; border-bottom: 1px solid #d8e2ea; }
-        .nota-card { border: 1px solid #e2e2e2; border-radius: 6px; margin-bottom: 16px; background: #fff; }
-        .nota-header { background: #f7f7f7; padding: 10px 12px; border-bottom: 1px solid #e2e2e2; }
-        .nota-body { padding: 13px; }
-        .reporte-auditor-box { max-height: 100px; overflow-y: auto; overflow-x: hidden; border: 1px solid #e3e3e3; background: #fbfbfb; padding: 9px; border-radius: 4px; text-align: justify; margin-bottom: 12px; }
-        .tabla-acciones { table-layout: fixed; width: 100%; font-size: 12px; }
-        .tabla-acciones th, .tabla-acciones td { vertical-align: top !important; word-wrap: break-word; overflow-wrap: break-word; }
-        .tabla-acciones th:nth-child(1), .tabla-acciones td:nth-child(1) { width: 20%; }
-        .tabla-acciones th:nth-child(2), .tabla-acciones td:nth-child(2) { width: 13%; }
-        .tabla-acciones th:nth-child(3), .tabla-acciones td:nth-child(3) { width: 13%; }
-        .tabla-acciones th:nth-child(4), .tabla-acciones td:nth-child(4) { width: 9%; }
-        .tabla-acciones th:nth-child(5), .tabla-acciones td:nth-child(5) { width: 9%; }
-        .tabla-acciones th:nth-child(6), .tabla-acciones td:nth-child(6) { width: 12%; }
-        .tabla-acciones th:nth-child(7), .tabla-acciones td:nth-child(7) { width: 12%; }
-        .tabla-acciones th:nth-child(8), .tabla-acciones td:nth-child(8) { width: 12%; }
-        .seguimiento-nota-box { max-height: 80px; overflow-y: auto; border: 1px solid #e6e6e6; padding: 6px; background: #fbfbfb; border-radius: 4px; }
+        .nota-responsable-box { padding: 10px 12px; margin-bottom: 14px}
+        .nota-responsable-box .btn-toggle-cambio-responsable { margin-top: -2px}
+        .form-cambio-responsable { display: none; margin-top: 10px; padding: 12px}
+        .resultado-personal-lista { max-height: 190px; overflow-y: auto; margin-top: 6px; display: none}
+        .resultado-personal-item { display: block; width: 100%; text-align: left; padding: 7px 10px}
+        .resultado-personal-vacio { padding: 8px 10px}
+        .responsable-seleccionado-box { display: none; margin-top: 8px; padding: 7px 9px}
+        .btn-guardar-responsable:disabled { opacity: .55; cursor: not-allowed}
+        .auditoria-panel { margin-bottom: 18px}
+        .auditoria-heading { padding: 10px 13px}
+        .nota-card { margin-bottom: 16px}
+        .nota-header { padding: 10px 12px}
+        .nota-body { padding: 13px}
+        .reporte-auditor-box { max-height: 100px; overflow-y: auto; overflow-x: hidden; padding: 9px; text-align: justify; margin-bottom: 12px}
+        .tabla-acciones { table-layout: fixed; width: 100%}
+        .tabla-acciones th, .tabla-acciones td { vertical-align: top !important; word-wrap: break-word; overflow-wrap: break-word}
+        .tabla-acciones th:nth-child(1), .tabla-acciones td:nth-child(1) { width: 20%}
+        .tabla-acciones th:nth-child(2), .tabla-acciones td:nth-child(2) { width: 13%}
+        .tabla-acciones th:nth-child(3), .tabla-acciones td:nth-child(3) { width: 13%}
+        .tabla-acciones th:nth-child(4), .tabla-acciones td:nth-child(4) { width: 9%}
+        .tabla-acciones th:nth-child(5), .tabla-acciones td:nth-child(5) { width: 9%}
+        .tabla-acciones th:nth-child(6), .tabla-acciones td:nth-child(6) { width: 12%}
+        .tabla-acciones th:nth-child(7), .tabla-acciones td:nth-child(7) { width: 12%}
+        .tabla-acciones th:nth-child(8), .tabla-acciones td:nth-child(8) { width: 12%}
+        .seguimiento-nota-box { max-height: 80px; overflow-y: auto; padding: 6px}
         .label-semaforo { display: inline-block; white-space: normal; line-height: 1.25; padding: 6px 8px; }
-        .semaforo-fechas { min-width: 145px; }
-        .semaforo-fecha-item { margin-bottom: 6px; }
-        .semaforo-fecha-item:last-child { margin-bottom: 0; }
+        .semaforo-fechas { min-width: 145px}
+        .semaforo-fecha-item { margin-bottom: 6px}
+        .semaforo-fecha-item:last-child { margin-bottom: 0}
         .semaforo-fecha-item .label-semaforo { display: block; text-align: left; }
-        .btn-ver-detalle-semaforo { margin-top: 6px; display: inline-block; font-size: 11px; }
+        .btn-ver-detalle-semaforo { margin-top: 6px; display: inline-block}
         .form-integrar-informe { margin-top: 6px; }
         .btn-integrar-informe {
             display: inline-block;
@@ -58,17 +52,16 @@
             white-space: normal;
             line-height: 1.15;
         }
-        .texto-muted { color: #777; }
         .badge-resumen { background: #5bc0de; padding: 6px 9px; font-size: 12px; margin-left: 4px; }
         .badge-resumen-verde { background: #5cb85c; }
         .badge-resumen-rojo { background: #d9534f; }
         .badge-resumen-amarillo { background: #f0ad4e; }
-        .ayuda-clic { font-size: 12px; color: #e8f2fa; margin-top: 3px; }
+        .ayuda-clic { margin-top: 3px}
     </style>
 
 
     <div class="seguimiento-container tw:w-full">
-        <h3 class="seguimiento-title">
+        <h3 class="seguimiento-title tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
             <i class="fa fa-search"></i>
             Seguimiento de auditorías
         </h3>
@@ -230,7 +223,7 @@
                                                         <div class="tw:w-full tw:lg:w-4/12 tw:text-right tw:px-2">
                                                             @if($esLiderActivo && isset($nota->id_responsable) && (int) $nota->id_responsable > 0)
                                                                 <button type="button"
-                                                                        class="btn-toggle-cambio-responsable tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
+                                                                        class="btn-toggle-cambio-responsable tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"
                                                                         data-target="#{{ $idFormCambioNota }}">
                                                                     <i class="fa fa-pencil"></i>
                                                                     Cambiar Responsable
@@ -289,7 +282,7 @@
                                                                     <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                                                         <label>&nbsp;</label>
                                                                         <button type="submit"
-                                                                                class="btn-guardar-responsable tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm tw:flex tw:w-full"
+                                                                                class="btn-guardar-responsable tw:flex tw:w-full tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"
                                                                                 disabled>
                                                                             <i class="fa fa-save"></i>
                                                                             Guardar
@@ -330,8 +323,8 @@
                                                         </button>
                                                     </form>
                                                 @else
-                                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tabla-acciones tw-tabla tw-tabla-bordes tw-tabla-compacta">
+                                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tabla-acciones tw-tabla tw-tabla-rayas tw-tabla-compacta">
                                                         <thead>
                                                         <tr>
                                                             <th>Acción del plan</th>
@@ -393,7 +386,7 @@
                                                                     @if($rutaDetalleReporte)
                                                                         <a href="{{ $rutaDetalleReporte }}"
                                                                            data-retorno-panel="{{ $idNotaCard }}"
-                                                                           class="btn-ver-detalle-semaforo tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs">
+                                                                           class="btn-ver-detalle-semaforo tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">
                                                                             <i class="fa fa-eye"></i>
                                                                             Ver detalle
                                                                         </a>
@@ -425,7 +418,7 @@
 
                                                                         <textarea name="nota_seguimiento" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500" rows="2" placeholder="Nota de seguimiento" style="margin-top: 5px;">{{ $accion->nota_seguimiento }}</textarea>
 
-                                                                        <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs" style="margin-top: 5px;">
+                                                                        <button type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" style="margin-top: 5px;">
                                                                             <i class="fa fa-save"></i> Guardar
                                                                         </button>
                                                                     </form>

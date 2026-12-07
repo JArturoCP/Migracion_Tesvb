@@ -1,6 +1,6 @@
 <div class="tw:px-6 tw:pt-6 tw:pr-14 tw:bg-sky-100">
     <button type="button" class="tw:text-2xl tw:leading-none tw:text-gray-400 tw:hover:text-gray-700" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center" id="myModalLabel">Agregar actividad(es) en la  semana {{ $no_semana }} </h4>
+    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">Agregar actividad(es) en la  semana {{ $no_semana }} </h4>
 </div>
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
     <div class="tw:w-full tw:lg:w-6/12 tw:px-2">

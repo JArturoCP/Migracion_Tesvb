@@ -20,16 +20,16 @@
             </div>
         </div>
         <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                     @if($esLider)
                         <a href="#!" class="tw:float-right" data-toggle="modal" data-target="#modal_crea_aud"><span class="fa fa-plus" data-toggle="tooltip" title="Agregar nuevo informe"></span></a>
                     @endif
-                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Informe del Estado de las No Conformidades y Acciones Correctivas</h3>
+                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Informe del Estado de las No Conformidades y Acciones Correctivas</h3>
                 </div>
-                <div class="tw:p-5 tw:sm:p-6">
-                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes">
+                <div>
+                    <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table class="tw-tabla tw-tabla-rayas">
                         <thead>
                         <tr>
                             <th class="tw:lg:w-4/12">Objetivo</th>

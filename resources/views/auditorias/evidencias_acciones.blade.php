@@ -11,10 +11,10 @@
             </div>
         </div>
         <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
 
-                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Evidencias Acciones</h3>
+                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Evidencias Acciones</h3>
 
                 </div>
                 <div class="tw:p-5 tw:sm:p-6">

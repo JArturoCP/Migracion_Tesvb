@@ -11,7 +11,7 @@
 } );
 </script>
 
-    <x-panel.encabezado titulo="PROFESORES EVALUACIÓN DOCENTE" />
+    <x-panel.encabezado titulo="Profesores evaluación docente" />
 
     <x-panel.tarjeta class="tw:mx-auto tw:max-w-4xl" titulo="Docentes" subtitulo="Consulta el reporte de evaluación docente de cada profesor.">
         <x-panel.tabla id="ejemplo">

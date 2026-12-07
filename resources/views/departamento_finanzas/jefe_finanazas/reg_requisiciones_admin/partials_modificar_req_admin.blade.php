@@ -1,7 +1,7 @@
 <form id="form_modificar_requisicion" class="" action="{{url("/presupuesto_anteproyecto/guardar_mod_req_mat_admin/".$requsicion_material->id_actividades_req_ante)}}" role="form" method="POST" >
     {{ csrf_field() }}
 
-    <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Nombre del proyecto: {{ $requsicion_material->nombre_proyecto }}</h3>
+    <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Nombre del proyecto: {{ $requsicion_material->nombre_proyecto }}</h3>
     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
         <div class="tw:w-full tw:px-2">
             <div class="tw:mb-4">

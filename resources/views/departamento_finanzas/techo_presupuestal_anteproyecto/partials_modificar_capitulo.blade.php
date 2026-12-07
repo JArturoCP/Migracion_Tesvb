@@ -5,26 +5,26 @@
 
     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
         <div class="tw:w-full tw:px-2">
-            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center">AÑO: {{ $capitulo->year}} </h4>
-                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center">NOMBRE DEL PROYECTO: {{ $capitulo->nombre_proyecto }} </h4>
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">AÑO: {{ $capitulo->year}} </h4>
+                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">NOMBRE DEL PROYECTO: {{ $capitulo->nombre_proyecto }} </h4>
                 @if($capitulo->id_capitulo == 1)
-                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center">CAPITULO: 1000 </h4>
+                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Capitulo: 1000</h4>
                 @endif
                 @if($capitulo->id_capitulo == 2)
-                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center">CAPITULO: 2000 </h4>
+                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Capitulo: 2000</h4>
                 @endif
                 @if($capitulo->id_capitulo == 3)
-                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center">CAPITULO: 3000 </h4>
+                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Capitulo: 3000</h4>
                 @endif
                 @if($capitulo->id_capitulo == 4)
-                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center">CAPITULO: 4000 </h4>
+                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Capitulo: 4000</h4>
                 @endif
                 @if($capitulo->id_capitulo == 5)
-                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center">CAPITULO: 5000 </h4>
+                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Capitulo: 5000</h4>
                 @endif
                 @if($capitulo->id_capitulo == 6)
-                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-center">CAPITULO: 6000 </h4>
+                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Capitulo: 6000</h4>
                 @endif
             </div>
         </div>
@@ -40,7 +40,7 @@
                     $presupuesto_estatal=$capitulo->presupuesto_estatal ;
                     $presupuesto_estatal= "$ ".number_format($presupuesto_estatal, 2, '.', ',');
                     ?>
-                    <h2 class="tw:mb-4 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $presupuesto_estatal }}</h2>
+                    <h2 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $presupuesto_estatal }}</h2>
                 </div>
             </div>
         </div>
@@ -55,7 +55,7 @@
                     $presupuesto_federal=$capitulo->presupuesto_federal ;
                     $presupuesto_federal= "$ ".number_format($presupuesto_federal, 2, '.', ',');
                     ?>
-                    <h2 class="tw:mb-4 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $presupuesto_federal }}</h2>
+                    <h2 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $presupuesto_federal }}</h2>
                 </div>
             </div>
         </div>
@@ -70,7 +70,7 @@
                     $presupuesto_propios=$capitulo->presupuesto_propios ;
                     $presupuesto_propios= "$ ".number_format($presupuesto_propios, 2, '.', ',');
                     ?>
-                    <h2 class="tw:mb-4 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $presupuesto_propios }}</h2>
+                    <h2 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $presupuesto_propios }}</h2>
                 </div>
             </div>
         </div>

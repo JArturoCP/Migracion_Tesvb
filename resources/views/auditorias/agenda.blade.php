@@ -31,14 +31,14 @@
                 <span class="fa fa-chevron-right tw:text-[10px] tw:text-gray-400"></span>
                 <span class="tw:text-gray-800 tw:dark:text-white/90">Agenda del plan</span>
             </nav>
-            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                     @if($porcentaje>=100)
                         <a href="{{url('auditorias/printPlan')}}/{{$auditoria_id}}" class="tw:float-right"><span class="fa fa-print"></span></a>
                     @endif
                     @foreach($auditorias as $auditoria_n)
                         @if($auditoria_n->id_auditoria==$auditoria_id)
-                            <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Agenda del plan {{\Carbon\Carbon::parse($auditoria_n->fecha_i)->format('Y')}}-{{$loop->iteration}}</h3>
+                            <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Agenda del plan {{\Carbon\Carbon::parse($auditoria_n->fecha_i)->format('Y')}}-{{$loop->iteration}}</h3>
                         @endif
                     @endforeach
                 </div>
@@ -63,9 +63,9 @@
                                 @foreach($fechas as $dia)
                                     <div class="tab-pane {{$dia==Session::get('dia')?'active':''}}"  id="{{$dia}}">
                                         <div class="form_programar{{$dia}} tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white" {{$dia==Session::get('dia')?Session::get('editando'):'hidden'}}>
-                                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
+                                            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                                                 <a href="#" class="btn-cancelar-agregar tw:float-right" data-fecha="{{$dia}}" data-toggle="tooltip" title="Cancelar"><span class="fa fa-times"></span></a>
-                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Agregar evento a la agenda</h3>
+                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Agregar evento a la agenda</h3>
                                             </div>
                                             <div class="tw:p-5 tw:sm:p-6">
                                                 <form id="form_programar{{$dia}}" action="{{url('auditorias/agenda')}}" method="POST">
@@ -131,18 +131,18 @@
                                                     </div>
                                                     <div class="horas tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" hidden></div>
                                                     <br>
-                                                    <button type="submit" class="guarda_agenda hidden tw:float-right tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-fecha="{{$dia}}">Guardar</button>
+                                                    <button type="submit" class="guarda_agenda hidden tw:float-right tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-fecha="{{$dia}}">Guardar</button>
                                                     <br>
                                                 </form>
                                             </div>
                                         </div>
-                                        <div class="agenda-general tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
+                                        <div class="agenda-general tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                                                 <a href="#!" class="btn-add-agenda tw:float-right" data-fecha="{{$dia}}" data-toggle="tooltip" title="Agregar evento"><span class="fa fa-plus"></span></a>
-                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Agenda del día {{$dia}}</h3>
+                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Agenda del día {{$dia}}</h3>
                                             </div>
-                                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw:p-5 tw:sm:p-6 tw-tabla tw-tabla-bordes">
+                                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw:p-5 tw:sm:p-6 tw-tabla tw-tabla-rayas">
                                                 <thead>
                                                 <th>Hora inicio</th>
                                                 <th>Hora fin</th>
@@ -212,9 +212,9 @@
                     </div>
                     <div class="tw-modal-cuerpo">
                         <div class="" id="accordion" role="tablist" aria-multiselectable="true">
-                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingProcesos">
-                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseProcesos" aria-expanded="false" aria-controls="collapseProcesos">
+                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingProcesos">
+                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseProcesos" aria-expanded="false" aria-controls="collapseProcesos">
                                         Proceso(s) a auditar / Actividad
                                     </h4>
                                 </div>
@@ -255,9 +255,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingArea">
-                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingArea">
+                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                         Área
                                     </h4>
                                 </div>
@@ -303,9 +303,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingThree">
-                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingThree">
+                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                         Responsable
                                     </h4>
                                 </div>
@@ -369,8 +369,8 @@
                         </div>
                     </div>
                     <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
-                        <input type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Ok"/>
+                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <input type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Ok"/>
                     </div>
                 
             </form>

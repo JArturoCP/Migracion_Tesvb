@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="PLANEACIÓN DE ACTIVIDADES" />
+    <x-panel.encabezado titulo="Planeación de actividades" />
 
     <x-panel.tarjeta sin-relleno>
         <x-slot:acciones>
@@ -51,7 +51,7 @@
                     </td>
                     <td class="tw:text-center">
                         @if($docente->evi == 1)
-                            <a class="elimina tw:inline-flex tw:size-8 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:text-red-500 tw:hover:bg-red-50" id="{{$docente->id_reg_coordinador}}" title="Eliminar">
+                            <a class="elimina tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{$docente->id_reg_coordinador}}" title="Eliminar">
                                 <span class="fa fa-trash em" aria-hidden="true"></span>
                             </a>
                         @endif
@@ -70,7 +70,7 @@
 
 <x-panel.modal id="planea_doc" tamano="lg" sin-relleno aria-labelledby="myModalLabel">
     <x-slot:encabezado>
-        <h3 id="myModalLabel" class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Planeación de actividad</h3>
+        <h3 id="myModalLabel" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Planeación de actividad</h3>
     </x-slot:encabezado>
 
     <form method="POST" role="form" id="agregar_planeacion" enctype="multipart/form-data"

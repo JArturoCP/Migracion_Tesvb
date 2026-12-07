@@ -18,7 +18,7 @@
     <!-- SECCIÓN -->
     <x-panel.tarjeta class="tw:mb-6">
 
-        <h3 class="tw:-mt-1 tw:mb-4 tw:flex tw:items-center tw:gap-2 tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">
+        <h3 class="tw:-mt-1 tw:mb-4 tw:flex tw:items-center tw:gap-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
             <span class="fa fa-folder-open tw:text-brand-500" aria-hidden="true"></span>
             {{ $s->nombre }}
         </h3>

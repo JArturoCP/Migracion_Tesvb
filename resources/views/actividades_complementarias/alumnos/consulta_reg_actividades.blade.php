@@ -19,7 +19,7 @@
     <x-panel.tarjeta sin-relleno>
       <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:px-5 tw:py-4 tw:sm:px-6">
         <div>
-          <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Actividades registradas</h3>
+          <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Actividades registradas</h3>
           <div class="tw:mt-1 tw:flex tw:items-center tw:gap-2" id="hhhh">
             <span class="tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Total Horas:</span>
             <x-panel.badge tono="{{ $suma >= 40 ? 'exito' : 'marca' }}">{{$suma}}</x-panel.badge>
@@ -63,7 +63,7 @@
                   <x-panel.badge tono="advertencia">En espera Jefe de división...</x-panel.badge>
                   </td>
                    {{-- <td><a href="{{url("/consulta_actividades/".$alumno->id_registro_alumno."/edit")}}"><span class="glyphicon glyphicon-cog em" aria-hidden="true" ></span></a></td>--}}
-                    <td><a class="elimina tw:inline-flex tw:size-9 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:text-red-600 tw:hover:bg-red-50 tw:dark:text-red-500 tw:dark:hover:bg-red-500/10" id="{{$alumno->id_registro_alumno}}" title="Eliminar"><i class="fa fa-trash tw:text-lg" aria-hidden="true"></i></a></td>
+                    <td><a class="elimina tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{$alumno->id_registro_alumno}}" title="Eliminar"><i class="fa fa-trash tw:text-lg" aria-hidden="true"></i></a></td>
                   @endif
                   @if($alumno->liberacion == 1)
                   <td>
@@ -95,7 +95,7 @@
      cerraba el <form> anónimo. Se quita y el </form> de abajo cierra el formulario anónimo, como antes. --}}
   <x-panel.modal id="agrega_actalu" tamano="lg" clase-cerrar="close" aria-labelledby="myModalLabel">
     <x-slot:encabezado>
-      <h3 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">Registro de actividad</h3>
+      <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">Registro de actividad</h3>
     </x-slot:encabezado>
     <div class="tw:grid tw:grid-cols-1 tw:gap-5 tw:md:grid-cols-2">
       <x-panel.select etiqueta="Actividad" name="actividad_alumnos" id="actividad_alumnos">
@@ -133,7 +133,7 @@
     </div>
     <x-panel.modal-pie>
       <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
-      <input id="confirma_actividad" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:bg-red-500 tw:px-4 tw:py-2.5 tw:text-sm tw:font-medium tw:text-white tw:hover:bg-red-600" value="Aceptar">
+      <input id="confirma_actividad" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Aceptar">
     </x-panel.modal-pie>
   </form>
 </x-panel.modal>
@@ -148,7 +148,7 @@
     </div>
     <x-panel.modal-pie>
       <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
-      <input id="confirma_elimina" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:bg-red-500 tw:px-4 tw:py-2.5 tw:text-sm tw:font-medium tw:text-white tw:hover:bg-red-600" value="Aceptar">
+      <input id="confirma_elimina" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Aceptar">
     </x-panel.modal-pie>
   </form>
 </x-panel.modal>

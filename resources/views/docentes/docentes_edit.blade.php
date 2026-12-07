@@ -72,7 +72,7 @@
 
 <x-panel.modal id="editar_docente" tamano="xl" sin-relleno estatico aria-labelledby="editar_docente_titulo">
     <x-slot:encabezado>
-        <h2 id="editar_docente_titulo" class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Editar datos personales</h2>
+        <h2 id="editar_docente_titulo" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Editar datos personales</h2>
     </x-slot:encabezado>
     <form data-panel-stepper data-panel-seguimiento="docente" id="form_docente_edita" method="POST" action="{{ url('/docente/'.$docente_edit->id_personal) }}"
         data-stepper-errores="{{ json_encode($errors->messages()) }}" novalidate>

@@ -12,7 +12,7 @@
 >
     <div class="tw:mb-6 tw:flex tw:flex-col tw:gap-5 tw:sm:flex-row tw:sm:items-center tw:sm:justify-between">
         <div>
-            <h3 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
+            <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
             <p class="tw:mt-1 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">{{ $subtitulo }}</p>
         </div>
         @if($hayDatos)

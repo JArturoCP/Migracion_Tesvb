@@ -191,12 +191,12 @@
         </div>
 
         <div class="om-actions-bar">
-            <a href="{{ $urlRegresar }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
+            <a href="{{ $urlRegresar }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
                 Regresar
             </a>
 
             @if(!$modoConsulta)
-                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.print()">
+                <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.print()">
                     Imprimir
                 </button>
 
@@ -207,7 +207,7 @@
                         @csrf
 
                         <button type="submit"
-                                class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
+                                class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                 onclick="return TNotify.confirmAction(event, this, '¿Confirmas que todas las acciones y evidencias de esta OM están completas y deseas cerrarla?')">
                             Cerrar OM
                         </button>
@@ -218,12 +218,12 @@
 
         <div class="om-card">
             <div class="om-card-header">
-                <h3>Reporte de Oportunidad de Mejora</h3>
-                <h4>{{ $accion->clave_nota ?? 'Sin clave' }}</h4>
+                <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Reporte de Oportunidad de Mejora</h3>
+                <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $accion->clave_nota ?? 'Sin clave' }}</h4>
             </div>
 
             <div class="om-card-body">
-                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
+                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 <table class="om-info-table">
                     <tr>
                         <th>Clasificación</th>
@@ -274,7 +274,7 @@
 
         <div class="om-card">
             <div class="om-card-header">
-                <h3>Acciones, responsables y evidencias de la OM</h3>
+                <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Acciones, responsables y evidencias de la OM</h3>
             </div>
 
             <div class="om-card-body">
@@ -284,8 +284,8 @@
                     </div>
                 @else
                     <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200">
-                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="om-table tw-tabla tw-tabla-bordes tw-tabla-rayas">
+                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="om-table tw-tabla tw-tabla-rayas">
                             <thead>
                             <tr>
                                 <th style="width: 45px;">#</th>
@@ -318,7 +318,7 @@
                                         @if($url)
                                             <a href="{{ $url }}"
                                                target="_blank"
-                                               class="om-evidence-link tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600">
+                                               class="om-evidence-link tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:disabled:bg-sky-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">
                                                 {{ $nombreEvidencia($plan) }}
                                             </a>
                                         @else

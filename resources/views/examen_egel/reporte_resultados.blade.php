@@ -4,12 +4,12 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="📄 Reporte Final EGEL" :migas="['Examen EGEL' => url('/examen_egel/dashboard')]" />
+    <x-panel.encabezado titulo="Reporte final EGEL" :migas="['Examen EGEL' => url('/examen_egel/dashboard')]" />
 
     {{-- INFO ALUMNO --}}
     <x-panel.tarjeta>
         <p class="tw:text-sm tw:font-medium tw:text-gray-500 tw:dark:text-gray-400">Estudiante:</p>
-        <h4 class="tw:mt-1 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+        <h4 class="tw:mt-1 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
             {{ $alumno->nombre }} {{ $alumno->apaterno }} {{ $alumno->amaterno }}
         </h4>
 
@@ -29,7 +29,7 @@
     </x-panel.tarjeta>
 
     {{-- RESULTADOS --}}
-    <x-panel.tarjeta titulo="📊 Resultados por módulo" sin-relleno>
+    <x-panel.tarjeta titulo="Resultados por módulo" sin-relleno>
         <x-panel.tabla class="tw:text-center">
             <thead>
                 <tr>
@@ -57,7 +57,7 @@
 
     {{-- BOTÓN --}}
     <div class="tw:text-center">
-        <x-panel.boton variante="peligro" tamano="lg" class="tw:rounded-full" href="{{ route('egel.pdf.oficial') }}" target="_blank">
+        <x-panel.boton variante="peligro" tamano="lg" href="{{ route('egel.pdf.oficial') }}" target="_blank">
             <span class="fa fa-file-pdf-o" aria-hidden="true"></span> Descargar Reporte Oficial
         </x-panel.boton>
     </div>

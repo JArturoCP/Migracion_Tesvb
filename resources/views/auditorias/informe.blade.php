@@ -66,11 +66,7 @@
             overflow-y: auto;
             overflow-x: hidden;
             padding: 8px;
-            border: 1px solid #e5e5e5;
-            background: #fbfbfb;
-            border-radius: 4px;
-            text-align: justify;
-        }
+            text-align: justify}
 
         .clave-nota-informe {
             display: inline-block;
@@ -92,8 +88,7 @@
         }
 
         .mensaje-sin-seguimiento {
-            margin-bottom: 0;
-        }
+            margin-bottom: 0}
     </style>
     <main class="tw-pantalla tw:w-full tw:lg:w-full tw:px-2">
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
@@ -115,8 +110,8 @@
                 @endif
                 @foreach($auditorias as $auditoria)
                     @if($auditoria->id_auditoria==$auditoria_id)
-                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4 tw:text-center">
+                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                                 Informe de la auditoría {{\Carbon\Carbon::parse($auditoria->fecha_i)->format('Y').'-'.$loop->iteration}}
                                 @if($auditoria->objetivo AND $auditoria->alcance AND $auditoria->criterio)
                                     <a href="#" data-id="{{$auditoria->id_auditoria}}" class="btn_export tw:float-right"  style="margin-left: 1.5em;" data-all="{{$auditoria}}"><span class="fa fa-print" data-toggle="tooltip" title="Imprimir informe de auditoria"></span></a>
@@ -129,8 +124,8 @@
                                 </div>
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                     <div class="tw:w-full tw:lg:w-full tw:text-center tw:px-2">
-                                        <h4>Norma de Referencia:</h4>
-                                        <h4>{{$auditoria->criterio}}</h4>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Norma de Referencia:</h4>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{$auditoria->criterio}}</h4>
                                     </div>
                                 </div>
 
@@ -222,8 +217,8 @@
                                                     "\n";
                                             @endphp
                                         @endforeach
-                                        <h4>RESUMEN:</h4>
-                                        <a href="#" data-id="resumenInforme"  data-field="resumen" class="btnInforme tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar Resumen</a><br><br>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Resumen:</h4>
+                                        <a href="#" data-id="resumenInforme"  data-field="resumen" class="btnInforme tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar Resumen</a><br><br>
                                         <p>
                                             <textarea name="" id="resumenInforme" cols="80" rows="10">{{$informe->resumen}}
                                                 @if (strlen($informe->resumen)<=800)
@@ -231,14 +226,14 @@
                                                     {{$asistentes}}@endif
                                             </textarea>
                                         </p>
-                                        <h4></h4>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"></h4>
 
                                     </div>
                                 </div>
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                     <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                        <h4>OBSERVACIONES</h4>
-                                        <a href="#" data-id="cierreInforme"  data-field="cierre" class="btnInforme tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar Observaciones</a><br><br>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Observaciones</h4>
+                                        <a href="#" data-id="cierreInforme"  data-field="cierre" class="btnInforme tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar Observaciones</a><br><br>
                                         <p>
                                             <textarea name="" id="cierreInforme" cols="80" rows="10">{{$informe->cierre}}</textarea>
                                         </p>
@@ -246,10 +241,10 @@
                                 </div>
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                     <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                        <h4>Reporte de no conformidades levantadas:</h4>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Reporte de no conformidades levantadas:</h4>
                                         @if(count($noConformidad)>0)
                                             @foreach($noConformidad as $registro)
-                                                <h5>{{($loop->index+1)}} <strong>{{$registro->punto_proceso}}</strong> {{$registro->resultado}}</h5>
+                                                <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{($loop->index+1)}} <strong>{{$registro->punto_proceso}}</strong> {{$registro->resultado}}</h5>
                                             @endforeach
                                         @else
                                             No se encontraron  No conformidades.
@@ -259,10 +254,10 @@
 
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                     <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                        <h4>Fortalezas del sistema:</h4>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Fortalezas del sistema:</h4>
                                         @if(count($fortalezas)>0)
                                             @foreach($fortalezas as $registro)
-                                                <h5>{{($loop->index+1)}} <strong>{{$registro->punto_proceso}}</strong> {{$registro->resultado}}</h5>
+                                                <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{($loop->index+1)}} <strong>{{$registro->punto_proceso}}</strong> {{$registro->resultado}}</h5>
                                             @endforeach
                                         @else
                                             No se detectaron fortalezas.
@@ -272,10 +267,10 @@
                             </div>
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                    <h4>Oportunidades:</h4>
+                                    <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Oportunidades:</h4>
                                     @if(count($oportunidades)>0)
                                         @foreach($oportunidades as $registro)
-                                            <h5>{{($loop->index+1)}} <strong>{{$registro->punto_proceso}}</strong> {{$registro->resultado}}</h5>
+                                            <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{($loop->index+1)}} <strong>{{$registro->punto_proceso}}</strong> {{$registro->resultado}}</h5>
                                         @endforeach
                                     @else
                                         No se detectaron oportunidades.
@@ -286,7 +281,7 @@
                                 <div class="tw:w-full tw:lg:w-full tw:px-2">
                                     <div class="informe-section-card">
                                         <div class="informe-section-header">
-                                            <h4>
+                                            <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
                                                 <span class="fa fa-tasks"></span>
                                                 Seguimiento de acciones
                                             </h4>
@@ -298,8 +293,8 @@
                                             @endphp
 
                                             @if($seguimientoAcciones->count() > 0)
-                                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tabla-seguimiento-informe tw-tabla tw-tabla-bordes tw-tabla-compacta">
+                                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tabla-seguimiento-informe tw-tabla tw-tabla-rayas tw-tabla-compacta">
                                                     <thead>
                                                     <tr class="info">
                                                         <th>Clave</th>
@@ -408,8 +403,8 @@
                             </div>
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                    <h4>Conclusiones:</h4>
-                                    <a href="#" data-id="conclusionesInforme"  data-field="conclusiones" class="btnInforme tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</a><br><br>
+                                    <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Conclusiones:</h4>
+                                    <a href="#" data-id="conclusionesInforme"  data-field="conclusiones" class="btnInforme tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</a><br><br>
                                     <p>
                                         <textarea name="" id="conclusionesInforme" cols="80" rows="10">{{$informe->conclusiones}}</textarea>
                                     </p>
@@ -434,7 +429,7 @@
     <x-panel.modal id="modal_export_programa" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="exampleModalLabel">
                 <div class="tw:px-6 tw:pt-6 tw:pr-14">
                     
-                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800" id="exampleModalLabel">Exportar programa de auditoría</h4>
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="exampleModalLabel">Exportar programa de auditoría</h4>
                 </div>
                 <div class="tw-modal-cuerpo">
                     <div class="persona-aprueba tw:mb-4">
@@ -458,8 +453,8 @@
                     </div>
                 </div>
                 <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
-                    <input type="button" class="btn-exportar tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Exportar"/>
+                    <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                    <input type="button" class="btn-exportar tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Exportar"/>
                 </div>
             
         
@@ -472,7 +467,7 @@
                 <x-panel.modal id="modal_edit_aud" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="exampleModalLabel">
                             <div class="tw:px-6 tw:pt-6 tw:pr-14">
                                 
-                                <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800" id="exampleModalLabel">Editar plan de auditorias</h4>
+                                <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="exampleModalLabel">Editar plan de auditorias</h4>
                             </div>
                             <div class="tw-modal-cuerpo">
 
@@ -513,8 +508,8 @@
 
                             </div>
                             <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
-                                <input type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Guardar"/>
+                                <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                                <input type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Guardar"/>
                             </div>
                         
                     

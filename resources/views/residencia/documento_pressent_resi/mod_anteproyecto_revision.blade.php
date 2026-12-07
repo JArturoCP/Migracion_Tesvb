@@ -20,7 +20,7 @@
          SELECTOR DE CARRERA
     ========================================================== --}}
 
-    <div class="tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+    <div class="tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
         <div class="tw:flex tw:items-center tw:gap-3 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4">
 
@@ -120,7 +120,7 @@
 
             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
 
-                <div class="tw:flex tw:items-center tw:gap-3 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-brand-500">
+                <div class="tw:flex tw:items-center tw:gap-3 tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-brand-500 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
                     <div class="tw:flex tw:size-10 tw:shrink-0 tw:items-center tw:justify-center tw:rounded-full tw:text-white">
 
@@ -147,7 +147,7 @@
 
             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
 
-                <div class="tw:flex tw:items-center tw:gap-3 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-amber-500 tw:border-amber-300">
+                <div class="tw:flex tw:items-center tw:gap-3 tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-amber-500 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
                     <div class="tw:flex tw:size-10 tw:shrink-0 tw:items-center tw:justify-center tw:rounded-full tw:text-white">
 
@@ -174,7 +174,7 @@
 
             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
 
-                <div class="tw:flex tw:items-center tw:gap-3 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-green-600">
+                <div class="tw:flex tw:items-center tw:gap-3 tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-green-600 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
                     <div class="tw:flex tw:size-10 tw:shrink-0 tw:items-center tw:justify-center tw:rounded-full tw:text-white">
 
@@ -358,7 +358,7 @@
              TABLA
         ====================================================== --}}
 
-        <div class="tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+        <div class="tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
             <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4">
 
@@ -383,13 +383,13 @@
             </div>
 
 
-            <div class="tw:p-5 tw:sm:p-6">
+            <div>
 
-                <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                <div class="tw-tabla-contenedor tw:overflow-x-auto">
 
                     <table
                         id="table_revision_asesor"
-                        class="tw-tabla tw-tabla-bordes">
+                        class="tw-tabla tw-tabla-rayas">
 
                         <thead>
 
@@ -678,42 +678,7 @@ $(document).ready(function () {
     =============================================================
     */
 
-    $('#table_revision_asesor').DataTable({
-
-        language: {
-
-            search: "Buscar:",
-
-            lengthMenu:
-                "Mostrar _MENU_ registros",
-
-            zeroRecords:
-                "No se encontraron resultados",
-
-            info:
-                "Mostrando _START_ a _END_ de _TOTAL_ registros",
-
-            infoEmpty:
-                "No hay registros disponibles",
-
-            infoFiltered:
-                "(filtrado de _MAX_ registros)",
-
-            paginate: {
-
-                first: "Primero",
-
-                last: "Último",
-
-                next: "Siguiente",
-
-                previous: "Anterior"
-
-            }
-
-        }
-
-    });
+    $('#table_revision_asesor').DataTable();
 
 
     /*

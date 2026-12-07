@@ -157,6 +157,17 @@
 .dark .tw-modulo .tw-tabla-contenedor .dataTables_wrapper .tw-tabla {
   border-top-color: var(--tw-color-gray-800);
 }
+.dark .tw-modulo table.tesvb-dt-tabla,
+.dark .tw-modulo table.tesvb-dt-tabla th,
+.dark .tw-modulo table.tesvb-dt-tabla td {
+  border-color: var(--tw-color-gray-800);
+}
+.dark .tw-modulo table.tesvb-dt-tabla tbody tr:nth-of-type(odd) > td {
+  background-color: rgb(255 255 255 / 0.02);
+}
+.dark .tw-modulo table.tesvb-dt-tabla tbody tr:hover > td {
+  background-color: rgb(255 255 255 / 0.05);
+}
 
 /* ---------- FullCalendar (Tutorías) ---------- */
 .dark .tw-modulo .tw-calendario.fc,

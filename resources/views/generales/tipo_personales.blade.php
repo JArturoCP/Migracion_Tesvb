@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="TIPOS DE PERSONALES" />
+    <x-panel.encabezado titulo="Tipos de personales" />
 
     @if (session()->has('flash_notification.message'))
         <div class="alert alert-{{ session('flash_notification.level') }}">
@@ -38,7 +38,7 @@
                         </a>
                     </td>
                     <td class="tw:text-center">
-                        <a class="elimina tw:inline-flex tw:size-8 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:text-red-500 tw:hover:bg-red-50" id="{{ $personal->id_tipo_personal }}" title="Eliminar">
+                        <a class="elimina tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{ $personal->id_tipo_personal }}" title="Eliminar">
                             <span class="fa fa-trash em2" aria-hidden="true"></span>
                         </a>
                     </td>
@@ -56,60 +56,32 @@
 </main>
 
 <!-- MODAL PARA ELIMINAR -->
-<div id="modal_elimina" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
-  <div class="modal-dialog modal-sm" role="document">
-    <div class="modal-content">
-      <div class="modal-body">
-        <form action="" method="POST" role="form" id="form_delete">
-          {{ method_field('DELETE') }}
-          {{ csrf_field() }}
-          ¿Realmente deseas eliminar éste elemento?
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-        <input id="confirma_elimina" type="button" class="btn btn-danger" value="Aceptar"></input>
-      </div>
-        </form>
-    </div>
-  </div>
-</div>
+<x-panel.modal id="modal_elimina" titulo="Eliminar" tamano="sm" sin-relleno>
+    <form action="" method="POST" role="form" id="form_delete">
+        {{ method_field('DELETE') }}
+        {{ csrf_field() }}
+        <div class="tw-modal-cuerpo">
+            <p class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-300">¿Realmente deseas eliminar este elemento?</p>
+        </div>
+        <x-panel.modal-pie>
+            <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
+            <x-panel.boton variante="peligro" id="confirma_elimina">Aceptar</x-panel.boton>
+        </x-panel.modal-pie>
+    </form>
+</x-panel.modal>
 
 <!-- Modal para crear-->
 <form id="form_personal_crea" class="form" role="form" method="POST" action="/generales/personales">
-<div class="modal fade" id="modal_crea" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
-        <h4 class="modal-title" id="exampleModalLabel">Agregar Tipo de Personal</h4>
-      </div>
-      <div class="modal-body">
-          {{ csrf_field() }}
-          <div class="row">
-            <div class="col-md-10 col-md-offset-1">
-                  <div class="form-group">
-                      <label for="nombre_personal">Descripción</label>
-                      <input type="text" class="form-control" id="caja-error" name="nombre_personal" placeholder="Nombre..." style="text-transform:uppercase">
-                      @if($errors -> has ('nombre_personal'))
-                          <span style="color:red;">{{ $errors -> first('nombre_personal') }}</span>
-                         <style>
-                          #caja-error
-                          {
-                            border:solid 1px red;
-                          }
-                          </style>
-                      @endif
-                    </div>
-            </div>
-          </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-        <button id="guarda_personal" type="button" class="btn btn-primary">Guardar</button>
-      </div>
-    </div>
-  </div>
-</div>
+    <x-panel.modal id="modal_crea" titulo="Agregar tipo de personal" sin-relleno clase-cerrar="close">
+        <div class="tw-modal-cuerpo">
+            {{ csrf_field() }}
+            <x-panel.input etiqueta="Descripción" id="caja-error" name="nombre_personal" placeholder="Nombre..." style="text-transform:uppercase" :error="$errors->first('nombre_personal') ?: null" />
+        </div>
+        <x-panel.modal-pie>
+            <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
+            <x-panel.boton id="guarda_personal">Guardar</x-panel.boton>
+        </x-panel.modal-pie>
+    </x-panel.modal>
 </form>
 
 <script>

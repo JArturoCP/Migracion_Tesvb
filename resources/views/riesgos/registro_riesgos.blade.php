@@ -6,14 +6,17 @@
     <main class="tw:w-full tw:lg:w-full tw:px-2" id="contRegistroRiesgo" x-ignore data-carga-axios>
 
         <x-panel.encabezado titulo="Registro de riesgos" :migas="['Riesgos y oportunidades' => null]" />
+        <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Riesgos registrados por unidad administrativa con su nivel de decisión y clasificación.</p>
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             
             <div class="tw:w-full tw:lg:w-full tw:px-2" >
-                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes">
+                <x-panel.tarjeta titulo="Riesgos registrados" sin-relleno class="tw:mb-6">
+                    <x-slot:acciones><x-panel.boton tamano="sm" data-toggle="modal" title="Registrar riesgo" data-target="#modal_registrar_riesgo"><span class="fa fa-plus" aria-hidden="true"></span> Registrar riesgo</x-panel.boton></x-slot:acciones>
+                    <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table class="tw-tabla tw-tabla-rayas">
                     <thead>
                     <tr>
-                        <th>Numero</th>
+                        <th>Número</th>
                         <th>Unidad administrativa</th>
                         <th>Selección</th>
                         <th>Descripción</th>
@@ -41,7 +44,7 @@
                             </td>
 
                             <td>
-                                <a class="elimina tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base" data-id="{{--{{ $riesgo->id_reg_riesgo}}--}}"><span class="fa fa-trash " aria-hidden="true"></span></a>
+                                <a class="elimina tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-id="{{--{{ $riesgo->id_reg_riesgo}}--}}"><span class="fa fa-trash " aria-hidden="true"></span></a>
                             </td>
                         </tr>
 
@@ -49,17 +52,13 @@
                     </tbody>
                 </table>
 </div>
+                </x-panel.tarjeta>
             </div>
         </div>
     </main>
-    <div>
-        <button data-toggle="modal"  data-tooltip="true" data-placement="left" title="Registrar riesgo" data-target="#modal_registrar_riesgo" type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
-            <span class="fa fa-plus" aria-hidden="true"></span>
-        </button>
-    </div>
     <x-panel.modal id="modal_registrar_riesgo" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="exampleModalLabel" x-ignore data-carga-axios>
                 <div class="tw:px-6 tw:pt-6 tw:pr-14">
-                    <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="exampleModalLabel">Evaluación de Riesgos</h5>
+                    <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="exampleModalLabel">Evaluación de riesgos</h5>
                     
                 </div>
                 <form id="form_registrar_riesgo" class="" role="form" method="POST" @submit.prevent="onSubmit" action="{{url('api/riesgos/registroriesgos/')}}">
@@ -122,9 +121,9 @@
 
                         </div>
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="h-secondary_m tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="h-primary_m tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Aceptar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="h-secondary_m tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="h-primary_m tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Aceptar</button>
                     </div>
                 </form>
             </x-panel.modal>

@@ -28,7 +28,7 @@
                 <div class="tw:p-5 tw:sm:p-6">
                     <div class="tw:w-full tw:lg:w-full tw:px-2">
                         <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table id="table_autorizar" class="table-resposive tw-tabla tw-tabla-bordes">
+<table id="table_autorizar" class="table-resposive tw-tabla tw-tabla-rayas">
                             <thead>
                             <tr>
                                 <th>No. Cuenta</th>
@@ -62,7 +62,7 @@
                 <div class="tw:p-5 tw:sm:p-6">
                     <div class="tw:w-full tw:lg:w-full tw:px-2">
                         <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table id="table_autorizados" class="table-resposive tw-tabla tw-tabla-bordes">
+<table id="table_autorizados" class="table-resposive tw-tabla tw-tabla-rayas">
                             <thead>
                             <tr>
                                 <th>No. Cuenta</th>

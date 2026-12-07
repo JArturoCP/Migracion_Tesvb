@@ -7,7 +7,7 @@
 <main class="tw:w-full tw:lg:w-full tw:px-2">
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" id="todo">
         <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-        <x-panel.encabezado titulo="CREACIÓN DE HORARIOS" />
+        <x-panel.encabezado titulo="Creación de horarios" />
       </div>
     <div class="cont tw:w-full tw:px-2">
         <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
@@ -136,7 +136,7 @@
                 </div>
                 <div class="tw:w-full tw:lg:w-1/12 tw:px-2" id="div_but_ges" style="display:none;margin-top:2em;padding-left: 0px;">
                     {{--
-                  <button type="button" class="but_ges tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><span class="fa fa-plus" aria-hidden="true"></span></button>
+                  <button type="button" class="but_ges tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><span class="fa fa-plus" aria-hidden="true"></span></button>
 --}}
                 </div>
 
@@ -153,7 +153,7 @@
                   </div>
                 <div class="tw:w-full tw:lg:w-1/12 tw:px-2" id="div_but_vin" style="display:none;margin-top:2em;padding-left: 0px;">
 
-                  <button type="button" class="but_vin tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><span class="fa fa-plus" aria-hidden="true"></span></button>
+                  <button type="button" class="but_vin tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"><span class="fa fa-plus" aria-hidden="true"></span></button>
 
                 </div>
 

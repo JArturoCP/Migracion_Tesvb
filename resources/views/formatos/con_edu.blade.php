@@ -15,7 +15,7 @@
             <x-panel.boton tamano="sm" href="/excel_concentrado" target="_blank"><span class="fa fa-external-link"  aria-hidden="true"></span>Exportar Excel</x-panel.boton>
         </x-slot:acciones>
         <div class="tw:max-w-full tw:overflow-x-auto">
-                    <table class="tw-tabla tw-tabla-bordes tw-tabla-compacta tabla-grande3">
+                    <table class="tw-tabla tw-tabla-rayas tw-tabla-bordes tw-tabla-compacta tabla-grande3">
   <tr>
     <th rowspan="2">NUMERO</th>
     <th>PERIODO ESCOlAR: {{ $periodo }}</th>
@@ -73,7 +73,7 @@
     </x-panel.tarjeta>
 
 <!--<div class="col-md-2 regis">
-  <a href="/pdf_estructura" class="btn btn-primary crear" target="_blank"><span class="glyphicon glyphicon-print"  aria-hidden="true"></span> Imprimir PDF</a>
+  <a href="/pdf_estructura" class="crear tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" target="_blank"><span class="glyphicon glyphicon-print"  aria-hidden="true"></span> Imprimir PDF</a>
                         </div>-->
 
 </main>

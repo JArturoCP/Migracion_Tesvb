@@ -28,7 +28,7 @@
     @foreach($solicitudes as $solicitud)
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:px-2">
-                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                     <div class="tw:p-5 tw:sm:p-6">
                         <p><span class="fa fa-file"></span> Solicitud: <b>{{ $solicitud->descripcion_solicitud }}</b></p>
                         <p>Nombre del departamento o jefatura: <b>{{ $solicitud->nom_departamento }}</b></p>
@@ -36,7 +36,7 @@
                            @if($solicitud->comentario_solicitud != '')
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
-                                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                                         <div class="tw:p-5 tw:sm:p-6">
                                           <p class="tw:text-red-600 tw:dark:text-red-400">Comentario: <b>{{ $solicitud->comentario_solicitud }}</b></p>
                                         </div>

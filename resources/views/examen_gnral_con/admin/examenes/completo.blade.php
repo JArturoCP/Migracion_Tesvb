@@ -4,6 +4,7 @@
 @section('content')
 <div class="tw-pantalla">
     <x-panel.encabezado titulo="Crear examen completo" :migas="['Examen general de conocimientos' => null]" />
+    <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Captura las secciones, preguntas y respuestas del examen.</p>
 
 <div class="tw:w-full">
 
@@ -11,7 +12,7 @@
 @csrf
 
 <!-- EXAMEN -->
-<div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:mb-4">
+<div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4">Datos del Examen</div>
 <div class="tw:p-5 tw:sm:p-6">
 
@@ -29,11 +30,11 @@
 <!-- SECCIONES -->
 <div id="secciones"></div>
 
-<button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" onclick="agregarSeccion()">+ Sección</button>
+<button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="agregarSeccion()">+ Sección</button>
 
 <hr>
 
-<button class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Guardar TODO</button>
+<button class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar TODO</button>
 
 </form>
 </div>
@@ -49,14 +50,14 @@ let indexSeccion = 0;
 function agregarSeccion() {
 
     let html = `
-    <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:mt-4 tw:p-4">
+    <div class="tw:mt-4 tw:p-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
         <input type="text" name="secciones[${indexSeccion}][nombre]" 
         placeholder="Nombre sección" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11 tw:mb-2">
 
         <div id="modulos_${indexSeccion}"></div>
 
         <button type="button" onclick="agregarModulo(${indexSeccion})" 
-        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm">+ Módulo</button>
+        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-sky-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-sky-600 tw:disabled:bg-sky-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">+ Módulo</button>
     </div>
     `;
 
@@ -70,7 +71,7 @@ function agregarModulo(sec) {
     let indexModulo = document.querySelectorAll(`#modulos_${sec} .modulo`).length;
 
     let html = `
-    <div class="modulo tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:mt-2 tw:p-2">
+    <div class="modulo tw:mt-2 tw:p-2 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
         <input type="text" name="secciones[${sec}][modulos][${indexModulo}][nombre]" 
         placeholder="Nombre módulo" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11 tw:mb-2">
@@ -78,7 +79,7 @@ function agregarModulo(sec) {
         <div id="preguntas_${sec}_${indexModulo}"></div>
 
         <button type="button" onclick="agregarPregunta(${sec},${indexModulo})"
-        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm">+ Pregunta</button>
+        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">+ Pregunta</button>
 
     </div>
     `;
@@ -91,7 +92,7 @@ function agregarPregunta(sec, mod) {
     let indexPregunta = document.querySelectorAll(`#preguntas_${sec}_${mod} .pregunta`).length;
 
     let html = `
-    <div class="pregunta tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:mt-2 tw:p-2">
+    <div class="pregunta tw:mt-2 tw:p-2 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
         <input type="text" 
         name="secciones[${sec}][modulos][${mod}][preguntas][${indexPregunta}][pregunta]" 
@@ -101,7 +102,7 @@ function agregarPregunta(sec, mod) {
 
         <button type="button" 
         onclick="agregarRespuesta(${sec},${mod},${indexPregunta})"
-        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm">
+        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">
         + Respuesta
         </button>
 

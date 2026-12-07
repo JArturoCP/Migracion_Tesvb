@@ -25,7 +25,7 @@
         'md' => 'tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm',
         'lg' => 'tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base',
     ];
-    $clases = 'tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed '
+    $clases = 'tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed '
         . ($variantes[$variante] ?? $variantes['primario']) . ' ' . ($tamanos[$tamano] ?? $tamanos['md']);
 @endphp
 @if ($href !== null)

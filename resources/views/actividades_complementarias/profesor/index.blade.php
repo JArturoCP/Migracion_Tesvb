@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="EVALUACIÓN DE ACTIVIDADES" />
+    <x-panel.encabezado titulo="Evaluación de actividades" />
 
     <x-panel.tarjeta sin-relleno>
         <x-panel.tabla id="paginacion" class="tabla-grande2">
