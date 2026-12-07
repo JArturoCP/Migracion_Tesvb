@@ -13,7 +13,7 @@ final class DatosEstudiante
     {
     }
 
-    public function ficha(Authenticatable $usuario): ?object
+    public function ficha(Authenticatable $usuario, bool $propagarError = false): ?object
     {
         try {
             $fichas = DB::table('gnral_alumnos')
@@ -25,6 +25,10 @@ final class DatosEstudiante
                     'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'carrera.id_carrera',
                     'carrera.nombre as carrera', 'semestre.descripcion as semestre']);
         } catch (QueryException $exception) {
+            if ($propagarError) {
+                throw $exception;
+            }
+
             report($exception);
 
             return null;

@@ -17,6 +17,10 @@ Route::get('/n', 'HomeController@n');
     $docentes=\App\DocentesActividad::where ('id_personal','=',$id_personal )->get();
     return Response::json($docentes);
 });*/
+Route::get('/panel/notificaciones', 'NotificacionesEstudiantilesController')
+    ->middleware([\App\Http\Middleware\NoAlmacenarNotificaciones::class, 'auth', \App\Http\Middleware\SoloAlumnos::class])
+    ->name('panel.notificaciones');
+
 Route::middleware('auth')->group(function () {
     Route::get('/alumno/horario', 'HorarioEstudianteController@index')->name('alumno.horario');
     Route::resource('/inicio', 'HomeController2');
