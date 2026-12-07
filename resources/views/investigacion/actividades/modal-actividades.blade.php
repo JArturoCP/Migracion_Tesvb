@@ -1,0 +1,93 @@
+
+<div class="modal tw-modal-compat fade text-start" id="modal-actividades-{{$mes['mes']}}" tabindex="-1" aria-labelledby="modal-actividades-{{$mes['mes']}}" data-panel-modal hidden aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row col-8">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Actividades {{$mes['mes']}}</h5>
+                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            </div>
+            @php
+                $statusEdit = isset($protocolo) && $protocolo->estado == 1 || $protocolo->estado == 8 ? true : false;
+            @endphp
+            <div class="modal-body px-2 mb-3">
+                <div class="col-12 mt-3">
+                    <div class="table-wrapper-scroll-y my-custom-scrollbar">
+                        <table id="table-actividades" class="table table-striped hover" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">#</th>
+                                    <th>Descripción</th>
+                                    <th class="text-center">Fecha de Inicio</th>
+                                    <th class="text-center">Fecha de Finalizacion</th>
+                                    <th class="text-center">Monto Solicitado</th>
+                                    <th class="text-center">Evidencia Comprobatoria</th>
+                                    <th class="text-center">Colaboración</th>
+                                  @if($statusEdit)
+                                    <th class="text-center">
+                                        {{--@if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)) --}}
+                                            Acciones</th> @endif
+                                        {{--@endif --}}
+
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach($mes['actividades'] as $actividad)
+                                    <tr>
+                                        <td class="text-center">{{ $loop->iteration}}</td>
+                                        <td>{{ $actividad->descripcion}}</td>
+                                        <td class="text-center text-primary">{{ $actividad->f_inicial}}</td>
+                                        <td class="text-center text-primary">{{ $actividad->f_final }}</td>
+                                        <td class="text-center">$ {{ $actividad->monto_solicitado }}.00</td>
+                                        <td class="text-center"> {{ $actividad->etiqueta}}</td>
+                                        <td class="text-center">{{$actividad->colaboracion==1?"Si":"No"}}</td>
+
+                                        @if($statusEdit)
+                                        <td>
+                                            <div class="m-2">
+                                                <form action="{{ route('investigacion-g-actividad.destroy', $actividad->id_actividad) }}" method="POST" class="eliminar-actividad">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger" style="padding: 0.1rem 0.5rem; font-size: 10px;" title="Eliminar"><i class="fas fa-trash-alt"></i>Eliminar</button>
+                                                </form>
+                                            </div>
+                                            @endif
+
+                                        </td>
+                                    </tr>
+                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal tw-modal-compat fade text-start" id="modal-actividades" tabindex="-1" aria-labelledby="modal-actividades" data-panel-modal hidden aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            "dsf"
+        </div>
+    </div>
+</div>
+
+{{--@if($errors->any() && old("propietario_id"))
+    @push("scripts")
+        <script type="text/javascript">
+            $(document.getElementById('documento-convocatoria-{{old("propietario_id")}}')).modal('show');
+        </script>
+    @endpush
+@endif--}}
+@push('scripts')
+
+@endpush
+

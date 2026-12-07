@@ -2976,3 +2976,165 @@ foreach (Route::getRoutes()->getRoutes() as $ruta) {
         $ruta->middleware(\App\Http\Middleware\SoloAlumnos::class);
     }
 }
+
+
+/*
+|--------------------------------------------------------------------------
+| Planeaciones (integrado desde NuevosModulosTesvb)
+|--------------------------------------------------------------------------
+| Mismas URL y nombres que en el sistema original, salvo la retícula (/plan-reticulas, porque /reticulas ya
+| existe aquí). Se quitaron las rutas repetidas y las que apuntaban a métodos que no existen.
+| SesionPlaneaciones llena la sesión que esperan los controladores; los "permission:" de los controladores
+| los resuelve App\Http\Middleware\PermisoModulos con los roles del sistema.
+*/
+Route::middleware(['auth', \App\Http\Middleware\SesionPlaneaciones::class, 'permission:Planeacion Ver Planeacion'])->group(function () {
+    $plan = 'App\Http\Controllers\Planeaciones\\';
+
+    // Catálogos del módulo (solo jefe de división / desarrollo académico). En el original varios
+    // controladores tenían su "permission:" comentado; aquí se protegen todos en la ruta.
+    Route::middleware('permission:Planeacion Administrar Catalogos')->group(function () use ($plan) {
+        Route::resource('dias_vacaciones', $plan.'PlanDiasVacacionesController');
+        Route::resource('fecha_calificacion', $plan.'PlanPaseCalController');
+        Route::resource('plan-dias-no-laborale', $plan.'PlanDiasNoLaboraleController');
+        Route::resource('plan-productos', $plan.'PlanProductoController');
+        Route::resource('plan-reticulas', $plan.'ReticulaController')->names('reticulas')->parameters(['plan-reticulas' => 'reticula']);
+        Route::resource('factores', $plan.'FactoresController');
+        Route::resource('ejes', $plan.'GnralEjesController');
+        Route::resource('plan-estrategia', $plan.'PlanEstrategiaController');
+        Route::resource('plan-estrategias', $plan.'PlanEstrategiaController')->only(['index', 'show', 'destroy']);
+        Route::resource('ControlAdmin', $plan.'PlanControlAdminController');
+        Route::get('/plan-estrategia/create', $plan.'PlanEstrategiaController@create')->name('plan-estrategias.create');
+        Route::post('/plan-estrategias', $plan.'PlanEstrategiaController@store')->name('plan-estrategias.store');
+        Route::get('/plan-estrategias/{id}/edit', $plan.'PlanEstrategiaController@edit')->name('plan-estrategia.edit');
+        Route::match(['put', 'patch'], '/plan-estrategias/{planEstrategia}', $plan.'PlanEstrategiaController@update')->name('plan-estrategias.update');
+    });
+
+
+    Route::resource('plan-encabezado', $plan.'PlanEncabezadoController');
+    Route::resource('vista_docentes', $plan.'VistaDocenteController');
+    Route::resource('plan-temarios', $plan.'PlanTemarioController');
+    Route::resource('plan-unidades', $plan.'PlanUnidadeController');
+    Route::resource('plan-sec-did', $plan.'PlansecuenciaDidacticaController');
+    Route::resource('planeacion', $plan.'PlaneacionController');
+    Route::resource('ProyectoPractica', $plan.'ProyectoPracticaController');
+    Route::resource('plan_proyecto_practicas', $plan.'ProyectoPracticaController');
+    Route::resource('plan-subtemas', $plan.'PlanSubtemaController');
+
+    Route::post('/set-unidad-abierta/{id_unidad}', $plan.'PlanTemarioController@setUnidadAbierta');
+
+    Route::post('/guardar-descripcion/{id_temario}/{grupo}', $plan.'VistaDocenteController@guardarDescripcionDiscapacidad')->name('guardar.descripcion');
+    Route::get('/editar-descripcion/{id_temario}/{grupo}', $plan.'VistaDocenteController@editarDescripcionDiscapacidad')->name('editar.descripcion');
+    Route::put('/actualizar-descripcion/{id_temario}/{grupo}', $plan.'VistaDocenteController@actualizarDescripcionDiscapacidad')->name('actualizar.descripcion');
+    Route::post('/guardar-descripcion-diagnostico/{id_temario}/{grupo}', $plan.'VistaDocenteController@guardarDescripcionDiagnostico')->name('guardarDescripcionDiagnostico');
+    Route::get('/editar-descripcion-diagnostico/{id_temario}/{grupo}', $plan.'VistaDocenteController@editarDescripcionDiscapacidad');
+    Route::put('/actualizar-descripcion-diagnostico/{id_temario}/{grupo}', $plan.'VistaDocenteController@actualizarDescripcionDiagnostico')->name('actualizarDescripcionDiagnostico');
+    Route::delete('/eliminar-descripcion/{id_temario}/{grupo}', $plan.'VistaDocenteController@eliminarDescripcion')->name('eliminar.descripcion');
+    Route::delete('/diagnostico/eliminar/{id_temario}/{grupo}', $plan.'VistaDocenteController@eliminarDescripcionDiagnostico')->name('eliminar.diagnostico');
+    Route::post('/guardar-indice/{id_temario}/{grupo}', $plan.'VistaDocenteController@guardarIndice')->name('guardar.indice');
+    Route::get('/editar-indice/{id_temario}/{grupo}', $plan.'VistaDocenteController@editarIndice')->name('editar.indice');
+    Route::delete('/indice/eliminar/{id_temario}/{grupo}', $plan.'VistaDocenteController@eliminarIndice')->name('eliminar.indice');
+    Route::get('/mostrar-descripcion/{id_temario}', $plan.'VistaDocenteController@mostrarDescripcionDiscapacidad')->name('mostrar.descripcion');
+
+
+    Route::get('get_materias/{id_reticula}', $plan.'ReticulaController@getMaterias');
+    Route::get('getDatos_materia', $plan.'PlanTemarioController@getDatos');
+    Route::get('get_datos_unidades', $plan.'PlanUnidadeController@get_datos_unidades');
+    Route::get('get_carreras/{id_carrera}', $plan.'VistaDocenteController@Listarcarrera')->name('get_carreras');
+    Route::get('get_temario/{id_temario}/{grupo}', $plan.'VistaDocenteController@datos_matDoc')->name('get_temario');
+    Route::get('crea_competencia/{id_materia}', $plan.'PlanTemarioController@cargaCompetencia')->name('cargaCompetencia');
+    Route::get('crea_referencia/{id_materia}', $plan.'PlanTemarioController@cargaReferencia')->name('cargaReferencia');
+    Route::get('Carga_PDF/{id_materia}', $plan.'PlanTemarioController@cargaPDF')->name('cargaPDF');
+    Route::post('guardar_PDF', $plan.'PlanTemarioController@guardarPDF')->name('guardarPDF');
+    Route::get('verPDF/{id_materia}', $plan.'PlanTemarioController@verPDF')->name('verPDF');
+    Route::get('editaPDF/{id_materia}', $plan.'PlanTemarioController@editaPDF')->name('editaPDF');
+    Route::get('crear_subtema/{id_unidad}', $plan.'PlanSubtemaController@createSubtema')->name('createSubtema');
+    Route::get('crear_unidad/{id_materia}', $plan.'PlanTemarioController@crearUnidad')->name('creaunidad');
+
+    Route::get('planeacion/download-pdf/{id_temario}/{grupo}', $plan.'PlaneacionController@downloadPdf')->name('downloadPdf');
+    Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', $plan.'PlaneacionController@editPlanea')->name('editPlaneacion');
+    Route::get('fecha_evaluacion/{id_unidad}/{grupo}', $plan.'PlaneacionController@fechaEva')->name('CreateFechaEva');
+    Route::get('sistemaEvaluacion/create/{id_unidad}/{grupo}/{id_temario}', $plan.'PlansecuenciaDidacticaController@create')->name('createSisEva');
+    Route::get('/plan-sec-did/edit/{id_unidad}/{grupo}/{id_encabezado}', $plan.'PlansecuenciaDidacticaController@edit')->name('plan-sec-did.edit');
+    Route::put('/plan-sec-did/update', $plan.'PlansecuenciaDidacticaController@update')->name('plan-sec-did.update');
+    Route::delete('/eliminar-sistema-evaluacion', $plan.'PlansecuenciaDidacticaController@destroy')->name('eliminarSistemaEvaluacion');
+    Route::delete('/eliminar-sesion/{id}', $plan.'PlansecuenciaDidacticaController@destroySesion')->name('eliminar-sesion');
+    Route::get('analisisContexto/{id_unidad}/{grupo}', $plan.'VistaDocenteController@createAnalisis');
+
+    Route::get('/plan_proyecto_practicas/{id}/edit', $plan.'ProyectoPracticaController@edit')->name('plan_proyecto_practicas.edit');
+
+    Route::post('/cargar-pdf/{id_temario}/{grupo}', $plan.'VistaDocenteController@cargarPdf')->name('cargar.pdf');
+    Route::get('/ver-pdf/{id_temario}/{grupo}', $plan.'VistaDocenteController@verPdf')->name('ver.pdf');
+    Route::post('/editar-pdf/{id_temario}/{grupo}', $plan.'VistaDocenteController@editarPdf')->name('editar.pdf');
+    Route::post('/borrar-pdf/{id_temario}/{grupo}', $plan.'VistaDocenteController@borrarPdf')->name('borrar.pdf');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Investigación (integrado desde NuevosModulosTesvb)
+|--------------------------------------------------------------------------
+| Mismas URL y nombres que en el sistema original; se quitaron las repetidas y se corrigieron las que
+| apuntaban a un controlador sin su namespace. Los catálogos y asignaciones (rutas "-jd-") solo los abre
+| jefe de división / desarrollo académico; el resto lo filtran los "permission:" de cada controlador
+| (App\Http\Middleware\PermisoModulos) y las consultas por el docente de la sesión.
+*/
+Route::middleware(['auth', \App\Http\Middleware\SesionPlaneaciones::class, 'permission:Investigacion Ver Protocolo'])->group(function () {
+    $inv = 'App\Http\Controllers\Investigacion\\';
+
+    Route::middleware('permission:Investigacion Administrar Catalogos')->group(function () use ($inv) {
+        Route::resource('investigacion-jd-valor', $inv.'InvValorController');
+        Route::resource('investigacion-jd-aspecto', $inv.'InvAspectoController');
+        Route::resource('investigacion-jd-linea', $inv.'InvLineaController');
+        Route::resource('investigacion-jd-resultado', $inv.'InvResultadoController');
+        Route::resource('investigacion-jd-productose', $inv.'InvProductoseController');
+        Route::resource('investigacion-jd-rol', $inv.'InvRolController');
+        Route::resource('investigacion-jd-comite', $inv.'InvComiteController');
+        Route::resource('investigacion-jd-convenios', $inv.'InvProyectoConvenioController');
+        Route::resource('investigacion-jd-horasPro', $inv.'InvHorasPropuestasController');
+        Route::resource('investigacion-jd-asignacionprot', $inv.'InvAsignacionProtocoloController');
+        Route::resource('resumen-protocolos', $inv.'InvResumenController');
+        Route::put('/resumen-protocolos/{id}/evaluar_protocolo', $inv.'InvResumenController@evaluarProtocolo')->name('resumen-protocolos.evaluar_protocolo');
+        Route::resource('instituciones-jd-instituciones', $inv.'InvInstituciones');
+        Route::resource('periodos-informes', $inv.'InvPeriodoEnvioInfController');
+        Route::resource('preguntas-informe', $inv.'InvPregInformeController');
+        Route::resource('investigacion-g-convocatoria', $inv.'InvConvocatoriaController')->except(['index', 'show']);
+        Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}', $inv.'InvComiteController@protocoloReactivado')->name('investigacion-g-convocatoria.protocoloReactivado');
+        Route::get('investigacion/asignacion-evaluaciones', $inv.'InvAsignarInformeController@index')->name('investigacion.asignacion-evaluaciones.index');
+        Route::post('/investigacion/asignacion-evaluaciones', $inv.'InvAsignarInformeController@store')->name('investigacion.asignacion-evaluaciones.store');
+        Route::delete('/asignacion-evaluaciones/{id}', $inv.'InvAsignarInformeController@destroy')->name('investigacion.asignacion-evaluaciones.destroy');
+    });
+
+    Route::resource('investigacion-g-convocatoria', $inv.'InvConvocatoriaController')->only(['index', 'show']);
+    Route::resource('investigacion-g-protocolo', $inv.'InvProtocoloController');
+    Route::resource('investigacion-g-actividad', $inv.'InvActividadController');
+    Route::resource('investigacion-g-protprod', $inv.'InvProtprodController');
+    Route::resource('investigacion-jd-evidencia', $inv.'InvEvidenciaController');
+    Route::resource('investigacion-jd-informe', $inv.'InvInformeController');
+    Route::resource('investigacion-g-documento', $inv.'InvDocumentoController');
+    Route::resource('investigacion-g-investigador-e', $inv.'InvInvestigadorexternoController');
+    Route::resource('seguimiento-protocolo', $inv.'InvSeguimientoController');
+    Route::resource('investigacion-resultados-informe', $inv.'InvResultadoInformeController');
+
+    Route::post('investigacion-g-documento/{investigacion_g_documento}', $inv.'InvDocumentoController@download')->name('investigacion-g-documento.download');
+    Route::get('investigacion-r-evaluacionprot', $inv.'InvComiteController@evaluacionProtocolo')->name('investigacion-r-evaluacionprot.evaluacionProtocolo');
+    Route::get('investigacion-r-estructura/{investigacion_g_protocolo}', $inv.'InvComiteController@estructura')->name('investigacion-r-estructura.evaluacionProtocolo');
+    Route::post('investigacion-r-estructura/{investigacion_g_protocolo}', $inv.'InvComiteController@evaluador')->name('investigacion-r-estructura.evaluacionSave');
+    Route::post('investigacion-g-protocolo/{investigacion_g_protocolo}', $inv.'InvComiteController@resultadosestructura')->name('investigacion-r-estructura.resultadosestructura');
+    Route::get('investigacion-r-resultados-estructura/{investigacion_g_protocolo}', $inv.'InvComiteController@resultadostabla')->name('investigacion-r-resultados-estructura.evaluacionProtocolo');
+    Route::get('investigacion-g-cronograma/{investigacion_g_protocolo}', $inv.'InvComiteController@cronograma')->name('investigacion-g-cronograma.cronograma');
+    Route::get('investigacion-g-actividades/{investigacion_g_protocolo}', $inv.'InvActividadController@actividades')->name('investigacion-g-actividades.protocolo');
+    Route::get('investigacion-g-pdf/{investigacion_g_protocolo}', $inv.'InvActividadController@pdf')->name('investigacion-g-pdf.protocolo');
+    Route::post('investigacion-g-protocolo/investigador/{investigacion_g_protocolo}', $inv.'InvProtocoloController@investigadores')->name('investigacion-g-protocolo.investigadores');
+    Route::post('investigacion-g-protocolo/investigador-estudiante/{investigacion_g_protocolo}', $inv.'InvProtocoloController@investigadorestudiante')->name('investigacion-g-protocolo.investigadorestudiante');
+    Route::delete('investigacion-g-protocolo/investigador-destroy/{investigacion_g_protocolo}', $inv.'InvProtocoloController@investigadorDestroy')->name('investigacion-g-protocolo.investigador-destroy');
+    Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', $inv.'InvProtocoloController@investigadorestudianteDestroy')->name('investigacion-g-protocolo.investigador-estudiante-destroy');
+    Route::put('/investigacion-g-protocolo/{id}/solicitar_ampliacion', $inv.'InvProtocoloController@solicitarAmpliacion')->name('investigacion-g-protocolo.solicitar_ampliacion');
+    Route::patch('send-protocolo-evaluacion/{protocolo}', $inv.'InvProtocoloController@sendProtocolo')->name('sendProtocoloEvaluacion');
+    Route::get('investigacion/asignacion-evaluaciones/evaluacion', $inv.'InvEvaluarInformeController@index')->name('investigacion.asignacion-evaluaciones.evaluacion');
+    Route::get('/investigacion/seguimientos/resultado', $inv.'InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
+
+    Route::get('generarpdf/pdfinforme/{id}', $inv.'InvGenerarPDFController@pdfinforme')->name('generarpdf/pdfinforme');
+    Route::get('generarpdf/pdfevaluacion/{id}', $inv.'InvGenerarPDFController@pdfevaluacion')->name('generarpdf/pdfevaluacion');
+    Route::get('generarpdf/pdfinformetecnico/{id}', $inv.'InvGenerarPDFController@pdfinformetecnico')->name('generarpdf/pdfinformetecnico');
+    Route::get('generarpdf/pdfprotocolovigencia/{id}', $inv.'InvGenerarPDFController@pdfprotocolovigencia')->name('generarpdf/pdfprotocolovigencia');
+    Route::get('generarpdf/pdfEvaluacionProtocolo/{id}', $inv.'InvGenerarPDFController@pdfEvaluacionProtocolo')->name('generarpdf/pdfEvaluacionProtocolo');
+});

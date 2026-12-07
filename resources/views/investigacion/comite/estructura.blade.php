@@ -1,0 +1,166 @@
+@extends('layouts.panel')
+@section('title', 'Evaluación de Protocolos')
+@include('partials.panel.recursos_app', ['datepicker' => true, 'datatables' => true])
+@include('partials.panel.avisos_modulos')
+@push('cabeza')
+    {{-- Font Awesome 5 (iconos fas/far/fab de las vistas originales) --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+@endpush
+
+
+
+
+@section('content')
+<div class="tw-pantalla plan-compat" data-modulo-investigacion>
+
+
+    <div class="container-fluid">
+            <div class="card">
+            <div class="card-header">
+                    <input type="hidden" value="create" name="mode">
+                    @csrf
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="card_title">
+                    {{ __('Evaluacion de Protocolos') }}
+                </span>
+                </div>
+            </div>
+                <div >
+                    <div class=" text-dark text-center">
+
+                        <h3>EVALUACIÓN DE PROTOCOLOS DE INVESTIGACIÓN</h3>
+                    </div>
+
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                           Responder todas las preguntas y comentarios
+                        </div>
+                    @endif
+
+                </div>
+                <div class="col-10 offset-1">
+                    <div class="text-md text-primary mb-1">Título del Proyecto:
+                        <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->titulo}}</span>
+                    </div>
+                    <div class="text-md text-primary mb-1">Nombre del Evaluador:
+                        <span class="text-md mb-0 mr-3 text-secondary">{{Auth::user()->name}}</span>
+                    </div>
+                    <div class="text-md text-primary mb-1">Periodo de Vigencia:
+                        <span class="text-md mb-0 mr-3 text-secondary">{{date("d-m-Y",strtotime($protocolo->f_inicio))}} al {{date("d-m-Y",strtotime($protocolo->f_fin))}}</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="justify-content row">
+                            <!--Botones-->
+                            <a href="#" data-toggle = "modal" data-target = "#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}" title="Tarjeta Técnica" class="btn btn-light position-relative mx-1">
+                                <i class="fas fa-tasks"></i>
+                            </a>
+                            @include("investigacion.protocolos.tarjeta-tecnica")
+                            <a href="{{ route('investigacion-g-cronograma.cronograma', $protocolo->id_protocolo) }}" class="btn btn-warning position-relative mx-1" target="_blank" title="Cronograma">
+                                <i class="far fa-calendar-alt"></i>
+                            </a>
+                            <!--Componente documento-->
+                            @php $statusEdit=false@endphp
+                               {{----}} @include('investigacion.componentes.documentos',
+                                     ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                         'propietario_id' => $protocolo->id_protocolo,
+                                         'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                         'propietario' => $protocolo,
+                                         'evaluacion' => true])
+                            <!--End componente documento-->
+
+                            @if($resEvaluacion>0)
+                            <a href="#" data-toggle="modal"
+                               data-target="#modal-resumen-resultados-{{$protocolo->id_protocolo}}"
+                               title="Comentarios"
+                               class="btn btn-warning position-relative mx-1">
+                                <i class="far fa-comment-dots"></i>
+                            </a>
+                            @include("investigacion.resultados.resume_resultados")
+                                @endif
+                        </div>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ route('investigacion-r-estructura.evaluacionSave', $protocolo->id_protocolo) }}"  role="form" enctype="multipart/form-data">
+                    @csrf
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-10 offset-1">
+                                <div class="form-group">
+                                    <h5 ><span class="badge-primary ">Estructura del Protocolo</span></h5>
+                                    <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->getEvaluador()?->id_evaluacion}}">
+                                    <table id="table-esctructura" class="table table-bordered">
+                                        <thead>
+                                        <tr class="table-warning" ><th class="col-3">ASPECTOS A EVALUAR</th>
+                                            @foreach($valor as $valore)
+                                                <th>{{$valore->descripcion_v}}</th>
+                                            @endforeach
+
+                                            <th>COMENTARIOS</th>
+                                        </tr></thead>
+                                        <tbody >
+
+                                        @foreach ($aspectos as $aspecto)
+                                            <tr>
+
+                                                <td class="{{!old("comentario.".$aspecto->id_aspecto)?"text-danger":"text-success"}}">{{ $aspecto->descripcion_a }}</td>
+                                                @foreach($valor as $valore)
+                                                    <td> <label class="form-check-label" ><input class="form-check-input-center" type="radio" name="aspecto[{{$aspecto->id_aspecto}}]"  value="{{$valore->id_valor}}" {{old("aspecto.".$aspecto->id_aspecto)==$valore->id_valor ? 'checked' : ''}}></label></td>
+                                                @endforeach
+                                                <td> <label class="form-label"><textarea class="form-control" style="width: 130%" type="text"  name="comentario[{{$aspecto->id_aspecto}}]" >{{old("comentario.".$aspecto->id_aspecto)}}</textarea></label></td>
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </table>
+                                    {{--<h5 ><span class="badge-primary ">Pertinencia y Otros Aspectos Relevantes</span></h5>--}}
+                                    <h5 ><span class="badge-primary ">RESULTADO DE LA EVALUACIÓN</span></h5>
+
+                                    <div class="text-dark m-sm-3">
+
+                                        @error('resultado_final')<span class="text-danger">Agrega una EVALUACIÓN</span>@enderror
+
+                                        @foreach ($resultados as $resultado)
+
+                                                @if(in_array($resultado->id_resultado, $resEvaluacion>0?[5,6,]:[5,6,7]))
+                                                    <!--mensaje-->
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="resultado_final" id="resultado_f1" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
+                                                        <label class="form-check-label" for="resultado_f1">
+                                                            {{$resultado->descripcion_r}}
+                                                        </label>
+                                                    </div>
+                                                @endif
+                                        @endforeach
+                                        <div class="form-floating">
+                                            <textarea class="form-control" type="text" name="comentarios"  style="height: 100px">{{old('comentarios')}}{{---:($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")--}}</textarea>
+                                            <label for="floatingTextarea2">Comentarios</label>
+                                        </div>
+                                    </div>
+                                    <button type="submit" id="table-esctructura" class="btn btn-primary">
+                                        <span class="text ">Guardar</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+    </div>
+
+</div>
+@endsection
+
+@push('scripts')
+{{--<script type="text/javascript">
+    $(document).ready( function () {
+        $('#table-esctructura').DataTable({
+            pageLength : 5,
+            lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
+            },
+        });
+    });
+</script>--}}
+@endpush

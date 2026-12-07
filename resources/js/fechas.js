@@ -22,14 +22,20 @@ let openPicker;
 let sequence = 0;
 
 function compatible(input) {
-    return !input.matches('[data-stepper-requerido], [list]')
-        && !input.closest('[data-no-flatpickr], .input-daterange, [data-provide=datepicker]')
+    return !input.matches('[list]')
+        && (!input.matches('[data-stepper-requerido]') || input.hasAttribute('data-datepicker-compat') || input.hasAttribute('data-hora-compat'))
+        && !input.closest('[data-no-flatpickr]')
         && !input._flatpickr
-        && !window.jQuery?.data(input, 'datepicker')
         && (controls.has(input) || !Object.hasOwn(input, 'value'))
         && (typeOf(input) === 'date' ? ['', '1', 'any'].includes(input.getAttribute('step') ?? '') :
-            ['', '60', 'any'].includes(input.getAttribute('step') ?? '')
+            (['', 'any'].includes(input.getAttribute('step') ?? '') || minuteStep(input) > 0)
             && ![input.value, input.min, input.max].some(value => /:\d{2}:\d{2}/.test(value)));
+}
+
+// step en segundos, múltiplo de un minuto (p. ej. 1800 = cada 30 min); 0 si no aplica.
+function minuteStep(input) {
+    const step = Number(input.getAttribute('step'));
+    return Number.isInteger(step) && step >= 60 && step % 60 === 0 ? step / 60 : 0;
 }
 
 function parse(value, format) {
@@ -117,6 +123,9 @@ function show(input, control, keyboard) {
     const [dateFormat] = formatOf(input);
     const timeOnly = type === 'time';
     const relative = input.getAttribute('data-flatpickr-min-days');
+    // data-flatpickr-dias-inhabiles="0,6": días de la semana que no se pueden elegir (0 = domingo).
+    const blockedDays = (input.getAttribute('data-flatpickr-dias-inhabiles') || '')
+        .split(',').filter(day => day.trim() !== '').map(Number);
     const minDate = new Date();
     minDate.setDate(minDate.getDate() + Number(relative));
 
@@ -129,12 +138,13 @@ function show(input, control, keyboard) {
         defaultDate: parse(input.value.trim(), dateFormat),
         minDate: timeOnly ? undefined : input.min || (relative === null ? undefined : minDate),
         maxDate: timeOnly ? undefined : input.max || undefined,
+        disable: blockedDays.length ? [date => blockedDays.includes(date.getDay())] : [],
         minTime: timeOnly ? input.min || undefined : undefined,
         maxTime: timeOnly ? input.max || undefined : undefined,
         enableTime: type !== 'date',
         noCalendar: timeOnly,
         time_24hr: true,
-        minuteIncrement: 1,
+        minuteIncrement: minuteStep(input) || 1,
         disableMobile: true,
         clickOpens: false,
         ignoredFocusElements: [field, button],

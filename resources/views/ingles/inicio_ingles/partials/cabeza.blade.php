@@ -9,12 +9,11 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js" integrity="sha384-vhJnz1OVIdLktyixHY4Uk3OHEwdQqPppqYR8+5mjsauETgLOcEynD9oPHhhz18Nw" crossorigin="anonymous"></script>
 
     <!-- Datepicker Files -->
-    <link rel="stylesheet" href="{{asset('datepicker/css/bootstrap-datepicker.css')}}">
-    <link rel="stylesheet" href="{{asset('datepicker/css/bootstrap-datepicker.standalone.css')}}">
     <link rel="stylesheet" href="{{asset('css/dataTables.bootstrap.min.css')}}">
     <link rel="stylesheet" href="{{ asset('css/tesvb-datatables.css') }}?v={{ filemtime(public_path('css/tesvb-datatables.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/tesvb-responsivo.css') }}?v={{ filemtime(public_path('css/tesvb-responsivo.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/sweetalert2.min.css') }}?v=11.26.25">
+    <link rel="stylesheet" href="{{ asset('css/tesvb-alertas.css') }}?v=1">
     <link href="{{ asset('open-iconic-master/font/css/open-iconic-bootstrap.css') }}" rel="stylesheet" >
 
     <script type="application/javascript" src="/js/jquery-ui.js"></script>
@@ -25,11 +24,10 @@
 
 
 
-    <script src="{{asset('datepicker/js/bootstrap-datepicker.js')}}"></script>
+    <script src="{{ asset('js/panel/datepicker-compat.js') }}?v={{ filemtime(public_path('js/panel/datepicker-compat.js')) }}"></script>
 
     <!-- Languaje -->
 
-    <script src="{{asset('datepicker/locales/bootstrap-datepicker.es.min.js')}}"></script>
 
     <!-- filtros para color picker -->
     <script src="/js/bootstrap-colorpicker.js"></script>
@@ -39,8 +37,6 @@
     <link href="/css/bootstrap-toggle.css" rel="stylesheet">
     <link href="/css/timepicker.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/css/themes/default.css">
-    <link rel="stylesheet" href="/css/themes/default.time.css">
 
     {{--sweet alert--}}
 
@@ -104,9 +100,7 @@
 
 
 
-    <script src="/js/picker.js"></script>
-    <script src="/js/picker.time.js"></script>
-    <script src="/js/legacy.js"></script>
+    <script src="{{ asset('js/panel/hora-compat.js') }}?v={{ filemtime(public_path('js/panel/hora-compat.js')) }}"></script>
 
     <!-- Notificaciones TESVB (reemplazo de alert/confirm/prompt) -->
     <script src="{{ asset('js/tesvb-notify.js') }}?v={{ filemtime(public_path('js/tesvb-notify.js')) }}"></script>

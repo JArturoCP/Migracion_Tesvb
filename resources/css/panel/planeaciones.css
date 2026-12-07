@@ -1,0 +1,189 @@
+/*
+ * Planeaciones (integrado desde NuevosModulosTesvb): sus vistas traen el marcado de Bootstrap 4 / w3.css.
+ * El panel no carga Bootstrap, así que aquí se dan esas clases con el estilo del panel (claro y oscuro),
+ * solo dentro de <div data-modulo-planeaciones> (lo agrega cada vista). Los modales, pestañas y
+ * colapsables los maneja partials/panel/puente (data-toggle, $('#x').modal()).
+ */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) {
+  --plan-borde: var(--tw-color-gray-200);
+  --plan-fondo: #fff;
+  --plan-fondo-suave: var(--tw-color-gray-50);
+  --plan-texto: var(--tw-color-gray-700);
+  --plan-titulo: var(--tw-color-gray-800);
+  color: var(--plan-texto);
+  font-size: 0.875rem;
+}
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) {
+  --plan-borde: var(--tw-color-gray-800);
+  --plan-fondo: rgb(255 255 255 / 0.03);
+  --plan-fondo-suave: rgb(255 255 255 / 0.03);
+  --plan-texto: var(--tw-color-gray-300);
+  --plan-titulo: rgb(255 255 255 / 0.9);
+}
+
+/* Contenedores y tarjetas */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.container, .container-fluid, .w3-container, .w1-container, .content) { width: 100%; padding-inline: 0.5rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.card, .w3-card-4, .box) {
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--plan-borde);
+  border-radius: 1rem;
+  background: var(--plan-fondo);
+}
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.card-header, .plan-encabezado, header.w3-container) {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--plan-borde);
+  background: var(--plan-fondo-suave);
+  color: var(--plan-titulo);
+}
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.card-body, .box-body) { padding: 1.25rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(h1, .plan-titulo) { color: var(--plan-titulo); font-size: 1.25rem; font-weight: 600; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(h2, h3) { color: var(--plan-titulo); font-size: 1.125rem; font-weight: 600; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(h4, h5, h6) { color: var(--plan-titulo); font-size: 1rem; font-weight: 600; }
+
+/* Rejilla */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .row { display: flex; flex-wrap: wrap; margin-inline: -0.5rem; row-gap: 0.75rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .row > * { width: 100%; max-width: 100%; padding-inline: 0.5rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .row > .col { flex: 1 0 0%; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .row > .col-2 { width: 16.6667%; }
+@media (min-width: 576px) { :is([data-modulo-planeaciones], [data-modulo-investigacion]) .row > .col-sm-6 { width: 50%; } }
+@media (min-width: 768px) {
+  :is([data-modulo-planeaciones], [data-modulo-investigacion]) .row > .col-md-8 { width: 66.6667%; }
+  :is([data-modulo-planeaciones], [data-modulo-investigacion]) .row > .col-md-10 { width: 83.3333%; }
+  :is([data-modulo-planeaciones], [data-modulo-investigacion]) .row > .col-md-6 { width: 50%; }
+  :is([data-modulo-planeaciones], [data-modulo-investigacion]) .row > .col-md-4 { width: 33.3333%; }
+}
+
+/* Botones */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  background: #fff;
+  color: var(--tw-color-gray-700);
+  box-shadow: inset 0 0 0 1px var(--tw-color-gray-300);
+}
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.btn-sm, .btn-group-sm > .btn) { padding: 0.375rem 0.625rem; font-size: 0.8125rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-primary { background: var(--tw-color-brand-500); color: #fff; box-shadow: none; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-primary:hover { background: var(--tw-color-brand-600); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-success { background: var(--tw-color-green-600); color: #fff; box-shadow: none; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-success:hover { background: var(--tw-color-green-700); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-danger { background: var(--tw-color-red-500); color: #fff; box-shadow: none; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-danger:hover { background: var(--tw-color-red-600); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-info { background: var(--tw-color-sky-500); color: #fff; box-shadow: none; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-warning { background: var(--tw-color-amber-500); color: #fff; box-shadow: none; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.btn-secondary, .btn:not([class*="btn-"])):hover { background: var(--tw-color-gray-50); }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.btn-secondary, .btn:not([class*="btn-primary"], [class*="btn-success"], [class*="btn-danger"], [class*="btn-info"], [class*="btn-warning"])) {
+  background: var(--tw-color-gray-800);
+  color: var(--tw-color-gray-300);
+  box-shadow: inset 0 0 0 1px var(--tw-color-gray-700);
+}
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-group { display: inline-flex; gap: 0.25rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-icon-split .icon { display: inline-flex; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .btn-rounded { border-radius: 9999px; }
+
+/* Formularios */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .form-group { margin-bottom: 1rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(label, .form-label, .col-form-label) { display: inline-block; margin-bottom: 0.375rem; font-weight: 500; color: var(--plan-texto); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.form-control, .form-select, select, textarea, input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"], [type="file"])):not(.flatpickr-calendar *) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--tw-color-gray-300);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--tw-color-gray-800);
+  font-size: 0.875rem;
+}
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) textarea { min-height: 6rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.form-control, select, textarea, input):focus:not(.flatpickr-calendar *) { outline: none; border-color: var(--tw-color-brand-300); box-shadow: 0 0 0 3px rgb(70 95 255 / 0.15); }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.form-control, .form-select, select, textarea, input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"], [type="file"])):not(.flatpickr-calendar *) {
+  border-color: var(--tw-color-gray-700);
+  background: var(--tw-color-gray-900);
+  color: rgb(255 255 255 / 0.9);
+}
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .is-invalid { border-color: var(--tw-color-red-500) !important; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .invalid-feedback { display: none; margin-top: 0.25rem; font-size: 0.75rem; color: var(--tw-color-red-500); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.is-invalid ~ .invalid-feedback, .invalid-feedback.d-block) { display: block; }
+
+/* Tablas */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .table-responsive { width: 100%; overflow-x: auto; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .table { width: 100%; border-collapse: collapse; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .table :is(th, td) { padding: 0.75rem; border-bottom: 1px solid var(--plan-borde); text-align: left; vertical-align: middle; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .table thead th { background: var(--plan-fondo-suave); color: var(--tw-color-gray-500); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) .table thead th { color: var(--tw-color-gray-400); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .table-bordered :is(th, td) { border: 1px solid var(--plan-borde); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .table-striped tbody tr:nth-of-type(odd) { background: var(--plan-fondo-suave); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .table-hover tbody tr:hover { background: var(--tw-color-gray-50); }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) .table-hover tbody tr:hover { background: rgb(255 255 255 / 0.05); }
+
+/* Avisos e insignias */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .alert { margin-bottom: 1rem; padding: 0.875rem 1rem; border: 1px solid; border-radius: 0.75rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .alert-success { border-color: var(--tw-color-green-200); background: var(--tw-color-green-50); color: var(--tw-color-green-800); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .alert-danger { border-color: var(--tw-color-red-200); background: var(--tw-color-red-50); color: var(--tw-color-red-700); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .alert-warning { border-color: var(--tw-color-amber-200); background: var(--tw-color-amber-50); color: var(--tw-color-amber-800); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.alert-info, .alert-primary) { border-color: var(--tw-color-sky-200); background: var(--tw-color-sky-50); color: var(--tw-color-sky-800); }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) .alert-success { border-color: rgb(34 197 94 / 0.3); background: rgb(34 197 94 / 0.15); color: var(--tw-color-green-400); }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) .alert-danger { border-color: rgb(239 68 68 / 0.3); background: rgb(239 68 68 / 0.15); color: var(--tw-color-red-400); }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) .alert-warning { border-color: rgb(245 158 11 / 0.3); background: rgb(245 158 11 / 0.15); color: var(--tw-color-amber-400); }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.alert-info, .alert-primary) { border-color: rgb(14 165 233 / 0.3); background: rgb(14 165 233 / 0.15); color: var(--tw-color-sky-400); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.badge, .custom-badge) { display: inline-flex; padding: 0.125rem 0.625rem; border-radius: 9999px; background: var(--tw-color-brand-50); color: var(--tw-color-brand-500); font-size: 0.75rem; font-weight: 500; }
+.dark :is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.badge, .custom-badge) { background: rgb(70 95 255 / 0.15); color: var(--tw-color-brand-400); }
+
+/* Pestañas, acordeón, listas y migas */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .nav { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid var(--plan-borde); margin-bottom: 1rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .nav-link { display: block; padding: 0.625rem 1rem; border-bottom: 2px solid transparent; color: var(--tw-color-gray-500); font-weight: 500; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .nav-link.active { border-color: var(--tw-color-brand-500); color: var(--tw-color-brand-500); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .tab-content > .tab-pane:not(.active) { display: none; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .collapse:not(.show, .in) { display: none; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .accordion-item { border: 1px solid var(--plan-borde); border-radius: 0.75rem; margin-bottom: 0.5rem; overflow: hidden; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .accordion-body { padding: 1rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .accordion-button { width: 100%; padding: 0.875rem 1rem; text-align: left; font-weight: 600; color: var(--plan-titulo); background: var(--plan-fondo-suave); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .list-group { border: 1px solid var(--plan-borde); border-radius: 0.75rem; overflow: hidden; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .list-group-item { display: block; padding: 0.75rem 1rem; border-bottom: 1px solid var(--plan-borde); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .list-group-item:last-child { border-bottom: 0; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .list-group-item-action:hover { background: var(--plan-fondo-suave); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.875rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .breadcrumb-item + .breadcrumb-item::before { content: "/"; margin-right: 0.5rem; color: var(--tw-color-gray-400); }
+
+/* Modales (tamaños de Bootstrap 4) */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .tw-modal-compat > :is(.modal-xl, .modal-dialog-xl) { max-width: 72rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .tw-modal-compat :is(.close, .btn-close) { margin-left: auto; padding: 0.125rem 0.5rem; border-radius: 0.5rem; font-size: 1.375rem; line-height: 1; cursor: pointer; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .tw-modal-compat .btn-close::before { content: "×"; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .tw-modal-compat .modal-header { display: flex; align-items: center; gap: 0.75rem; }
+
+/* Utilidades de Bootstrap que usan las vistas */
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .d-none { display: none; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .d-block { display: block; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .d-flex { display: flex; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .align-items-center { align-items: center; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .align-middle { vertical-align: middle; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .justify-content-end { justify-content: flex-end; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .text-center { text-align: center; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .text-end { text-align: right; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .small { font-size: 0.8125rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .rounded { border-radius: 0.5rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) :is(.shadow, .shadow-sm) { box-shadow: 0 1px 3px rgb(16 24 40 / 0.1); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .overflow-hidden { overflow: hidden; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .mb-0 { margin-bottom: 0; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .mb-2 { margin-bottom: 0.5rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .mb-3 { margin-bottom: 1rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .mb-4 { margin-bottom: 1.5rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .mt-2 { margin-top: 0.5rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .mt-3 { margin-top: 1rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .my-1 { margin-block: 0.25rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .my-3 { margin-block: 1rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .p-3 { padding: 1rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .px-4 { padding-inline: 1.5rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .py-5 { padding-block: 3rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .padding-1 { padding: 0.25rem; }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .text-white-50 { color: rgb(255 255 255 / 0.7); }
+:is([data-modulo-planeaciones], [data-modulo-investigacion]) .bg-body { background: var(--plan-fondo); }

@@ -101,6 +101,10 @@
 .tesvb-fecha-control .tesvb-fecha:disabled { color: var(--fecha-inactivo); }
 .tesvb-fecha-control .tesvb-fecha:hover:not(:disabled) { background: var(--fecha-hover); }
 
+/* Las flechas de flatpickr no apuntan al campo (el calendario se coloca aparte) y desbordaban el popup con una barra. */
+.flatpickr-calendar.tesvb-calendario::before,
+.flatpickr-calendar.tesvb-calendario::after { display: none; }
+
 .flatpickr-calendar.tesvb-calendario {
     position: fixed;
     z-index: 1090;

@@ -417,6 +417,81 @@
 
 {{-- [menu_admin L443-2502] Módulos: mismas condiciones y enlaces, con marcado de TailAdmin. --}}
 
+                    {{-- Planeaciones (integrado desde NuevosModulosTesvb): mismos enlaces que su menú original, con sus
+                         permisos resueltos por App\Http\Middleware\PermisoModulos. --}}
+                    @php
+                        $planeacionesMenu = array_filter([
+                            'Planear' => \App\Http\Middleware\PermisoModulos::permite('Planeacion Ver Planeacion') ? url('vista_docentes') : null,
+                            'Productos esperados' => \App\Http\Middleware\PermisoModulos::permite('Planeacion Ver Producto') ? url('plan-productos') : null,
+                            'Ejes' => \App\Http\Middleware\PermisoModulos::permite('Planeacion ver Ejes') ? url('ejes') : null,
+                            'Factores' => \App\Http\Middleware\PermisoModulos::permite('Planeacion Ver Factores') ? url('factores') : null,
+                            'Estrategias' => \App\Http\Middleware\PermisoModulos::permite('Planeacion Ver Estrategias') ? url('plan-estrategia') : null,
+                            'Retículas' => \App\Http\Middleware\PermisoModulos::permite('Planeacion Ver Reticula') ? route('reticulas.index') : null,
+                            'Fechas' => \App\Http\Middleware\PermisoModulos::permite('Planeacion Ver Fechas') ? url('dias_vacaciones') : null,
+                        ]);
+                    @endphp
+                    @if(count($planeacionesMenu))
+                        <li>
+                            <a href="#" @click.prevent="selected = (selected === 'planeaciones' ? '' : 'planeaciones')" class="tw:group tw:menu-item" :class="selected === 'planeaciones' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="planeaciones" data-panel-propio>
+@include('partials.panel.iconos.calendario', ['clave' => 'planeaciones'])
+<span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Planeaciones</span>
+@include('partials.panel.iconos.flecha', ['clave' => 'planeaciones'])
+                            </a>
+                            <div x-cloak x-show.important="$store.buscador.activo || selected === 'planeaciones'" x-collapse>
+                                <ul :class="sidebarToggle ? 'tw:xl:hidden' : 'tw:flex'" class="tw:menu-dropdown tw:mt-2 tw:flex tw:animate-in tw:flex-col tw:gap-1 tw:pl-9 tw:duration-200 tw:fade-in-0 tw:slide-in-from-top-1">
+                                @foreach($planeacionesMenu as $texto => $enlace)
+                                <li>
+                                    <a href="{{ $enlace }}" class="tw:group tw:menu-dropdown-item tw:menu-dropdown-item-inactive" data-panel-enlace data-panel-propio>{{ $texto }}</a>
+                                </li>
+                                @endforeach
+                                </ul>
+                            </div>
+                        </li>
+                    @endif
+
+                    {{-- Investigación (integrado desde NuevosModulosTesvb): mismos enlaces que su menú original, con sus
+                         permisos resueltos por App\Http\Middleware\PermisoModulos. --}}
+                    @php
+                        $investigacionMenu = array_filter([
+                            'Protocolos' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Protocolo') ? route('investigacion-g-protocolo.index') : null,
+                            'Asignación de protocolos' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Asignacion Protocolo') ? route('investigacion-jd-asignacionprot.index') : null,
+                            'Propuesta de horas' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Horas Propuestas') ? route('investigacion-jd-horasPro.index') : null,
+                            'Evaluación de protocolos' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Evaluacion Protocolo') ? route('investigacion-r-evaluacionprot.evaluacionProtocolo') : null,
+                            'Informes' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Asignacion Informe') ? route('investigacion.asignacion-evaluaciones.index') : null,
+                            'Evaluación de informes' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Seguimiento Informe') ? route('investigacion.asignacion-evaluaciones.evaluacion') : null,
+                            'Informes realizados' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Resultado Evaluacion Informe') ? route('investigacion-resultados-informe.index') : null,
+                            'Fechas de informes' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Periodo Envio Informe') ? route('periodos-informes.index') : null,
+                            'Preguntas de informe' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Preguntas Informe') ? route('preguntas-informe.index') : null,
+                            'Registro de metas' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Productos Esperados') ? route('investigacion-jd-productose.index') : null,
+                            'Aspectos de evaluación' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Aspecto') ? route('investigacion-jd-aspecto.index') : null,
+                            'Registro de métricas' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Valor') ? route('investigacion-jd-valor.index') : null,
+                            'Registro de dictamen' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Resultado') ? route('investigacion-jd-resultado.index') : null,
+                            'Líneas de investigación' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Linea') ? route('investigacion-jd-linea.index') : null,
+                            'Cargar convocatoria' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Convocatoria') ? route('investigacion-g-convocatoria.index') : null,
+                            'Comité de investigación' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Comite') ? route('investigacion-jd-comite.index') : null,
+                            'Convenios/Vinculación' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Proyecto Convenio') ? route('investigacion-jd-convenios.index') : null,
+                            'Resumen de protocolos' => \App\Http\Middleware\PermisoModulos::permite('Investigacion Ver Resumen') ? route('resumen-protocolos.index') : null,
+                        ]);
+                    @endphp
+                    @if(count($investigacionMenu))
+                        <li>
+                            <a href="#" @click.prevent="selected = (selected === 'investigacion' ? '' : 'investigacion')" class="tw:group tw:menu-item" :class="selected === 'investigacion' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="investigacion" data-panel-propio>
+@include('partials.panel.iconos.paginas', ['clave' => 'investigacion'])
+<span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Investigación</span>
+@include('partials.panel.iconos.flecha', ['clave' => 'investigacion'])
+                            </a>
+                            <div x-cloak x-show.important="$store.buscador.activo || selected === 'investigacion'" x-collapse>
+                                <ul :class="sidebarToggle ? 'tw:xl:hidden' : 'tw:flex'" class="tw:menu-dropdown tw:mt-2 tw:flex tw:animate-in tw:flex-col tw:gap-1 tw:pl-9 tw:duration-200 tw:fade-in-0 tw:slide-in-from-top-1">
+                                @foreach($investigacionMenu as $texto => $enlace)
+                                <li>
+                                    <a href="{{ $enlace }}" class="tw:group tw:menu-dropdown-item tw:menu-dropdown-item-inactive" data-panel-enlace data-panel-propio>{{ $texto }}</a>
+                                </li>
+                                @endforeach
+                                </ul>
+                            </div>
+                        </li>
+                    @endif
+
                     <!--MENU PROFESOR CON ACT-->
                     @if($profesor_conact==true)
                     <?php
