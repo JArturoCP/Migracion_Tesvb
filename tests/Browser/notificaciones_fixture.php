@@ -109,5 +109,13 @@ foreach (['a' => 11, 'b' => 12] as $letra => $id) {
         $demo = view('partials.panel.header', ['estudiante' => ['contexto' => true]])->render();
         file_put_contents($directorio.'/4b2-alumno-demo.html', str_replace($header, $demo, $html));
         config(['notificaciones_estudiantiles.previsualizar_institucional' => false]);
+
+        $proveedores = config('notificaciones_estudiantiles.proveedores');
+        foreach (['consulta-inicial' => ['carga_academica' => true], 'apagados' => []] as $caso => $activos) {
+            config(['notificaciones_estudiantiles.proveedores' => $activos]);
+            $variante = view('partials.panel.header', ['estudiante' => ['contexto' => true]])->render();
+            file_put_contents($directorio.'/4b2-alumno-'.$caso.'.html', str_replace($header, $variante, $html));
+        }
+        config(['notificaciones_estudiantiles.proveedores' => $proveedores]);
     }
 }

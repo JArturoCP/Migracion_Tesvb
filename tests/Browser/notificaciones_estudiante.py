@@ -12,6 +12,7 @@ parser = argparse.ArgumentParser(description="Comprueba la campana con Laravel y
 parser.add_argument("--salida", type=Path, help="Directorio de fixtures y capturas. Por defecto se crea un temporal.")
 parser.add_argument("--chrome", help="Ejecutable de Chrome; por defecto utiliza el Chromium de Playwright.")
 parser.add_argument("--antes", type=Path, help="Captura opcional del HTML anterior al cambio, generada con el mismo marco.")
+parser.add_argument("--comparar-con", type=Path, help="HTML sintético de 4B.2 para capturar el antes y después.")
 opciones = parser.parse_args()
 work = (opciones.salida or Path(tempfile.mkdtemp(prefix="tesvb-campana-"))).resolve()
 work.mkdir(parents=True, exist_ok=True)
@@ -25,6 +26,9 @@ names = {
     "B": work / "4b2-alumno-b.html",
     "demo": work / "4b2-alumno-demo.html",
     "antes": opciones.antes,
+    "anterior": opciones.comparar_con,
+    "consulta-inicial": work / "4b2-alumno-consulta-inicial.html",
+    "apagados": work / "4b2-alumno-apagados.html",
 }
 scope = {k: re.search(r'data-ambito="([a-f0-9]{64})"', names[k].read_text(encoding="utf-8")).group(1)
          for k in ("A", "B")}
@@ -69,6 +73,9 @@ def preparar(page, usuario="A", oscura=False, inicial=None):
 
 def campana(page):
     return page.get_by_role("button", name=re.compile(r"^Notificaciones"))
+
+def insignia(page):
+    return campana(page).locator(".panel-avisos__contador")
 
 def panel(page):
     return page.locator("#panel-notificaciones-estudiante")
@@ -150,24 +157,29 @@ with sync_playwright() as playwright:
         datos["payload"] = respuesta([])
         abrir(page)
         expect(panel(page)).to_contain_text("No tienes avisos vigentes")
-        expect(campana(page)).to_have_accessible_name("Notificaciones, 0 avisos vigentes")
+        expect(campana(page)).to_have_accessible_name("Notificaciones")
+        expect(insignia(page)).to_be_hidden()
         page.keyboard.press("Escape")
 
         datos["payload"] = respuesta([aviso()], "parcial")
         abrir(page)
         expect(panel(page)).to_contain_text("Algunos avisos no están disponibles en este momento")
         expect(panel(page)).to_contain_text("Carga académica autorizada")
+        expect(insignia(page)).to_be_visible()
+        expect(insignia(page)).to_have_text("1")
         page.keyboard.press("Escape")
         datos["payload"] = respuesta([], "parcial")
         abrir(page)
         expect(panel(page)).to_contain_text("Algunos avisos no están disponibles en este momento")
         expect(panel(page)).not_to_contain_text("No tienes avisos vigentes")
         expect(campana(page)).to_have_accessible_name("Notificaciones")
+        expect(insignia(page)).to_be_hidden()
         page.keyboard.press("Escape")
 
         datos["status"] = 503
         abrir(page)
         expect(panel(page)).to_contain_text("No fue posible consultar tus avisos")
+        expect(insignia(page)).to_be_hidden()
         datos["status"] = 200
         datos["payload"] = respuesta([aviso(titulo="<b>Título seguro</b>", destino="https://untrusted.test/", icono="svg-no-autorizado")])
         panel(page).get_by_role("button", name="Reintentar").click()
@@ -186,6 +198,7 @@ with sync_playwright() as playwright:
         page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
         expect(panel(page)).to_be_hidden()
         expect(campana(page)).to_have_accessible_name("Notificaciones")
+        expect(insignia(page)).to_be_hidden()
         abrir(page)
         expect(panel(page)).to_contain_text("La sesión cambió")
         expect(panel(page)).not_to_contain_text("Aviso de otra cuenta")
@@ -200,6 +213,49 @@ with sync_playwright() as playwright:
             campana(page).click()
         expect(page.get_by_role("heading", name="Inicio de sesión de prueba")).to_be_visible()
         page.close()
+
+        apagados = ctx.new_page()
+        datos = preparar(apagados, "apagados")
+        apagados.goto(origin, wait_until="networkidle")
+        assert datos["calls"] == 0
+        expect(campana(apagados)).to_be_enabled()
+        abrir(apagados)
+        expect(panel(apagados)).to_contain_text("No tienes avisos vigentes")
+        expect(insignia(apagados)).to_be_hidden()
+        apagados.close()
+
+        precarga = ctx.new_page()
+        datos = preparar(precarga, "consulta-inicial", inicial=respuesta([aviso()]))
+        precarga.goto(origin, wait_until="networkidle")
+        expect(insignia(precarga)).to_be_visible()
+        expect(campana(precarga)).to_have_accessible_name("Notificaciones, 1 aviso vigente")
+        expect(panel(precarga)).to_be_hidden()
+        expect(panel(precarga).locator("li")).to_have_count(0)
+        assert datos["calls"] == 1
+        abrir(precarga)
+        expect(panel(precarga)).to_contain_text("Carga académica autorizada")
+        assert datos["calls"] == 2
+        precarga.close()
+
+        pendiente = ctx.new_page()
+        preparar(pendiente, "consulta-inicial")
+        pendiente.add_init_script("""window.entregas = []; const original = window.fetch;
+        window.fetch = (url, options) => url === '/panel/notificaciones'
+          ? new Promise((resolve) => window.entregas.push({resolve, signal: options.signal}))
+          : original(url, options);""")
+        pendiente.goto(origin, wait_until="networkidle")
+        pendiente.wait_for_function("entregas.length === 1")
+        expect(insignia(pendiente)).to_be_hidden()
+        expect(campana(pendiente)).to_have_accessible_name("Notificaciones")
+        abrir(pendiente)
+        expect(panel(pendiente)).to_contain_text("Consultando tus avisos")
+        assert pendiente.evaluate("entregas.length === 1 && !entregas[0].signal.aborted")
+        pendiente.evaluate("(datos) => entregas[0].resolve({ ok:true, status:200, json:async()=>datos })",
+                           respuesta([aviso(), aviso(2, titulo="Segundo aviso de prueba")]))
+        expect(insignia(pendiente)).to_have_text("2")
+        expect(panel(pendiente)).to_contain_text("Segundo aviso de prueba")
+        assert pendiente.evaluate("entregas.length === 1")
+        pendiente.close()
 
         # Simula una entrega tardía que ignora .abort() para verificar la protección por orden.
         page = ctx.new_page()
@@ -261,8 +317,36 @@ with sync_playwright() as playwright:
         assert mov.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
         mov.close()
         ctx.close()
+
+        if opciones.comparar_con:
+            for tema, ancho in (("claro", 1280), ("oscuro", 320)):
+                for etapa, usuario in (("antes", "anterior"), ("despues", "consulta-inicial")):
+                    for cantidad in (0, 1, 3):
+                        caso = browser.new_page(viewport={"width": ancho, "height": 650})
+                        avisos = [aviso(i, titulo=f"Aviso académico de prueba {i}") for i in range(1, cantidad + 1)]
+                        preparar(caso, usuario, oscura=tema == "oscuro", inicial=respuesta(avisos))
+                        caso.goto(origin, wait_until="networkidle")
+                        if etapa == "despues" and cantidad == 3:
+                            expect(insignia(caso)).to_be_visible()
+                            caso.screenshot(path=str(work / f"consulta-inicial-{tema}.png"),
+                                            clip={"x": max(0, ancho - 460), "y": 0, "width": min(460, ancho), "height": 144})
+                        abrir(caso)
+                        expect(panel(caso).locator("li")).to_have_count(cantidad)
+                        if cantidad == 0:
+                            expect(panel(caso)).to_contain_text("No tienes avisos vigentes")
+                            if etapa == "antes":
+                                expect(insignia(caso)).to_be_visible()
+                                expect(insignia(caso)).to_have_text("0")
+                            else:
+                                expect(insignia(caso)).to_be_hidden()
+                        else:
+                            expect(insignia(caso)).to_be_visible()
+                            expect(insignia(caso)).to_have_text(str(cantidad))
+                        caso.screenshot(path=str(work / f"{etapa}-{tema}-{cantidad}.png"),
+                                        clip={"x": max(0, ancho - 460), "y": 0, "width": min(460, ancho), "height": 520})
+                        caso.close()
     finally:
         browser.close()
 
-print("Chrome/Playwright: árbol accesible, teclado y foco, estados, ámbito, cancelación, sesión, contraste, móvil de 320 px y ampliación CSS del 200 %.")
+print("Chrome/Playwright: consulta inicial única, concurrencia, indicador, ámbito, sesión, foco, contraste, móvil de 320 px y ampliación CSS del 200 %.")
 print(f"Capturas y fixtures sintéticos: {work}")

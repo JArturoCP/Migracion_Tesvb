@@ -3,14 +3,26 @@
     @include('partials.panel.notificaciones_estudiante_script')
 @endonce
 
+@php
+    $pilotoNotificaciones = app()->environment(['local', 'testing']);
+    $mostrarAvisoInstitucional = $pilotoNotificaciones
+        && config('notificaciones_estudiantiles.previsualizar_institucional') === true;
+    $consultaInicialNotificaciones = $pilotoNotificaciones
+        && config('notificaciones_estudiantiles.proveedores.becas') !== true
+        && (config('notificaciones_estudiantiles.proveedores.carga_academica') === true
+            || ($mostrarAvisoInstitucional && config('notificaciones_estudiantiles.proveedores.institucional') === true));
+@endphp
+
 <div class="panel-avisos" data-tema-estudiantil="tailadmin"
     data-endpoint="{{ route('panel.notificaciones', [], false) }}"
     data-ambito="{{ \App\Services\Panel\Notificaciones\ServicioNotificaciones::ambitoDeCuenta((string) auth()->id()) }}"
     data-login="{{ route('login', [], false) }}" data-salir="{{ url('/logout') }}"
     data-becas="{{ route('beca_estimulo.index', [], false) }}"
     data-carga="{{ route('checar_carga.index', [], false) }}"
-    data-institucional="{{ app()->environment(['local', 'testing']) && config('notificaciones_estudiantiles.previsualizar_institucional') === true ? 'si' : 'no' }}"
+    data-institucional="{{ $mostrarAvisoInstitucional ? 'si' : 'no' }}"
+    data-consulta-inicial="{{ $consultaInicialNotificaciones ? 'si' : 'no' }}"
     x-data="campanaEstudiantil"
+    @load.window.once="programarConsultaInicial()"
     @click.outside="cerrar()"
     @keydown.escape.window="if (abierto) { $event.stopPropagation(); cerrar(true) }"
     @submit.capture.document="alSalir($event)"
@@ -46,7 +58,7 @@
         <div class="panel-avisos__contenido" :tabindex="avisos.length > 0 ? 0 : null">
             <div role="status" aria-atomic="true">
                 <p x-show.important="mensajeEstado" x-text="mensajeEstado" class="panel-avisos__estado"></p>
-                <span class="tw:sr-only" x-show.important="contadorVisible && total > 0" x-text="etiquetaContador"></span>
+                <span class="tw:sr-only" x-show.important="contadorVisible" x-text="etiquetaContador"></span>
             </div>
             <button type="button" x-show.important="estado === 'error'" @click="consultar(); $refs.cerrarOAcceder.focus()"
                 class="panel-avisos__accion">Reintentar</button>

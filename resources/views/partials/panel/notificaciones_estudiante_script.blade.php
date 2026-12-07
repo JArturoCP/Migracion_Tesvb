@@ -3,6 +3,8 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('campanaEstudiantil', () => {
         let solicitud = null;
         let canal = null;
+        let consultaInicialPendiente = false;
+        let consultaInicialProgramada = null;
         const iconos = { institucional: 'conversacion', becas: 'medalla', carga_academica: 'formularios' };
 
         return {
@@ -12,6 +14,9 @@ document.addEventListener('alpine:init', () => {
             avisos: [],
 
             init() {
+                consultaInicialPendiente = this.$root.dataset.consultaInicial === 'si';
+                if (document.readyState === 'complete') this.programarConsultaInicial();
+
                 try {
                     canal = new BroadcastChannel('tesvb-contexto-panel');
                     canal.onmessage = ({ data }) => {
@@ -27,7 +32,26 @@ document.addEventListener('alpine:init', () => {
                 canal?.close();
             },
 
+            programarConsultaInicial() {
+                if (!consultaInicialPendiente || consultaInicialProgramada !== null) return;
+
+                consultaInicialProgramada = window.setTimeout(() => {
+                    if (document.hidden) {
+                        this.cancelarConsultaInicial();
+                        return;
+                    }
+                    this.consultar();
+                }, 0);
+            },
+
+            cancelarConsultaInicial() {
+                consultaInicialPendiente = false;
+                window.clearTimeout(consultaInicialProgramada);
+                consultaInicialProgramada = null;
+            },
+
             cancelar() {
+                this.cancelarConsultaInicial();
                 solicitud?.abort();
                 solicitud = null;
             },
@@ -87,10 +111,13 @@ document.addEventListener('alpine:init', () => {
             },
 
             async consultar() {
-                this.cancelar();
+                this.cancelarConsultaInicial();
+                if (solicitud !== null) return;
+
                 const actual = new AbortController();
                 solicitud = actual;
-                this.limpiar('cargando');
+                this.avisos = [];
+                this.estado = 'cargando';
 
                 try {
                     const respuesta = await fetch(this.$root.dataset.endpoint, {
@@ -164,7 +191,7 @@ document.addEventListener('alpine:init', () => {
             },
 
             get contadorVisible() {
-                return this.total !== null && !(this.estado === 'parcial' && this.total === 0);
+                return this.total > 0;
             },
 
             get etiquetaContador() {
