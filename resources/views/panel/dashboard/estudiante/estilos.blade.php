@@ -88,7 +88,7 @@
     [data-panel-estudiante] .td-meta > div { padding: .45rem .7rem; border-radius: .5rem; background: var(--td-surface); }
     [data-panel-estudiante] .td-meta dt { font-size: .75rem; color: var(--td-muted); }
     [data-panel-estudiante] .td-meta dd { margin: 0; font-size: .875rem; font-weight: 650; }
-    [data-panel-estudiante] .td-logo { width: 5.75rem; height: 5.75rem; object-fit: contain; justify-self: end; }
+    [data-panel-estudiante] .td-logo { width: 5.75rem; height: 5.75rem; object-fit: contain; object-position: center; justify-self: end; }
     .dark [data-panel-estudiante] .td-logo {
         padding: .35rem;
         border-radius: .85rem;
