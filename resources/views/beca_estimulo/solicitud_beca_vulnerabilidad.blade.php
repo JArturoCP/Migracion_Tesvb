@@ -20,6 +20,10 @@
 
 @section('content')
     <div class="tw:min-w-0 tw:space-y-4">
+        @if ($errors->any())
+            <x-panel.alerta tipo="error">{{ $errors->first() }}</x-panel.alerta>
+        @endif
+
         <x-panel.encabezado titulo="Solicitud del Estímulo al Desempeño Escolar" />
 
         @if($alta_carga == 0)
@@ -290,7 +294,7 @@
                 var id_semestre = $("#id_semestre").val();
                 if(id_semestre != null) {
                     $("#enviar").attr("disabled", true);
-                    TesvbPost.ir('/beca_estimulo/enviar_solicitud/{{$datosalumno[0]->id_alumno}}/{{$descuento_estimulo}}/{{$promedio_final}}/' + id_semestre);
+                    TesvbPost.ir('/beca_estimulo/enviar_solicitud?id_semestre=' + encodeURIComponent(id_semestre));
 
                 }else{
                     swal({

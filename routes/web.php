@@ -1248,12 +1248,12 @@ Route::middleware('auth')->group(function () {
     ///////////////////*****************************************//////////////////////////////////////////////////
 /// ///////////////////Beca de estimulo********////
     Route::resource('/beca_estimulo', 'Beca_SolicitudController')->only(['index']);
-    Route::post('/beca_estimulo/enviar_solicitud/{id_alumno}/{descuento_estimulo}/{promedio}/{id_semestre}', 'Beca_SolicitudController@enviar_estimulo');
+    Route::post('/beca_estimulo/enviar_solicitud', 'Beca_SolicitudController@enviar_estimulo');
     Route::get('/beca_estimulo/escolares/autorizar', 'Beca_SolicitudController@escolares_autorizar');
-    Route::post('/beca_estimulo/escolares/verificar_beca/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca');
-    Route::post('/beca_estimulo/escolares/verificar_beca_profesionales/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca_profesionales');
+    Route::post('/beca_estimulo/escolares/verificar_beca/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca')->whereNumber('id_autorizar')->whereIn('autorizacion', ['1', '2']);
+    Route::post('/beca_estimulo/escolares/verificar_beca_profesionales/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca_profesionales')->whereNumber('id_autorizar')->whereIn('autorizacion', ['1', '2']);
     Route::get('/beca_estimulo/academico/autorizar', 'Beca_SolicitudController@autorizar_academico');
-    Route::get('/beca_estimulo/academico_solicitud/{id_autorizar}', 'Beca_pdf_SolicitudBecaController@index');
+    Route::get('/beca_estimulo/academico_solicitud/{id_autorizar}', 'Beca_pdf_SolicitudBecaController@index')->whereNumber('id_autorizar');
     Route::post('/beca_estimulo/vulnerabilidad_registrar', 'Beca_vulnerabilidadController@index');
     Route::post('/beca_estimulo/escolares/auto_verificar', 'Beca_SolicitudController@auto_verificar_beca');
 ///////////////////////******computo***//////////

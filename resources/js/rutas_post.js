@@ -28,7 +28,7 @@ const RUTAS = [
     'auditorias/delete_observacion/{id}',
     'auditorias/procesos/{proceso}/edit',
     'aulas/estados/{id}',
-    'beca_estimulo/enviar_solicitud/{id_alumno}/{descuento_estimulo}/{promedio}/{id_semestre}',
+    'beca_estimulo/enviar_solicitud',
     'beca_estimulo/escolares/auto_verificar',
     'beca_estimulo/escolares/verificar_beca/{id_autorizar}/{autorizacion}',
     'beca_estimulo/escolares/verificar_beca_profesionales/{id_autorizar}/{autorizacion}',

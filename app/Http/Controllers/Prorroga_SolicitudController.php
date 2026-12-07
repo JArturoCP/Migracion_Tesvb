@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Exports\Beca_Multi_cienExport;
+use App\Services\AccesoBecas;
 use App\Exports\Beca_Multi_cincuentaExport;
 use App\Exports\Pro_Multi_soli_prorrogaExport;
 
@@ -168,11 +169,17 @@ prorroga_solicitudes.id_periodo= ? ORDER BY gnral_alumnos.apaterno ASC,gnral_alu
         return back();
 
     }
-    public function exportar_beca_cincuenta(){
+    public function exportar_beca_cincuenta(Request $request, AccesoBecas $acceso)
+    {
+        $acceso->profesionales($request->user());
+        $acceso->periodo();
 
+        $respuesta = Excel::download(new Beca_Multi_cincuentaExport(), 'Solicitudes de beca aceptadas del 50 % de descuento.xlsx');
+        $respuesta->headers->set('Cache-Control', 'private, no-store');
 
-        return Excel::download(new Beca_Multi_cincuentaExport(), 'Solicitudes de beca aceptadas del 50 % de descuento.xlsx');
+        return $respuesta;
     }
+
     public function exportar_beca_cincuenta2(){
 
 
@@ -246,10 +253,17 @@ gnral_semestres.id_semestre,gnral_semestres.descripcion semestre,beca_autorizar.
         })->export('xlsx');
         return back();
 }
-    public function exportar_beca_cien(){
-      //  dd("hola");
-        return Excel::download(new Beca_Multi_cienExport(), 'Solicitudes de beca aceptadas del 100 % de descuento.xlsx');
+    public function exportar_beca_cien(Request $request, AccesoBecas $acceso)
+    {
+        $acceso->profesionales($request->user());
+        $acceso->periodo();
+
+        $respuesta = Excel::download(new Beca_Multi_cienExport(), 'Solicitudes de beca aceptadas del 100 % de descuento.xlsx');
+        $respuesta->headers->set('Cache-Control', 'private, no-store');
+
+        return $respuesta;
     }
+
     public function exportar_beca_cien2(){
         Excel::create('Solicitudes de beca aceptadas del 100 % de descuento',function ($excel)
         {

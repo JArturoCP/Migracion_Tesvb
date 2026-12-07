@@ -20,12 +20,20 @@
 
 @section('content')
     <div class="tw:min-w-0 tw:space-y-4">
+        @if ($errors->any())
+            <x-panel.alerta tipo="error">{{ $errors->first() }}</x-panel.alerta>
+        @endif
+
         <x-panel.encabezado titulo="Solicitud del Estímulo al Desempeño Escolar" />
 
-        @if($alta_carga == 0)
+        @if($alta_carga == 0 && $estado_beca == 0)
             @if($periodo_beca == 0)
                 <x-panel.alerta tipo="advertencia">
-                    <p class="tw:font-semibold">El periodo de solicitud de Estimulo al Desempeño Escolar fue o sera del {{ $peri->fecha_inicial }} al  {{ $peri->fecha_final }} del periodo {{$peri->periodo}}
+                    <p class="tw:font-semibold">@if ($peri)
+                            El periodo de solicitud de Estímulo al Desempeño Escolar es del {{ $peri->fecha_inicial }} al {{ $peri->fecha_final }} para {{ $peri->periodo }}.
+                        @else
+                            No hay una convocatoria disponible para el periodo seleccionado.
+                        @endif
                     </p>
                 </x-panel.alerta>
             @endif
@@ -37,7 +45,11 @@
             @if($estado_beca == 0)
                 @if($periodo_beca == 0)
                     <x-panel.alerta tipo="advertencia">
-                        <p class="tw:font-semibold">El periodo de solicitud de Estimulo al Desempeño Escolar fue o sera del {{ $peri->fecha_inicial }} al  {{ $peri->fecha_final }} del periodo {{$peri->periodo}} </p>
+                        <p class="tw:font-semibold">@if ($peri)
+                            El periodo de solicitud de Estímulo al Desempeño Escolar es del {{ $peri->fecha_inicial }} al {{ $peri->fecha_final }} para {{ $peri->periodo }}.
+                        @else
+                            No hay una convocatoria disponible para el periodo seleccionado.
+                        @endif </p>
                     </x-panel.alerta>
                 @else
                     <x-panel.tarjeta>
@@ -260,6 +272,8 @@
                         </p>
 
                     </x-panel.alerta>
+                    <x-panel.boton :href="url('/beca_estimulo/academico_solicitud/'.$registro_estado->id_autorizar)"
+                        variante="secundario" target="_blank" rel="noopener">Imprimir solicitud</x-panel.boton>
                 @endif
 
             @endif
@@ -273,7 +287,7 @@
                 var id_semestre = $("#id_semestre").val();
  if(id_semestre != null) {
      $("#enviar").attr("disabled", true);
-     TesvbPost.ir('/beca_estimulo/enviar_solicitud/{{$datosalumno[0]->id_alumno}}/{{$descuento_estimulo}}/{{$promedio_final}}/' + id_semestre);
+     TesvbPost.ir('/beca_estimulo/enviar_solicitud?id_semestre=' + encodeURIComponent(id_semestre));
 
  }else{
      swal({
