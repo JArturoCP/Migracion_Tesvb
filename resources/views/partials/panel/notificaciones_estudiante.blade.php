@@ -1,20 +1,84 @@
-<div class="tw:shrink-0 tw:xl:relative" x-data="{ abierto: false }"
-    @click.outside="abierto = false" @keydown.escape.stop="if (abierto) { abierto = false; $refs.campana.focus() }">
-    <button type="button" x-ref="campana" @click="abierto = !abierto; isApplicationMenuOpen = false"
-        :aria-expanded="abierto.toString()" aria-expanded="false" aria-controls="panel-notificaciones-estudiante" aria-label="Notificaciones"
-        class="tw:inline-flex tw:size-11 tw:items-center tw:justify-center tw:rounded-[10px] tw:border tw:border-gray-300 tw:text-gray-700 tw:hover:bg-gray-50 tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-brand-500 tw:dark:border-gray-700 tw:dark:text-gray-200 tw:dark:hover:bg-gray-800">
+@once
+    @include('partials.panel.notificaciones_estudiante_estilos')
+    @include('partials.panel.notificaciones_estudiante_script')
+@endonce
+
+<div class="panel-avisos" data-tema-estudiantil="tailadmin"
+    data-endpoint="{{ route('panel.notificaciones', [], false) }}"
+    data-ambito="{{ \App\Services\Panel\Notificaciones\ServicioNotificaciones::ambitoDeCuenta((string) auth()->id()) }}"
+    data-login="{{ route('login', [], false) }}" data-salir="{{ url('/logout') }}"
+    data-becas="{{ route('beca_estimulo.index', [], false) }}"
+    data-carga="{{ route('checar_carga.index', [], false) }}"
+    data-institucional="{{ app()->environment(['local', 'testing']) && config('notificaciones_estudiantiles.previsualizar_institucional') === true ? 'si' : 'no' }}"
+    x-data="campanaEstudiantil"
+    @click.outside="cerrar()"
+    @keydown.escape.window="if (abierto) { $event.stopPropagation(); cerrar(true) }"
+    @submit.capture.document="alSalir($event)"
+    @visibilitychange.document="alOcultar()"
+    @blur.window="iniciarContexto()"
+    @pagehide.window="iniciarContexto()"
+    @pageshow.window="alRestaurar($event)">
+    <button type="button" x-ref="campana" @click="alternar(); isApplicationMenuOpen = false"
+        :aria-expanded="abierto.toString()" aria-expanded="false" aria-controls="panel-notificaciones-estudiante"
+        :aria-label="etiquetaContador ? 'Notificaciones, ' + etiquetaContador : 'Notificaciones'" aria-label="Notificaciones"
+        class="panel-avisos__boton tw:inline-flex tw:size-11 tw:items-center tw:justify-center tw:rounded-[10px] tw:border tw:border-gray-300 tw:text-gray-700 tw:hover:bg-gray-50 tw:dark:border-gray-700 tw:dark:text-gray-200 tw:dark:hover:bg-gray-800">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
         </svg>
-        {{-- El contador se habilitará cuando haya una fuente de notificaciones. --}}
+        <span x-ref="insignia" hidden x-cloak x-show.important="contadorVisible" x-text="total"
+            class="panel-avisos__contador" aria-hidden="true"></span>
     </button>
-    <section id="panel-notificaciones-estudiante" aria-labelledby="panel-notificaciones-titulo"
-        x-cloak x-show.important="abierto"
-        x-transition:enter="tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:duration-100"
-        x-transition:leave="tw:animate-out tw:fade-out-0 tw:zoom-out-95 tw:fill-mode-forwards tw:duration-75"
-        class="tw:absolute tw:inset-x-3 tw:top-full tw:z-50 tw:mt-2 tw:xl:w-72 tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:p-4 tw:shadow-lg tw:xl:right-auto tw:xl:left-0 tw:dark:border-gray-700 tw:dark:bg-gray-800">
-        <h2 id="panel-notificaciones-titulo" class="tw:text-sm tw:font-semibold tw:text-gray-900 tw:dark:text-white">Notificaciones recientes</h2>
-        <p class="tw:mt-2 tw:text-sm tw:text-gray-600 tw:dark:text-gray-300">No hay notificaciones para mostrar.</p>
-        <p class="tw:mt-3 tw:border-t tw:border-gray-200 tw:pt-3 tw:text-xs tw:text-gray-600 tw:dark:border-gray-700 tw:dark:text-gray-300">Historial no disponible</p>
+
+    <section id="panel-notificaciones-estudiante" x-ref="panel" hidden aria-labelledby="panel-notificaciones-titulo"
+        x-cloak x-show.important="abierto" class="panel-avisos__panel">
+        <div class="panel-avisos__cabecera">
+            <div>
+                <h2 id="panel-notificaciones-titulo">Notificaciones</h2>
+                <p x-show.important="contadorVisible" x-text="etiquetaContador" class="panel-avisos__total"></p>
+            </div>
+            <button type="button" x-ref="cerrarOAcceder" @click="cerrar(true)" class="panel-avisos__cerrar" aria-label="Cerrar notificaciones">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="panel-avisos__contenido" :tabindex="avisos.length > 0 ? 0 : null">
+            <div role="status" aria-atomic="true">
+                <p x-show.important="mensajeEstado" x-text="mensajeEstado" class="panel-avisos__estado"></p>
+                <span class="tw:sr-only" x-show.important="contadorVisible && total > 0" x-text="etiquetaContador"></span>
+            </div>
+            <button type="button" x-show.important="estado === 'error'" @click="consultar(); $refs.cerrarOAcceder.focus()"
+                class="panel-avisos__accion">Reintentar</button>
+            <a href="{{ url('/home') }}" x-show.important="estado === 'sesion'" class="panel-avisos__accion">Volver al inicio</a>
+
+            <ul x-show.important="avisos.length > 0" class="panel-avisos__lista" role="list">
+                <template x-for="aviso in avisos" :key="aviso.id">
+                    <li class="panel-avisos__aviso">
+                        <span class="panel-avisos__icono" aria-hidden="true">
+                            @foreach (['conversacion', 'medalla', 'formularios', 'paginas'] as $iconoPermitido)
+                                <span x-show.important="aviso.icono === '{{ $iconoPermitido }}'">
+                                    @include('partials.panel.iconos.'.$iconoPermitido)
+                                </span>
+                            @endforeach
+                        </span>
+                        <div>
+                            <h3 x-text="aviso.titulo"></h3>
+                            <p x-text="aviso.mensaje" class="panel-avisos__mensaje"></p>
+                            <p x-show.important="aviso.periodo || aviso.fecha" class="panel-avisos__detalle">
+                                <span x-text="aviso.periodo"></span>
+                                <span x-show.important="aviso.periodo && aviso.fecha"> · </span>
+                                <span x-show.important="aviso.fecha" x-text="'Inicio programado ' + aviso.fecha"></span>
+                            </p>
+                            <template x-if="aviso.destino">
+                                <a :href="aviso.destino" class="panel-avisos__accion"
+                                    :aria-label="(aviso.accionable ? 'Ir al trámite' : 'Ver en el módulo') + ': ' + aviso.titulo"
+                                    x-text="aviso.accionable ? 'Ir al trámite' : 'Ver en el módulo'"></a>
+                            </template>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
     </section>
 </div>

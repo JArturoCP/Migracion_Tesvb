@@ -8,4 +8,6 @@ return [
         'carga_academica' => env('NOTIFICACIONES_ESTUDIANTILES_CARGA', false),
     ],
     'observaciones_carga' => env('NOTIFICACIONES_ESTUDIANTILES_OBSERVACIONES_CARGA', false),
+    // Sólo para la interfaz sintética en local o testing, sin mover el aviso del dashboard.
+    'previsualizar_institucional' => false,
 ];

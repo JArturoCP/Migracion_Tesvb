@@ -1,0 +1,268 @@
+import argparse
+import subprocess
+import tempfile
+from pathlib import Path
+from urllib.parse import urlparse, unquote
+import json
+import mimetypes
+import re
+from playwright.sync_api import sync_playwright, expect
+
+parser = argparse.ArgumentParser(description="Comprueba la campana con Laravel y datos sintéticos.")
+parser.add_argument("--salida", type=Path, help="Directorio de fixtures y capturas. Por defecto se crea un temporal.")
+parser.add_argument("--chrome", help="Ejecutable de Chrome; por defecto utiliza el Chromium de Playwright.")
+parser.add_argument("--antes", type=Path, help="Captura opcional del HTML anterior al cambio, generada con el mismo marco.")
+opciones = parser.parse_args()
+work = (opciones.salida or Path(tempfile.mkdtemp(prefix="tesvb-campana-"))).resolve()
+work.mkdir(parents=True, exist_ok=True)
+repo = Path(__file__).resolve().parents[2]
+public = (repo / "public").resolve()
+subprocess.run(["php", str(repo / "tests/Browser/notificaciones_fixture.php"), str(work)], check=True)
+
+origin = "http://tesvb-4b2.test"
+names = {
+    "A": work / "4b2-alumno-a.html",
+    "B": work / "4b2-alumno-b.html",
+    "demo": work / "4b2-alumno-demo.html",
+    "antes": opciones.antes,
+}
+scope = {k: re.search(r'data-ambito="([a-f0-9]{64})"', names[k].read_text(encoding="utf-8")).group(1)
+         for k in ("A", "B")}
+
+def aviso(n=1, titulo="Carga académica autorizada", mensaje="Consulta tu carga del periodo vigente.", destino="/checar_carga", categoria="carga_academica", icono="formularios"):
+    return dict(id=f"{n:064x}", version=f"{n:064x}", categoria=categoria, tipo="estado_actual",
+                titulo=titulo, mensaje=mensaje, icono=icono, prioridad=30, fecha=None,
+                semantica_fecha=None, periodo="Periodo de prueba", vigencia={"criterio":"periodo_academico_vigente","hasta":None},
+                destino=destino, accionable=False)
+
+def respuesta(avisos, estado="disponible", cuenta="A"):
+    return dict(ambito=scope[cuenta], estado=estado, total_vigentes=len(avisos), avisos=avisos)
+
+def preparar(page, usuario="A", oscura=False, inicial=None):
+    state = {"calls": 0, "status": 200, "payload": inicial or respuesta([]), "intercept": True}
+    page.on("pageerror", lambda error: state.setdefault("errors", []).append(str(error)))
+
+    def servir(route):
+        url = urlparse(route.request.url)
+        if url.netloc != "tesvb-4b2.test":
+            return route.abort()
+        if url.path == "/panel/notificaciones":
+            state["calls"] += 1
+            assert route.request.method == "GET" and route.request.headers["accept"] == "application/json"
+            return route.fulfill(status=state["status"], json=state["payload"], headers={"Cache-Control": "private, no-store"})
+        if url.path == "/login":
+            return route.fulfill(content_type="text/html; charset=utf-8", body="<h1>Inicio de sesión de prueba</h1>")
+        if url.path == "/":
+            html = names[usuario].read_text(encoding="utf-8")
+            if oscura:
+                html = html.replace('class="tw-modulo"', 'class="tw-modulo dark tw:bg-gray-900"')
+            return route.fulfill(content_type="text/html; charset=utf-8", body=html)
+
+        path = (public / unquote(url.path).lstrip("/")).resolve()
+        if path.is_relative_to(public) and path.is_file():
+            mime = "application/javascript" if path.suffix == ".js" else mimetypes.guess_type(path)[0]
+            return route.fulfill(status=200, content_type=mime or "application/octet-stream", path=str(path))
+        return route.fulfill(status=404, body="Recurso fuera de la fixture")
+
+    page.route("**/*", servir)
+    return state
+
+def campana(page):
+    return page.get_by_role("button", name=re.compile(r"^Notificaciones"))
+
+def panel(page):
+    return page.locator("#panel-notificaciones-estudiante")
+
+def abrir(page):
+    campana(page).click()
+    expect(campana(page)).to_have_attribute("aria-expanded", "true")
+    expect(panel(page)).to_be_visible()
+
+
+def comprobar_contraste(page):
+    contraste = page.evaluate("""() => {
+        const ctx = document.createElement('canvas').getContext('2d', {willReadFrequently:true});
+        const luma = (color) => {
+            ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = color; ctx.fillRect(0, 0, 1, 1);
+            const [r,g,b] = [...ctx.getImageData(0,0,1,1).data].slice(0,3).map(c => {
+                c /= 255; return c <= .04045 ? c / 12.92 : ((c+.055)/1.055)**2.4;
+            });
+            return .2126*r+.7152*g+.0722*b;
+        };
+        const fondo = luma(getComputedStyle(document.querySelector('.panel-avisos__panel')).backgroundColor);
+        return ['.panel-avisos__mensaje','.panel-avisos__accion[href]'].map(sel => {
+            const frente = luma(getComputedStyle(document.querySelector(sel)).color);
+            return (Math.max(fondo,frente)+.05)/(Math.min(fondo,frente)+.05);
+        });
+    }""")
+    assert min(contraste) >= 4.5, contraste
+    assert page.locator(".panel-avisos__contenido").evaluate(
+        "(el) => parseFloat(getComputedStyle(el).paddingInlineStart) >= 12")
+
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path=opciones.chrome, headless=True)
+    try:
+        ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+        if opciones.antes:
+            anterior = ctx.new_page()
+            antes = preparar(anterior, "antes")
+            anterior.goto(origin, wait_until="networkidle")
+            abrir(anterior)
+            expect(panel(anterior)).to_contain_text("Historial no disponible")
+            panel(anterior).screenshot(path=str(work / "4b2-campana-inicial.png"))
+            anterior.close()
+
+        page = ctx.new_page()
+        datos = preparar(page)
+        page.goto(origin, wait_until="networkidle")
+        assert datos["calls"] == 0
+        expect(campana(page)).to_have_accessible_name("Notificaciones")
+        expect(panel(page)).to_be_hidden()
+        datos["payload"] = respuesta([aviso()])
+        campana(page).focus()
+        page.keyboard.press("Enter")
+        expect(panel(page)).to_be_visible()
+        expect(campana(page)).to_have_accessible_name("Notificaciones, 1 aviso vigente")
+        expect(campana(page)).to_have_attribute("aria-expanded", "true")
+        expect(panel(page)).to_have_attribute("id", campana(page).get_attribute("aria-controls"))
+        expect(panel(page)).to_match_aria_snapshot('''
+            - region "Notificaciones":
+              - heading "Notificaciones"
+              - button "Cerrar notificaciones"
+              - status: 1 aviso vigente
+              - list:
+                - listitem:
+                  - heading "Carga académica autorizada"
+                  - link /Ver en el módulo/
+        ''')
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("button", name="Cerrar notificaciones")).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(panel(page)).to_be_hidden()
+        expect(campana(page)).to_have_attribute("aria-expanded", "false")
+        expect(campana(page)).to_be_focused()
+        abrir(page)
+        expect(panel(page).get_by_role("link", name=re.compile("Carga académica autorizada"))).to_have_attribute("href", "/checar_carga")
+        page.mouse.click(1000, 530)
+        expect(panel(page)).to_be_hidden()
+
+        datos["payload"] = respuesta([])
+        abrir(page)
+        expect(panel(page)).to_contain_text("No tienes avisos vigentes")
+        expect(campana(page)).to_have_accessible_name("Notificaciones, 0 avisos vigentes")
+        page.keyboard.press("Escape")
+
+        datos["payload"] = respuesta([aviso()], "parcial")
+        abrir(page)
+        expect(panel(page)).to_contain_text("Algunos avisos no están disponibles en este momento")
+        expect(panel(page)).to_contain_text("Carga académica autorizada")
+        page.keyboard.press("Escape")
+        datos["payload"] = respuesta([], "parcial")
+        abrir(page)
+        expect(panel(page)).to_contain_text("Algunos avisos no están disponibles en este momento")
+        expect(panel(page)).not_to_contain_text("No tienes avisos vigentes")
+        expect(campana(page)).to_have_accessible_name("Notificaciones")
+        page.keyboard.press("Escape")
+
+        datos["status"] = 503
+        abrir(page)
+        expect(panel(page)).to_contain_text("No fue posible consultar tus avisos")
+        datos["status"] = 200
+        datos["payload"] = respuesta([aviso(titulo="<b>Título seguro</b>", destino="https://untrusted.test/", icono="svg-no-autorizado")])
+        panel(page).get_by_role("button", name="Reintentar").click()
+        expect(panel(page)).to_contain_text("<b>Título seguro</b>")
+        assert panel(page).locator("b").count() == 0 and panel(page).get_by_role("link").count() == 0
+        assert panel(page).locator(".panel-avisos__icono svg:visible").count() == 1
+        page.keyboard.press("Escape")
+
+        institucional = aviso(3, "Aviso institucional", "Texto general sintético", None, "institucional", "conversacion")
+        datos["payload"] = respuesta([institucional, aviso()])
+        abrir(page)
+        expect(panel(page)).not_to_contain_text("Texto general sintético")
+        expect(campana(page)).to_have_accessible_name("Notificaciones, 1 aviso vigente")
+
+        datos["payload"] = respuesta([aviso(titulo="Aviso de otra cuenta")], cuenta="B")
+        page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
+        expect(panel(page)).to_be_hidden()
+        expect(campana(page)).to_have_accessible_name("Notificaciones")
+        abrir(page)
+        expect(panel(page)).to_contain_text("La sesión cambió")
+        expect(panel(page)).not_to_contain_text("Aviso de otra cuenta")
+        expect(panel(page)).not_to_contain_text("Carga académica autorizada")
+        datos["status"] = 403
+        page.keyboard.press("Escape")
+        abrir(page)
+        expect(panel(page)).to_contain_text("La sesión cambió")
+        page.keyboard.press("Escape")
+        datos["status"] = 401
+        with page.expect_navigation():
+            campana(page).click()
+        expect(page.get_by_role("heading", name="Inicio de sesión de prueba")).to_be_visible()
+        page.close()
+
+        # Simula una entrega tardía que ignora .abort() para verificar la protección por orden.
+        page = ctx.new_page()
+        datos = preparar(page)
+        page.add_init_script("""window.entregas = []; const original = window.fetch;
+        window.fetch = (url, options) => url === '/panel/notificaciones'
+          ? new Promise((resolve) => window.entregas.push({resolve, signal: options.signal}))
+          : original(url, options);""")
+        page.goto(origin, wait_until="networkidle")
+        abrir(page)
+        expect(panel(page)).to_contain_text("Consultando tus avisos")
+        page.keyboard.press("Escape")
+        assert page.evaluate("entregas[0].signal.aborted")
+        abrir(page)
+        page.evaluate("(datos) => entregas[1].resolve({ ok:true, status:200, json:async()=>datos })",
+                      respuesta([aviso(titulo="Respuesta actual")]))
+        expect(panel(page)).to_contain_text("Respuesta actual")
+        page.evaluate("(datos) => entregas[0].resolve({ ok:true, status:200, json:async()=>datos })",
+                      respuesta([aviso(titulo="Respuesta anterior")]))
+        expect(panel(page)).not_to_contain_text("Respuesta anterior")
+        expect(panel(page)).to_contain_text("Respuesta actual")
+        page.evaluate("""() => {
+          const f = document.createElement('form'); f.method='post'; f.action='/logout';
+          document.body.append(f); f.addEventListener('submit', e=>e.preventDefault());
+          f.requestSubmit();
+        }""")
+        expect(panel(page)).to_be_hidden()
+        expect(campana(page)).to_have_accessible_name("Notificaciones")
+        page.close()
+
+        demo = ctx.new_page()
+        preparar(demo, "demo", inicial=json.loads((work / "4b2-endpoint-a.json").read_text(encoding="utf-8")))
+        demo.goto(origin, wait_until="networkidle")
+        abrir(demo)
+        expect(campana(demo)).to_have_accessible_name("Notificaciones, 3 avisos vigentes")
+        expect(panel(demo)).to_contain_text("Aviso institucional de este entorno de demostración.")
+        assert demo.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        comprobar_contraste(demo)
+        panel(demo).screenshot(path=str(work / "4b2-campana-escritorio.png"))
+        demo.close()
+
+        mov = browser.new_page(viewport={"width": 320, "height": 650}, reduced_motion="reduce")
+        datos = preparar(mov, "B", oscura=True, inicial=respuesta(
+            [aviso(i, titulo=f"Carga académica · caso de prueba {i}") for i in range(1, 10)], cuenta="B"))
+        mov.goto(origin, wait_until="networkidle")
+        abrir(mov)
+        expect(campana(mov)).to_have_accessible_name("Notificaciones, 9 avisos vigentes")
+        assert mov.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        cont = mov.locator(".panel-avisos__contenido")
+        assert cont.evaluate("(el) => el.scrollHeight > el.clientHeight")
+        assert campana(mov).bounding_box()["height"] >= 44
+        assert panel(mov).get_by_role("button", name="Cerrar notificaciones").bounding_box()["height"] >= 44
+        assert not datos.get("errors"), datos.get("errors")
+        comprobar_contraste(mov)
+        mov.screenshot(path=str(work / "4b2-campana-movil.png"))
+        mov.set_viewport_size({"width": 640, "height": 900})
+        mov.evaluate("document.documentElement.style.zoom = '200%'")
+        expect(panel(mov).get_by_role("link").first).to_be_visible()
+        assert mov.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+        mov.close()
+        ctx.close()
+    finally:
+        browser.close()
+
+print("Chrome/Playwright: árbol accesible, teclado y foco, estados, ámbito, cancelación, sesión, contraste, móvil de 320 px y ampliación CSS del 200 %.")
+print(f"Capturas y fixtures sintéticos: {work}")
