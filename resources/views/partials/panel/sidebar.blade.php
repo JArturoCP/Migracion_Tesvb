@@ -1917,6 +1917,12 @@
                     <?php $tipo_p = Session::get('tipo_persona'); ?>
 
                     <?php $semestre = Session::get('semestre');?>
+                        <?php $inicioActivo = request()->is('inicio'); ?>
+                        <li><a href="{{ url('/inicio') }}" class="tw:group tw:menu-item {{ $inicioActivo ? 'tw:menu-item-active' : 'tw:menu-item-inactive' }}" aria-label="Inicio" @if($inicioActivo) aria-current="page" @endif data-panel-enlace>
+@include('partials.panel.iconos.casa', ['activo' => $inicioActivo])
+<span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Inicio</span>
+</a></li>
+
                         <li><a href="{{ route('alumno.horario') }}" class="tw:group tw:menu-item tw:menu-item-inactive" data-panel-enlace>
 @include('partials.panel.iconos.calendario')
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Mi horario</span>
