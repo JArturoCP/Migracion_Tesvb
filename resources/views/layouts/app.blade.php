@@ -13,8 +13,6 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
     <!-- Datepicker -->
-    <link rel="stylesheet" href="{{asset('datepicker/css/bootstrap-datepicker.css')}}">
-    <link rel="stylesheet" href="{{asset('datepicker/css/bootstrap-datepicker.standalone.css')}}">
 
     <!-- 🟩 DataTables (VERSIÓN CORRECTA) -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap.min.css">
@@ -23,13 +21,12 @@
 
     <!-- Otros estilos -->
     <link rel="stylesheet" href="{{ asset('css/sweetalert2.min.css') }}?v=11.26.25">
+    <link rel="stylesheet" href="{{ asset('css/tesvb-alertas.css') }}?v=1">
     <link href="{{ asset('open-iconic-master/font/css/open-iconic-bootstrap.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="/css/bootstrap-toggle.css" rel="stylesheet">
     <link href="/css/timepicker.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/css/themes/default.css">
-    <link rel="stylesheet" href="/css/themes/default.time.css">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -47,8 +44,7 @@
     <script type="application/javascript" src="/js/jquery-ui.js"></script>
     <script type="application/javascript" src="/js/tooltip.js"></script>
 
-    <script src="{{asset('datepicker/js/bootstrap-datepicker.js')}}"></script>
-    <script src="{{asset('datepicker/locales/bootstrap-datepicker.es.min.js')}}"></script>
+    <script src="{{ asset('js/panel/datepicker-compat.js') }}?v={{ filemtime(public_path('js/panel/datepicker-compat.js')) }}"></script>
 
     <script src="/js/bootstrap-colorpicker.js"></script>
     <script src="/js/bootstrap-toggle.js"></script>
@@ -75,9 +71,7 @@
     <script src="/js/modules/exporting.js"></script>
     <script src="{{ asset('js/sweetalert2.min.js') }}?v=11.26.25"></script>
 
-    <script src="/js/picker.js"></script>
-    <script src="/js/picker.time.js"></script>
-    <script src="/js/legacy.js"></script>
+    <script src="{{ asset('js/panel/hora-compat.js') }}?v={{ filemtime(public_path('js/panel/hora-compat.js')) }}"></script>
 
     <!-- Notificaciones TESVB (reemplazo de alert/confirm/prompt) -->
     <script src="{{ asset('js/tesvb-notify.js') }}?v={{ filemtime(public_path('js/tesvb-notify.js')) }}"></script>

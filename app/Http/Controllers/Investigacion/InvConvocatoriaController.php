@@ -1,0 +1,141 @@
+<?php
+
+namespace App\Http\Controllers\Investigacion;
+
+use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvConvocatoria;
+use Illuminate\Http\Request;
+use App\Models\investigacion\InvEstadoconv;
+use App\Support\Toastr;
+
+class InvConvocatoriaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    function __construct()
+    {
+        $this->middleware('permission:Investigacion Ver Convocatoria|Investigacion Crear Convocatoria|Investigacion Editar Convocatoria|Investigacion Borrar Convocatoria', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Convocatoria', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Convocatoria', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Convocatoria', ['only' => ['destroy']]);
+    }
+
+    public function index()
+    {
+        $convocatorias = InvConvocatoria::with('estadoconv')->get();
+        $allestados=InvEstadoconv::all();
+
+        $estados = InvEstadoconv::join('inv_convocatorias', 'inv_estadoconv.id_estado', '=', 'inv_convocatorias.id_estado')
+    ->select('inv_estadoconv.desc_estado')
+    ->get()
+    ->pluck('desc_estado')
+    ->implode(', ');
+
+        //dd($convocatorias);
+
+        return view('investigacion.convocatorias.index',compact('convocatorias','estados','allestados'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        request()->validate(InvConvocatoria::$rules);
+
+
+        $datosConvocatorias = request()->except('_token', 'mode');
+
+        InvConvocatoria::insert($datosConvocatorias);
+
+        Toastr::success('Registro guardado correctamente','Exito');
+
+        return redirect()->route('investigacion-g-convocatoria.index');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\InvConvocatoria  $InvConvocatoria
+     * @return \Illuminate\Http\Response
+     */
+    public function show(InvConvocatoria $InvConvocatoria)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\InvConvocatoria $InvConvocatoria
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(InvConvocatoria $InvConvocatoria)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\InvConvocatoria InvConvocatoria
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, InvConvocatoria $investigacion_g_convocatorium)
+    {
+        request()->validate(InvConvocatoria::$rules);
+
+        $datoConvocatoria = request()->except(['_token','_method', 'id_convocatoria']);
+
+        $investigacion_g_convocatorium->update($datoConvocatoria);
+        Toastr::success('Registro editado correctamente','Exito');
+
+        return redirect()->back();
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\InvConvocatoria  $InvConvocatoria
+     * @return \Illuminate\Http\Response
+     */
+
+    public function destroy($id)
+    {
+        $convocatoria = InvConvocatoria::findOrFail($id);
+
+        // Verificar si tiene protocolos asociados
+        if ($convocatoria->protocolos()->count() > 0) {
+            return redirect()->route('investigacion-g-convocatoria.index')
+                ->with('error', 'No se puede eliminar la convocatoria, tiene protocolos asociados.');
+        }
+
+        // Si no tiene protocolos, proceder a la eliminación
+        $convocatoria->delete();
+
+        return redirect()->route('investigacion-g-convocatoria.index')
+            ->with('success', 'Convocatoria eliminada correctamente.');
+    }
+
+
+
+
+
+}

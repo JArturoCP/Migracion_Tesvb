@@ -3,6 +3,7 @@
 @push('cabeza')
     <script src="{{ asset('js/jquery.min.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/sweetalert2.min.css') }}?v=11.26.25">
+    <link rel="stylesheet" href="{{ asset('css/tesvb-alertas.css') }}?v=1">
     <script src="{{ asset('js/sweetalert2.min.js') }}?v=11.26.25"></script>
     <style>
         .beca-calificaciones .tw-tabla .beca-materia {

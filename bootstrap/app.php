@@ -32,6 +32,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Las rutas GET que modifican datos solo se atienden desde el propio sistema.
         $middleware->appendToGroup('web', \App\Http\Middleware\ProtegerGetQueEscribe::class);
         $middleware->appendToGroup('api', \App\Http\Middleware\ValidarIdsEnteros::class);
+        // Planeaciones e Investigación (NuevosModulosTesvb) usan 'permission:' de spatie en sus controladores;
+        // aquí lo resuelven los roles del sistema.
+        $middleware->alias(['permission' => \App\Http\Middleware\PermisoModulos::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
