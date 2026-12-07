@@ -10,7 +10,7 @@
 
         <span class="fa fa-check-circle-o tw:text-5xl tw:text-green-500" aria-hidden="true"></span>
 
-        <h4 class="tw:mt-4 tw:text-lg tw:font-semibold tw:text-green-700 tw:dark:text-green-500">
+        <h4 class="tw:mt-4 tw:text-base tw:font-semibold tw:text-green-700 tw:dark:text-green-500">
             Has completado correctamente la sección del examen.
         </h4>
 

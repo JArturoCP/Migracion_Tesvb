@@ -4,10 +4,10 @@
     El porcentaje de cada elemento es valor / total. Sin datos si el total es 0.
 --}}
 <?php $total = array_sum(array_column($elementos, 'valor')); ?>
-<div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:p-5 tw:sm:p-6 tw:dark:border-gray-800 tw:dark:bg-white/3" data-panel-bloque="lista">
+<div class="tw:p-5 tw:sm:p-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]" data-panel-bloque="lista">
     <div class="tw:flex tw:justify-between">
         <div>
-            <h3 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
+            <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
             <p class="tw:mt-1 tw:text-sm tw:font-normal tw:text-gray-500 tw:dark:text-gray-400">{{ $subtitulo }}</p>
         </div>
     </div>

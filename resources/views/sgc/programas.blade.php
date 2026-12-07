@@ -28,12 +28,15 @@
             </div>
         </div>
         <x-panel.encabezado titulo="Programas de auditorías" :migas="['Sistema de gestión de calidad' => null]" />
+        <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Programas anuales de auditoría por periodo y lugar.</p>
     <div class="tw:w-full tw:px-2">
-            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                 
                 <div class="tw:p-5 tw:sm:p-6">
-                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla">
+                    <x-panel.tarjeta titulo="Programas registrados" sin-relleno class="tw:mb-6">
+                        <x-slot:acciones><x-panel.boton tamano="sm" data-toggle="modal" title="Agregar nueva auditoría" data-target="#modal_crea_aud"><span class="fa fa-plus" aria-hidden="true"></span> Agregar programa</x-panel.boton></x-slot:acciones>
+                        <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table class="tw-tabla tw-tabla-rayas">
                         <thead>
                             <tr>
                                 <th class="tw:w-full tw:lg:w-4/12 tw:px-2">Periodo</th>
@@ -52,22 +55,18 @@
                                 </td>
                                 <td class="tw:text-center">
                                     <a href="{{url('sgc/reporte_programa')}}/{{$programa->id_programa}}/edit" class="pull-leftbtn_informe_programa tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><span class="fa fa-pencil-square-o" data-toggle="tooltip" title="Ver Reporte del Programa de Auditoría"></span></a>
-                                    <a href="#" class="btn_delete_programa tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base" data-id="{{$programa->id_programa}}"><span class="fa fa-trash tw:float-right" data-toggle="tooltip" title="Eliminar Programa de Auditoría"></span></a>
+                                    <a href="#" class="btn_delete_programa tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-id="{{$programa->id_programa}}"><span class="fa fa-trash tw:float-right" data-toggle="tooltip" title="Eliminar Programa de Auditoría"></span></a>
                                 </td>
                             </tr>
                         @endforeach
                         </tbody>
                     </table>
 </div>
+                    </x-panel.tarjeta>
                 </div>
             </div>
         </div>
     </main>
-    <div>
-        <button data-toggle="modal"  data-tooltip="true" data-placement="left" title="Agregar nueva auditoria" data-target="#modal_crea_aud" type="button" class="flotante tw:fixed tw:right-6 tw:bottom-6 tw:z-40 tw:inline-flex tw:size-14 tw:items-center tw:justify-center tw:rounded-full tw:bg-brand-500 tw:text-xl tw:text-white tw:shadow-theme-lg tw:hover:bg-brand-600">
-            <span class="fa fa-plus" aria-hidden="true"></span>
-        </button>
-    </div>
 
     <form  method="POST" role="form" id="form_delete_programa">
         {{ method_field('DELETE') }}
@@ -102,8 +101,8 @@
                                     <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500"name="alcance" placeholder="Alcance del programa de auditorías">Serán auditados también aquellos cambios que afecten al Tecnológico y los resultados de auditorías anteriores.</textarea>
                                 </div>
                                 <div class="tw:mb-4">
-                                    <label for="metodos">Metodos</label>
-                                    <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500"name="metodos" placeholder="Metodos a usar">Para el presente programa de auditoría serán utilizados los métodos de:
+                                    <label for="metodos">Métodos</label>
+                                    <textarea class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500"name="metodos" placeholder="Métodos a usar">Para el presente programa de auditoría serán utilizados los métodos de:
         1.	Entrevista;
         2.	Muestreo; y
         3.	Revisión documental.</textarea>
@@ -115,9 +114,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cancelar</button>
-                        <input type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" value="Guardar"/>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <input type="submit" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Guardar"/>
                     </div>
                 </x-panel.modal>
     </form>

@@ -13,26 +13,26 @@
                     @if($activar_periodo_carga->descripcion==2)
                         <div class="tw:w-full tw:px-2">
 
-                            <a class="activar_periodo_carga tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{$activar_periodo_carga->id_validacion_carga}}" type="button" >Activar periodo de remplazo de carga <span class="fa fa-check" aria-hidden="true" /></a>
+                            <a class="activar_periodo_carga tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{$activar_periodo_carga->id_validacion_carga}}" type="button" >Activar periodo de remplazo de carga <span class="fa fa-check" aria-hidden="true" /></a>
           </div>
           @endif
           @if($activar_periodo_carga->descripcion==4)
           <div class="tw:w-full tw:px-2">
 
-            <a class="desactivar_periodo_carga tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{$activar_periodo_carga->id_validacion_carga}}" type="button">Desactivar periodo de remplazo de carga <span class="fa fa-times" aria-hidden="true" /></a>
+            <a class="desactivar_periodo_carga tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{$activar_periodo_carga->id_validacion_carga}}" type="button">Desactivar periodo de remplazo de carga <span class="fa fa-times" aria-hidden="true" /></a>
           </div>
           @endif
           --}}
             {{--@if($activar==1)
           <div class="tw:w-full tw:px-2">
 
-              <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="enviar" type="button" href="/desactivar">Desactivar Cargas <span class="fa fa-times" aria-hidden="true"
+              <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="enviar" type="button" href="/desactivar">Desactivar Cargas <span class="fa fa-times" aria-hidden="true"
                 ></a>
           </div>
           @else
           <div class="tw:w-full tw:px-2">
 
-              <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="enviar" type="button" href="/desactivar">Activar Cargas <span class="fa fa-check" aria-hidden="true"
+              <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="enviar" type="button" href="/desactivar">Activar Cargas <span class="fa fa-check" aria-hidden="true"
                 ></a>
           </div>
           @endif
@@ -56,8 +56,8 @@
 
                         <div class="tw:w-full tw:px-2">
 
-                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="no_aceptados">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas" id="no_aceptados">
                                 <thead>
                                 <tr>
                                     <th>No. CUENTA</th>
@@ -76,7 +76,7 @@
                                         <td>{{$consulta->carreras}}</td>
                                         <td>
 
-                                            <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" onclick="window.open('{{ url('/revicion_control_escolar/'.$consulta->id ) }}')"><span class="fa fa-list-alt em5" aria-hidden="true"></span></a>
+                                            <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" onclick="window.open('{{ url('/revicion_control_escolar/'.$consulta->id ) }}')"><span class="fa fa-list-alt em5" aria-hidden="true"></span></a>
 
                                         </td>
 
@@ -92,8 +92,8 @@
                     <div role="tabpanel" class="tab-pane" id="dos">
                         <div class="tw:w-full tw:px-2">
 
-                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="aceptados">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas" id="aceptados">
                                 <thead>
                                 <tr>
                                     <th>No. CUENTA</th>
@@ -116,17 +116,17 @@
                                         <td>{{$consulta2->semestre}}</td>
                                         <td>{{$consulta2->carreras}}</td>
                                         <td>
-                                            <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" onclick="window.open('{{ url('/revicion_control_escolar/'.$consulta2->id ) }}')"><span class="fa fa-list-alt em5" aria-hidden="true"></span></a>
+                                            <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" onclick="window.open('{{ url('/revicion_control_escolar/'.$consulta2->id ) }}')"><span class="fa fa-list-alt em5" aria-hidden="true"></span></a>
                                         </td>
                                         @if($periodo_activo == 1)
                                             <td>
                                                 @if($escolar == true)
-                                                    <a class="activar_periodo_carga tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" id="{{$consulta2->id}}" type="button">Modificar estado del alumno<span class="fa fa-check" aria-hidden="true" /></a>
+                                                    <a class="activar_periodo_carga tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{$consulta2->id}}" type="button">Modificar estado del alumno<span class="fa fa-check" aria-hidden="true" /></a>
                                                 @endif
                                             </td>
                                             <td>
                                                 @if($escolar == true)
-                                                    <a class="baja tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" id="{{$consulta2->id}}" type="button">Dar de baja<span class="fa fa-pencil-square-o" aria-hidden="true" /></a>
+                                                    <a class="baja tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{$consulta2->id}}" type="button">Dar de baja<span class="fa fa-pencil-square-o" aria-hidden="true" /></a>
                                                 @endif
                                             </td>
                                         @endif
@@ -142,8 +142,8 @@
                     <div role="tabpanel" class="tab-pane" id="tres">
                         <div class="tw:w-full tw:px-2">
 
-                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="version_actual">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas" id="version_actual">
                                 <thead>
                                 <tr>
                                     <th>No. CUENTA</th>
@@ -166,12 +166,12 @@
                                         <td>{{$consulta3->semestre}}</td>
                                         <td>{{$consulta3->carreras}}</td>
                                         <td>
-                                            <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" onclick="window.open('{{ url('/revicion_control_escolar/'.$consulta3->id ) }}')"><span class="fa fa-list-alt em5" aria-hidden="true"></span></a>
+                                            <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" onclick="window.open('{{ url('/revicion_control_escolar/'.$consulta3->id ) }}')"><span class="fa fa-list-alt em5" aria-hidden="true"></span></a>
                                         </td>
                                         @if($periodo_activo == 1)
                                             <td>
                                                 @if($escolar == true)
-                                                    <a class="activar_periodo_carga tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" id="{{$consulta3->id}}" type="button">Modificar estado del alumno<span class="fa fa-check" aria-hidden="true" /></a>
+                                                    <a class="activar_periodo_carga tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{$consulta3->id}}" type="button">Modificar estado del alumno<span class="fa fa-check" aria-hidden="true" /></a>
                                                 @endif
                                             </td>
 
@@ -182,7 +182,7 @@
                                             </td>
                                             <td>
                                                 @if($escolar == true)
-                                                    <a class="baja tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" id="{{$consulta3->id}}" type="button">Dar de baja<span class="fa fa-pencil-square-o" aria-hidden="true" /></a>
+                                                    <a class="baja tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{$consulta3->id}}" type="button">Dar de baja<span class="fa fa-pencil-square-o" aria-hidden="true" /></a>
                                                 @endif
                                             </td>
                                         @endif
@@ -198,7 +198,8 @@
                       <div role="tabpanel" class="tab-pane" id="cuatro">
                           <div class="tw:w-full tw:px-2">
 
-                              <table class="tw-tabla tw-tabla-bordes" Style="background: white;" id="version_antigua">
+                              <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas" id="version_antigua">
                                   <thead>
                                   <tr>
                                       <th>No. CUENTA</th>
@@ -226,12 +227,12 @@
                     @if($periodo_activo == 1)
                     <td>
                       @if($escolar == true)
-                      <a class="activar_periodo_carga tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{$consulta4->id}}" type="button">Modificar estado del alumno<span class="fa fa-check" aria-hidden="true" /></a>
+                      <a class="activar_periodo_carga tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{$consulta4->id}}" type="button">Modificar estado del alumno<span class="fa fa-check" aria-hidden="true" /></a>
                       @endif
                     </td>
                     <td>
                       @if($escolar == true)
-                      <a class="baja tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{$consulta4->id}}" type="button">Dar de baja<span class="fa fa-pencil-square-o" aria-hidden="true" /></a>
+                      <a class="baja tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="{{$consulta4->id}}" type="button">Dar de baja<span class="fa fa-pencil-square-o" aria-hidden="true" /></a>
                       @endif
                     </td>
                     @endif
@@ -241,6 +242,7 @@
 
                     </tbody>
                     </table>
+</div>
                   </div>
                 </div>
                 --}}
@@ -278,9 +280,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cancelar</button>
-                        <button id="guardar_agregado" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Aceptar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <button id="guardar_agregado" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Aceptar</button>
                     </div>
                 </x-panel.modal>
         
@@ -328,9 +330,9 @@
 
                         </div>
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cancelar</button>
-                        <button id="guardar_baja" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Aceptar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <button id="guardar_baja" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Aceptar</button>
                     </div>
                 </x-panel.modal>
         

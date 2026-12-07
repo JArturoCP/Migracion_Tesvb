@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="SOLICITUD DE ALUMNOS" />
+    <x-panel.encabezado titulo="Solicitud de alumnos" />
 
     <x-panel.tarjeta sin-relleno>
         <!-- Nav tabs -->

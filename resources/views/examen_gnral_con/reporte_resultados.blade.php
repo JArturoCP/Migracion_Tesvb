@@ -4,75 +4,13 @@
 @section('content')
 <div class="tw-pantalla">
 
-<style>
-body {
-    background: #6c737d;
-}
+<div class="tw:w-full">
 
-/* TÍTULO */
-.page-title {
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-/* TARJETAS */
-.card-eval {
-    border: none;
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    padding: 20px;
-    background: #fff;
-    margin-bottom: 20px;
-}
-
-/* BADGES */
-.badge-soft {
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 600;
-}
-
-/* TABLA */
-.table-custom {
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-}
-
-.table-custom thead {
-    background: #343a40;
-    color: #fff;
-}
-
-.table-custom th, .table-custom td {
-    vertical-align: middle !important;
-}
-
-/* BOTÓN */
-.btn-imprimir {
-    border-radius: 30px;
-    padding: 12px 28px;
-    font-weight: 600;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    transition: all 0.3s ease;
-}
-
-.btn-imprimir:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-}
-</style>
-
-<div class="tw:w-full tw:py-6">
-
-    {{-- TÍTULO --}}
-    <h2 class="page-title tw:text-center tw:mb-4 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
-        📄 Reporte Final EGEL
-    </h2>
+    <x-panel.encabezado titulo="Reporte final" :migas="['Examen general de conocimientos' => route('examen_conocimientos')]" />
+    <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Calificación general, nivel y resultados por módulo del examen.</p>
 
     {{-- INFO ALUMNO --}}
-    <div class="card-eval">
-        <p class="tw:mb-1"><b>Estudiante:</b></p>
+    <x-panel.tarjeta titulo="Estudiante" class="tw:mb-6">
         <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
             {{ $alumno->nombre }} {{ $alumno->apaterno }} {{ $alumno->amaterno }}
         </h4>
@@ -95,14 +33,13 @@ body {
                 </div>
             </div>
         @endif
-    </div>
+    </x-panel.tarjeta>
 
     {{-- RESULTADOS --}}
-    <div class="card-eval">
-        <h4 class="tw:text-center tw:mb-4 tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">📊 Resultados por módulo</h4>
+    <x-panel.tarjeta titulo="Resultados por módulo" sin-relleno class="tw:mb-6">
 
-        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="table-custom tw-tabla-centrada tw-tabla">
+        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla-centrada tw-tabla tw-tabla-rayas">
             <thead>
                 <tr>
                     <th>Módulo</th>
@@ -128,13 +65,13 @@ body {
             </tbody>
         </table>
 </div>
-    </div>
+    </x-panel.tarjeta>
 
     {{-- BOTÓN --}}
     <div class="tw:text-center">
         <a href="{{ route('egel.pdf.oficial') }}"
            target="_blank"
-           class="btn-imprimir tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">
+           class="btn-imprimir tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">
             Descargar Reporte Oficial
         </a>
     </div>

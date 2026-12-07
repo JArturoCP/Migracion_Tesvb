@@ -30,11 +30,11 @@
 
     <div class="tw:w-full tw:px-2">
 
-        <div class="reticula-container tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+        <div class="reticula-container tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
             <!-- ENCABEZADO RETÍCULA -->
 
-            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
+            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
 
                 <h4 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">
 
@@ -101,7 +101,7 @@
 
                                     <div class="tw:p-3">
 
-                                        <h4 class="tw:mb-4 tw:font-semibold tw:text-gray-800 tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+                                        <h4 class="tw:mb-4 tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
 
                                             <span class="fa fa-book"></span>
 
@@ -114,7 +114,7 @@
 
                                         <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
 
-                                            <table class="tw-tabla tw-tabla-bordes">
+                                            <table class="tw-tabla tw-tabla-rayas">
 
                                                 <thead>
 

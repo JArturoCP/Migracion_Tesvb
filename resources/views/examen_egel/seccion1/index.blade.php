@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:mx-auto tw:max-w-3xl">
-    <x-panel.encabezado titulo="INSTRUCCIONES GENERALES" :migas="['Examen EGEL' => url('/examen_egel/dashboard')]" />
+    <x-panel.encabezado titulo="Instrucciones generales" :migas="['Examen EGEL' => url('/examen_egel/dashboard')]" />
 
     <x-panel.tarjeta titulo="Examen General de Egreso de la Licenciatura en Turismo" subtitulo="Modalidad en Línea (aplicación en institución)">
 

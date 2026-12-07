@@ -35,9 +35,9 @@
                 <span class="fa fa-chevron-right tw:text-[10px] tw:text-gray-400"></span>
                 <span class="tw:text-gray-800 tw:dark:text-white/90">Editar evento de la agenda</span>
             </nav>
-            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Editar evento</h3>
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Editar evento</h3>
                 </div>
                 <div class="tw:p-5 tw:sm:p-6">
                     <form data-panel-envio action="{{url('auditorias/actualizaEvento')}}/{{$agendaT[0]->id_agenda}}" method="POST" id="reprogramar">
@@ -47,9 +47,9 @@
                                 <input type="text" name="fecha" id="fecha_agenda" hidden value="{{$agendaT[0]->fecha}}">
                                 <div class="" id="accordion" role="tablist" aria-multiselectable="true">
                                     <div class="panel-{{sizeof($procesosT)>0?'success':'default'}} procesos tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:[&.panel-success]:border-green-300">
-                                        <div class="tw:rounded-t-2xl tw:in-[.panel-success]:border-green-200 tw:in-[.panel-success]:bg-green-50 tw:in-[.panel-success]:text-green-800 tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingProcesos" data-toggle="collapse" data-parent="#accordion" href="#collapseProcesos" aria-expanded="false" aria-controls="collapseProcesos">
+                                        <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingProcesos" data-toggle="collapse" data-parent="#accordion" href="#collapseProcesos" aria-expanded="false" aria-controls="collapseProcesos">
                                             <strong class="procesos tw:float-right">{{sizeof($procesosT)}} Seleccionados</strong>
-                                            <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button">
+                                            <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" role="button">
                                                 Proceso(s) a auditar / Actividad
                                             </h4>
                                         </div>
@@ -92,9 +92,9 @@
                                         </div>
                                     </div>
                                     <div class="panel-{{(sizeof($agendaT[0]->areas_generales)+sizeof($agendaT[0]->areas))>0?'success':'default'}} areas tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:[&.panel-success]:border-green-300">
-                                        <div class="tw:rounded-t-2xl tw:in-[.panel-success]:border-green-200 tw:in-[.panel-success]:bg-green-50 tw:in-[.panel-success]:text-green-800 tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingArea" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingArea" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                             <strong class="areas tw:float-right">{{sizeof($agendaT[0]->areas_generales)+sizeof($agendaT[0]->areas)}} Seleccionados</strong>
-                                            <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button">
+                                            <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" role="button">
                                                 Área
                                             </h4>
                                         </div>
@@ -131,9 +131,9 @@
                                         </div>
                                     </div>
                                     <div class="panel-{{sizeof($agendaT[0]->auditores)>0?'success':'default'}} responsables tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:[&.panel-success]:border-green-300">
-                                        <div class="tw:rounded-t-2xl tw:in-[.panel-success]:border-green-200 tw:in-[.panel-success]:bg-green-50 tw:in-[.panel-success]:text-green-800 tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingThree" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingThree" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                             <strong class="responsables tw:float-right">{{sizeof($agendaT[0]->auditores)}} Seleccionados</strong>
-                                            <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button">
+                                            <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" role="button">
                                                 Responsable
                                             </h4>
                                         </div>
@@ -213,9 +213,9 @@
                             </div>
                             <div class="tw:mt-5 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:border-t tw:border-gray-100 tw:pt-5">
                                 <a href="{{url('/auditorias/agenda')}}/{{$agendaT[0]->id_auditoria}}" role="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</a>
-                                <input type="submit" class="guarda_evento tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Agendar"/>
+                                <input type="submit" class="guarda_evento tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Agendar"/>
                             </div>
-                        <button type="submit" class="guarda_agenda hidden tw:float-right tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
+                        <button type="submit" class="guarda_agenda hidden tw:float-right tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
                     </form>
                 </div>
             </div>

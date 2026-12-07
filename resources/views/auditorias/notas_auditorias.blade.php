@@ -7,52 +7,30 @@
 
     <style>
         .nota-periodo-btn {
-            color: #fff;
             text-decoration: none;
-            width: 100%;
-        }
+            width: 100%}
 
         .nota-periodo-btn:hover,
         .nota-periodo-btn:focus {
-            color: #fff;
             text-decoration: none;
-            outline: none;
-        }
-
-        .nota-periodo-row td {
-            background: #2f6f8f !important;
-            color: #fff;
-        }
-
-        .nota-periodo-row small {
-            color: #eaf6ff;
-            font-weight: 600;
-        }
+            outline: none}
 
         .nota-toggle-container {
-            padding: 15px !important;
-            background: #f7f7f7;
-        }
+            padding: 15px !important}
 
         .nota-toggle-container .btn {
             min-width: 120px;
-            margin: 3px 5px;
-        }
+            margin: 3px 5px}
 
         .nota-empty-row {
-            background: #fafafa;
-            color: #777;
-            font-style: italic;
-        }
+            font-style: italic}
 
         .nota-acciones .btn {
-            margin-bottom: 4px;
-        }
+            margin-bottom: 4px}
 
         .js-grupo-periodo,
         .js-detalle-nota {
-            display: none;
-        }
+            display: none}
         .acciones-cerradas-box {
             max-width: 900px;
             margin: 20px auto;
@@ -92,11 +70,11 @@
         @if(isset($moduloAccionesCerrado) && $moduloAccionesCerrado)
             <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
                 <div class="acciones-cerradas-box tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:text-red-700 tw:text-center">
-                    <h4>
+                    <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
                         <i class="fa fa-lock"></i>
                         Sistema cerrado
                     </h4>
-                    <p style="font-size: 16px; margin-bottom: 0;">
+                    <p class="tw:text-sm tw:text-gray-700 tw:dark:text-gray-300">
                         {{ $mensajeCierreAcciones ?? 'El sistema fue cerrado. Contacte al líder.' }}
                     </p>
                 </div>
@@ -104,14 +82,14 @@
         @else
 
             <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Notas Auditorías</h3>
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                    <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Notas Auditorías</h3>
                     </div>
 
-                    <div class="tw:p-5 tw:sm:p-6">
-                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes">
+                    <div>
+                        <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table class="tw-tabla tw-tabla-rayas tw-tabla-bordes">
                             <thead>
                             <tr>
                                 <th class="tw:lg:w-4/12">Criterio</th>
@@ -146,7 +124,7 @@
                                                 data-target="#{{ $grupoId }}"
                                                 data-detalles="#{{ $ncId }}, #{{ $omId }}"
                                                 aria-expanded="false">
-                                            <h4 class="tw:m-0">
+                                            <h4 class="tw:m-0 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
                                                 <strong>{{ $periodo }}</strong>
                                                 <br>
                                                 <small>
@@ -164,7 +142,7 @@
                                     <td colspan="3" class="nota-toggle-container tw:text-center">
                                         <button
                                                 type="button"
-                                                class="btn-toggle-nota tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
+                                                class="btn-toggle-nota tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                 data-target="#{{ $ncId }}"
                                                 data-other="#{{ $omId }}"
                                                 @if($notasNc->count() === 0) disabled @endif>
@@ -174,7 +152,7 @@
 
                                         <button
                                                 type="button"
-                                                class="btn-toggle-nota tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
+                                                class="btn-toggle-nota tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                 data-target="#{{ $omId }}"
                                                 data-other="#{{ $ncId }}"
                                                 @if($notasOm->count() === 0) disabled @endif>
@@ -197,7 +175,7 @@
                                         <td>{{ $datos->resultado }}</td>
                                         <td class="nota-acciones tw:text-center">
                                             @if($datos->estado == null || $datos->estado == 1 || $datos->estado == 2 || $datos->estado == 5 || $datos->estado == 7)
-                                                <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
+                                                <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                    href="{{ url('/auditorias/notas_auditorias', $datos->id_responsable) }}"
                                                    title="Capturar acciones correctivas">
                                                     <span class="fa fa-check-circle"></span>
@@ -207,7 +185,7 @@
                                             @if($datos->estado == 5 || $datos->estado == 7)
                                                 <button
                                                         type="button"
-                                                        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
+                                                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"
                                                         data-toggle="modal"
                                                         data-target="#{{ $modalId }}"
                                                         title="Observaciones">
@@ -216,7 +194,7 @@
 
                                                 <x-panel.modal id="{{ $modalId }}" tamano="md" sin-relleno clase-cerrar="close">
                                                             <div class="tw:px-6 tw:pt-6 tw:pr-14">
-                                                                <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800">Observaciones</h5>
+                                                                <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Observaciones</h5>
                                                                 
                                                             </div>
 
@@ -229,7 +207,7 @@
                                                             </div>
 
                                                             <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                                                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
+                                                                <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
                                                                     Cerrar
                                                                 </button>
                                                             </div>
@@ -275,7 +253,7 @@
                                         <td>{{ $datos->resultado }}</td>
                                         <td class="nota-acciones tw:text-center">
                                             @if($datos->estado == null || $datos->estado == 1 || $datos->estado == 2 || $datos->estado == 5 || $datos->estado == 7)
-                                                <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
+                                                <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                                                    href="{{ url('/auditorias/notas_auditorias', $datos->id_responsable) }}"
                                                    title="Capturar oportunidad de mejora">
                                                     <span class="fa fa-check-circle"></span>
@@ -285,7 +263,7 @@
                                             @if($datos->estado == 5 || $datos->estado == 7)
                                                 <button
                                                         type="button"
-                                                        class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm"
+                                                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"
                                                         data-toggle="modal"
                                                         data-target="#{{ $modalId }}"
                                                         title="Observaciones">
@@ -294,7 +272,7 @@
 
                                                 <x-panel.modal id="{{ $modalId }}" tamano="md" sin-relleno clase-cerrar="close">
                                                             <div class="tw:px-6 tw:pt-6 tw:pr-14">
-                                                                <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800">Observaciones</h5>
+                                                                <h5 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Observaciones</h5>
                                                                 
                                                             </div>
 
@@ -307,7 +285,7 @@
                                                             </div>
 
                                                             <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                                                                <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
+                                                                <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">
                                                                     Cerrar
                                                                 </button>
                                                             </div>

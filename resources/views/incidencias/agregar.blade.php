@@ -10,13 +10,14 @@
 <main class="tw:w-full tw:lg:w-full tw:px-2">
 
   <x-panel.encabezado titulo="Solicitud de oficios" :migas="['Incidencias' => null]" />
+  <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Llena los datos de la incidencia para generar tu oficio de solicitud.</p>
 <div>
     <div data-stepper-secciones  class="tw:space-y-5" data-stepper-errores="{{ json_encode($errors->messages()) }}">
         <x-panel.stepper id="incidencia" :pasos="['Motivo y artículo', 'Fecha y horario', 'Responsable y datos adicionales']" externo />
   <form data-stepper-formulario id="form_guardar_solicitud" action="{{url('/incidencias/guardar_incidencia_solicitada')}}" method="POST" role="form" >
   {{ csrf_field() }}
     <section id="incidencia-paso-0" data-stepper-seccion  class="tw:space-y-4 tw:motion-safe:animate-in tw:motion-safe:fade-in tw:motion-safe:duration-200">
-        <h4 data-stepper-titulo tabindex="-1" class="tw:text-sm tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Motivo y artículo</h4>
+        <h4 data-stepper-titulo tabindex="-1" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Motivo y artículo</h4>
              <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
                      <div class="tw:mb-4">
@@ -30,7 +31,7 @@
 
       <div class="tw:w-full tw:lg:max-w-2xl tw:px-2">
           <div class= "dropdown">
-             <label for="Tipo_of">Tipo de articulo/clausula aplicada:</label>
+             <label for="Tipo_of">Tipo de artículo/clausula aplicada:</label>
              <input type="hidden" id="estado_profesor" name="estado_profesor" value="{{$estado_profesor}}">
              <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" placeholder="Seleciona una opción" id="id_articulo" name="id_articulo" data-stepper-requerido="Selecciona el artículo." required>
                 <option disabled selected hidden> Selecciona una opción </option>
@@ -45,7 +46,7 @@
       </div>
     </section>
     <section id="incidencia-paso-1" data-stepper-seccion  class="tw:space-y-4 tw:motion-safe:animate-in tw:motion-safe:fade-in tw:motion-safe:duration-200">
-        <h4 data-stepper-titulo tabindex="-1" class="tw:text-sm tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Fecha y horario</h4>
+        <h4 data-stepper-titulo tabindex="-1" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Fecha y horario</h4>
       <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                      <div style="display: none;" id="fecha_r1" class="tw:w-full tw:lg:w-6/12 tw:px-2">
                         <label for="fecha_requerida">Fecha requerida:</label>
@@ -184,7 +185,7 @@
 {{-------DESCRIPCIÓN CLAUSULA 44 DIAS ECONOMICOS SINDICATO------------}}
     </section>
     <section id="incidencia-paso-2" data-stepper-seccion  class="tw:space-y-4 tw:motion-safe:animate-in tw:motion-safe:fade-in tw:motion-safe:duration-200">
-        <h4 data-stepper-titulo tabindex="-1" class="tw:text-sm tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Responsable y datos adicionales</h4>
+        <h4 data-stepper-titulo tabindex="-1" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Responsable y datos adicionales</h4>
       @if($estado_profesor==1)
           <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                     <div class="tw:w-full tw:lg:max-w-2xl tw:px-2" id="jefes" style="display:none;">
@@ -304,7 +305,7 @@
 
           <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="display: inline" id="solicitar">
             <div class="tw:w-full tw:px-2">
-                <button id="enviar_solicitud" type="submit" form="form_guardar_solicitud" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Enviar</button>
+                <button id="enviar_solicitud" type="submit" form="form_guardar_solicitud" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Enviar</button>
             </div>    
           </div>
         <x-panel.stepper-navegacion />
@@ -313,14 +314,14 @@
       <x-panel.modal id="modal_mostrar2" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="myModalLabel">
                     <div class="tw:px-6 tw:pt-6 tw:pr-14">
                         
-                        <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">Informacion Adicional</h4>
+                        <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">Información adicional</h4>
                     </div>
                     <div class="tw-modal-cuerpo">
                         <div id="contenedor_mostrar2">
                         </div>
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cerrar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
                     </div>
                 </x-panel.modal>
     @include('partials.panel.stepper-secciones')

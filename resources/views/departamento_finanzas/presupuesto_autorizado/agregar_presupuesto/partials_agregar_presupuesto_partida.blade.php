@@ -51,7 +51,7 @@
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
     <div class="tw:w-full tw:px-2">
         <div id="pesos_mod">
-            <h2 class="tw:mb-4 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"> {{ "$".number_format($partida->presupuesto_dado, 2, '.', ',') }}</h2>
+            <h2 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"> {{ "$".number_format($partida->presupuesto_dado, 2, '.', ',') }}</h2>
         </div>
     </div>
 </div>

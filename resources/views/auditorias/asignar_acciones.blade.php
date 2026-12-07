@@ -3,9 +3,9 @@
 @section('content')
 <div class="tw-pantalla">
     <div class="tw:w-full">
-        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Asignar Revisor a Acción</h2>
+        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Asignar Revisor a Acción</h2>
             </div>
         </div>
 
@@ -13,8 +13,8 @@
             <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-green-200 tw:bg-green-50 tw:text-green-800">{{ session('success') }}</div>
         @endif
 
-        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes">
+        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
             <thead>
             <tr>
                 {{--<th>ID Acción</th>--}}
@@ -36,7 +36,7 @@
                     <td>{{ $r->requiere_correccion ? 'Sí' : 'No' }}</td>
                     <td>
                         <!-- Botón para abrir el modal -->
-                        <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700" data-toggle="modal" data-target="#modal{{ $r->id_responsable }}">
+                        <button class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="modal" data-target="#modal{{ $r->id_responsable }}">
                             Ver más detalles
                         </button>
 
@@ -59,14 +59,14 @@
                                         {{--<p><strong>Observaciones:</strong> {{ $r->observaciones ?? 'Sin Observaciones por el momento'}}</p>--}}
                                     </div>
                                     <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
+                                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cerrar</button>
                                     </div>
                                 
                             
                         </x-panel.modal>
                     </td>
                     <td>
-                        <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm" data-toggle="modal" data-target="#modalDetalle{{ $r->id_responsable }}">
+                        <button class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="modal" data-target="#modalDetalle{{ $r->id_responsable }}">
                             Ver Plan de Acciones
                         </button>
                         <!-- Movemos los modales fuera de la tabla -->
@@ -89,7 +89,7 @@
                                             @if($planAcciones->isEmpty())
                                                 <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800">No hay acciones ni correcciones registradas.</div>
                                             @else
-                                                <table class="tw-tabla tw-tabla-compacta tw-tabla-bordes">
+                                                <table class="tw-tabla tw-tabla-rayas tw-tabla-compacta">
                                                     <thead>
                                                     <tr>
                                                         <th>Acción / Corrección</th>
@@ -138,7 +138,7 @@
                                         <option value="{{ $p->id_personal }}">{{ $p->nombre }}</option>
                                     @endforeach
                                 </select>
-                                <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm tw:ml-2">Asignar</button>
+                                <button type="submit" class="tw:ml-2 tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">Asignar</button>
                             </form>
                         @endif
                     </td>
@@ -147,7 +147,7 @@
                             <form action="{{ route('auditorias.eliminar_asignacion', $asignaciones[$r->id_responsable]->id_revisor) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm">Eliminar</button>
+                                <button type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">Eliminar</button>
                             </form>
                         @else
                             <span class="tw:text-gray-500">Sin asignación</span>

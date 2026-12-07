@@ -4,7 +4,8 @@
 @section('content')
 <div class="tw-pantalla">
     <main class="tw:w-full tw:lg:w-full tw:px-2">
-        <x-panel.encabezado :titulo="'Subir evidencia de conocimiento que no requiere autorización de jefe inmediato · Tipo de evidencia: '.$tipo_evidencia->nombre_evidencia" :migas="['Incidencias' => null]" />
+        <x-panel.encabezado titulo="Subir evidencia de conocimiento" :migas="['Incidencias' => null]" />
+        <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Tipo de evidencia: {{ $tipo_evidencia->nombre_evidencia }}. No requiere autorización del jefe inmediato.</p>
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             
             <form class="tw:w-full" id="form_enviar_evidencia" action="{{url('/incidencias/guardar_evid_fecha_solicita2/'.$tipo_evidencia->id_tipo_evid.'/'.$tipo_fecha)}}" role="form" method="POST" enctype="multipart/form-data">
@@ -40,7 +41,7 @@
                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                         <div class="tw:w-full tw:lg:max-w-2xl tw:px-2">
                             <label for="archivo_subir">Número de folio:</label>
-                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" onkeyup="javascript:this.value=this.value.toUpperCase();"  id="no_folio" name="no_folio" type="text" placeholder="Ingresa numero de folio" required></input>
+                            <input class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" onkeyup="javascript:this.value=this.value.toUpperCase();"  id="no_folio" name="no_folio" type="text" placeholder="Ingresa número de folio" required></input>
                         </div>
                     </div>
                 @endif
@@ -48,7 +49,7 @@
             </form>
             <div class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="display: inline" id="subir">
                 <div class="tw:w-full tw:px-2">
-                    <button id="enviar_evidencia" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Guardar Evidencia</button>
+                    <button id="enviar_evidencia" type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar Evidencia</button>
                 </div>
             </div>
         </div>

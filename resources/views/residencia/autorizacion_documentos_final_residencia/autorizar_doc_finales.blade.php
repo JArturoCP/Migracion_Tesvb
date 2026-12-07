@@ -57,11 +57,11 @@
         </div>
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:px-2">
-                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                    <div class="tw:p-5 tw:sm:p-6">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                    <div>
 
-                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table id="table_autorizar_doc_final" class="tw-tabla tw-tabla-bordes">
+                        <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table id="table_autorizar_doc_final" class="tw-tabla tw-tabla-rayas">
                             <thead>
                             <tr>
                                 <th>No. cuenta</th>
@@ -80,11 +80,11 @@
 
                                     @if($alumno->id_estado_enviado== 1)
                                         <td>
-                                            <button class="autorizar_documentos tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" id="{{ $alumno->id_liberacion_documentos }}">Autorizar</button>
+                                            <button class="autorizar_documentos tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{ $alumno->id_liberacion_documentos }}">Autorizar</button>
                                         </td>
                                     @elseif($alumno->id_estado_enviado== 3)
                                         <td>
-                                            <button class="autorizar_modificacion_documentos tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" id="{{ $alumno->id_liberacion_documentos }}">Autorizar modificación</button>
+                                            <button class="autorizar_modificacion_documentos tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="{{ $alumno->id_liberacion_documentos }}">Autorizar modificación</button>
                                         </td>
                                     @endif
 

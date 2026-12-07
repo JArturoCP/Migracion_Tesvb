@@ -3,12 +3,12 @@
 @section('content')
     {{-- Encabezado de página --}}
     <div class="tw:mb-6">
-        <h2 class="tw:text-xl tw:font-semibold tw:text-gray-800">Seguimiento de Residencia</h2>
+        <h2 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Seguimiento de Residencia</h2>
         <p class="tw:mt-1 tw:text-sm tw:text-gray-500">Proyectos de residencia que tienes asignados como asesor.</p>
     </div>
 
     {{-- Tarjeta con la tabla --}}
-    <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:p-5 tw:md:p-6">
+    <div class="tw:p-5 tw:md:p-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
         <div class="tw:overflow-x-auto">
             <table id="table_enviado" class="tw:w-full tw:min-w-[640px]">
                 <thead>

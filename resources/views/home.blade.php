@@ -24,7 +24,7 @@
         <div class="tw:size-12 tw:animate-spin tw:rounded-full tw:border-4 tw:border-solid tw:border-brand-500 tw:border-t-transparent" aria-hidden="true"></div>
         <p class="tw:text-sm tw:text-gray-500">Cargando…</p>
         <noscript>
-            <a href="/inicio" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:bg-brand-500 tw:px-4 tw:py-2.5 tw:text-sm tw:font-medium tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600">Continuar al inicio</a>
+            <a href="/inicio" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Continuar al inicio</a>
         </noscript>
     </main>
 </body>

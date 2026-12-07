@@ -1,0 +1,62 @@
+@if(session("crear_unidad"))
+    @php $datos_mat=session()->get("datos_materia")@endphp
+    @php $subtemas=session()->get("datos_subtemas")@endphp
+    <div class="modal tw-modal-compat fade" id="open_modal_edit" role="dialog" data-panel-modal hidden aria-hidden="true">
+        <div class="modal-dialog modal-dialog-xl" role="document">
+            <form method="POST" action="{{ route('plan-unidades.store') }}" role="form" enctype="multipart/form-data">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Agregar unidad</h4>
+                    </div>
+                    <div class="modal-body">
+                        <section class="content container-fluid">
+                            @includeif('partials.errors')
+                            @csrf
+                            <div class="box box-info padding-1">
+                                <div class="box-body">
+                                    <div class="form-group">
+                                        <label for="numero">Numero</label>
+                                        <input type="number" name="numero"
+                                               class="form-control{{$errors->has('numero') ? ' is-invalid' : ''}}"
+                                               placeholder="numero">
+                                        {!! $errors->first('numero', '<div class="invalid-feedback">:message</p>') !!}
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" name="id_temario" hidden
+                                               class="form-control{{$errors->has('id_temario') ? ' is-invalid' : ''}}"
+                                               placeholder="id_temario"
+                                               value="{{$datos_mat[0]->id_temario}}" readonly>
+                                        {!! $errors->first('id_temario', '<div class="invalid-feedback">:message</p>') !!}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nombre">Nombre</label>
+                                        <input type="text" name="nombre"
+                                               class="form-control{{$errors->has('nombre') ? ' is-invalid' : ''}}"
+                                               placeholder="nombre">
+                                        {!! $errors->first('nombre', '<div class="invalid-feedback">:message</p>') !!}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="competencia">Competencia de la unidad</label>
+                                        <textarea placeholder="competencia" type="text" name="competencia" class="form-control{{$errors->has('competencia') ? ' is-invalid' : ''}}"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    @push("scripts")
+
+        <script type="text/javascript">
+            $(document).ready(function (){
+                $("#open_modal_edit").modal()
+            })
+        </script>
+    @endpush
+@endif

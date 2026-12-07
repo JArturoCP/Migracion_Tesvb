@@ -7,7 +7,7 @@
     <div class="tw:shadow-default tw:flex tw:flex-1 tw:flex-col tw:justify-between tw:rounded-2xl tw:bg-white tw:px-5 tw:pt-5 tw:pb-5 tw:sm:px-6 tw:sm:pt-6 tw:sm:pb-11 tw:dark:bg-gray-900">
         <div class="tw:flex tw:justify-between">
             <div>
-                <h3 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
+                <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
                 <p class="tw:mt-1 tw:text-sm tw:font-normal tw:text-gray-500 tw:dark:text-gray-400">{{ $subtitulo }}</p>
             </div>
         </div>

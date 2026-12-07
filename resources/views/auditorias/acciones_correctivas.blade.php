@@ -27,15 +27,15 @@
                     <x-panel.encabezado titulo="No Conformidad y Acción Correctiva" />
                 </div>
                 <div class="tw:w-full tw:lg:w-10/12 tw:lg:ml-[8.3333%] tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         @foreach($datos_nota as $datos)
                             <div class="tw:w-full">
                                 <!-- Sección de origen -->
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:mb-6">
                                     <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
+                                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                                             <div class="tw:p-5 tw:sm:p-6">
-                                                <h5 class="tw:text-base tw:font-medium tw:text-gray-800">{{$datos->id_clasificacion==1?"La No Conformidad":"La oportunidad de mejora"}} proviene de: Auditoría Interna</h5>
+                                                <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{$datos->id_clasificacion==1?"La No Conformidad":"La oportunidad de mejora"}} proviene de: Auditoría Interna</h5>
                                             </div>
                                         </div>
                                     </div>
@@ -43,7 +43,7 @@
                                 <!-- Sección de solicitud -->
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:mb-6">
                                     <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
+                                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                                             <div class="tw:border-b tw:border-gray-100 tw:px-5 tw:py-4 tw:bg-gray-50">
                                                 <strong>SOLICITUD:</strong>
                                             </div>
@@ -58,7 +58,7 @@
                                 <!-- Sección de análisis -->
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:mb-6">
                                     <div class="tw:w-full tw:lg:w-full tw:px-2">
-                                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
+                                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                                             <div class="tw:p-5 tw:sm:p-6">
                                                 <label class="tw:mb-1.5 tw:block tw:text-sm tw:font-medium tw:text-gray-700 tw:dark:text-gray-400"><strong>Análisis de Datos (Técnica estadística utilizada):</strong></label>
                                                 @if($asignacion->estado == 7)
@@ -175,9 +175,9 @@
                                             ->get();
                                     @endphp
                                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" id="contenedor_plan_acciones" style="display:none;">
-                                        <div class="tw:w-full tw:lg:w-11/12 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:px-2">
-                                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">{{$datos->id_clasificacion==1?"Plan de la Acción Correctiva":"Plan de implementación"}}</h3>
+                                        <div class="tw:w-full tw:lg:w-11/12 tw:mb-4 tw:px-2 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">{{$datos->id_clasificacion==1?"Plan de la Acción Correctiva":"Plan de implementación"}}</h3>
                                             </div>
                                             <div class="tw:p-5 tw:sm:p-6">
                                                 @if($accionesPlan->count() > 0)
@@ -248,10 +248,10 @@
                                                                 </div>--}}
                                                             </div>
                                                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
-                                                                {{--<a id="add_accion_plan_implementaction" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#" data-toggle="tooltip" title="Agregar">
+                                                                {{--<a id="add_accion_plan_implementaction" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#" data-toggle="tooltip" title="Agregar">
                                                                     <span class="fa fa-plus"></span>
                                                                 </a>--}}
-                                                                <a class="btn-remove-accion-plan tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#!" data-toggle="tooltip" title="Eliminar">
+                                                                <a class="btn-remove-accion-plan tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#!" data-toggle="tooltip" title="Eliminar">
                                                                     <span class="fa fa-trash"></span>
                                                                 </a>
                                                             </div>
@@ -322,13 +322,13 @@
                                                         </div>
                                                         <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
 
-                                                            <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="" data-toggle="tooltip" title="Eliminar">
+                                                            <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="" data-toggle="tooltip" title="Eliminar">
                                                                 <span class="fa fa-trash"></span>
                                                             </a>
                                                         </div>
                                                     </div>
                                                 @endif
-                                                <a id="add_accion_plan_implementaction" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#" data-toggle="tooltip" title="Agregar">
+                                                <a id="add_accion_plan_implementaction" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#" data-toggle="tooltip" title="Agregar">
                                                     <span class="fa fa-plus"></span>
                                                 </a>
                                             </div>
@@ -339,9 +339,9 @@
 
                                     {{--CONTENEDOR DE CORRECCIONES--}}
                                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" id="contenedor_plan_correcciones" style="display:none;">
-                                        <div class="tw:w-full tw:lg:w-11/12 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:px-2">
-                                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">{{$datos->id_clasificacion==1?"Plan de corrección":""}}</h3>
+                                        <div class="tw:w-full tw:lg:w-11/12 tw:mb-4 tw:px-2 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">{{$datos->id_clasificacion==1?"Plan de corrección":""}}</h3>
                                             </div>
                                             <div class="tw:p-5 tw:sm:p-6">
                                                 @if($accionesCorreccion->count() > 0)
@@ -411,10 +411,10 @@
                                                             </div>--}}
 
                                                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
-                                                                {{--<a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#" id="add_accion_plan_correcciones" data-toggle="tooltip" title="Agregar">
+                                                                {{--<a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#" id="add_accion_plan_correcciones" data-toggle="tooltip" title="Agregar">
                                                                     <span class="fa fa-plus"></span>
                                                                 </a>--}}
-                                                                <a class="btn-remove-correccion tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="" data-toggle="tooltip" title="Eliminar">
+                                                                <a class="btn-remove-correccion tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="" data-toggle="tooltip" title="Eliminar">
                                                                     <span class="fa fa-trash"></span>
                                                                 </a>
                                                             </div>
@@ -481,14 +481,14 @@
 
                                                         <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
 
-                                                            <a class="btn-remove-correccion tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="" data-toggle="tooltip" title="Eliminar">
+                                                            <a class="btn-remove-correccion tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="" data-toggle="tooltip" title="Eliminar">
                                                                 <span class="fa fa-trash"></span>
                                                             </a>
                                                         </div>
 
                                                     </div>
                                                 @endif
-                                                <a class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#" id="add_accion_plan_correcciones" data-toggle="tooltip" title="Agregar">
+                                                <a class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" href="#" id="add_accion_plan_correcciones" data-toggle="tooltip" title="Agregar">
                                                     <span class="fa fa-plus"></span>
                                                 </a>
                                             </div>
@@ -502,9 +502,9 @@
                                     @if($datos->id_clasificacion==2)
                                         <!-- CONTENEDOR PRINCIPAL -->
                                         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" id="contenedor_oportunidades" style="display:none;">
-                                            <div class="tw:w-full tw:lg:w-11/12 tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:px-2">
-                                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                                                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Plan de implementación</h3>
+                                            <div class="tw:w-full tw:lg:w-11/12 tw:mb-4 tw:px-2 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                                                    <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Plan de implementación</h3>
                                                 </div>
                                                 <div class="tw:p-5 tw:sm:p-6">
                                                     @if($accionesOportunidad->count() > 0)
@@ -568,7 +568,7 @@
                                                                         <input type="file" class="tw:h-11 tw:w-full tw:overflow-hidden tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:text-sm tw:text-gray-500 tw:shadow-theme-xs tw:file:mr-5 tw:file:border-0 tw:file:border-r tw:file:border-solid tw:file:border-gray-200 tw:file:bg-gray-50 tw:file:py-3 tw:file:pr-3 tw:file:pl-3.5 tw:file:text-sm tw:file:text-gray-700 tw:hover:file:bg-gray-100 tw:focus:outline-hidden" name="evidencia_oportunidades[]" id="evidencia_oportunidades" multiple accept=".pdf">
                                                                     </div>
                                                                 </div>--}}
-                                                                <a href="#!" class="btn-remove-oportunidad tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar">
+                                                                <a href="#!" class="btn-remove-oportunidad tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar">
                                                                     <span class="fa fa-trash"></span>
                                                                 </a>
                                                             </div>
@@ -626,13 +626,13 @@
                                                                     <input type="file" class="tw:h-11 tw:w-full tw:overflow-hidden tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:text-sm tw:text-gray-500 tw:shadow-theme-xs tw:file:mr-5 tw:file:border-0 tw:file:border-r tw:file:border-solid tw:file:border-gray-200 tw:file:bg-gray-50 tw:file:py-3 tw:file:pr-3 tw:file:pl-3.5 tw:file:text-sm tw:file:text-gray-700 tw:hover:file:bg-gray-100 tw:focus:outline-hidden" name="evidencia_oportunidades[]" id="evidencia_oportunidades" multiple accept=".pdf">
                                                                 </div>
                                                             </div>--}}
-                                                            <a href="#!" class="btn-remove-oportunidad tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar">
+                                                            <a href="#!" class="btn-remove-oportunidad tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar">
                                                                 <span class="fa fa-trash"></span>
                                                             </a>
                                                         </div>
                                                     @endif
                                                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
-                                                        <a href="#!" id="add_accion_plan_oportunidades" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Agregar">
+                                                        <a href="#!" id="add_accion_plan_oportunidades" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Agregar">
                                                             <span class="fa fa-plus"></span>
                                                         </a>
                                                     </div>
@@ -646,7 +646,7 @@
 
                                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                         <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:text-center">
-                                            <h4>Actualización de riesgos y oportunidades</h4>
+                                            <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Actualización de riesgos y oportunidades</h4>
                                         </div>
                                         <div class="tw:w-full tw:lg:w-full tw:px-2">
                                             <div class="tw:w-full tw:lg:w-full tw:px-2">
@@ -685,7 +685,7 @@
 
                                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:mt-6">
                                         <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:text-center">
-                                            <h4>Cambios al sistema de gestión para organizaciones educativas</h4>
+                                            <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Cambios al sistema de gestión para organizaciones educativas</h4>
                                         </div>
                                         <div class="tw:w-full tw:lg:w-full tw:px-2">
                                             <div class="tw:w-full tw:lg:w-full tw:px-2">
@@ -725,7 +725,7 @@
                                     <!-- Botón Guardar Centrado -->
                                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:mt-6">
                                         <div class="tw:w-full tw:lg:w-full tw:text-center tw:px-2">
-                                            <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base tw:px-12">
+                                            <button type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base">
                                                 <i class="fa fa-floppy-o tw:mr-2"></i>Enviar
                                             </button>
                                         </div>
@@ -807,7 +807,7 @@
                     <label for="evidencia_acciones">Cargar evidencia</label>
                     <input type="file" class="tw:h-11 tw:w-full tw:overflow-hidden tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:text-sm tw:text-gray-500 tw:shadow-theme-xs tw:file:mr-5 tw:file:border-0 tw:file:border-r tw:file:border-solid tw:file:border-gray-200 tw:file:bg-gray-50 tw:file:py-3 tw:file:pr-3 tw:file:pl-3.5 tw:file:text-sm tw:file:text-gray-700 tw:hover:file:bg-gray-100 tw:focus:outline-hidden" name="evidencia_acciones[]" id="evidencia_acciones" multiple accept=".pdf">
                 </div>--}}
-                <a href="#!" id="" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar"><span class="fa fa-trash"></span>
+                <a href="#!" id="" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar"><span class="fa fa-trash"></span>
                 </a>
             </div>
         </div>
@@ -873,7 +873,7 @@
             </div>--}}
 
             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
-                <a href="#!" class="btn-remove-correccion tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar">
+                <a href="#!" class="btn-remove-correccion tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar">
                     <span class="fa fa-trash"></span>
                 </a>
             </div>
@@ -934,7 +934,7 @@
                     <label for="evidencia_oportunidades">Cargar evidencia</label>
                     <input type="file" class="tw:h-11 tw:w-full tw:overflow-hidden tw:rounded-lg tw:border tw:border-gray-300 tw:bg-transparent tw:text-sm tw:text-gray-500 tw:shadow-theme-xs tw:file:mr-5 tw:file:border-0 tw:file:border-r tw:file:border-solid tw:file:border-gray-200 tw:file:bg-gray-50 tw:file:py-3 tw:file:pr-3 tw:file:pl-3.5 tw:file:text-sm tw:file:text-gray-700 tw:hover:file:bg-gray-100 tw:focus:outline-hidden" name="evidencia_oportunidades[]" id="evidencia_oportunidades" multiple accept=".pdf">
                 </div>--}}
-                <a href="#!" class="btn-remove-oportunidad tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar">
+                <a href="#!" class="btn-remove-oportunidad tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-toggle="tooltip" title="Eliminar">
                     <span class="fa fa-trash"></span>
                 </a>
             </div>

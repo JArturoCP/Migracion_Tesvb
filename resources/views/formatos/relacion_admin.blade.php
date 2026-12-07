@@ -113,7 +113,7 @@
 @endif
 
   <!--<div class="col-md-3 col-md-offset-5 ml">
-         <button type="button" class="btn btn-primary btn-lg"><span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir</button>
+         <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base"><span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir</button>
   </div>-->
 
 </main>

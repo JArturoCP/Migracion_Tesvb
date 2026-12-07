@@ -5,7 +5,7 @@
 --}}
 @if($tablero === null)
     <div class="tw:col-span-12" data-panel-dashboard="profesor_ingles">
-        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:p-5 tw:md:p-6 tw:dark:border-gray-800 tw:dark:bg-white/3">
+        <div class="tw:p-5 tw:md:p-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
             @include('panel.dashboard.sin_datos', ['detalle' => 'No fue posible obtener los datos de tus grupos del periodo de inglés.'])
         </div>
     </div>

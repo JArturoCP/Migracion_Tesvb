@@ -31,7 +31,7 @@
                     clearTimeout(espera);
                     espera = setTimeout(cargar, 50);
                 });
-                observador.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['type'] });
+                observador.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'data-flatpickr-date'] });
             }
             if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', iniciar); } else { iniciar(); }
         })();

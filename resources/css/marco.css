@@ -34,6 +34,7 @@
 @import "./panel/librerias.css";
 @import "./panel/oscuro.css";
 @import "./panel/ingles.css";
+@import "./panel/planeaciones.css";
 @plugin "@tailwindcss/forms" {
     strategy: "class";
 }
@@ -120,6 +121,8 @@
 @source "../views/titulacion";
 @source "../views/tutorias";
 @source "../views/vendor/pagination/panel.blade.php";
+@source "../views/planeaciones";
+@source "../views/investigacion";
 @source "../js/panel";
 
 @custom-variant dark (&:is(.dark *));

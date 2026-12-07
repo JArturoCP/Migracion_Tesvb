@@ -9,7 +9,7 @@
 
     <x-panel.modal id="modal_vulnerabilidad" tamano="lg" aria-labelledby="myModalLabel">
         <x-slot:encabezado>
-            <h2 id="myModalLabel" class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Solicitud del Estímulo al Desempeño Escolar</h2>
+            <h2 id="myModalLabel" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Solicitud del Estímulo al Desempeño Escolar</h2>
         </x-slot:encabezado>
 
         <form data-panel-envio id="form_enviar_encuesta" class="tw:space-y-4 tw:text-sm tw:text-gray-700 tw:dark:text-gray-300" action="{{url("/beca_estimulo/vulnerabilidad_registrar")}}" role="form" method="POST">

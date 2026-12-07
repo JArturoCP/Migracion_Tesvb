@@ -17,7 +17,7 @@
 
                 {{ csrf_field() }}
     <section id="comision-paso-0" data-stepper-seccion  class="tw:space-y-4 tw:motion-safe:animate-in tw:motion-safe:fade-in tw:motion-safe:duration-200">
-        <h4 data-stepper-titulo tabindex="-1" class="tw:text-sm tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Datos de la comisión</h4>
+        <h4 data-stepper-titulo tabindex="-1" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Datos de la comisión</h4>
              <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
              <div class="tw:w-full tw:px-2">
                      <div class="tw:mb-4">
@@ -38,7 +38,7 @@
                 </style>
     </section>
     <section id="comision-paso-1" data-stepper-seccion  class="tw:space-y-4 tw:motion-safe:animate-in tw:motion-safe:fade-in tw:motion-safe:duration-200">
-        <h4 data-stepper-titulo tabindex="-1" class="tw:text-sm tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Destinos</h4>
+        <h4 data-stepper-titulo tabindex="-1" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Destinos</h4>
                 <div class="depe">
                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                     <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
@@ -183,7 +183,7 @@
 
     </section>
     <section id="comision-paso-2" data-stepper-seccion  class="tw:space-y-4 tw:motion-safe:animate-in tw:motion-safe:fade-in tw:motion-safe:duration-200">
-        <h4 data-stepper-titulo tabindex="-1" class="tw:text-sm tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Fechas y horarios</h4>
+        <h4 data-stepper-titulo tabindex="-1" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Fechas y horarios</h4>
              <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                  <div class="tw:w-full tw:lg:w-6/12 tw:px-2">
                      <label for="fechadesalida">Horario de salida de la comisión</label>
@@ -243,7 +243,7 @@
 
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="display: inline" id="aceptar">
                 <div class="m tw:w-full tw:px-2">
-                    <button id="guardar_solicitud" type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Aceptar</button>
+                    <button id="guardar_solicitud" type="submit" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Aceptar</button>
                 </div>
 
             </div>

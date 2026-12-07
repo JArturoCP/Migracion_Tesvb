@@ -36,10 +36,10 @@
                 <span class="fa fa-chevron-right tw:text-[10px] tw:text-gray-400"></span>
                 <span class="tw:text-gray-800 tw:dark:text-white/90">Editar procesos del plan</span>
             </nav>
-            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
+            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                 @foreach($auditorias as $auditoria)
-                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Editar procesos del plan de auditoría
+                    <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Editar procesos del plan de auditoría
                             <strong>
                                 @if(\Carbon\Carbon::parse($auditoria->fecha_i)->locale('es')->translatedFormat('F')!=\Carbon\Carbon::parse($auditoria->fecha_f)->locale('es')->translatedFormat('F'))
                                     {{\Carbon\Carbon::parse($auditoria->fecha_i)->locale('es')->translatedFormat('F')}} - {{\Carbon\Carbon::parse($auditoria->fecha_f)->locale('es')->translatedFormat('F Y')}}
@@ -76,16 +76,16 @@
                         </div>
 
                         <div class="" id="accordion" role="tablist" aria-multiselectable="true">
-                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingExisten">
-                                    <h5 class="tw:text-base tw:font-medium tw:text-gray-800" role="button" data-toggle="collapse" class="btn_collapse_factor" data-parent="#accordion" href="#collapseExisten"  aria-expanded="true" aria-controls="collapseExisten">
+                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingExisten">
+                                    <h5 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90" role="button" data-toggle="collapse" class="btn_collapse_factor" data-parent="#accordion" href="#collapseExisten"  aria-expanded="true" aria-controls="collapseExisten">
                                         Procesos asignados
                                     </h5>
                                 </div>
                                 <div id="collapseExisten" class="collapse" role="tabpanel" aria-labelledby="headingExisten">
                                     <div class="tw:p-5 tw:sm:p-6">
-                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes">
+                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                                             <tbody>
                                             <tr>
                                                 @foreach($procesosE as $proceso)
@@ -104,17 +104,17 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                                <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingDisponibles">
-                                    <h5 class="tw:text-base tw:font-medium tw:text-gray-800" role="button" data-toggle="collapse" class="btn_collapse_factor" data-parent="#accordion" href="#collapseDisponibles"  aria-expanded="true" aria-controls="collapseDisponibles">
+                            <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingDisponibles">
+                                    <h5 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90" role="button" data-toggle="collapse" class="btn_collapse_factor" data-parent="#accordion" href="#collapseDisponibles"  aria-expanded="true" aria-controls="collapseDisponibles">
                                         Procesos para asignar
                                     </h5>
                                 </div>
                                 <div id="collapseDisponibles" class="collapse" role="tabpanel" aria-labelledby="headingDisponibles">
                                     <div class="tw:p-5 tw:sm:p-6">
                                         <p><label for="" class="tw:bg-green-100 tw:text-green-600">Procesos asignados en otros planes</label></p>
-                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes">
+                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                                             <tbody>
                                             <tr>
                                                 @foreach($procesos as $proceso)
@@ -132,7 +132,7 @@
                                 </div>
                             </div>
                         </div>
-                        <button class="guardar tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
+                        <button class="guardar tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
                     </div>
                     <form id="form_edit_procesos" action="{{url('auditorias/procesos_plan')}}/{{$auditoria->id_auditoria}}" method="POST">
                         @csrf

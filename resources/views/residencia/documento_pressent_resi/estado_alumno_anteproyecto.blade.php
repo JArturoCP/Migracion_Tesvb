@@ -21,7 +21,7 @@
          SELECTOR DE CARRERA
     ========================================================== --}}
 
-    <div class="tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+    <div class="tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
         <div class="tw:flex tw:items-center tw:gap-3 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4">
 
@@ -121,7 +121,7 @@
 
             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
 
-                <div class="tw:flex tw:items-center tw:gap-3 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-brand-500">
+                <div class="tw:flex tw:items-center tw:gap-3 tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-brand-500 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
                     <div class="tw:flex tw:size-10 tw:shrink-0 tw:items-center tw:justify-center tw:rounded-full tw:text-white">
 
@@ -148,7 +148,7 @@
 
             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
 
-                <div class="tw:flex tw:items-center tw:gap-3 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-amber-500">
+                <div class="tw:flex tw:items-center tw:gap-3 tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-amber-500 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
                     <div class="tw:flex tw:size-10 tw:shrink-0 tw:items-center tw:justify-center tw:rounded-full tw:text-white">
 
@@ -175,7 +175,7 @@
 
             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
 
-                <div class="tw:flex tw:items-center tw:gap-3 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-green-600">
+                <div class="tw:flex tw:items-center tw:gap-3 tw:p-4 tw:[&_span]:block tw:[&_span]:text-xs tw:[&_span]:text-gray-500 tw:[&_.fa]:text-green-600 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
                     <div class="tw:flex tw:size-10 tw:shrink-0 tw:items-center tw:justify-center tw:rounded-full tw:text-white">
 
@@ -352,7 +352,7 @@
              TABLA
         ====================================================== --}}
 
-        <div class="tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+        <div class="tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
 
             <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4">
 
@@ -377,13 +377,13 @@
             </div>
 
 
-            <div class="tw:p-5 tw:sm:p-6">
+            <div>
 
-                <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
+                <div class="tw-tabla-contenedor tw:overflow-x-auto">
 
                     <table
                         id="table_autorizar_doc_final"
-                        class="tw-tabla tw-tabla-bordes">
+                        class="tw-tabla tw-tabla-rayas">
 
                         <thead>
 
@@ -505,7 +505,7 @@
 
                                         <button
                                             type="button"
-                                            class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap"
+                                            class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"
                                             onclick="window.open('{{ url('/pdf_documento_presentacion_residencia/'.$anteproyecto['id_anteproyecto']) }}')">
 
                                             <span class="fa fa-print"></span>
@@ -589,7 +589,7 @@
 
                                             <button
                                                 type="button"
-                                                class="btn-quitar-permiso tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap"
+                                                class="btn-quitar-permiso tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"
                                                 data-id="{{ $anteproyecto['id_anteproyecto'] }}"
                                                 data-nombre="{{ $anteproyecto['nombre'] }}">
 
@@ -631,7 +631,7 @@
 
                                            <button
     type="button"
-    class="btn-permiso-modificacion tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap"
+    class="btn-permiso-modificacion tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"
     data-id="{{ $anteproyecto['id_anteproyecto'] }}"
     data-nombre="{{ $anteproyecto['nombre'] }}"
     data-proyecto="{{ $anteproyecto['nom_proyecto'] }}">
@@ -677,7 +677,7 @@
 
                     
 
-                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+                    <h4 class="tw:mb-3 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
 
                         <span class="fa fa-pencil-square-o"></span>
 
@@ -697,7 +697,7 @@
                     </div>
 
 
-                    <h3 class="tw:text-center tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+                    <h3 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
 
                         ¿Dar permiso de modificación?
 
@@ -753,11 +753,11 @@
                 </div>
 
 
-                <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
 
                     <button
                         type="button"
-                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
+                        class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                         data-dismiss="modal">
 
                         <span class="fa fa-times"></span>
@@ -769,7 +769,7 @@
 
                     <button
                         type="button"
-                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
+                        class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                         id="btnConfirmarPermiso">
 
                         <span class="fa fa-check"></span>
@@ -793,7 +793,7 @@
 
                     
 
-                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+                    <h4 class="tw:mb-3 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
 
                         <span class="fa fa-lock"></span>
 
@@ -813,7 +813,7 @@
                     </div>
 
 
-                    <h3 class="tw:text-center tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
+                    <h3 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">
 
                         ¿Quitar permiso?
 
@@ -868,11 +868,11 @@
                 </div>
 
 
-                <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
 
                     <button
                         type="button"
-                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
+                        class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                         data-dismiss="modal">
 
                         <span class="fa fa-times"></span>
@@ -884,7 +884,7 @@
 
                     <button
                         type="button"
-                        class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap"
+                        class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm"
                         id="btnConfirmarQuitarPermiso">
 
                         <span class="fa fa-lock"></span>
@@ -921,42 +921,7 @@ $(document).ready(function () {
     =============================================================
     */
 
-    $('#table_autorizar_doc_final').DataTable({
-
-        language: {
-
-            search: "Buscar:",
-
-            lengthMenu:
-                "Mostrar _MENU_ registros",
-
-            zeroRecords:
-                "No se encontraron resultados",
-
-            info:
-                "Mostrando _START_ a _END_ de _TOTAL_ registros",
-
-            infoEmpty:
-                "No hay registros disponibles",
-
-            infoFiltered:
-                "(filtrado de _MAX_ registros)",
-
-            paginate: {
-
-                first: "Primero",
-
-                last: "Último",
-
-                next: "Siguiente",
-
-                previous: "Anterior"
-
-            }
-
-        }
-
-    });
+    $('#table_autorizar_doc_final').DataTable();
 
 
     /*

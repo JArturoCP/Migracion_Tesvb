@@ -11,7 +11,8 @@
  * 2) TNotify (reemplazo de alert()/confirm()/prompt() nativos), dibujado con SweetAlert2:
  *   TNotify.success|error|warning|info(mensaje, {title, duration})   -> toast
  *   TNotify.alert(mensaje [, tipo])                                   -> toast (tipo inferido si se omite)
- *   TNotify.confirm(mensaje, {title, okText, cancelText, type, onConfirm, onCancel}) -> Promise<boolean>
+ *   TNotify.confirm(mensaje, {title, okText, cancelText, type, peligro, onConfirm, onCancel}) -> Promise<boolean>
+ *     (peligro: botón de confirmar en rojo; si se omite, se usa cuando okText dice eliminar/borrar/quitar)
  *   TNotify.prompt(mensaje, valorInicial, {title, okText, cancelText}) -> Promise<string|null>
  *   TNotify.confirmAction(event, this, mensaje)  -> para onclick/onsubmit="return ..."
  *       Bloquea la acción, pregunta, y solo si se acepta la reanuda (submit / click).
@@ -66,6 +67,15 @@
         onClose: 'willClose', onAfterClose: 'didClose', onDestroy: 'didDestroy'
     };
 
+    // Botón de confirmar en rojo (acciones destructivas): colores rojos heredados o la opción peligro.
+    var ROJOS = /^(#d33|#dd3333|#dc3545|#d9534f|#e74c3c|#f44336|#ff0000|red)$/i;
+
+    function marcarPeligro(o) {
+        o.customClass = esObjeto(o.customClass) ? o.customClass : {};
+        o.customClass.confirmButton = ((o.customClass.confirmButton || '') + ' tesvb-peligro').trim();
+        return o;
+    }
+
     function normalizarV2(entrada) {
         var o = {};
         for (var k in entrada) { if (Object.prototype.hasOwnProperty.call(entrada, k)) { o[k] = entrada[k]; } }
@@ -87,7 +97,8 @@
             if (o.cancelButtonClass) { o.customClass.cancelButton = o.cancelButtonClass; }
         }
         if (o.animation === false) { o.showClass = { popup: '' }; o.hideClass = { popup: '' }; }
-        ['confirmButtonClass', 'cancelButtonClass', 'animation', 'useRejections', 'cancelButton'].forEach(function (x) { delete o[x]; });
+        if (o.peligro || ROJOS.test(String(o.confirmButtonColor || '').trim())) { marcarPeligro(o); }
+        ['confirmButtonClass', 'cancelButtonClass', 'animation', 'useRejections', 'cancelButton', 'peligro'].forEach(function (x) { delete o[x]; });
         return conProteccionFoco(o);
     }
 
@@ -268,6 +279,7 @@
             focusConfirm: !!opts.focusOk,
             focusCancel: !opts.focusOk && kind !== 'prompt'
         };
+        if (opts.peligro || (opts.peligro === undefined && /eliminar|borrar|quitar|dar de baja/i.test(o.confirmButtonText))) { marcarPeligro(o); }
         conProteccionFoco(o);
         if (kind === 'prompt') {
             o.input = 'text';

@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="📊 Resultado EGEL" :migas="['Examen EGEL' => url('/examen_egel/dashboard')]" />
+    <x-panel.encabezado titulo="Resultado EGEL" :migas="['Examen EGEL' => url('/examen_egel/dashboard')]" />
 
     <!-- Resultado general -->
     <x-panel.tarjeta titulo="Resultado General" class="tw:text-center">
@@ -21,7 +21,7 @@
     </x-panel.tarjeta>
 
     <!-- Resultados por módulo -->
-    <x-panel.tarjeta titulo="📚 Resultados por módulo" sin-relleno>
+    <x-panel.tarjeta titulo="Resultados por módulo" sin-relleno>
         <x-panel.tabla class="tw:text-center">
             <thead>
                 <tr>
@@ -47,7 +47,7 @@
     </x-panel.tarjeta>
 
     <!-- Resultados por sección -->
-    <x-panel.tarjeta titulo="📑 Resultados por sección" sin-relleno>
+    <x-panel.tarjeta titulo="Resultados por sección" sin-relleno>
         <x-panel.tabla class="tw:text-center">
             <thead>
                 <tr>
@@ -75,7 +75,7 @@
     <!-- Botón final -->
     <div class="tw:text-center">
         <x-panel.boton tamano="lg" href="{{ route('egel.resultados.reporte') }}">
-            📄 Reporte final
+            <i class="fa fa-file-text-o"></i> Reporte final
         </x-panel.boton>
     </div>
 </main>

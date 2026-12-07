@@ -5,12 +5,13 @@
 <div class="tw-pantalla">
     <div id="autorizar_encargado_doc" x-ignore data-carga-axios>
         <main class="tw:w-full tw:lg:w-full tw:px-2">
-            <x-panel.encabezado :titulo="'Autorizar documentación del periodo '.$periodo[0]->nombre_periodo_amb.' · {{ encargados[0].nombre }} · {{ encargado[0].nom_procedimiento }}'" :migas="['Gestión ambiental' => null]" />
+            <x-panel.encabezado titulo="Autorizar documentación modificada" :migas="['Gestión ambiental' => null]" />
+            <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Periodo {{ $periodo[0]->nombre_periodo_amb }} · @{{ encargados[0].nombre }} · @{{ encargado[0].nom_procedimiento }}</p>
             <template v-if="encargados[0].solic_estado_acc_m1 == 2">
-            <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 1</p></h3>
+            <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 1</p></h3>
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>a) El estado de las acciones de las revisiones por la dirección previas.<br>
@@ -19,18 +20,18 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_estado_acc_m1  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_estado_acc_m1  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2 tw:text-left" >
                                 <template v-if="encargados[0].cal_estado_acc_m1 == 1">
                                     <template v-if="encargados[0].estado_estado_acc_m1 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_estado_acc_m1 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -48,7 +49,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_estado_acc_m1 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc1(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc1(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_estado_acc_m1 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revisado</p>
@@ -72,7 +73,7 @@
 
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_estado_acc_m1 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc1(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc1(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_estado_acc_m1 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revisado</p>
@@ -90,12 +91,12 @@
             encargados[0].solic_aspecto_ambiental_m2 ==2 ||
             encargados[0].solic_riesgo_oportu_m2 == 2
             ">
-            <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 2</p></h3>
+            <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 2</p></h3>
             </template>
             <template v-if="encargados[0].solic_cuestion_ambas_per_m2 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p><b>b) Los cambios en:</b> <br> 1) Las cuestiones externas e internas que sean pertinentes
@@ -106,7 +107,7 @@
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <template v-if="encargados[0].evi_cuestion_ambas_per_m2  == 1">
                                     <label> ¿Existen cambios?:<br> Si
-                                        <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_cuestion_ambas_per_m2  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_cuestion_ambas_per_m2  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </template>
                                 <template v-if="encargados[0].evi_cuestion_ambas_per_m2  == 2">
@@ -119,11 +120,11 @@
                                 <template v-if="encargados[0].cal_cuestion_ambas_per_m2 == 1">
                                     <template v-if="encargados[0].estado_cuestion_ambas_per_m2 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_cuestion_ambas_per_m2 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -141,7 +142,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_cuestion_ambas_per_m2 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc2(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc2(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_cuestion_ambas_per_m2 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revisado</p>
@@ -165,7 +166,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_cuestion_ambas_per_m2 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc2(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc2(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_cuestion_ambas_per_m2 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revisado</p>
@@ -181,7 +182,7 @@
             <template v-if="encargados[0].solic_necesidades_espectativas_m2 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>2) Las necesidades y expectativas de las partes interesadas , incluidos
@@ -192,7 +193,7 @@
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <template v-if="encargados[0].evi_necesidades_espectativas_m2  == 1">
                                     <label> ¿Existen cambios?:<br> Si
-                                        <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_necesidades_espectativas_m2  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_necesidades_espectativas_m2  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </template>
                                 <template v-if="encargados[0].evi_necesidades_espectativas_m2  == 2">
@@ -205,11 +206,11 @@
                                 <template v-if="encargados[0].cal_necesidades_espectativas_m2 == 1">
                                     <template v-if="encargados[0].estado_necesidades_espectativas_m2 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_necesidades_espectativas_m2 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -227,7 +228,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_necesidades_espectativas_m2 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc3(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc3(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_necesidades_espectativas_m2 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -250,7 +251,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_necesidades_espectativas_m2 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc3(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc3(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_necesidades_espectativas_m2 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -265,7 +266,7 @@
             <template v-if="encargados[0].solic_aspecto_ambiental_m2 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>3) Sus aspectos ambientales  significativos.<br>
@@ -274,7 +275,7 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_aspecto_ambiental_m2  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_aspecto_ambiental_m2  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -284,11 +285,11 @@
                                 <template v-if="encargados[0].cal_aspecto_ambiental_m2 == 1">
                                     <template v-if="encargados[0].estado_aspecto_ambiental_m2 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_aspecto_ambiental_m2 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -306,7 +307,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_aspecto_ambiental_m2 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc4(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc4(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_aspecto_ambiental_m2 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -329,7 +330,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_aspecto_ambiental_m2 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc4(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc4(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_aspecto_ambiental_m2 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -344,7 +345,7 @@
             <template v-if="encargados[0].solic_riesgo_oportu_m2 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>4) Los riesgos y oportunidades<br>
@@ -353,7 +354,7 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_riesgo_oportu_m2   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_riesgo_oportu_m2   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -363,11 +364,11 @@
                                 <template v-if="encargados[0].cal_riesgo_oportu_m2 == 1">
                                     <template v-if="encargados[0].estado_riesgo_oportu_m2 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_riesgo_oportu_m2 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -385,7 +386,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_riesgo_oportu_m2 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc5(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc5(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_riesgo_oportu_m2 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -408,7 +409,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_riesgo_oportu_m2 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc5(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc5(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_riesgo_oportu_m2 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -423,12 +424,12 @@
             <template v-if="encargados[0].solic_grado_objetivo_m3 == 2 ||
             encargados[0].solic_programa_gestion_m3 == 2
              ">
-            <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 3</p></h3>
+            <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 3</p></h3>
             </template>
             <template v-if="encargados[0].solic_grado_objetivo_m3 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p> <b>c) El grado en que se han logrado los objetivos ambientales.</b>
@@ -438,7 +439,7 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_grado_objetivo_m3   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_grado_objetivo_m3   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -448,11 +449,11 @@
                                 <template v-if="encargados[0].cal_grado_objetivo_m3 == 1">
                                     <template v-if="encargados[0].estado_grado_objetivo_m3 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_grado_objetivo_m3 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -470,7 +471,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_grado_objetivo_m3== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc6(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc6(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_grado_objetivo_m3== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -493,7 +494,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_grado_objetivo_m3== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc6(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc6(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_grado_objetivo_m3== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -508,7 +509,7 @@
             <template v-if="encargados[0].solic_programa_gestion_m3 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>
@@ -517,7 +518,7 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_programa_gestion_m3   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_programa_gestion_m3   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -527,11 +528,11 @@
                                 <template v-if="encargados[0].cal_programa_gestion_m3 == 1">
                                     <template v-if="encargados[0].estado_programa_gestion_m3 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_programa_gestion_m3 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -549,7 +550,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_programa_gestion_m3== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc7(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc7(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_programa_gestion_m3== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -572,7 +573,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_programa_gestion_m3== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc7(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc7(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_programa_gestion_m3== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -588,12 +589,12 @@
             encargados[0].solic_resu_seg_med_m4 == 2 ||
             encargados[0].solic_cumplimiento_req_m4 == 2 ||
              encargados[0].solic_resultado_audi_m4 == 2    ">
-            <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 4</p></h3>
+            <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 4</p></h3>
             </template>
             <template v-if="encargados[0].solic_noconformid_correctivas_m4 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p> <b>d) La información sobre el desempeño ambiental de la organización,
@@ -603,7 +604,7 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_noconformid_correctivas_m4   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_noconformid_correctivas_m4   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -613,11 +614,11 @@
                                 <template v-if="encargados[0].cal_noconformid_correctivas_m4 == 1">
                                     <template v-if="encargados[0].estado_noconformid_correctivas_m4 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_noconformid_correctivas_m4 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -635,7 +636,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_noconformid_correctivas_m4== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc8(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc8(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_noconformid_correctivas_m4== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -658,7 +659,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_noconformid_correctivas_m4== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc8(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc8(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_noconformid_correctivas_m4== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -673,7 +674,7 @@
             <template v-if="encargados[0].solic_resu_seg_med_m4 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>
@@ -682,7 +683,7 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_resu_seg_med_m4 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_resu_seg_med_m4 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -692,11 +693,11 @@
                                 <template v-if="encargados[0].cal_resu_seg_med_m4 == 1">
                                     <template v-if="encargados[0].estado_resu_seg_med_m4 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_resu_seg_med_m4 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -714,7 +715,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_resu_seg_med_m4== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc9(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc9(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_resu_seg_med_m4== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -737,7 +738,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_resu_seg_med_m4== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc9(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc9(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_resu_seg_med_m4== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -752,7 +753,7 @@
             <template v-if="encargados[0].solic_cumplimiento_req_m4 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>
@@ -761,7 +762,7 @@
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_cumplimiento_req_m4 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_cumplimiento_req_m4 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -771,11 +772,11 @@
                                 <template v-if="encargados[0].cal_cumplimiento_req_m4 == 1">
                                     <template v-if="encargados[0].estado_cumplimiento_req_m4 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_cumplimiento_req_m4 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -793,7 +794,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_cumplimiento_req_m4== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc10(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc10(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_cumplimiento_req_m4== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -816,7 +817,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_cumplimiento_req_m4== 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc10(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc10(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_cumplimiento_req_m4== 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -831,16 +832,16 @@
             <template v-if="encargados[0].solic_resultado_audi_m4 == 2">
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>
-                                    4)Resultados de las auditorias.
+                                    4)Resultados de las auditorías.
                                 </p>
                             </div>
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_resultado_audi_m4 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_resultado_audi_m4 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -850,11 +851,11 @@
                                 <template v-if="encargados[0].cal_resultado_audi_m4 == 1">
                                     <template v-if="encargados[0].estado_resultado_audi_m4 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_resultado_audi_m4 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -872,7 +873,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_resultado_audi_m4 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc11(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc11(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_resultado_audi_m4 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -895,7 +896,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_resultado_audi_m4 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc11(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc11(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_resultado_audi_m4 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -908,10 +909,10 @@
             </div>
             </template>
             <template v-if="encargados[0].solic_adecuacion_recurso_m5 == 2">
-            <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 5</p></h3>
+            <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 5</p></h3>
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>
@@ -921,7 +922,7 @@
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <template v-if="encargados[0].evi_adecuacion_recurso_m5 == 1">
                                     <label> ¿ Requiere adecuación de recursos ?: Si
-                                        <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_adecuacion_recurso_m5 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_adecuacion_recurso_m5 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </template>
                                 <template v-if="encargados[0].evi_adecuacion_recurso_m5 == 2">
@@ -935,11 +936,11 @@
                                 <template v-if="encargados[0].cal_adecuacion_recurso_m5 == 1">
                                     <template v-if="encargados[0].estado_adecuacion_recurso_m5 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_adecuacion_recurso_m5 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -957,7 +958,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_adecuacion_recurso_m5 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc12(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc12(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_adecuacion_recurso_m5 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -980,7 +981,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_adecuacion_recurso_m5 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc12(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc12(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_adecuacion_recurso_m5 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -993,10 +994,10 @@
             </div>
             </template>
             <template v-if="encargados[0].solic_comunicacion_pertinente_m6 == 2">
-            <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 6</p></h3>
+            <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 6</p></h3>
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>
@@ -1006,7 +1007,7 @@
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
 
                                 <label> Documento: Si
-                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_comunicacion_pertinente_m6 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                    <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_comunicacion_pertinente_m6 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                 </label>
 
 
@@ -1016,11 +1017,11 @@
                                 <template v-if="encargados[0].cal_comunicacion_pertinente_m6 == 1">
                                     <template v-if="encargados[0].estado_comunicacion_pertinente_m6 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-if="encargados[0].estado_comunicacion_pertinente_m6 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -1038,7 +1039,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_comunicacion_pertinente_m6 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc13(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc13(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_comunicacion_pertinente_m6 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -1061,7 +1062,7 @@
                             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_comunicacion_pertinente_m6 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc13(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc13(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_comunicacion_pertinente_m6 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -1074,10 +1075,10 @@
             </div>
             </template>
             <template v-if="encargados[0].solic_oportunidades_mejora_m7 == 2">
-            <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 7</p></h3>
+            <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><p>Modulo 7</p></h3>
             <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                 <div class="tw:w-full tw:px-2">
-                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
+                    <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                         <div class="tw:p-5 tw:sm:p-6">
                             <div class="tw:w-full tw:lg:w-4/12 tw:px-2">
                                 <p>
@@ -1087,7 +1088,7 @@
                             <div class="tw:w-full tw:lg:w-3/12 tw:px-2">
                                 <template v-if="encargados[0].evi_oportunidades_mejora_m7 == 1">
                                     <label> ¿ Presenta oportunidades de mejora continua ?: Si
-                                        <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_oportunidades_mejora_m7 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><i class="fa fa-book em56" title="Ver PDF"></i></a>
+                                        <a  target="_blank" href="/sub_vinculacion/@{{encargados[0].pdf_oportunidades_mejora_m7 }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><i class="fa fa-book em56" title="Ver PDF"></i></a>
                                     </label>
                                 </template>
                                 <template v-if="encargados[0].evi_oportunidades_mejora_m7 == 2">
@@ -1101,11 +1102,11 @@
                                 <template v-if="encargados[0].cal_oportunidades_mejora_m7 == 1">
                                     <template v-if="encargados[0].estado_oportunidades_mejora_m7 == 1">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400"  >  SI</h4>
                                     </template>
                                     <template v-elseif="encargados[0].estado_oportunidades_mejora_m7 == 2">
                                         <label for="personal">Autorizado</label>
-                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
+                                        <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-red-800 tw:dark:text-red-400" >   NO</h4>
                                     </template>
 
                                 </template>
@@ -1123,7 +1124,7 @@
 
                                 <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
                                     <template v-if="encargados[0].cal_oportunidades_mejora_m7 == 0">
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc14(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc14(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_oportunidades_mejora_m7 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>
@@ -1147,7 +1148,7 @@
                                 <div class="tw:w-full tw:px-2">
                                     <template v-if="encargados[0].cal_oportunidades_mejora_m7 == 0">
 
-                                        <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" v-on:click="guardar_resp_doc14(encargados);" >Guardar</button>
+                                        <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" v-on:click="guardar_resp_doc14(encargados);" >Guardar</button>
                                     </template>
                                     <template v-if="encargados[0].cal_oportunidades_mejora_m7 == 1">
                                         <p class="tw:text-red-600 tw:dark:text-red-400" >Revizado</p>

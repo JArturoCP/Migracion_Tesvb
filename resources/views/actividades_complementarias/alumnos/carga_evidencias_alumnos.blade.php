@@ -22,7 +22,7 @@
         <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="myModalLabel">Evidencias</h4>
       </div>
       <div class="tw-modal-cuerpo">
-  <x-panel.alerta tipo="advertencia" titulo="NOTA:" class="tw:mb-6">
+  <x-panel.alerta tipo="advertencia" titulo="Nota:" class="tw:mb-6">
     LAS EVIDENCIAS SE SUBEN AL SISTEMA UNA POR UNA.<br>
     PASOS HA SEGUIR:<br>
     1.-Dar clic en el botón examinar.<br>
@@ -73,7 +73,7 @@
     </x-panel.tabla>
       </div>
       <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-          <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Aceptar</button>
+          <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Aceptar</button>
       </div>
 </div></x-panel.modal>
 @endif

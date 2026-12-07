@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="DATOS HISTÓRICOS" />
+    <x-panel.encabezado titulo="Datos históricos" />
 
     <x-panel.tarjeta sin-relleno>
         <x-panel.tabla id="paginacion">

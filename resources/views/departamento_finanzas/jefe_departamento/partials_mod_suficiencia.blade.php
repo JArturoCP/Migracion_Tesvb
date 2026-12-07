@@ -4,7 +4,7 @@
 
         <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">MES Y AÑO DE ADQUISICIÓN: {{ $requisicion->mes }}</h4>
         <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">PROYECTO: {{ $requisicion->nombre_proyecto }}</h4>
-        <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300">META: {{ $requisicion->meta }}</h5>
+        <h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">META: {{ $requisicion->meta }}</h5>
     </div>
 </div>
 <form  id="form_guardar_mod_deficiencia_pdf" action="{{url("/presupuesto_anteproyecto/guardar_mod_suficiencia_pdf/".$requisicion->id_actividades_req_ante)}}" role="form" method="POST" enctype="multipart/form-data" >

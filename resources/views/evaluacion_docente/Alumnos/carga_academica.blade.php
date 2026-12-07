@@ -68,7 +68,7 @@
     <x-panel.encabezado titulo="Registrar carga académica" :migas="['Estudiantes' => null]" />
     <div clas="row">
       <div class="text_algin tw:w-full tw:lg:w-full tw:text-center tw:px-2 tw:text-center" id="rajita" >
-        <h6 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300 tw:text-gray-800 tw:dark:text-white/90" >{{$carre}}</h6>
+        <h6 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >{{$carre}}</h6>
       </div>
     </div>
    <div class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:px-2">
@@ -92,7 +92,7 @@
     <div class="tab-content tw:w-full">
          <div role="tabpanel" class="tab-pane active tw:flex tw:flex-wrap tw:gap-y-4" id="uno">
              <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Primer semestre</h4>
+                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Primer semestre</h4>
              </div>
              <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
 
@@ -100,7 +100,7 @@
              <?php $i=0; ?>
               @foreach($materias as $materias)
                  <?php $i++; ?>
-                  <div class="carmaterias tw:w-full tw:lg:w-4/12 tw:lg:grow tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:px-2 tw:text-center tw:bg-gray-200 tw:dark:bg-gray-700"  id="carmaterias">
+                  <div class="carmaterias tw:w-full tw:lg:w-4/12 tw:lg:grow tw:px-2 tw:text-center tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]"  id="carmaterias">
                   <h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300 tw:text-gray-800 tw:dark:text-white/90"  values="{{$materias->id_materia}}">{{$materias->nombre}}</h5>
                   <p>
                     <input type="checkbox" id="test1" value="{{$materias->id_materia}}" class="tw:w-full tw:lg:w-full tw:px-2" name="orderBox[]"/>
@@ -130,7 +130,7 @@
 
         <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="dos">
                   <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                      <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Segundo semestre</h4>
+                      <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Segundo semestre</h4>
                   </div>
                     <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
 
@@ -168,7 +168,7 @@
 
         <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="tres">
                 <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Tercer semestre</h4>
+                    <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Tercer semestre</h4>
                 </div>
                 <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
 
@@ -205,7 +205,7 @@
         </div>
          <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="cuatro">
                  <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                     <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Cuarto semestre</h4>
+                     <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Cuarto semestre</h4>
                  </div>
                  <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
                  </div>
@@ -242,7 +242,7 @@
 
         <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="sinco">
                  <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                     <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Quinto semestre</h4>
+                     <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Quinto semestre</h4>
                  </div>
                  <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
                  </div>
@@ -278,7 +278,7 @@
         </div>
      <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="seis">
              <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Sexto semestre</h4>
+                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Sexto semestre</h4>
              </div>
              <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
              </div>
@@ -316,7 +316,7 @@
     </div>
      <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="siete">
              <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Séptimo semestre</h4>
+                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Séptimo semestre</h4>
              </div>
              <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
              </div>
@@ -353,7 +353,7 @@
     </div>
      <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="ocho">
              <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Octavo semestre</h4>
+                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Octavo semestre</h4>
              </div>
              <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
              </div>
@@ -389,7 +389,7 @@
      </div>
      <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="nueve">
              <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Noveno semestre</h4>
+                 <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Noveno semestre</h4>
              </div>
              <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
              </div>
@@ -427,7 +427,7 @@
         @if($datos_alumn->id_carrera == 3)
         <div role="tabpanel" class="tab-pane tw:flex tw:flex-wrap tw:gap-y-4" id="decimo">
             <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2 tw:text-center" >
-                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90 tw:text-gray-800 tw:dark:text-white/90" >Décimo semestre</h4>
+                <h4 class="tw:mb-3 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" >Décimo semestre</h4>
             </div>
             <div class="tw:w-full tw:lg:w-full tw:px-2 tw:text-center" >
             </div>
@@ -477,12 +477,12 @@
 
      <div>
   
-    <a class="flotante tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" id="enviar" type="button" ><span class="fa fa-check" aria-hidden="true"/></a>
+    <a class="flotante tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" id="enviar" type="button" ><span class="fa fa-check" aria-hidden="true"/></a>
      </div>
         @else
         <div>
 
-            <a class="flotante tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"  type="button" disabled><span class="fa fa-check" aria-hidden="true"/></a>
+            <a class="flotante tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"  type="button" disabled><span class="fa fa-check" aria-hidden="true"/></a>
         </div>
     @endif
 

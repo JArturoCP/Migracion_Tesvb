@@ -3,10 +3,10 @@
     $titulo, $subtitulo, $serie (nombre de la serie), $categorias (array), $valores (array de enteros). Opcional $moneda = true: etiquetas en pesos (MXN).
     Si no hay valores mayores que 0 se muestra "Sin datos".
 --}}
-<div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:px-5 tw:pt-5 tw:pb-5 tw:sm:px-6 tw:sm:pt-6 tw:sm:pb-5 tw:dark:border-gray-800 tw:dark:bg-white/3" data-panel-bloque="barras">
+<div class="tw:px-5 tw:pt-5 tw:pb-5 tw:sm:pt-6 tw:sm:pb-5 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]" data-panel-bloque="barras">
     <div class="tw:flex tw:items-center tw:justify-between">
         <div>
-            <h3 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
+            <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $titulo }}</h3>
             <p class="tw:mt-1 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">{{ $subtitulo }}</p>
         </div>
     </div>

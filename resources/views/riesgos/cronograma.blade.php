@@ -8,6 +8,7 @@
 
     <main class="tw:w-full tw:lg:w-full tw:px-2">
         <x-panel.encabezado titulo="Cronograma de acciones" :migas="['Riesgos y oportunidades' => null]" />
+        <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Acciones programadas por área administrativa con sus fechas, observaciones y evidencias.</p>
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
             <div class="tw:w-full tw:px-2">
 
@@ -32,12 +33,13 @@
                         --}}
 
                     <div role="tabpanel" class="tab-pane" id="tab{{$data[1]}}">
-                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table class="tw-tabla">
+                        <x-panel.tarjeta titulo="Acciones programadas" sin-relleno class="tw:mb-6">
+                            <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table class="tw-tabla tw-tabla-rayas">
                             <thead>
                             <tr>
-                                <th>Area Administrativa</th>
-                                <th>Accion</th>
+                                <th>Área Administrativa</th>
+                                <th>Acción</th>
                                 <th>Fecha Inicial</th>
                                 <th>Fecha Final</th>
                                 <th>Tipo</th>
@@ -60,13 +62,13 @@
                                             @method("PUT")
                                                 <input type="hidden" name="action" value="oportunidad">
                                             @if(!$oportunidad->released)
-                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><span class="fa fa-check"></span></button></div>
+                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><span class="fa fa-check"></span></button></div>
                                                 <div class="tw:mb-4">
                                                     <label for="comments">Descripción: </label>
                                                     <input type="text" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="comments" id="comments">
                                                 </div>
                                             @else
-                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base"><span class="fa fa-times"></span></button></div>
+                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><span class="fa fa-times"></span></button></div>
                                                 <div class="tw:mb-4">
                                                     <label for="comments">Descripción: </label>
                                                     <span>{{$oportunidad->comments}}</span>
@@ -89,14 +91,14 @@
                                                 @method("PUT")
                                                 <input type="hidden" name="action" value="oportunidad">
                                                 <input type="hidden" name="value" value="1">
-                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" data-original-title="Aprobar"><span class="fa fa-check"></span></button></div>
+                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="tooltip" data-placement="top" data-original-title="Aprobar"><span class="fa fa-check"></span></button></div>
                                             </form>
                                             <form action="{{url("riesgos/seguimiento/tabla_update/".$oportunidad->id_planseguimiento)}}" method="post">
                                                 @csrf
                                                 @method("PUT")
                                                 <input type="hidden" name="action" value="oportunidad">
                                                 <input type="hidden" name="value" value="0">
-                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base"><span class="fa fa-times" data-toggle="tooltip" data-placement="top" data-original-title="Rechazar"></span></button></div>
+                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><span class="fa fa-times" data-toggle="tooltip" data-placement="top" data-original-title="Rechazar"></span></button></div>
                                             </form>
                                         @endif
                                     </td>
@@ -115,13 +117,13 @@
                                             @method("PUT")
                                             <input type="hidden" name="action" value="riesgo">
                                             @if(!$riesgo->released)
-                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base"><span class="fa fa-check"></span></button></div>
+                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><span class="fa fa-check"></span></button></div>
                                                 <div class="tw:mb-4">
                                                     <label for="comments">Descripción: </label>
                                                     <input type="text" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" name="comments" id="comments">
                                                 </div>
                                             @else
-                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base"><span class="fa fa-times"></span></button></div>
+                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><span class="fa fa-times"></span></button></div>
                                                 <div class="tw:mb-4">
                                                     <label for="comments">Descripción: </label>
                                                     <span>{{$riesgo->comments}}</span>
@@ -146,14 +148,14 @@
                                                 @method("PUT")
                                                 <input type="hidden" name="action" value="riesgo">
                                                 <input type="hidden" name="value" value="1">
-                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:size-9 tw:text-base" data-toggle="tooltip" data-placement="top" data-original-title="Aprobar"><span class="fa fa-check"></span></button></div>
+                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="tooltip" data-placement="top" data-original-title="Aprobar"><span class="fa fa-check"></span></button></div>
                                             </form>
                                             <form action="{{url("riesgos/seguimiento/tabla_update/".$riesgo->id_estrategia_a)}}" method="post">
                                                 @csrf
                                                 @method("PUT")
                                                 <input type="hidden" name="action" value="riesgo">
                                                 <input type="hidden" name="value" value="0">
-                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:size-9 tw:text-base"><span class="fa fa-times" data-toggle="tooltip" data-placement="top" data-original-title="Rechazar"></span></button></div>
+                                                <div class="tw:mb-4"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-red-600 tw:ring-1 tw:ring-red-300 tw:ring-inset tw:hover:bg-red-50 tw:dark:bg-gray-800 tw:dark:text-red-500 tw:dark:ring-red-500/40 tw:dark:hover:bg-red-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm"><span class="fa fa-times" data-toggle="tooltip" data-placement="top" data-original-title="Rechazar"></span></button></div>
                                             </form>
                                         @endif
                                     </td>
@@ -162,6 +164,7 @@
                             </tbody>
                         </table>
 </div>
+                        </x-panel.tarjeta>
 
                     </div>
                             {{--       @endif --}}

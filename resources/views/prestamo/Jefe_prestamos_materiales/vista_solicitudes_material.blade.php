@@ -24,10 +24,10 @@
             <div class="tw:w-full tw:lg:w-full tw:px-2">
                 
 
-                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                    <div class="tw:p-5 tw:sm:p-6 tw:p-6">
-                        <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
-                            <table id="table_env" class="tw-tabla tw-tabla-bordes">
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                    <div>
+                        <div class="tw-tabla-contenedor tw:overflow-x-auto">
+                            <table id="table_env" class="tw-tabla tw-tabla-rayas">
                                 <thead>
                                 <tr>
                                     <th class="tw:text-center tw:align-middle">Estudiante</th>
@@ -50,7 +50,7 @@
                                                     @csrf
                                                     @method('PUT')
                                                     <input type="hidden" name="action" value="rechazar">
-                                                    <button type="button" class="tw:mr-2 tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" onclick="confirmGuardar()">Rechazar Solicitud</button> <!-- Espaciado a la derecha -->
+                                                    <button type="button" class="tw:mr-2 tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" onclick="confirmGuardar()">Rechazar Solicitud</button> <!-- Espaciado a la derecha -->
                                                 </form>
 
                                                 <!-- Formulario -->
@@ -59,7 +59,7 @@
                                                     @method('PUT')
                                                     <input type="hidden" name="action" value="aprobar">
                                                     <input type="hidden" name="codigo" id="codigoInput"> <!-- Campo oculto para enviar el código -->
-                                                    <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" data-toggle="modal" data-target="#codigoModal">Aprobar Solicitud</button>
+                                                    <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="modal" data-target="#codigoModal">Aprobar Solicitud</button>
                                                 </form>
                                             </div>
                                         </td>
@@ -76,11 +76,11 @@
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:justify-center">
             <!--Solicitudes docente-->
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <h3 class="tw:mb-4 tw:text-center tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Solicitudes de docentes existentes</h3>
-                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                    <div class="tw:p-5 tw:sm:p-6 tw:p-6">
-                        <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
-                            <table id="table_envDoc" class="tw-tabla tw-tabla-bordes">
+                <h3 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Solicitudes de docentes existentes</h3>
+                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                    <div>
+                        <div class="tw-tabla-contenedor tw:overflow-x-auto">
+                            <table id="table_envDoc" class="tw-tabla tw-tabla-rayas">
                                 <thead>
                                 <tr>
                                     <th class="tw:text-center tw:align-middle">Docente</th>
@@ -101,7 +101,7 @@
                                                     @csrf
                                                     @method('PUT')
                                                     <input type="hidden" name="action" value="rechazar">
-                                                    <button type="button" class="tw:mr-2 tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" onclick="confirmGuardar()">Rechazar Solicitud</button> <!-- Espaciado a la derecha -->
+                                                    <button type="button" class="tw:mr-2 tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" onclick="confirmGuardar()">Rechazar Solicitud</button> <!-- Espaciado a la derecha -->
                                                 </form>
 
                                                 <!-- Formulario -->
@@ -110,7 +110,7 @@
                                                     @method('PUT')
                                                     <input type="hidden" name="action" value="aprobar">
                                                     <input type="hidden" name="codigo" id="codigoInput"> <!-- Campo oculto para enviar el código -->
-                                                    <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" data-toggle="modal" data-target="#codigoModal">Aprobar Solicitud</button>
+                                                    <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-toggle="modal" data-target="#codigoModal">Aprobar Solicitud</button>
                                                 </form>
                                             </div>
                                         </td>
@@ -126,13 +126,13 @@
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:justify-center">
             <!-- Columna para Historial de solicitudes aceptadas de los alumnos-->
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:mb-6">
-                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
-                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:text-center">Estudiantes con adeudo </h3>
+                <div class="tw:mb-4 tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                    <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Estudiantes con adeudo </h3>
                     </div>
-                    <div class="tw:p-5 tw:sm:p-6 tw:p-6">
-                        <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
-                            <table id="table_adeudos" class="tw-tabla-centrada tw-tabla tw-tabla-bordes tw:align-middle">
+                    <div>
+                        <div class="tw-tabla-contenedor tw:overflow-x-auto">
+                            <table id="table_adeudos" class="tw-tabla-centrada tw-tabla tw-tabla-rayas tw:align-middle">
                                 <thead>
                                 <tr>
                                     <th class="tw:text-center tw:align-middle">Número de cuenta</th>
@@ -155,7 +155,7 @@
                                         <td>
                                             <form action="{{ route('liberar_adeudo', ['id' => $aceptadas->id_adeudo_departamento]) }}" method="POST">
                                                 @csrf
-                                                <button type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap">Liberar</button>
+                                                <button type="submit" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">Liberar</button>
                                             </form>
                                         </td>
                                     </tr>
@@ -170,13 +170,13 @@
         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4 tw:justify-center">
             <!-- Columna para Historial de solicitudes aceptadas de los docentes-->
             <div class="tw:w-full tw:lg:w-full tw:px-2">
-                <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03] tw:mb-6">
-                    <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:bg-gray-50 tw:dark:bg-gray-900 tw:px-5 tw:py-4">
-                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90 tw:text-center">Docentes con adeudo </h3>
+                <div class="tw:mb-4 tw:mb-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                    <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                        <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Docentes con adeudo </h3>
                     </div>
-                    <div class="tw:p-5 tw:sm:p-6 tw:p-6">
-                        <div class="tw:max-w-full tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800">
-                            <table id="table_adeudos2" class="tw-tabla-centrada tw-tabla tw-tabla-bordes tw:align-middle">
+                    <div>
+                        <div class="tw-tabla-contenedor tw:overflow-x-auto">
+                            <table id="table_adeudos2" class="tw-tabla-centrada tw-tabla tw-tabla-rayas tw:align-middle">
                                 <thead>
                                 <tr>
                                     <th class="tw:text-center tw:align-middle">Nombre del docente</th>
@@ -196,7 +196,7 @@
                                             <form action="{{ route('solicitudes.destroy', ['id' => $aceptadas2->id_solicitud]) }}" method="POST">
                                             @csrf
                                             @method('DELETE') <!-- Esto es importante para indicar que se está utilizando el método DELETE -->
-                                                <button type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap">Liberar</button>
+                                                <button type="submit" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">Liberar</button>
                                             </form>
                                         </td>
                                     </tr>
@@ -218,9 +218,9 @@
                     <div class="tw-modal-cuerpo">
                         <input type="text" id="codigoModalInput" class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" placeholder="Ingrese el código aquí">
                     </div>
-                    <div class="tw:mt-4 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" data-dismiss="modal">Cancelar</button>
-                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" id="submitApproveForm">Enviar</button>
+                    <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
+                        <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" id="submitApproveForm">Enviar</button>
                     </div>
                 </x-panel.modal>
 

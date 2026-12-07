@@ -5,132 +5,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <link rel="stylesheet" href="{{ asset('css/sweetalert2.min.css') }}?v=11.26.25">
+    <link rel="stylesheet" href="{{ asset('css/tesvb-alertas.css') }}?v=1">
     <script src="{{ asset('js/sweetalert2.min.js') }}?v=11.26.25"></script>
     <script src="{{ asset('js/tesvb-notify.js') }}?v={{ filemtime(public_path('js/tesvb-notify.js')) }}"></script>
 
     <style>
-        #envio_doc[v-cloak],
-        #envio_doc .modal {
+        #envio_doc[v-cloak] {
             display: none;
-        }
-
-        #envio_doc .modal.mostrar {
-            position: fixed;
-            inset: 0;
-            z-index: 10000;
-            display: grid;
-            place-items: center;
-            overflow-y: auto;
-            padding: 1rem;
-            background: rgb(16 24 40 / 60%);
-        }
-
-        #envio_doc .modal-dialog {
-            width: min(100%, 640px);
-            max-height: 100%;
-        }
-
-        #envio_doc .modal-content {
-            border-radius: 1rem;
-            background: white;
-            box-shadow: var(--tw-shadow-theme-lg);
-        }
-
-        #envio_doc .modal-header,
-        #envio_doc .modal-body {
-            padding: 1rem;
-        }
-
-        #envio_doc .modal-header {
-            display: flex;
-            flex-direction: row-reverse;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            border-bottom: 1px solid var(--tw-color-gray-200);
-        }
-
-        #envio_doc .modal-title {
-            font-weight: 600;
-        }
-
-        #envio_doc .modal-header .close {
-            flex: 0 0 2rem;
-            border-radius: .5rem;
-            background: var(--tw-color-gray-100);
-            color: var(--tw-color-gray-700);
-            font-size: 1.25rem;
-        }
-
-        #envio_doc .modal-body > * + *,
-        #envio_doc > .row {
-            margin-top: 1rem;
-        }
-
-        #envio_doc .modal-footer {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: .5rem;
-        }
-
-        #envio_doc .form-control {
-            display: block;
-            width: 100%;
-            margin-top: .5rem;
-            padding: .5rem;
-            border: 1px solid var(--tw-color-gray-300);
-            border-radius: .5rem;
-        }
-
-        #envio_doc .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: .5rem .75rem;
-            border: 1px solid var(--tw-color-gray-300);
-            border-radius: .5rem;
-            font-size: .875rem;
-            font-weight: 500;
-        }
-
-        #envio_doc :is(.btn-primary, .btn-success, .btn-warning) {
-            border-color: transparent;
-            background: var(--tw-color-brand-500);
-            color: white;
-        }
-
-        #envio_doc :is(.btn-primary, .btn-success, .btn-warning):hover {
-            background: var(--tw-color-brand-600);
-        }
-
-        #envio_doc .btn:disabled {
-            opacity: .55;
-        }
-
-        .dark #envio_doc .modal-content {
-            background: var(--tw-color-gray-900);
-        }
-
-        .dark #envio_doc .modal-header,
-        .dark #envio_doc :is(.form-control, .btn-default) {
-            border-color: var(--tw-color-gray-700);
-        }
-
-        .dark #envio_doc .form-control {
-            background: var(--tw-color-gray-900);
         }
     </style>
 @endpush
 
 @section('content')
     <x-panel.encabezado
-        titulo="DOCUMENTACIÓN DEL PROCEDIMIENTO"
-        :migas="[
-            'Procedimiento Ambiental' => url('/ambiental/enviar_documentacion#procedimientos'),
-            'Procedimientos' => url('/ambiental/enviar_documentacion'),
-        ]"
+        titulo="Documentación del procedimiento"
+        :migas="['Gestión ambiental' => null]"
     />
+    <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Sube la evidencia de cada requerimiento del procedimiento y envíala a revisión.</p>
 
     <div class="tw:space-y-6">
         <x-panel.tarjeta titulo="Periodo ambiental" :subtitulo="$periodo[0]->nombre_periodo_amb">
@@ -173,11 +64,11 @@
                             <td>Modulo 1</td>
                             <td>a) El estado de las acciones de las revisiones por la dirección previas.</td>
                                 <td>SI </td>
-                                <td v-if="documentacion[0].evi_estado_acc_m1  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_pri=true , abrirModal_pri();" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_estado_acc_m1  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_pri=true , abrirModal_pri();" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_estado_acc_m1 == 0"></td>
 
-                                <td v-if="documentacion[0].evi_estado_acc_m1 == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_pri=true , abrirModal_pri();" >Modificar</button></td>
-                                  <td v-if="documentacion[0].evi_estado_acc_m1 == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_estado_acc_m1  }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_estado_acc_m1 == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_pri=true , abrirModal_pri();" >Modificar</button></td>
+                                  <td v-if="documentacion[0].evi_estado_acc_m1 == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_estado_acc_m1  }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -199,11 +90,11 @@
                                 <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 0">SI  O NO</td>
                                 <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 1">SI</td>
                                 <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 2">NO</td>
-                                <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_segundo=false , abrirModal_cuestion_ambas_per_m2(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_segundo=false , abrirModal_cuestion_ambas_per_m2(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 0"></td>
-                                  <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_segundo=true , abrirModal_cuestion_ambas_per_m2(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_cuestion_ambas_per_m2   }}" class="btn btn-success ">Ver PDF</a></td>
-                                <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 2"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_segundo=true , abrirModal_cuestion_ambas_per_m2(documentacion);" >Modificar</button></td>
+                                  <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_segundo=true , abrirModal_cuestion_ambas_per_m2(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_cuestion_ambas_per_m2   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 2"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_segundo=true , abrirModal_cuestion_ambas_per_m2(documentacion);" >Modificar</button></td>
                                 <td v-if="documentacion[0].evi_cuestion_ambas_per_m2  == 2"></td>
                             </tr>
                             </template>
@@ -215,11 +106,11 @@
                                 <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 0">SI  O NO</td>
                                 <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 1">SI</td>
                                 <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 2">NO</td>
-                                <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_tercero=false , abrirModal_necesidades_espectativas_m2(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_tercero=false , abrirModal_necesidades_espectativas_m2(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 0"></td>
-                                <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_tercero=true , abrirModal_necesidades_espectativas_m2(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_necesidades_espectativas_m2   }}" class="btn btn-success ">Ver PDF</a></td>
-                                <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 2"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_tercero=true , abrirModal_necesidades_espectativas_m2(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_tercero=true , abrirModal_necesidades_espectativas_m2(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_necesidades_espectativas_m2   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 2"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_tercero=true , abrirModal_necesidades_espectativas_m2(documentacion);" >Modificar</button></td>
                                 <td v-if="documentacion[0].evi_necesidades_espectativas_m2  == 2"></td>
                             </tr>
                             </template>
@@ -231,10 +122,10 @@
                                 <td>3) Sus  aspectos ambientales significativos.</td>
                                 <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 0">SI</td>
                                 <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 1">SI</td>
-                                <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_cuarto=false , abrirModal_aspecto_ambiental_m2(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_cuarto=false , abrirModal_aspecto_ambiental_m2(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 0"></td>
-                                <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_cuarto=true , abrirModal_aspecto_ambiental_m2(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_aspecto_ambiental_m2   }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_cuarto=true , abrirModal_aspecto_ambiental_m2(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_aspecto_ambiental_m2  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_aspecto_ambiental_m2   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -246,10 +137,10 @@
                                 <td>4) Los riesgos y oportunidades.</td>
                                 <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 0">SI</td>
                                 <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 1">SI</td>
-                                <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_quinto=false , abrirModal_riesgo_oportu_m2(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_quinto=false , abrirModal_riesgo_oportu_m2(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 0"></td>
-                                <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_quinto=true , abrirModal_riesgo_oportu_m2(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_riesgo_oportu_m2   }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_quinto=true , abrirModal_riesgo_oportu_m2(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_riesgo_oportu_m2  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_riesgo_oportu_m2   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -269,10 +160,10 @@
                                 <td>1.- Objetivos Ambientales del S. G. A.</td>
                                 <td v-if="documentacion[0].evi_grado_objetivo_m3  == 0">SI</td>
                                 <td v-if="documentacion[0].evi_grado_objetivo_m3  == 1">SI</td>
-                                <td v-if="documentacion[0].evi_grado_objetivo_m3  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_sexto=false , abrirModal_grado_objetivo_m3(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_grado_objetivo_m3  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_sexto=false , abrirModal_grado_objetivo_m3(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_grado_objetivo_m3  == 0"></td>
-                                <td v-if="documentacion[0].evi_grado_objetivo_m3  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_sexto=true , abrirModal_grado_objetivo_m3(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_grado_objetivo_m3  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_grado_objetivo_m3    }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_grado_objetivo_m3  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_sexto=true , abrirModal_grado_objetivo_m3(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_grado_objetivo_m3  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_grado_objetivo_m3    }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -283,10 +174,10 @@
                                 <td>2.-Programa de Gestión Ambiental.</td>
                                 <td v-if="documentacion[0].evi_programa_gestion_m3  == 0">SI</td>
                                 <td v-if="documentacion[0].evi_programa_gestion_m3  == 1">SI</td>
-                                <td v-if="documentacion[0].evi_programa_gestion_m3  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_septimo=false , abrirModal_programa_gestion_m3(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_programa_gestion_m3  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_septimo=false , abrirModal_programa_gestion_m3(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_programa_gestion_m3  == 0"></td>
-                                <td v-if="documentacion[0].evi_programa_gestion_m3  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_septimo=true , abrirModal_programa_gestion_m3(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_programa_gestion_m3  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_programa_gestion_m3    }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_programa_gestion_m3  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_septimo=true , abrirModal_programa_gestion_m3(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_programa_gestion_m3  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_programa_gestion_m3    }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -308,10 +199,10 @@
                                 <td>1) No conformidades y acciones correctivas.</td>
                                 <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 0">SI</td>
                                 <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 1">SI</td>
-                                <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_octavo=false , abrirModal_noconformid_correctivas_m4(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_octavo=false , abrirModal_noconformid_correctivas_m4(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 0"></td>
-                                <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_octavo=true , abrirModal_noconformid_correctivas_m4(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_noconformid_correctivas_m4    }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_octavo=true , abrirModal_noconformid_correctivas_m4(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_noconformid_correctivas_m4  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_noconformid_correctivas_m4    }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -322,10 +213,10 @@
                                 <td>2) Resultados de seguimiento y medición.</td>
                                 <td v-if="documentacion[0].evi_resu_seg_med_m4   == 0">SI</td>
                                 <td v-if="documentacion[0].evi_resu_seg_med_m4   == 1">SI</td>
-                                <td v-if="documentacion[0].evi_resu_seg_med_m4   == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_noveno=false , abrirModal_resu_seg_med_m4(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_resu_seg_med_m4   == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_noveno=false , abrirModal_resu_seg_med_m4(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_resu_seg_med_m4   == 0"></td>
-                                <td v-if="documentacion[0].evi_resu_seg_med_m4   == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_noveno=true , abrirModal_resu_seg_med_m4(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_resu_seg_med_m4   == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_resu_seg_med_m4    }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_resu_seg_med_m4   == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_noveno=true , abrirModal_resu_seg_med_m4(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_resu_seg_med_m4   == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_resu_seg_med_m4    }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -336,10 +227,10 @@
                                 <td>3) Cumplimiento de los requisitos legales y otros requisitos.</td>
                                 <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 0">SI</td>
                                 <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 1">SI</td>
-                                <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_decimo=false , abrirModal_cumplimiento_req_m4(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_decimo=false , abrirModal_cumplimiento_req_m4(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 0"></td>
-                                <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_decimo=true , abrirModal_cumplimiento_req_m4(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_cumplimiento_req_m4    }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_decimo=true , abrirModal_cumplimiento_req_m4(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_cumplimiento_req_m4   == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_cumplimiento_req_m4    }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -347,13 +238,13 @@
                             <tr>
 
                                 <td></td>
-                                <td>4) Resultado de las auditorias.</td>
+                                <td>4) Resultado de las auditorías.</td>
                                 <td v-if="documentacion[0].evi_resultado_audi_m4   == 0">SI</td>
                                 <td v-if="documentacion[0].evi_resultado_audi_m4   == 1">SI</td>
-                                <td v-if="documentacion[0].evi_resultado_audi_m4   == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_onceavo=false , abrirModal_resultado_audi_m4(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_resultado_audi_m4   == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_onceavo=false , abrirModal_resultado_audi_m4(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_resultado_audi_m4   == 0"></td>
-                                <td v-if="documentacion[0].evi_resultado_audi_m4   == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_onceavo=true , abrirModal_resultado_audi_m4(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_resultado_audi_m4   == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_resultado_audi_m4    }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_resultado_audi_m4   == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_onceavo=true , abrirModal_resultado_audi_m4(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_resultado_audi_m4   == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_resultado_audi_m4    }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -366,11 +257,11 @@
                                 <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 0">SI  O NO</td>
                                 <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 1">SI</td>
                                 <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 2">NO</td>
-                                <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_doceavo=false , abrirModal_adecuacion_recurso_m5(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_doceavo=false , abrirModal_adecuacion_recurso_m5(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 0"></td>
-                                <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_doceavo=true , abrirModal_adecuacion_recurso_m5(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_adecuacion_recurso_m5   }}" class="btn btn-success ">Ver PDF</a></td>
-                                <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 2"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_doceavo=true , abrirModal_adecuacion_recurso_m5(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_doceavo=true , abrirModal_adecuacion_recurso_m5(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_adecuacion_recurso_m5   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 2"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_doceavo=true , abrirModal_adecuacion_recurso_m5(documentacion);" >Modificar</button></td>
                                 <td v-if="documentacion[0].evi_adecuacion_recurso_m5  == 2"></td>
                             </tr>
                             </template>
@@ -378,13 +269,13 @@
                             <tr>
 
                                 <td>Modulo 6</td>
-                                <td>f) Las comunciaciones pertinentes de las partes interesadas, incluidas las quejas.</td>
+                                <td>f) Las comunicaciones pertinentes de las partes interesadas, incluidas las quejas.</td>
                                 <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 0">SI</td>
                                 <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 1">SI</td>
-                                <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_terceavo=false , abrirModal_comunicacion_pertinente_m6(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_terceavo=false , abrirModal_comunicacion_pertinente_m6(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 0"></td>
-                                <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_terceavo=true , abrirModal_comunicacion_pertinente_m6(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_comunicacion_pertinente_m6    }}" class="btn btn-success ">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_terceavo=true , abrirModal_comunicacion_pertinente_m6(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_comunicacion_pertinente_m6   == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_comunicacion_pertinente_m6    }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
 
                             </tr>
                             </template>
@@ -397,11 +288,11 @@
                                 <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 0">SI  O NO</td>
                                 <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 1">SI</td>
                                 <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 2">NO</td>
-                                <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 0"> <button  class="btn btn-primary btn-sm" v-on:click="modificarse_cuartoceavo=false , abrirModal_oportunidades_mejora_m7(documentacion);" >Agregar</button></td>
+                                <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 0"> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_cuartoceavo=false , abrirModal_oportunidades_mejora_m7(documentacion);" >Agregar</button></td>
                                 <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 0"></td>
-                                <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 1"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_cuartoceavo=true , abrirModal_oportunidades_mejora_m7(documentacion);" >Modificar</button></td>
-                                <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_oportunidades_mejora_m7   }}" class="btn btn-success ">Ver PDF</a></td>
-                                <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 2"><button  class="btn btn-warning btn-sm" v-on:click="modificarse_cuartoceavo=true , abrirModal_oportunidades_mejora_m7(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 1"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_cuartoceavo=true , abrirModal_oportunidades_mejora_m7(documentacion);" >Modificar</button></td>
+                                <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 1"><a  target="_blank" href="/sub_vinculacion/@{{documentacion[0].pdf_oportunidades_mejora_m7   }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Ver PDF</a></td>
+                                <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 2"><button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="modificarse_cuartoceavo=true , abrirModal_oportunidades_mejora_m7(documentacion);" >Modificar</button></td>
                                 <td v-if="documentacion[0].evi_oportunidades_mejora_m7  == 2"></td>
                             </tr>
                             </template>

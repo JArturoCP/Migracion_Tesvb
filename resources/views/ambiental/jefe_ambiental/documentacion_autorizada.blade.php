@@ -8,6 +8,7 @@
 
 
                 <x-panel.encabezado :titulo="'Documentación autorizada del periodo '.$periodo[0]->nombre_periodo_amb" :migas="['Gestión ambiental' => null]" />
+                <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Procedimientos con su documentación autorizada.</p>
                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                     <div class="tw:w-full tw:px-2">
                         <ul class="tw-pestanas tw:mb-6 tw:flex tw:flex-wrap tw:gap-2 tw:border-b tw:border-gray-200 tw:dark:border-gray-800">
@@ -20,14 +21,15 @@
                 </div>
                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                     <div  class="tw:w-full tw:lg:w-10/12 tw:xl:ml-[8.3333%] tw:px-2">
-                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table id="tabla_envio" class="tw-tabla tw-tabla-bordes">
+                        <x-panel.tarjeta titulo="Procedimientos autorizados" sin-relleno class="tw:mb-6">
+                            <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table id="tabla_envio" class="tw-tabla tw-tabla-rayas">
                             <thead>
                             <tr>
 
                                 <th>Procedimiento</th>
                                 <th>Nombre del encargado</th>
-                                <th>Ver Documentacion</th>
+                                <th>Ver Documentación</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -35,7 +37,7 @@
                             <tr v-for="encargado in encargados" :key="encargado.id_documentacion_encar">
                                 <td>@{{ encargado.nom_procedimiento }}</td>
                                 <td>@{{ encargado.nombre }}</td>
-                                <td> <button  class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm tw:whitespace-nowrap" v-on:click="abrirdocumentos_ver(encargado);" >Documentación</button></td>
+                                <td> <button  class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" v-on:click="abrirdocumentos_ver(encargado);" >Documentación</button></td>
 
 
                             </tr>
@@ -44,6 +46,7 @@
                             </tbody>
                         </table>
 </div>
+                        </x-panel.tarjeta>
                     </div>
                 </div>
 

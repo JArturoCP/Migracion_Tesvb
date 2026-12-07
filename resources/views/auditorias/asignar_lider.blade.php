@@ -3,9 +3,9 @@
 @section('content')
 <div class="tw-pantalla">
     <div class="tw:w-full">
-        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Asignar Líder</h2>
+        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Asignar Líder</h2>
             </div>
         </div>
 
@@ -25,21 +25,21 @@
                 </select>
             </div>
 
-            <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:mt-2 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
+            <button type="submit" class="tw:mt-2 tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
         </form>
 
         <hr>
-        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Líderes Asignados</h2>
+        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                <h2 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Líderes Asignados</h2>
             </div>
         </div>
 
         @if($lideres->isEmpty())
             <p>No hay líderes asignados aún.</p>
         @else
-            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes tw:mt-4">
+            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas tw:mt-4">
                 <thead>
                 <tr>
                     <th>#</th>
@@ -56,7 +56,7 @@
                             <form action="{{ route('auditorias.asignar_lider.destroy', $lider->id_lider) }}" method="POST" onsubmit="return TNotify.confirmAction(event, this, '¿Estás seguro de eliminar este líder?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700">Eliminar</button>
+                                <button type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm">Eliminar</button>
                             </form>
                         </td>
                     </tr>

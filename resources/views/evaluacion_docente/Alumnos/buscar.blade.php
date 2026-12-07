@@ -83,7 +83,7 @@
 
 </script>
 
-    <x-panel.encabezado titulo="ALUMNOS EVALUACIÓN DOCENTE" />
+    <x-panel.encabezado titulo="Alumnos evaluación docente" />
 
     {{-- Botones que MODIFICAN datos: /activar cambia el estado de la evaluación y "Evaluar" → /Migrar hace los cálculos del periodo. --}}
     <div class="tw:mb-6 tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3">
@@ -101,9 +101,9 @@
 
     <div class="tw-pantalla tw:space-y-3" id="accordion">
         @foreach($carreras as $carrera)
-            <div class="tw:overflow-hidden tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:bg-white/3 tw:dark:border-gray-800">
+            <div class="tw:overflow-hidden tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
                 <div class="tw:flex tw:flex-wrap tw:items-center tw:gap-4 tw:px-5 tw:py-4">
-                    <h4 class="tw:min-w-0 tw:flex-1 tw:text-base">
+                    <h4 class="tw:min-w-0 tw:flex-1 tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">
                         <a data-toggle="collapse" data-parent="#accordion" href="#carrera_{{$carrera->id_carrera}} " class="tw:inline-flex tw:items-center tw:gap-2 tw:text-gray-800 tw:hover:text-brand-500 tw:dark:text-white/90">
                             <span class="fa fa-chevron-down tw:text-xs tw:text-gray-400 tw:dark:text-gray-500" aria-hidden="true"></span>
                             {{$carrera->nombre}}</a>
@@ -277,7 +277,7 @@
     </div>
     <x-panel.modal-pie>
         <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
-        <input id="confirma_evaluar" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:bg-red-600 tw:px-4 tw:py-2.5 tw:text-sm tw:font-medium tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:opacity-60" value="Aceptar"></input>
+        <input id="confirma_evaluar" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Aceptar"></input>
     </x-panel.modal-pie>
 </x-panel.modal>
 
@@ -287,7 +287,7 @@
     </div>
     <x-panel.modal-pie>
         <x-panel.boton variante="secundario" data-dismiss="modal">Cancelar</x-panel.boton>
-        <input id="verificar" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:bg-red-600 tw:px-4 tw:py-2.5 tw:text-sm tw:font-medium tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700" value="Aceptar"></input>
+        <input id="verificar" type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Aceptar"></input>
     </x-panel.modal-pie>
 </x-panel.modal>
 

@@ -191,7 +191,7 @@
                         $estadoCita = strtolower(trim($cita->estado));
                         $tonoCita = $estadoCita == 'cancelada' || $estadoCita == 'cancelado' ? 'error' : ($estadoCita == 'atendida' ? 'exito' : 'marca');
                         ?>
-                    <div class="piase-cita-card tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:p-4 tw:dark:border-gray-800 tw:dark:bg-white/[0.03]" data-search="{{ strtolower($cita->area_atencion.' '.$cita->responsable.' '.$cita->estado.' '.$cita->fecha_cita.' '.$cita->hora_inicio_cita.' '.$cita->hora_fin_cita.' '.$cita->lugar) }}">
+                    <div class="piase-cita-card tw:mb-4 tw:p-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]" data-search="{{ strtolower($cita->area_atencion.' '.$cita->responsable.' '.$cita->estado.' '.$cita->fecha_cita.' '.$cita->hora_inicio_cita.' '.$cita->hora_fin_cita.' '.$cita->lugar) }}">
                         <div class="tw:flex tw:flex-wrap tw:items-stretch tw:gap-4">
                             <div class="tw:w-22 tw:min-w-22 tw:overflow-hidden tw:rounded-xl tw:bg-brand-500 tw:text-center tw:text-white">
                                 <div class="tw:bg-black/15 tw:p-1 tw:text-xs tw:font-semibold tw:uppercase">{{ $fecha ? strtoupper(date('M', $fecha)) : 'SIN' }}</div>

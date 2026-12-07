@@ -1,5 +1,5 @@
 {{-- Test de nivel socioeconómico del expediente (dentro de la plantilla Vue #expediente). Lo abre el botón con data-toggle="modal" data-target="#modalNSE" y lo cierra CalculaNivel() con $('#modalNSE').modal('hide'). --}}
-<x-panel.modal id="modalNSE" name="modal" tamano="xl" titulo="TEST NIVEL SOCIO-ECONÓMICO">
+<x-panel.modal id="modalNSE" name="modal" tamano="xl" titulo="Test nivel socio-económico">
                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" v-if="test.testlleno==false">
                     <div class="tw:w-full tw:px-2">
                         <h5 class="tw:border-red-200 tw:bg-red-50 tw:text-red-700 tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:text-center">Debes de responder todas las preguntas</h5>
@@ -103,6 +103,6 @@
                     </div>
                 </div>
     <x-slot:pie>
-        <button type="button" @click="CalculaNivel()" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:dark:bg-white/3">Guardar</button>
+        <button type="button" @click="CalculaNivel()" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Guardar</button>
     </x-slot:pie>
 </x-panel.modal>

@@ -2,7 +2,8 @@
 @section('title', 'Envío de documentación')
 
 @section('content')
-    <x-panel.encabezado titulo="ENVÍO DE DOCUMENTACIÓN" :migas="['Procedimiento Ambiental' => '#procedimientos']" />
+    <x-panel.encabezado titulo="Envío de documentación" :migas="['Gestión ambiental' => null]" />
+    <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Elige un procedimiento asignado para enviar su documentación del periodo activo.</p>
 
     <div class="tw:space-y-6">
         <x-panel.tarjeta titulo="Periodo ambiental activo">

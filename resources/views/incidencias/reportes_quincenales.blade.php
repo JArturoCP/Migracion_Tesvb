@@ -5,7 +5,8 @@
 <div class="tw-pantalla">
     
 <main class="tw:w-full tw:lg:w-full tw:px-2">
-<x-panel.encabezado titulo="Reportes" :migas="['Incidencias' => null]" />
+<x-panel.encabezado titulo="Reportes quincenales" :migas="['Incidencias' => null]" />
+<p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Justificantes del personal por fecha, con su número de oficio y documento.</p>
   @if($estados == 0)
   
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
@@ -36,7 +37,7 @@
   <div class="tw:w-full tw:lg:w-2/12 tw:lg:grow tw:px-2">
     <label><br></label>
     <div class="tw:mb-4">
-      <button id="buscar_registros" type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Buscar registros</button>
+      <button id="buscar_registros" type="submit" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Buscar registros</button>
   </div> 
   </div>    
 </div>
@@ -48,7 +49,7 @@
   {{ csrf_field() }}
     <div class="tw:w-full tw:lg:w-3/12 tw:lg:grow tw:px-2">
         <div class= "dropdown">
-            <label for="Tipo_of">Articulo/Cláusula:</label>
+            <label for="Tipo_of">Artículo/Cláusula:</label>
             <select class="tw:w-full tw:rounded-lg tw:border tw:border-gray-300 tw:dark:border-gray-700 tw:bg-transparent tw:px-4 tw:py-2.5 tw:text-sm tw:text-gray-800 tw:dark:text-white/90 tw:shadow-theme-xs tw:placeholder:text-gray-400 tw:focus:border-brand-300 tw:focus:ring-3 tw:focus:ring-brand-500/10 tw:focus:outline-hidden tw:disabled:bg-gray-50 tw:disabled:text-gray-500 tw:h-11" placeholder="Seleciona una opción" id="id_articulo" name="id_articulo" required>
                 <option disabled selected hidden> Selecciona una opción </option>
                 @foreach($art as $articulo)
@@ -79,20 +80,21 @@
   <div class="tw:w-full tw:lg:w-2/12 tw:px-2">
     <label><br></label>
     <div class="tw:mb-4">
-      <button id="buscar_registros" type="submit" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap">Buscar registros</button>
+      <button id="buscar_registros" type="submit" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Buscar registros</button>
   </div> 
   </div>    
 </div>
 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
     <div class="tw:w-full tw:px-2">
-        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table id="tabla_reportes" class="tw-tabla tw-tabla-bordes" align="center">
+        <x-panel.tarjeta titulo="Justificantes" sin-relleno class="tw:mb-6">
+            <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table id="tabla_reportes" class="tw-tabla tw-tabla-rayas" align="center">
                           <thead >                                     
-                            <th class="tw:text-center">ID EMPLEADO</th>
-                            <th class="tw:text-center">SERVIDOR PÚBLICO DEL JUSTIFICANTE </th>
-                            <th class="tw:text-center">FECHA QUE JUSTIFICA </th>
-                            <th class="tw:text-center">NUMERO DE OFICIO Y/O DOCUMENTO</th>
-                            <th class="tw:text-center">DOCUMENTO </th>
+                            <th class="tw:text-center">Id empleado</th>
+                            <th class="tw:text-center">Servidor público del justificante </th>
+                            <th class="tw:text-center">Fecha que justifica </th>
+                            <th class="tw:text-center">Número de oficio y/o documento</th>
+                            <th class="tw:text-center">Documento </th>
                           </thead>
                           <tbody>
 
@@ -128,7 +130,8 @@
                       @endforeach
                           </tbody>
           </table>
-</div>                   
+</div>
+        </x-panel.tarjeta>                   
     </div>
 </div>
 
@@ -137,7 +140,7 @@
   
   <div class="tw:w-full tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4" style="display: inline" id="generar">
     <div class="tw:w-full tw:px-2">
-    <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm tw:whitespace-nowrap" onclick="window.open('{{url('/incidencias/excel_reportes_inc/'.$id_articulo.'/'.$fecha_inicial.'/'.$fecha_final.'/'.$estado)}}')">Generar reporte</button>
+    <button type="button" class="tw:whitespace-nowrap tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-brand-500 tw:ring-1 tw:ring-brand-300 tw:ring-inset tw:hover:bg-brand-50 tw:dark:bg-gray-800 tw:dark:text-brand-400 tw:dark:ring-brand-500/40 tw:dark:hover:bg-brand-500/10 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="window.open('{{url('/incidencias/excel_reportes_inc/'.$id_articulo.'/'.$fecha_inicial.'/'.$fecha_final.'/'.$estado)}}')">Generar reporte</button>
     </div>
   </div>
 </div>

@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="RELACIÓN PROFESORES-MATERIAS" />
+    <x-panel.encabezado titulo="Relación profesores-materias" />
 
     <x-panel.tarjeta sin-relleno>
         <x-slot:acciones>

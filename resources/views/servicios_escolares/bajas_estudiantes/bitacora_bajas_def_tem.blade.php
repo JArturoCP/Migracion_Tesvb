@@ -26,10 +26,10 @@
 
                     <!-- TAB: TEMPORALES -->
                     <div class="tab-pane fade in active" id="temporales">
-                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                            <div class="tw:p-5 tw:sm:p-6 tw:p-0">
-                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table id="table_temporales" class="tw-tabla tw-tabla-bordes tw:mb-0">
+                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                            <div>
+                                <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table id="table_temporales" class="tw-tabla tw-tabla-rayas tw:mb-0">
                                     <thead class="thead-light">
                                     <tr>
                                         <th class="tw:text-center">#</th>
@@ -56,10 +56,10 @@
 
                     <!-- TAB: DEFINITIVAS -->
                     <div class="tab-pane fade" id="definitivas">
-                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-                            <div class="tw:p-5 tw:sm:p-6 tw:p-0">
-                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table id="table_definitivas" class="tw-tabla tw-tabla-bordes tw:mb-0">
+                        <div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                            <div>
+                                <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table id="table_definitivas" class="tw-tabla tw-tabla-rayas tw:mb-0">
                                     <thead class="thead-light">
                                     <tr>
                                         <th class="tw:text-center">#</th>

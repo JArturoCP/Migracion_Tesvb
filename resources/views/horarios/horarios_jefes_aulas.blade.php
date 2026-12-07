@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla tw:space-y-6">
-    <x-panel.encabezado titulo="HORARIOS AULAS" />
+    <x-panel.encabezado titulo="Horarios aulas" />
 
     <x-panel.tarjeta class="tw:mx-auto tw:max-w-xl">
         <div class="dropdown">

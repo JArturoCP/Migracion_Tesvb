@@ -1,0 +1,136 @@
+<?php
+
+namespace App\Http\Controllers\Planeaciones;
+
+use App\Http\Controllers\Controller;
+use App\Models\Planeaciones\Plan_ejes;
+use App\Models\Planeaciones\Plan_factores;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+
+class FactoresController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    function __construct()
+    {
+        $this->middleware('permission:Planeacion Ver Factores|Planeacion Crear Factores|Planeacion Editar Factores|Planeacion Borrar Factores', ['only' => ['index']]);
+        /*$this->middleware('permission:Planeacion Crear Factores ', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Planeacion Editar Factores ', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Planeacion Borrar Factores ', ['only' => ['destroy']]);*/
+    }
+
+    public function index()
+    {
+        // Con paginación, mostramos 7 registros por página
+        $factores = plan_factores::paginate(7); // Cambia el 10 al número de registros que deseas mostrar por página
+        $ejes = plan_ejes::all();
+
+        return view('planeaciones.Vista_administrador.TableFactores', compact('factores', 'ejes'));
+    }
+
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        return redirect()->route('factores.index')->with('abrir_modal', 'modal-factor');
+
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'desc_factor' => 'required',
+            'ejes' => 'required',
+        ]);
+        $factores = plan_factores::create([
+            'desc_factor' => $request->input('desc_factor'),
+            'id_eje' => $request->input('ejes'),
+        ]);
+        //$ejes = gnral_ejes::create();
+        //$factores = gnral_factores::create();
+        //$factores->assignEje($request->input('id_eje'));
+        return redirect()->route('factores.index')
+            ->with('success', 'Factor Creado Correctamente');
+
+
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        $factores = plan_factores::find($id);
+        return redirect("factores")->with('show', $factores);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        // El modal de edición vive en la página del listado donde está el factor.
+        $pagina = (int) ceil(plan_factores::where('id_factor', '<=', $id)->count() / 7) ?: 1;
+        return redirect()->route('factores.index', ['page' => $pagina])->with('abrir_modal', 'modal-edit-factor'.$id);
+    }
+
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, [
+            'desc_factor' => 'required',
+            'id_eje' => 'required|integer',  // Validación corregida
+        ]);
+
+        $factore = plan_factores::find($id);
+        $factore->desc_factor = $request->input('desc_factor');
+        $factore->id_eje = $request->input('id_eje');
+        $factore->save();
+
+        return redirect()->route('factores.index')->with('success', 'Factor actualizado correctamente');
+    }
+
+
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+
+        DB::table("plan_factores")->where('id_factor',$id)->delete();
+        return redirect()->route('factores.index')->with('success', 'Factor eliminado exitosamente!');;
+
+    }
+}

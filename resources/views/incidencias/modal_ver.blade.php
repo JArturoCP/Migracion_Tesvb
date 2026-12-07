@@ -3,7 +3,7 @@
             <div class="tw:w-full tw:px-2">
                 <b>Solicitante: </b>
                 <p>{{$oficios->nombre}}</p>
-                <b>Articulo: </b><p>{{$oficios->nombre_articulo}}</p>
+                <b>Artículo: </b><p>{{$oficios->nombre_articulo}}</p>
                 
                 <b>Descripción de artículo: </b><p align="justify">{{$oficios->descripcion_art}}</p>
                 

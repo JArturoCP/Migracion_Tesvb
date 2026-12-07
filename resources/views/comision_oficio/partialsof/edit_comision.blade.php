@@ -3,7 +3,7 @@
                 @if($mensaje == 1)
                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                         <div class="tw:w-full tw:px-2">
-                            <label class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:text-red-700 tw:text-center"  data-toggle="tab" ><h5 class="tw:mb-2 tw:text-sm tw:font-semibold tw:text-gray-700 tw:dark:text-gray-300">Si requiere modificar el dia  del horario de salida o el dia  del horario de regreso se eliminaran el comisionado o los comisionados agregados a esta comisión los cuales son:<br>
+                            <label class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-red-200 tw:bg-red-50 tw:text-red-700 tw:text-center"  data-toggle="tab" ><h5 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Si requiere modificar el dia  del horario de salida o el dia  del horario de regreso se eliminaran el comisionado o los comisionados agregados a esta comisión los cuales son:<br>
                                @foreach($comisionadosauto as $comisionado)
                                    <p>{{$comisionado->nombre}}</p>
                                 @endforeach</h5></label>

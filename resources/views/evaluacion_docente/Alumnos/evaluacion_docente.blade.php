@@ -118,7 +118,7 @@
         <div class="condicion" id="condicion" >
             <div class="alert tw:relative tw:mb-6 tw:rounded-xl tw:border tw:border-amber-300 tw:bg-amber-50 tw:p-4 tw:pr-12" role="alert">
                 <a href="#" class="tw:absolute tw:top-3 tw:right-4 tw:text-2xl tw:leading-none tw:text-amber-600 tw:hover:text-amber-800" data-dismiss="alert" aria-label="Cerrar">&times;</a>
-                <h4 class="tw:mb-2 tw:text-base"><b>Instrucciones</b></h4>
+                <h4 class="tw:mb-2 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"><b>Instrucciones</b></h4>
                 <ul class="tw:list-disc tw:space-y-1 tw:pl-5 tw:text-sm tw:text-gray-700 tw:dark:text-gray-300">
                     <li>Lee cada pregunta y responde de acuerdo con los criterios de evaluación.</li>
                     <li>En la última parte, agrega un comentario por cada docente para finalizar la evaluación.</li>
@@ -201,7 +201,7 @@
                 </div>
 
                 <div id="rajita">
-                    <x-panel.tarjeta titulo="CRITERIOS" sin-relleno>
+                    <x-panel.tarjeta titulo="Criterios" sin-relleno>
                         <x-panel.tabla compacta>
                             <thead>
                             <tr>
@@ -252,7 +252,7 @@
 
         <x-panel.modal id="macep" aria-labelledby="myModalLabel">
             <x-slot:encabezado>
-                <h3 class="tw:text-lg tw:font-bold tw:text-red-600" id="myModalLabel"><strong>¡¡¡AVISO IMPORTANTE!!!</strong></h3>
+                <h3 class="tw:text-base tw:font-semibold tw:text-red-600" id="myModalLabel"><strong>¡¡¡aviso importante!!!</strong></h3>
             </x-slot:encabezado>
             <x-panel.alerta tipo="error">
                 <span class="tw:font-semibold">Una vez iniciada la evaluación, no se podrá realizar ningún cambio.</span>

@@ -176,7 +176,7 @@
 		@if($es_tutor_reprobacion && $periodo_reprobacion_tutor && (int) $total_alumnos_reprobacion_tutor > 0)
 			<div class="tw:col-span-12" data-panel-aviso="tutor">
 				<div class="tw:rounded-2xl tw:border tw:border-amber-500 tw:bg-amber-50 tw:p-5 tw:md:p-6 tw:dark:border-amber-500/30 tw:dark:bg-amber-500/15">
-					<h3 class="tw:text-center tw:text-base tw:font-semibold tw:text-amber-700 tw:dark:text-amber-400">
+					<h3 class="tw:text-base tw:font-semibold tw:text-amber-700 tw:dark:text-amber-400">
 						Canalización por reprobación
 					</h3>
 					<p class="tw:mt-3 tw:text-center tw:text-sm tw:text-gray-700 tw:dark:text-gray-300">
@@ -190,7 +190,7 @@
 						<span data-panel-total-reprobacion>{{ isset($total_alumnos_reprobacion_tutor) ? $total_alumnos_reprobacion_tutor : 0 }}</span>
 					</p>
 					<div class="tw:mt-4 tw:text-center">
-						<a href="{{ url('/canalizacion-reprobacion-principal') }}" class="tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:rounded-lg tw:bg-amber-500 tw:px-5 tw:py-3.5 tw:text-sm tw:font-medium tw:text-white tw:shadow-theme-xs tw:transition tw:hover:bg-amber-600">
+						<a href="{{ url('/canalizacion-reprobacion-principal') }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base">
 							Canalizar estudiantes con reprobación
 						</a>
 					</div>
@@ -202,20 +202,20 @@
 		@if($palumno == true)
 			@if($estado_encuesta1 == 1 || $estado_encuesta2 == 1 || $estado_encuesta3 == 1 || $estado_encuesta4 == 1)
 				<div class="tw:col-span-12" data-panel-encuestas>
-					<div class="tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:p-5 tw:md:p-6 tw:dark:border-gray-800 tw:dark:bg-white/3">
-						<h3 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Encuestas de satisfacción al cliente</h3>
+					<div class="tw:p-5 tw:md:p-6 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+						<h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Encuestas de satisfacción al cliente</h3>
 						<div class="tw:mt-4 tw:flex tw:flex-col tw:items-center tw:gap-3 tw:sm:flex-row tw:sm:flex-wrap tw:sm:justify-center">
 							@if($estado_inscripcion == 1)
-								<a href="{{ url('/encuestas_satisfaccion/encuesta_incripcion/' ) }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:bg-brand-500 tw:px-5 tw:py-3.5 tw:text-sm tw:font-medium tw:text-white tw:shadow-theme-xs tw:transition tw:hover:bg-brand-600">Encuesta de Inscripción</a>
+								<a href="{{ url('/encuestas_satisfaccion/encuesta_incripcion/' ) }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base">Encuesta de Inscripción</a>
 							@endif
 							@if($estado_reinscripcion == 1)
-								<a href="{{ url('/encuestas_satisfaccion/encuesta_reincripcion/' ) }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:bg-brand-500 tw:px-5 tw:py-3.5 tw:text-sm tw:font-medium tw:text-white tw:shadow-theme-xs tw:transition tw:hover:bg-brand-600">Encuesta de Reinscripción</a>
+								<a href="{{ url('/encuestas_satisfaccion/encuesta_reincripcion/' ) }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base">Encuesta de Reinscripción</a>
 							@endif
 							@if($estado_servicio == 1)
-								<a href="{{ url('/encuestas_satisfaccion/encuesta_servicio_social/' ) }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:bg-brand-500 tw:px-5 tw:py-3.5 tw:text-sm tw:font-medium tw:text-white tw:shadow-theme-xs tw:transition tw:hover:bg-brand-600">Encuesta de Servicio Social</a>
+								<a href="{{ url('/encuestas_satisfaccion/encuesta_servicio_social/' ) }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base">Encuesta de Servicio Social</a>
 							@endif
 							@if($estado_residencia == 1)
-								<a href="{{ url('/encuestas_satisfaccion/encuesta_residencia/' ) }}" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:bg-brand-500 tw:px-5 tw:py-3.5 tw:text-sm tw:font-medium tw:text-white tw:shadow-theme-xs tw:transition tw:hover:bg-brand-600">Encuesta de Residencia Profesional</a>
+								<a href="{{ url('/encuestas_satisfaccion/encuesta_residencia/' ) }}" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-5 tw:py-3.5 tw:text-base">Encuesta de Residencia Profesional</a>
 							@endif
 						</div>
 					</div>
@@ -236,7 +236,7 @@
 				<div x-cloak x-show.important="abierto" x-transition.opacity class="tw:fixed tw:inset-0 tw:z-99999 tw:flex tw:items-center tw:justify-center tw:overflow-y-auto tw:p-5" role="dialog" aria-modal="true" aria-labelledby="panel-adeudo-titulo">
 					<div class="tw:fixed tw:inset-0 tw:h-full tw:w-full tw:bg-gray-400/50 tw:backdrop-blur-[32px]" @click="abierto = false"></div>
 					<div class="tw:relative tw:w-full tw:max-w-3xl tw:rounded-3xl tw:bg-white tw:p-6 tw:dark:bg-gray-900 tw:lg:p-8">
-						<h4 id="panel-adeudo-titulo" class="tw:text-center tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Alerta</h4>
+						<h4 id="panel-adeudo-titulo" class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Alerta</h4>
 						<p class="tw:mt-4 tw:text-sm tw:text-gray-700 tw:dark:text-gray-300"><strong>Contacta al o a los siguientes Departamentos o Jefaturas, porque cuentas con un adeudo (por ejemplo: préstamo de material o instrumentos, o un documento):</strong></p>
 						<div class="tw:mt-4 tw:flex tw:flex-col tw:gap-3">
 							@foreach($departamento_carrera as $departamento)
@@ -246,7 +246,7 @@
 							@endforeach
 						</div>
 						<div class="tw:mt-6 tw:flex tw:justify-end">
-							<button type="button" @click="abierto = false" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:border tw:border-gray-300 tw:bg-white tw:px-4 tw:py-2.5 tw:text-sm tw:font-medium tw:text-gray-700 tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:border-gray-700 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:hover:bg-white/3">Cerrar</button>
+							<button type="button" @click="abierto = false" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm">Cerrar</button>
 						</div>
 					</div>
 				</div>

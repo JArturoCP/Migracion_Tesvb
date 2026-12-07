@@ -4,7 +4,7 @@
 @section('content')
 
 <main class="tw-pantalla">
-    <x-panel.encabezado titulo="HORARIOS DOCENTES" />
+    <x-panel.encabezado titulo="Horarios docentes" />
 
     <x-panel.tarjeta class="tw:mx-auto tw:max-w-3xl" sin-relleno>
         <x-panel.tabla id="paginar_table">

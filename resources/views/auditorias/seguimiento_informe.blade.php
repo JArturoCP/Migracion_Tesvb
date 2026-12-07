@@ -24,8 +24,8 @@
 
                         @php $isFull=true; @endphp
 
-                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4 tw:text-center">
+                        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                                 Informe de la auditoría {{\Carbon\Carbon::parse($auditoria->fecha_i)->format('Y').'-'.$loop->iteration}}
                                 @if($auditoria->objetivo AND $auditoria->alcance AND $auditoria->criterio)
                                     <a href="#" data-id="{{$auditoria->id_auditoria}}" class="btn_export tw:float-right"  style="margin-left: 1.5em;" data-all="{{$auditoria}}"><span class="fa fa-print" data-toggle="tooltip" title="Imprimir informe de auditoria"></span></a>
@@ -38,8 +38,8 @@
                                 </div>
                                 <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                     <div class="tw:w-full tw:lg:w-full tw:text-center tw:px-2">
-                                        <h4>Norma de Referencia:</h4>
-                                        <h4>{{$auditoria->criterio}}</h4>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Norma de Referencia:</h4>
+                                        <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{$auditoria->criterio}}</h4>
                                     </div>
                                 </div>
 
@@ -101,12 +101,12 @@
 
                                 </div>
                                 <div class="tw:mb-4 tw:rounded-xl tw:border tw:p-4 tw:text-sm tw:border-sky-200 tw:bg-sky-50 tw:text-sky-800 tw:text-center">
-                                    <h4>Acciones Asignadas: <strong>{{ $asignados }}/{{ $totalRegistros }}</strong></h4>
+                                    <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Acciones Asignadas: <strong>{{ $asignados }}/{{ $totalRegistros }}</strong></h4>
                                 </div>
                                 {{---TABLA FORTALEZAS--}}
                                 <div>
-                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes">
+                                    <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                                         <thead>
                                         <tr>
                                             <th class="tw:lg:w-4/12 tw:text-center">
@@ -123,7 +123,7 @@
 
                                             <tr>
                                                 <td>
-                                                    <h5>{{($loop->index+1)}} <strong>{{$registro->punto_proceso}}</strong> {{$registro->resultado}}</h5>
+                                                    <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{($loop->index+1)}} <strong>{{$registro->punto_proceso}}</strong> {{$registro->resultado}}</h5>
 
                                                 </td>
 
@@ -147,8 +147,8 @@
 
                                     {{-- TABLA DE NO CONFORMIDADES --}}
                                     <div>
-                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes">
+                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                                             <thead>
                                             <tr>
                                                 <th class="tw:lg:w-4/12 tw:text-center">Reportes No Conformidades</th>
@@ -161,13 +161,13 @@
                                             @foreach($noConformidad as $registro)
                                                 <tr>
                                                     <td>
-                                                        <h5>{{ $loop->iteration }} <strong>{{ $registro->punto_proceso }}</strong> {{ $registro->resultado }}</h5>
+                                                        <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $loop->iteration }} <strong>{{ $registro->punto_proceso }}</strong> {{ $registro->resultado }}</h5>
                                                     </td>
                                                     <td>{{ $registro->nombre }}</td>
                                                     <td id="responsables-canalizados-{{ $registro->id_notas }}">
                                                         @if($registro->getResponsables($registro->id_notas)->count() > 0)
                                                             @foreach($registro->getResponsables($registro->id_notas) as $responsable)
-                                                                <h5>{{ $responsable->nombre }}</h5>
+                                                                <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $responsable->nombre }}</h5>
                                                             @endforeach
                                                         @else
                                                             @php $isFull = false; @endphp
@@ -184,7 +184,7 @@
                                                                         </option>
                                                                     @endforeach
                                                                 </select>
-                                                                <button type="button" class="agregar-responsable tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700" data-nota="{{ $registro->id_notas }}">
+                                                                <button type="button" class="agregar-responsable tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-nota="{{ $registro->id_notas }}">
                                                                     <span class="fa fa-check-circle" data-toggle="tooltip" title="Guardar Responsable"></span>
                                                                 </button>
                                                             </div>
@@ -200,8 +200,8 @@
 
                                     {{-- TABLA DE OPORTUNIDADES --}}
                                     <div>
-                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-bordes">
+                                        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas">
                                             <thead>
                                             <tr>
                                                 <th class="tw:lg:w-4/12 tw:text-center">Reportes Oportunidades de Mejora</th>
@@ -214,13 +214,13 @@
                                             @foreach($oportunidades as $registro)
                                                 <tr>
                                                     <td>
-                                                        <h5>{{ $loop->iteration }} <strong>{{ $registro->punto_proceso }}</strong> {{ $registro->resultado }}</h5>
+                                                        <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $loop->iteration }} <strong>{{ $registro->punto_proceso }}</strong> {{ $registro->resultado }}</h5>
                                                     </td>
                                                     <td>{{ $registro->nombre }}</td>
                                                     <td id="responsables-canalizados-{{ $registro->id_notas }}">
                                                         @if($registro->getResponsables($registro->id_notas)->count() > 0)
                                                             @foreach($registro->getResponsables($registro->id_notas) as $responsable)
-                                                                <h5>{{ $responsable->nombre }}</h5>
+                                                                <h5 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">{{ $responsable->nombre }}</h5>
                                                             @endforeach
                                                         @else
                                                             @php $isFull = false; @endphp
@@ -237,7 +237,7 @@
                                                                         </option>
                                                                     @endforeach
                                                                 </select>
-                                                                <button type="button" class="agregar-responsable tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:gap-1.5 tw:px-3 tw:py-1.5 tw:text-sm tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700" data-nota="{{ $registro->id_notas }}">
+                                                                <button type="button" class="agregar-responsable tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-nota="{{ $registro->id_notas }}">
                                                                     <span class="fa fa-check-circle" data-toggle="tooltip" title="Guardar Responsable"></span>
                                                                 </button>
                                                             </div>
@@ -281,7 +281,7 @@
                                 @if($auditoria->asignado)
                                 {{-- BOTÓN EDITAR --}}
                                 <div class="tw:mb-4">
-                                    <button class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="mostrarFormularioEdicion()">Editar fecha</button>
+                                    <button class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-amber-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-amber-600 tw:disabled:bg-amber-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" onclick="mostrarFormularioEdicion()">Editar fecha</button>
                                 </div>
 
                                 {{-- FORMULARIO DE EDICIÓN OCULTO --}}
@@ -318,7 +318,7 @@
     <x-panel.modal id="modal_export_programa" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="exampleModalLabel">
                 <div class="tw:px-6 tw:pt-6 tw:pr-14">
                     
-                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800" id="exampleModalLabel">Exportar programa de auditoría</h4>
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="exampleModalLabel">Exportar programa de auditoría</h4>
                 </div>
                 <div class="tw-modal-cuerpo">
                     <div class="persona-aprueba tw:mb-4">
@@ -342,8 +342,8 @@
                     </div>
                 </div>
                 <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
-                    <input type="button" class="btn-exportar tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Exportar"/>
+                    <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                    <input type="button" class="btn-exportar tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Exportar"/>
                 </div>
             
         
@@ -359,13 +359,7 @@
     </script>
     <style>
         .custom-input1 {
-            background-color: #f8f9fa;
-            border: 1px solid #ced4da;
-            border-radius: 10px;
-            padding: 10px;
-            font-size: 16px;
-            color: #6c757d;
-        }
+            padding: 10px}
 
         .btn-custom-success1 {
             background-color: #28a745;
@@ -380,8 +374,7 @@
         .text-center1 {
             max-width: 400px;
             margin: 0 auto;
-            padding: 20px;
-        }
+            padding: 20px}
     </style>
 
     <script>
@@ -530,7 +523,7 @@
 
                     nuevoResponsable.innerHTML = `
     <span>${nombreResponsable}</span>
-    <button type="button" class="eliminar-responsable tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:gap-1 tw:px-2 tw:py-1 tw:text-xs" data-id-nota="${idNota}" data-id-responsable="${idResponsable}">✖</button>
+    <button type="button" class="eliminar-responsable tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-red-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-red-700 tw:disabled:bg-red-300 tw:gap-1.5 tw:px-3 tw:py-2 tw:text-sm" data-id-nota="${idNota}" data-id-responsable="${idResponsable}"><i class="fa fa-times"></i></button>
 `;
 
 // Agregar al contenedor visible

@@ -33,9 +33,9 @@
             <span class="fa fa-chevron-right tw:text-[10px] tw:text-gray-400"></span>
             <span class="tw:text-gray-800 tw:dark:text-white/90">Hoja de trabajo</span>
         </nav>
-        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-            <div class="tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
-                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Hoja de trabajo</h3>
+        <div class="tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+            <div class="tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
+                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90">Hoja de trabajo</h3>
             </div>
             <div class="tw:p-5 tw:sm:p-6">
 
@@ -61,10 +61,10 @@
                     <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                         <div class="tw:w-full tw:lg:w-full tw:px-2">
                             <br>
-                            <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Reporte Agenda </h3>
+                            <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Reporte Agenda </h3>
                             <br>
-                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
-<table class="tw-tabla tw-tabla-rayas tw-tabla-bordes tw-tabla-compacta">
+                            <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+<table class="tw-tabla tw-tabla-rayas tw-tabla-compacta">
                                 <thead>
                                 <tr class="">
                                     <th class="tw:text-center" style="width:20px !important;">Criterio <br>de la norma</th>
@@ -128,10 +128,10 @@
                                     <td >
                                         <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                             <div class="tw:w-full tw:lg:w-1/12 tw:px-2">
-                                                <a href="#!" id="editarNueva" class="editar_nota tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="Nueva" data-toggle="tooltip" title="Agregar evento"><span class="fa fa-plus tw:float-right"></span></a>
+                                                <a href="#!" id="editarNueva" class="editar_nota tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="Nueva" data-toggle="tooltip" title="Agregar evento"><span class="fa fa-plus tw:float-right"></span></a>
                                             </div>
                                             <div class="tw:w-full tw:lg:w-1/12 tw:px-2">
-                                                <a href="#!" id="guardarNueva" class="guardar_nota tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="Nueva" data-toggle="tooltip" title="Guardar nota" style="display:none"><span class="fa fa-floppy-o tw:float-left"></span></a>
+                                                <a href="#!" id="guardarNueva" class="guardar_nota tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-green-600 tw:text-white tw:shadow-theme-xs tw:hover:bg-green-700 tw:disabled:bg-green-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-id="Nueva" data-toggle="tooltip" title="Guardar nota" style="display:none"><span class="fa fa-floppy-o tw:float-left"></span></a>
                                             </div>
                                         </div>
 
@@ -163,7 +163,7 @@
                             </div>
                         </div>
                         <br>
-                        <input type="submit" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:float-right tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Guardar"/>
+                        <input type="submit" class="tw:float-right tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Guardar"/>
                     </form>
                 @endif
             </div>

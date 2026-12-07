@@ -33,8 +33,8 @@
                 <span class="fa fa-chevron-right tw:text-[10px] tw:text-gray-400"></span>
                 <span class="tw:text-gray-800 tw:dark:text-white/90">Agenda del plan</span>
             </nav>
-            <div class="panel tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white">
-                <div class="panel-heading tw:rounded-t-2xl tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
+            <div class="panel tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                <div class="panel-heading tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                     @if($porcentaje>=100)
                         {{--<a href="{{url('auditorias/printPlan')}}/{{$auditoria->id_auditoria}}" class="pull-right tw:float-right"><span class="fa fa-print"></span></a>--}}
                         <a href="#" class="btn_export" data-id="{{$auditoria->id_auditoria}}"><span class="pull-right fa fa-download tw:float-right" data-toggle="tooltip" title="Exportar Programa">&nbsp</span></a>
@@ -42,7 +42,7 @@
                     @endif
                     @foreach($auditorias as $auditoria_n)
                         @if($auditoria_n->id_auditoria==$auditoria->id_auditoria)
-                            <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Agenda del plan {{\Carbon\Carbon::parse($auditoria_n->fecha_i)->format('Y')}}-{{$loop->iteration}}</h3>
+                            <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Agenda del plan {{\Carbon\Carbon::parse($auditoria_n->fecha_i)->format('Y')}}-{{$loop->iteration}}</h3>
                         @endif
                     @endforeach
                 </div>
@@ -65,15 +65,15 @@
                             <div class="tab-content">
                                 @foreach($fechas as $dia)
                                     <div class="tab-pane {{$dia==Session::get('dia')?'active':''}}"  id="{{$dia}}">
-                                        <div class="agenda-general panel panel-success tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:[&.panel-success]:border-green-300">
-                                            <div class="panel-heading tw:rounded-t-2xl tw:in-[.panel-success]:border-green-200 tw:in-[.panel-success]:bg-green-50 tw:in-[.panel-success]:text-green-800 tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4">
+                                        <div class="agenda-general panel panel-success tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                            <div class="panel-heading tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5">
                                                 @if($esLider)
                                                 <a href="#!" class="pull-right btn-add-agenda tw:float-right" data-fecha="{{$dia}}" data-toggle="tooltip" title="Agregar evento"><span class="fa fa-plus"></span></a>
                                                 @endif
-                                                <h3 class="tw:text-base tw:font-medium tw:text-gray-800 tw:text-center">Agenda del día {{\Carbon\Carbon::parse($dia)->locale('es')->translatedFormat('d-m-Y')}}</h3>
+                                                <h3 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90">Agenda del día {{\Carbon\Carbon::parse($dia)->locale('es')->translatedFormat('d-m-Y')}}</h3>
                                             </div>
-                                            <div class="tw:p-5 tw:sm:p-6">
-                                                <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:bg-white">
+                                            <div>
+                                                <div class="tw-tabla-contenedor tw:overflow-x-auto">
 <table class="tw-tabla tw-tabla-rayas tw-tabla-bordes tw-tabla-compacta">
                                                     <thead class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
                                                     <th class="tw:lg:w-1/12 tw:text-center">Hora de inicio</th>
@@ -218,10 +218,10 @@
                         <input type="text" name="id_auditoria" value="{{$auditoria->id_auditoria}}" hidden>
                         <input type="text" name="fecha" id="fecha_agenda" hidden>
                         <div class="" id="accordion" role="tablist" aria-multiselectable="true">
-                            <div class="panel panel-default procesos tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:[&.panel-success]:border-green-300">
-                                <div class="panel-heading tw:rounded-t-2xl tw:in-[.panel-success]:border-green-200 tw:in-[.panel-success]:bg-green-50 tw:in-[.panel-success]:text-green-800 tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingProcesos" data-toggle="collapse" data-parent="#accordion" href="#collapseProcesos" aria-expanded="false" aria-controls="collapseProcesos">
+                            <div class="panel panel-default procesos tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                <div class="panel-heading tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingProcesos" data-toggle="collapse" data-parent="#accordion" href="#collapseProcesos" aria-expanded="false" aria-controls="collapseProcesos">
                                     <strong class="pull-right procesos tw:float-right">0 Seleccionados</strong>
-                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button">
+                                    <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" role="button">
                                         Proceso(s) a auditar / Actividad
                                     </h4>
                                 </div>
@@ -263,10 +263,10 @@
                                 </div>
                             </div>
 
-                            <div class="panel panel-default areas tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:[&.panel-success]:border-green-300">
-                                <div class="panel-heading tw:rounded-t-2xl tw:in-[.panel-success]:border-green-200 tw:in-[.panel-success]:bg-green-50 tw:in-[.panel-success]:text-green-800 tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingArea" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <div class="panel panel-default areas tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                <div class="panel-heading tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingArea" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                     <strong class="pull-right areas tw:float-right"></strong>
-                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button">
+                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800 tw:dark:text-white/90" role="button">
                                         Área
                                     </h4>
                                 </div>
@@ -302,10 +302,10 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="panel panel-default responsables tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:[&.panel-success]:border-green-300">
-                                <div class="panel-heading tw:rounded-t-2xl tw:in-[.panel-success]:border-green-200 tw:in-[.panel-success]:bg-green-50 tw:in-[.panel-success]:text-green-800 tw:border-b tw:border-gray-100 tw:bg-gray-50 tw:px-5 tw:py-4" role="tab" id="headingThree" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <div class="panel panel-default responsables tw:mb-4 tw:rounded-2xl tw:border tw:border-gray-200 tw:bg-white tw:dark:border-gray-800 tw:dark:bg-white/[0.03]">
+                                <div class="panel-heading tw:border-b tw:border-gray-100 tw:dark:border-gray-800 tw:px-5 tw:py-4 tw:sm:px-6 tw:sm:py-5" role="tab" id="headingThree" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                     <strong class="pull-right responsables tw:float-right">0 Seleccionados</strong>
-                                    <h4 class="tw:text-base tw:font-medium tw:text-gray-800" role="button">
+                                    <h4 class="tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" role="button">
                                         Responsable
                                     </h4>
                                 </div>
@@ -369,8 +369,8 @@
                         <input type="text" name="responsable" id="responsable" hidden>
                     </div>
                     <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                        <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
-                        <input type="submit" class="guarda_evento hidden tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Agendar"/>
+                        <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                        <input type="submit" class="guarda_evento hidden tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Agendar"/>
                     </div>
                 
             </form>
@@ -388,7 +388,7 @@
     <x-panel.modal id="modal_export_programa" tamano="md" sin-relleno clase-cerrar="close" aria-labelledby="exampleModalLabel">
                 <div class="tw:px-6 tw:pt-6 tw:pr-14">
                     
-                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800" id="exampleModalLabel">Exportar programa de auditoría</h4>
+                    <h4 class="tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90" id="exampleModalLabel">Exportar programa de auditoría</h4>
                 </div>
                 <div class="tw-modal-cuerpo">
                     <div class="persona-aprueba tw:mb-4">
@@ -412,8 +412,8 @@
                     </div>
                 </div>
                 <div class="tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-3 tw:px-6 tw:pb-6">
-                    <button type="button" class="tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
-                    <input type="button" class="btn-exportar tw:inline-flex tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:disabled:opacity-60 tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Exportar"/>
+                    <button type="button" class="tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-white tw:text-gray-700 tw:ring-1 tw:ring-gray-300 tw:ring-inset tw:shadow-theme-xs tw:hover:bg-gray-50 tw:dark:bg-gray-800 tw:dark:text-gray-400 tw:dark:ring-gray-700 tw:dark:hover:bg-white/[0.03] tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" data-dismiss="modal">Cancelar</button>
+                    <input type="button" class="btn-exportar tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:font-medium tw:transition tw:disabled:cursor-not-allowed tw:bg-brand-500 tw:text-white tw:shadow-theme-xs tw:hover:bg-brand-600 tw:disabled:bg-brand-300 tw:gap-2 tw:px-4 tw:py-2.5 tw:text-sm" value="Exportar"/>
                 </div>
             
         

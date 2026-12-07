@@ -22,8 +22,8 @@
             'noveno' => 'Noveno', 'decimo' => 'Décimo', 'undecimo' => 'Undécimo', 'duodecimo' => 'Duodécimo',
         ];
         $semestre = $solicitud->semestre;
-        $clave = \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii(trim((string) $semestre)));
-        $campos[] = ['Semestre', $ordinales[$clave] ?? $semestre, false];
+        $claveSemestre = \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii(trim((string) $semestre)));
+        $campos[] = ['Semestre', $ordinales[$claveSemestre] ?? $semestre, false];
     }
 
     $campos[] = ['CURP', $estudiante->curp_al, $solicitud !== null];

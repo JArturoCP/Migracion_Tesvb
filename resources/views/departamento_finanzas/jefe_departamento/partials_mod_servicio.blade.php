@@ -41,7 +41,7 @@
             $precio_unitario_p= "$".number_format($precio_unitario_p, 2, '.', ',');
             ?>
             <div id="pesos_precio_mod">
-                <h2 class="tw:mb-4 tw:text-lg tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"> {{ $precio_unitario_p }}</h2>
+                <h2 class="tw:mb-4 tw:text-base tw:font-semibold tw:text-gray-800 tw:dark:text-white/90"> {{ $precio_unitario_p }}</h2>
             </div>
         </div>
     </div>

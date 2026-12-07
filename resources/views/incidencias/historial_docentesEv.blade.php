@@ -5,12 +5,14 @@
 <div class="tw-pantalla">
 
 <main class="tw:w-full tw:lg:w-full tw:px-2">
-        <x-panel.encabezado titulo="Historial de evidencias de conocimiento que no requiere autorización de jefe inmediato" :migas="['Incidencias' => null]" />
+        <x-panel.encabezado titulo="Historial de evidencias de conocimiento" :migas="['Incidencias' => null]" />
+        <p class="tw:-mt-4 tw:mb-6 tw:text-sm tw:text-gray-500 tw:dark:text-gray-400">Evidencias que enviaste y que no requieren autorización del jefe inmediato.</p>
 
   <div class="tw:-mx-2 tw:flex tw:flex-wrap tw:gap-y-4 tw:not-last:mb-4">
     <div class="tw:w-full tw:px-2">
-        <div class="tw-tabla-contenedor tw:mb-6 tw:overflow-x-auto tw:rounded-xl tw:border tw:border-gray-200 tw:dark:border-gray-800 tw:bg-white tw:dark:bg-white/[0.03]">
-<table id="tabla_historial_docentes" class="tw-tabla tw-tabla-bordes" align="center">
+        <x-panel.tarjeta titulo="Evidencias enviadas" sin-relleno class="tw:mb-6">
+            <div class="tw-tabla-contenedor tw:overflow-x-auto">
+<table id="tabla_historial_docentes" class="tw-tabla tw-tabla-rayas" align="center">
                 <thead >                                     
                     <th class="tw:text-center">No.</th> 
                     <th class="tw:text-center">Evidencia aplicada</th>
@@ -57,6 +59,7 @@
             <tbody>
         </table>
 </div>
+        </x-panel.tarjeta>
     </div>
   </div>
   <script type="text/javascript">

@@ -19,7 +19,7 @@
     ]
   },
   "resources/css/marco.css": {
-    "file": "assets/marco-6nxNJm8c.css",
+    "file": "assets/marco-BGxZBDaX.css",
     "src": "resources/css/marco.css",
     "isEntry": true,
     "name": "marco",
@@ -37,22 +37,22 @@
     ]
   },
   "resources/js/carga.js": {
-    "file": "assets/carga-DxFql66-.js",
+    "file": "assets/carga-DacKrB3j.js",
     "name": "carga",
     "src": "resources/js/carga.js",
     "isEntry": true
   },
   "resources/js/fechas.js": {
-    "file": "assets/fechas-D14RjBEC.js",
+    "file": "assets/fechas-BdyyHqe_.js",
     "name": "fechas",
     "src": "resources/js/fechas.js",
     "isEntry": true,
     "css": [
-      "assets/fechas-BMepuMQp.css"
+      "assets/fechas-D8n7xWkT.css"
     ]
   },
   "resources/js/panel.js": {
-    "file": "assets/panel-BDnV6AxP.js",
+    "file": "assets/panel-TrxXkgL9.js",
     "name": "panel",
     "src": "resources/js/panel.js",
     "isEntry": true,

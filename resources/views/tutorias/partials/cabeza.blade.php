@@ -38,6 +38,7 @@
 
     <!-- Notificaciones TESVB (reemplazo de alert/confirm/prompt) -->
     <link rel="stylesheet" href="{{ asset('css/sweetalert2.min.css') }}?v=11.26.25">
+    <link rel="stylesheet" href="{{ asset('css/tesvb-alertas.css') }}?v=1">
     <script src="{{ asset('js/sweetalert2.min.js') }}?v=11.26.25"></script>
     <script src="{{ asset('js/tesvb-notify.js') }}?v={{ filemtime(public_path('js/tesvb-notify.js')) }}"></script>
     <script src="{{ asset('js/tesvb-datatables.js') }}?v={{ filemtime(public_path('js/tesvb-datatables.js')) }}"></script>
