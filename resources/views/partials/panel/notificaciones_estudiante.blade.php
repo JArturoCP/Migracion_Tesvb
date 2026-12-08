@@ -22,22 +22,24 @@
     data-institucional="{{ $mostrarAvisoInstitucional ? 'si' : 'no' }}"
     data-consulta-inicial="{{ $consultaInicialNotificaciones ? 'si' : 'no' }}"
     x-data="campanaEstudiantil"
-    @load.window.once="programarConsultaInicial()"
+    @load.window.once="programarConsultaDiferida()"
     @click.outside="cerrar()"
     @keydown.escape.window="if (abierto) { $event.stopPropagation(); cerrar(true) }"
     @submit.capture.document="alSalir($event)"
-    @visibilitychange.document="alOcultar()"
-    @blur.window="iniciarContexto()"
-    @pagehide.window="iniciarContexto()"
+    @visibilitychange.document="document.hidden ? suspenderContexto() : programarConsultaDiferida()"
+    @blur.window="suspenderContexto()"
+    @focus.window="programarConsultaDiferida()"
+    @pagehide.window="suspenderContexto()"
     @pageshow.window="alRestaurar($event)">
     <button type="button" x-ref="campana" @click="alternar(); isApplicationMenuOpen = false"
         :aria-expanded="abierto.toString()" aria-expanded="false" aria-controls="panel-notificaciones-estudiante"
         :aria-label="etiquetaContador ? 'Notificaciones, ' + etiquetaContador : 'Notificaciones'" aria-label="Notificaciones"
+        :title="totalParcial && contadorVisible ? 'Disponibilidad parcial' : null"
         class="panel-avisos__boton tw:inline-flex tw:size-11 tw:items-center tw:justify-center tw:rounded-[10px] tw:border tw:border-gray-300 tw:text-gray-700 tw:hover:bg-gray-50 tw:dark:border-gray-700 tw:dark:text-gray-200 tw:dark:hover:bg-gray-800">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
         </svg>
-        <span x-ref="insignia" hidden x-cloak x-show.important="contadorVisible" x-text="total"
+        <span x-ref="insignia" hidden x-cloak x-show.important="contadorVisible" x-text="totalParcial ? total + '+' : total"
             class="panel-avisos__contador" aria-hidden="true"></span>
     </button>
 
@@ -62,7 +64,7 @@
             </div>
             <button type="button" x-show.important="estado === 'error'" @click="consultar(); $refs.cerrarOAcceder.focus()"
                 class="panel-avisos__accion">Reintentar</button>
-            <a href="{{ url('/home') }}" x-show.important="estado === 'sesion'" class="panel-avisos__accion">Volver al inicio</a>
+            <a href="{{ url('/home') }}" x-show.important="['sesion', 'sin_acceso'].includes(estado)" class="panel-avisos__accion">Volver al inicio</a>
 
             <ul x-show.important="avisos.length > 0" class="panel-avisos__lista" role="list">
                 <template x-for="aviso in avisos" :key="aviso.id">

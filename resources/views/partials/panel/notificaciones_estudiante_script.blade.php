@@ -3,24 +3,25 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('campanaEstudiantil', () => {
         let solicitud = null;
         let canal = null;
-        let consultaInicialPendiente = false;
-        let consultaInicialProgramada = null;
+        let consultaDiferida = false;
+        let consultaProgramada = null;
         const iconos = { institucional: 'conversacion', becas: 'medalla', carga_academica: 'formularios' };
 
         return {
             abierto: false,
             estado: 'inicial',
             total: null,
+            totalParcial: false,
             avisos: [],
 
             init() {
-                consultaInicialPendiente = this.$root.dataset.consultaInicial === 'si';
-                if (document.readyState === 'complete') this.programarConsultaInicial();
+                consultaDiferida = this.$root.dataset.consultaInicial === 'si';
+                this.programarConsultaDiferida();
 
                 try {
                     canal = new BroadcastChannel('tesvb-contexto-panel');
                     canal.onmessage = ({ data }) => {
-                        if (data === 'cerrar-sesion') this.iniciarContexto();
+                        if (data === 'cerrar-sesion') this.limpiarAlSalir();
                     };
                 } catch {
                     // La caducidad y la restauración siguen comprobándose en esta pestaña.
@@ -32,26 +33,22 @@ document.addEventListener('alpine:init', () => {
                 canal?.close();
             },
 
-            programarConsultaInicial() {
-                if (!consultaInicialPendiente || consultaInicialProgramada !== null) return;
+            programarConsultaDiferida() {
+                if (!consultaDiferida || consultaProgramada !== null || document.readyState !== 'complete') return;
 
-                consultaInicialProgramada = window.setTimeout(() => {
-                    if (document.hidden) {
-                        this.cancelarConsultaInicial();
-                        return;
-                    }
-                    this.consultar();
+                consultaProgramada = window.setTimeout(() => {
+                    consultaProgramada = null;
+                    if (!document.hidden && document.hasFocus()) this.consultar();
                 }, 0);
             },
 
-            cancelarConsultaInicial() {
-                consultaInicialPendiente = false;
-                window.clearTimeout(consultaInicialProgramada);
-                consultaInicialProgramada = null;
+            cancelarConsultaProgramada() {
+                window.clearTimeout(consultaProgramada);
+                consultaProgramada = null;
             },
 
             cancelar() {
-                this.cancelarConsultaInicial();
+                this.cancelarConsultaProgramada();
                 solicitud?.abort();
                 solicitud = null;
             },
@@ -59,6 +56,7 @@ document.addEventListener('alpine:init', () => {
             limpiar(estado = 'inicial') {
                 this.$refs.insignia.hidden = true;
                 this.total = null;
+                this.totalParcial = false;
                 this.avisos = [];
                 this.estado = estado;
             },
@@ -70,14 +68,21 @@ document.addEventListener('alpine:init', () => {
                 this.abierto = false;
             },
 
-            alRestaurar(evento) {
-                if (!evento.persisted) return;
+            suspenderContexto() {
+                consultaDiferida ||= solicitud !== null || this.total !== null;
                 this.iniciarContexto();
-                this.consultar();
             },
 
-            alOcultar() {
-                if (document.hidden) this.iniciarContexto();
+            alRestaurar(evento) {
+                if (!evento.persisted) return;
+                this.suspenderContexto();
+                consultaDiferida = true;
+                this.programarConsultaDiferida();
+            },
+
+            limpiarAlSalir() {
+                consultaDiferida = false;
+                this.iniciarContexto();
             },
 
             alSalir(evento) {
@@ -85,7 +90,7 @@ document.addEventListener('alpine:init', () => {
                 if (!(formulario instanceof HTMLFormElement) || formulario.method !== 'post'
                     || formulario.action !== this.$root.dataset.salir) return;
 
-                this.iniciarContexto();
+                this.limpiarAlSalir();
                 canal?.postMessage('cerrar-sesion');
             },
 
@@ -111,7 +116,8 @@ document.addEventListener('alpine:init', () => {
             },
 
             async consultar() {
-                this.cancelarConsultaInicial();
+                consultaDiferida = false;
+                this.cancelarConsultaProgramada();
                 if (solicitud !== null) return;
 
                 const actual = new AbortController();
@@ -129,7 +135,7 @@ document.addEventListener('alpine:init', () => {
                     });
                     if (solicitud !== actual) return;
                     if (respuesta.status === 401 || respuesta.status === 403) {
-                        this.limpiar('sesion');
+                        this.limpiar(respuesta.status === 401 ? 'sesion' : 'sin_acceso');
                         if (respuesta.status === 401) window.location.replace(this.$root.dataset.login);
                         return;
                     }
@@ -174,6 +180,7 @@ document.addEventListener('alpine:init', () => {
                     }
                     this.total = lista.length;
                     this.estado = datos.estado;
+                    this.totalParcial = datos.estado === 'parcial';
                     this.$refs.insignia.hidden = !this.contadorVisible;
                     // Una revalidación en segundo plano no deja mensajes ocultos en el DOM.
                     this.avisos = this.abierto ? lista : [];
@@ -196,6 +203,9 @@ document.addEventListener('alpine:init', () => {
 
             get etiquetaContador() {
                 if (!this.contadorVisible) return '';
+                if (this.totalParcial) {
+                    return this.total === 1 ? '1 aviso vigente disponible' : this.total + ' avisos vigentes disponibles';
+                }
                 return this.total === 1 ? '1 aviso vigente' : this.total + ' avisos vigentes';
             },
 
@@ -204,6 +214,7 @@ document.addEventListener('alpine:init', () => {
                 if (this.estado === 'parcial') return 'Algunos avisos no están disponibles en este momento.';
                 if (this.estado === 'error') return 'No fue posible consultar tus avisos.';
                 if (this.estado === 'sesion') return 'La sesión cambió. Vuelve al inicio para consultar tus avisos.';
+                if (this.estado === 'sin_acceso') return 'Esta sesión no tiene acceso a los avisos estudiantiles.';
                 if (this.estado === 'disponible' && this.total === 0) return 'No tienes avisos vigentes.';
                 return '';
             },

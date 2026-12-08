@@ -75,6 +75,7 @@ $head .= '<link rel="stylesheet" href="/build/'.$manifest['resources/css/marco.c
 $head .= '<script type="module" src="/build/'.$manifest['resources/js/panel.js']['file'].'"></script>';
 $head .= view('layouts.tipografia')->render();
 $tema = view('partials.panel.tema_estudiantil', ['colorVistaPrevia' => '#28734b'])->render();
+file_put_contents($directorio.'/4b2-colores.json', json_encode(array_column(config('tesvb_themes.careers'), 'primary'), JSON_THROW_ON_ERROR));
 
 foreach (['a' => 11, 'b' => 12] as $letra => $id) {
     $actor = (new \App\User())->forceFill(['id' => $id, 'tipo_usuario' => 1, 'name' => 'Estudiante de prueba']);

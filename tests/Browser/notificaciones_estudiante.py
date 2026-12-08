@@ -42,7 +42,7 @@ def aviso(n=1, titulo="Carga académica autorizada", mensaje="Consulta tu carga 
 def respuesta(avisos, estado="disponible", cuenta="A"):
     return dict(ambito=scope[cuenta], estado=estado, total_vigentes=len(avisos), avisos=avisos)
 
-def preparar(page, usuario="A", oscura=False, inicial=None):
+def preparar(page, usuario="A", oscura=False, inicial=None, color=None):
     state = {"calls": 0, "status": 200, "payload": inicial or respuesta([]), "intercept": True}
     page.on("pageerror", lambda error: state.setdefault("errors", []).append(str(error)))
 
@@ -58,6 +58,8 @@ def preparar(page, usuario="A", oscura=False, inicial=None):
             return route.fulfill(content_type="text/html; charset=utf-8", body="<h1>Inicio de sesión de prueba</h1>")
         if url.path == "/":
             html = names[usuario].read_text(encoding="utf-8")
+            if color is not None:
+                html = html.replace("--tema-visual-color: #28734b", f"--tema-visual-color: {color}")
             if oscura:
                 html = html.replace('class="tw-modulo"', 'class="tw-modulo dark tw:bg-gray-900"')
             return route.fulfill(content_type="text/html; charset=utf-8", body=html)
@@ -97,10 +99,13 @@ def comprobar_contraste(page):
             return .2126*r+.7152*g+.0722*b;
         };
         const fondo = luma(getComputedStyle(document.querySelector('.panel-avisos__panel')).backgroundColor);
-        return ['.panel-avisos__mensaje','.panel-avisos__accion[href]'].map(sel => {
+        const contrastePanel = ['.panel-avisos__mensaje','.panel-avisos__accion[href]'].map(sel => {
             const frente = luma(getComputedStyle(document.querySelector(sel)).color);
             return (Math.max(fondo,frente)+.05)/(Math.min(fondo,frente)+.05);
         });
+        const insignia = getComputedStyle(document.querySelector('.panel-avisos__contador'));
+        const frenteInsignia = luma(insignia.color), fondoInsignia = luma(insignia.backgroundColor);
+        return [...contrastePanel, (Math.max(frenteInsignia,fondoInsignia)+.05)/(Math.min(frenteInsignia,fondoInsignia)+.05)];
     }""")
     assert min(contraste) >= 4.5, contraste
     assert page.locator(".panel-avisos__contenido").evaluate(
@@ -166,7 +171,9 @@ with sync_playwright() as playwright:
         expect(panel(page)).to_contain_text("Algunos avisos no están disponibles en este momento")
         expect(panel(page)).to_contain_text("Carga académica autorizada")
         expect(insignia(page)).to_be_visible()
-        expect(insignia(page)).to_have_text("1")
+        expect(insignia(page)).to_have_text("1+")
+        expect(campana(page)).to_have_accessible_name("Notificaciones, 1 aviso vigente disponible")
+        expect(campana(page)).to_have_attribute("title", "Disponibilidad parcial")
         page.keyboard.press("Escape")
         datos["payload"] = respuesta([], "parcial")
         abrir(page)
@@ -206,7 +213,8 @@ with sync_playwright() as playwright:
         datos["status"] = 403
         page.keyboard.press("Escape")
         abrir(page)
-        expect(panel(page)).to_contain_text("La sesión cambió")
+        expect(panel(page)).to_contain_text("Esta sesión no tiene acceso")
+        expect(insignia(page)).to_be_hidden()
         page.keyboard.press("Escape")
         datos["status"] = 401
         with page.expect_navigation():
@@ -255,6 +263,39 @@ with sync_playwright() as playwright:
         expect(insignia(pendiente)).to_have_text("2")
         expect(panel(pendiente)).to_contain_text("Segundo aviso de prueba")
         assert pendiente.evaluate("entregas.length === 1")
+
+        pendiente.evaluate("""() => {
+            Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+            window.dispatchEvent(new Event('blur'));
+            document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        expect(panel(pendiente)).to_be_hidden()
+        expect(insignia(pendiente)).to_be_hidden()
+        expect(panel(pendiente).locator("li")).to_have_count(0)
+        assert pendiente.evaluate("entregas.length === 1")
+        pendiente.evaluate("""() => {
+            delete document.hidden;
+            document.dispatchEvent(new Event('visibilitychange'));
+            window.dispatchEvent(new Event('focus'));
+            window.dispatchEvent(new Event('focus'));
+        }""")
+        pendiente.wait_for_function("entregas.length === 2")
+        expect(insignia(pendiente)).to_be_hidden()
+        pendiente.evaluate("(datos) => entregas[1].resolve({ ok:true, status:200, json:async()=>datos })",
+                           respuesta([aviso(titulo="Aviso revalidado")]))
+        expect(insignia(pendiente)).to_have_text("1")
+        expect(panel(pendiente).locator("li")).to_have_count(0)
+        assert pendiente.evaluate("entregas.length === 2")
+        pendiente.evaluate("""() => {
+            window.dispatchEvent(new Event('blur'));
+            window.dispatchEvent(new Event('focus'));
+        }""")
+        pendiente.wait_for_function("entregas.length === 3")
+        pendiente.evaluate("(datos) => entregas[2].resolve({ ok:true, status:200, json:async()=>datos })",
+                           respuesta([aviso(titulo="Otra cuenta")], cuenta="B"))
+        expect(insignia(pendiente)).to_be_hidden()
+        expect(campana(pendiente)).to_have_accessible_name("Notificaciones")
+        expect(panel(pendiente).locator("li")).to_have_count(0)
         pendiente.close()
 
         # Simula una entrega tardía que ignora .abort() para verificar la protección por orden.
@@ -316,10 +357,22 @@ with sync_playwright() as playwright:
         expect(panel(mov).get_by_role("link").first).to_be_visible()
         assert mov.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
         mov.close()
+        colores = json.loads((work / "4b2-colores.json").read_text(encoding="utf-8"))
+        assert len(colores) == 10
+        for oscuro in (False, True):
+            for color in colores:
+                tema = ctx.new_page()
+                preparar(tema, oscura=oscuro, inicial=respuesta([aviso()]), color=color)
+                tema.goto(origin, wait_until="domcontentloaded")
+                abrir(tema)
+                expect(insignia(tema)).to_be_visible()
+                comprobar_contraste(tema)
+                tema.close()
         ctx.close()
 
         if opciones.comparar_con:
-            for tema, ancho in (("claro", 1280), ("oscuro", 320)):
+            for tema, ancho in (("claro", 1280), ("oscuro", 1280), ("claro", 320), ("oscuro", 320)):
+                pantalla = "escritorio" if ancho == 1280 else "movil"
                 for etapa, usuario in (("antes", "anterior"), ("despues", "consulta-inicial")):
                     for cantidad in (0, 1, 3):
                         caso = browser.new_page(viewport={"width": ancho, "height": 650})
@@ -328,8 +381,8 @@ with sync_playwright() as playwright:
                         caso.goto(origin, wait_until="networkidle")
                         if etapa == "despues" and cantidad == 3:
                             expect(insignia(caso)).to_be_visible()
-                            caso.screenshot(path=str(work / f"consulta-inicial-{tema}.png"),
-                                            clip={"x": max(0, ancho - 460), "y": 0, "width": min(460, ancho), "height": 144})
+                            caso.screenshot(path=str(work / f"consulta-inicial-{pantalla}-{tema}.png"),
+                                            clip={"x": 0, "y": 0, "width": ancho, "height": 144})
                         abrir(caso)
                         expect(panel(caso).locator("li")).to_have_count(cantidad)
                         if cantidad == 0:
@@ -342,8 +395,8 @@ with sync_playwright() as playwright:
                         else:
                             expect(insignia(caso)).to_be_visible()
                             expect(insignia(caso)).to_have_text(str(cantidad))
-                        caso.screenshot(path=str(work / f"{etapa}-{tema}-{cantidad}.png"),
-                                        clip={"x": max(0, ancho - 460), "y": 0, "width": min(460, ancho), "height": 520})
+                        caso.screenshot(path=str(work / f"{etapa}-{pantalla}-{tema}-{cantidad}.png"),
+                                        clip={"x": 0, "y": 0, "width": ancho, "height": 560})
                         caso.close()
     finally:
         browser.close()
