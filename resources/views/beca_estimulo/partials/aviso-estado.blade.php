@@ -14,10 +14,6 @@
     <x-panel.alerta tipo="exito" titulo="Estímulo económico autorizado" data-aviso-beca="exito"
         id="beca-autorizada" tabindex="-1">
         <p>{{ $mensajeAutorizacion }}</p>
-        @if ($mostrarImpresion)
-            <x-panel.boton :href="url('/beca_estimulo/academico_solicitud/'.$registro_estado->id_autorizar)"
-                variante="secundario" target="_blank" rel="noopener" class="beca-aviso-accion">Imprimir solicitud</x-panel.boton>
-        @endif
     </x-panel.alerta>
 
     @if ($mostrarFelicitacion)

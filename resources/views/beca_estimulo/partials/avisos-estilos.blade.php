@@ -62,12 +62,6 @@
         margin-top: 4px;
     }
 
-    .beca-aviso-accion {
-        margin-top: 12px;
-        min-height: 44px;
-        white-space: normal;
-    }
-
     .beca-felicitacion {
         font-family: inherit;
         border-radius: 16px;

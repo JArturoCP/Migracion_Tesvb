@@ -92,8 +92,12 @@ test('la sesión de alumno muestra exclusivamente su estado y ofrece el formular
     solicitudDeBecas(501, 101, 5);
     solicitudDeBecas(502, 102, 4);
 
-    $this->get('/beca_estimulo')->assertOk()->assertSee('Imprimir solicitud')
-        ->assertSee('/beca_estimulo/academico_solicitud/501')->assertDontSee('/beca_estimulo/academico_solicitud/502');
+    $this->get('/beca_estimulo')->assertOk()
+        ->assertSee('Estímulo económico autorizado')
+        ->assertSee('Tu solicitud de estímulo económico del 100 % ha sido autorizada.')
+        ->assertDontSee('Tu solicitud fue rechazada')
+        ->assertDontSee('Imprimir solicitud')
+        ->assertDontSee('/beca_estimulo/academico_solicitud/');
     $this->actingAs(actorDeBecas(12, 1))->get('/beca_estimulo')
         ->assertOk()->assertSee('Tu solicitud fue rechazada')->assertDontSee('Imprimir solicitud');
 });

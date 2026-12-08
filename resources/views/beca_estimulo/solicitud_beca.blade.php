@@ -183,7 +183,7 @@
 
             @else
                 @include('beca_estimulo.partials.ficha-estudiante', ['estudiante' => $datosalumno[0], 'solicitud' => $registro_estado])
-                @include('beca_estimulo.partials.aviso-estado', ['mostrarImpresion' => true])
+                @include('beca_estimulo.partials.aviso-estado')
 
             @endif
 
