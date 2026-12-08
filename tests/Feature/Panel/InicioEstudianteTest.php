@@ -72,11 +72,16 @@ final class InicioEstudianteTest extends TestCase
             ->assertSee('AGO-DIC 2026')
             ->assertSee($huron)
             ->assertSee('Semestre de prueba')
-            ->assertSee('Mi progreso académico')
-            ->assertSeeText('260 créditos requeridos')
-            ->assertSeeText('5 de 5 acreditados')
-            ->assertSee('Avance por verificar')
-            ->assertSee('No hay notificaciones para mostrar.')
+            ->assertSeeInOrder([
+                'id="estudiante-saludo"',
+                'id="estudiante-accesos"',
+                'id="estudiante-novedades"',
+                'id="estudiante-academico"',
+            ], false)
+            ->assertSeeText('5 acreditados')
+            ->assertSeeText('No se pudo consultar la retícula.')
+            ->assertSeeText('MENSAJE GLOBAL DE PRUEBA')
+            ->assertSee('data-panel-metrica="complementarias"', false)
             ->assertSee('href="'.route('checar_carga.index').'"', false)
             ->assertSee('href="'.route('alumno.horario').'"', false)
             ->assertSee('href="'.url('/calificaciones').'"', false)
@@ -112,15 +117,15 @@ final class InicioEstudianteTest extends TestCase
             ->assertSee('Ingeniería Electrónica')
             ->assertSee($estado)
             ->assertDontSee('ingenieria-electrica.webp')
-            ->assertDontSeeText('5 de 5 acreditados');
+            ->assertDontSeeText('5 acreditados');
     }
 
     public static function acreditaciones(): array
     {
         return [
             'sin registro' => [[], 'Sin acreditación registrada'],
-            'valor no reconocido' => [[['Cal actividades complementarias 1', 'CLV-001']], 'Acreditación por verificar'],
-            'duplicada' => [[['ACA', 'ACC-0001'], ['ACA', 'ACC-0001']], 'Acreditación por verificar'],
+            'valor no reconocido' => [[['Cal actividades complementarias 1', 'CLV-001']], 'La acreditación complementaria requiere validación.'],
+            'duplicada' => [[['ACA', 'ACC-0001'], ['ACA', 'ACC-0001']], 'La acreditación complementaria requiere validación.'],
         ];
     }
 
@@ -164,6 +169,41 @@ final class InicioEstudianteTest extends TestCase
     public static function vinculosInvalidos(): array
     {
         return [[false], [true]];
+    }
+
+    public function test_respeta_el_contexto_academico_y_los_accesos_del_composer(): void
+    {
+        $usuario = EscenariosPanel::preparar('alumno', ['ver_eva' => true]);
+        $usuario->tipo_usuario = 1;
+        $this->actingAs($usuario);
+
+        $this->get('/inicio')
+            ->assertOk()
+            ->assertDontSee('href="'.url('/alumno/academico/cal').'" data-panel-acceso', false)
+            ->assertSeeText('Promedio general acumulado')
+            ->assertSeeText('Mi progreso académico')
+            ->assertDontSeeText('Otros módulos')
+            ->assertSee('href="'.url('/evaluacion_alumno').'" data-panel-acceso', false)
+            ->assertDontSee('href="'.url('/ingles').'" data-panel-acceso', false)
+            ->assertDontSee('href="'.url('/consulta_actividades').'" data-panel-acceso', false)
+            ->assertSeeInOrder(['id="estudiante-resumen"', 'id="estudiante-agenda"', 'id="estudiante-tutor"'], false)
+            ->assertDontSee('Avance de calificaciones')
+            ->assertDontSee('Mis clases de hoy');
+
+        session()->forget('ver_eva');
+        session(['usuario_alumno' => 0]);
+        $respuesta = $this->get('/inicio')
+            ->assertOk()
+            ->assertSee('Los datos del periodo no están disponibles.')
+            ->assertDontSee('href="'.url('/evaluacion_alumno').'" data-panel-acceso', false);
+
+        $documento = new \DOMDocument;
+        @$documento->loadHTML($respuesta->getContent());
+        $xpath = new \DOMXPath($documento);
+        $tarjetas = '//*[@aria-labelledby="estudiante-accesos"]/ul/li';
+        self::assertSame(4, $xpath->query($tarjetas)->length);
+        self::assertSame(3, $xpath->query($tarjetas.'/div[contains(@class, "td-access--unavailable")]')->length);
+        self::assertSame(route('alumno.horario'), $xpath->evaluate('string(('.$tarjetas.'/a)[1]/@href)'));
     }
 
     #[DataProvider('otrosPerfiles')]

@@ -2,6 +2,7 @@
 
 namespace App\Services\Panel;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -52,10 +53,10 @@ final class DatosAlumno
             $periodoHorario = DB::table('gnral_periodos')
                 ->whereDate('fecha_inicio', '<=', $hoy)->whereDate('fecha_termino', '>=', $hoy)
                 ->orderByDesc('fecha_inicio')->orderByDesc('id_periodo')
-                ->first(['id_periodo', 'periodo']);
+                ->first(['id_periodo', 'periodo', 'fecha_inicio', 'fecha_termino']);
 
             return Cache::remember(
-                'panel:alumno:' . $idAlumno . ':periodo:' . $idPeriodo . ':horario:' . ($periodoHorario->id_periodo ?? 0),
+                'panel:alumno:fase2:' . $idAlumno . ':periodo:' . $idPeriodo . ':horario:' . ($periodoHorario->id_periodo ?? 0),
                 now()->addMinutes(self::MINUTOS_CACHE),
                 fn () => (new self($idAlumno, $idCarrera, $idPeriodo, $periodoHorario))->calcular()
             );
@@ -71,19 +72,52 @@ final class DatosAlumno
 
     private function calcular(): array
     {
-        $materias = $this->idPeriodo > 0 ? $this->materias() : [];
+        $materias = [];
+        $periodo = null;
+        $academicoDisponible = false;
+        $tutor = null;
+        $tutorDisponible = false;
+        if ($this->idPeriodo > 0) {
+            try {
+                $registroPeriodo = DB::table('gnral_periodos')->where('id_periodo', $this->idPeriodo)->first(['periodo']);
+                $periodo = $registroPeriodo->periodo ?? null;
+                if ($registroPeriodo !== null) {
+                    $materias = $this->materias();
+                    $academicoDisponible = true;
+                }
+            } catch (QueryException) {
+                Log::warning('Panel alumno: la consulta del resumen académico falló.');
+            }
+            try {
+                if (isset($registroPeriodo)) {
+                    $tutor = $this->tutor();
+                    $tutorDisponible = true;
+                }
+            } catch (QueryException) {
+                Log::warning('Panel alumno: la consulta del tutor falló.');
+            }
+        }
+        try {
+            $horario = $this->horario();
+        } catch (QueryException) {
+            Log::warning('Panel alumno: la consulta del horario falló.');
+            $horario = ['estado' => 'consulta', 'periodo' => $this->periodoHorario->periodo ?? null, 'clases' => [], 'por_dia' => []];
+        }
 
         $conCalificaciones = array_values(array_filter($materias, fn ($m) => $m['promedio'] !== null));
         $unidades = array_sum(array_column($materias, 'unidades'));
         $calificadas = array_sum(array_column($materias, 'calificadas'));
         $reprobadas = array_sum(array_column($materias, 'reprobadas'));
+        $porVerificar = collect($materias)->contains('calificaciones_por_verificar', true);
 
         return [
-            'periodo' => $this->idPeriodo > 0 ? DB::table('gnral_periodos')->where('id_periodo', $this->idPeriodo)->value('periodo') : null,
+            'periodo' => $periodo,
+            'academico_disponible' => $academicoDisponible,
+            'calificaciones_por_verificar' => $porVerificar,
             'materias' => $materias,
             'creditos' => array_sum(array_column($materias, 'creditos')),
             // Promedio de las materias que ya tienen calificaciones (las que no tienen ninguna no cuentan como 0).
-            'promedio' => count($conCalificaciones) > 0
+            'promedio' => ! $porVerificar && count($conCalificaciones) > 0
                 ? round(array_sum(array_column($conCalificaciones, 'promedio')) / count($conCalificaciones), 1)
                 : null,
             'unidades' => [
@@ -93,8 +127,9 @@ final class DatosAlumno
                 'reprobadas' => $reprobadas,
                 'porcentaje' => $unidades > 0 ? round(min($calificadas, $unidades) * 100 / $unidades, 1) : null,
             ],
-            'tutor' => $this->idPeriodo > 0 ? $this->tutor() : null,
-            'horario' => $this->horario(),
+            'tutor' => $tutor,
+            'tutor_disponible' => $tutorDisponible,
+            'horario' => $horario,
         ];
     }
 
@@ -113,6 +148,7 @@ final class DatosAlumno
             ->where('ca.id_status_materia', 1)
             ->whereIn('v.estado_validacion', [2, 8, 9])
             ->whereNotIn('ca.id_materia', self::MATERIAS_ESPECIALES)
+            ->distinct()
             ->orderBy('m.nombre')
             ->get(['ca.id_carga_academica', 'ca.id_materia', 'm.nombre', 'm.unidades', 'm.creditos', 'tc.nombre_curso', 'g.grupo']);
 
@@ -128,27 +164,44 @@ final class DatosAlumno
             ->groupBy('id_carga_academica');
 
         $servicioSocial = $cargas->contains('id_materia', self::MATERIA_SERVICIO_SOCIAL)
-            ? DB::table('cal_servicio_social')->where('id_alumno', $this->idAlumno)->value('calificacion')
-            : null;
+            ? DB::table('cal_servicio_social')->where('id_alumno', $this->idAlumno)->limit(2)->pluck('calificacion')
+            : collect();
 
         $materias = [];
         foreach ($cargas as $carga) {
             $lista = $calificaciones->get($carga->id_carga_academica, collect());
-            $porUnidad = [];
+            $porVerificar = false;
+            $porOrdinal = [];
             foreach ($lista as $c) {
-                if (preg_match('/^U([1-9][0-9]*)$/i', trim((string) $c->abreviacion), $p) && (int) $p[1] <= (int) $carga->unidades) {
-                    $porUnidad[(int) $p[1]] = $c->calificacion === null ? null : (int) $c->calificacion;
+                if (! preg_match('/^U([1-9][0-9]*)$/i', trim((string) $c->abreviacion), $p) || (int) $p[1] > (int) $carga->unidades) {
+                    $porVerificar = true;
+
+                    continue;
                 }
+                $porOrdinal[(int) $p[1]][] = $c->calificacion;
             }
-            $reprobadas = $lista->filter(fn ($c) => $c->calificacion !== null && (int) $c->calificacion < 70)->count();
-            $calificadas = $lista->count();
+
+            $porUnidad = [];
+            foreach ($porOrdinal as $ordinal => $valores) {
+                $valor = self::calificacionValida($valores[0]);
+                if (count($valores) !== 1 || $valor === null) {
+                    $porVerificar = true;
+
+                    continue;
+                }
+                $porUnidad[$ordinal] = $valor;
+            }
+            $calificadas = count($porUnidad);
+            $reprobadas = count(array_filter($porUnidad, fn ($calificacion) => $calificacion < 70));
 
             if ((int) $carga->id_materia === self::MATERIA_SERVICIO_SOCIAL) {
-                $promedio = $servicioSocial === null ? null : (int) $servicioSocial;
-            } elseif ($calificadas === 0) {
-                $promedio = null; // la pantalla muestra 0; aquí "sin calificaciones" para no confundirlo con un 0 real
+                $promedio = $servicioSocial->count() === 1 ? self::calificacionValida($servicioSocial->first()) : null;
+                $porVerificar = $porVerificar || ($servicioSocial->isNotEmpty() && $promedio === null);
+            } elseif ($porVerificar || $calificadas === 0) {
+                $promedio = null;
             } else {
-                $promedio = $reprobadas > 0 ? 0 : (int) round($lista->sum(fn ($c) => (int) $c->calificacion >= 70 ? (int) $c->calificacion : 0) / $calificadas);
+                // Misma fórmula que Calificaciones para evaluaciones válidas no duplicadas.
+                $promedio = $reprobadas > 0 ? 0 : (int) round(array_sum($porUnidad) / $calificadas);
             }
 
             $materias[] = [
@@ -161,10 +214,20 @@ final class DatosAlumno
                 'reprobadas' => $reprobadas,
                 'promedio' => $promedio,
                 'por_unidad' => $porUnidad,
+                'calificaciones_por_verificar' => $porVerificar,
             ];
         }
 
         return $materias;
+    }
+
+    private static function calificacionValida(mixed $valor): ?int
+    {
+        if ((! is_int($valor) && ! is_string($valor)) || ! preg_match('/\A[0-9]{1,3}\z/', (string) $valor)) {
+            return null;
+        }
+
+        return (int) $valor <= 100 ? (int) $valor : null;
     }
 
     /** Tutor del alumno en el periodo (regla de Tutorias_inicioController@index). */
@@ -188,7 +251,7 @@ final class DatosAlumno
     /** Clases de la semana en el periodo vigente (regla de HorarioEstudianteController@index), ya agregadas. */
     private function horario(): array
     {
-        $vacio = ['periodo' => $this->periodoHorario->periodo ?? null, 'clases' => [], 'por_dia' => []];
+        $vacio = ['estado' => 'periodo', 'periodo' => null, 'clases' => [], 'por_dia' => []];
         if ($this->periodoHorario === null) {
             return $vacio;
         }
@@ -202,6 +265,7 @@ final class DatosAlumno
             ->join('gnral_horarios as h', 'h.id_horario_profesor', '=', 'hp.id_horario_profesor')
             ->join('gnral_periodo_carreras as pc', 'pc.id_periodo_carrera', '=', 'h.id_periodo_carrera')
             ->join('gnral_materias as m', 'm.id_materia', '=', 'c.id_materia')
+            ->join('gnral_personales as p', 'p.id_personal', '=', 'h.id_personal')
             ->join('hrs_rhps as rh', 'rh.id_hrs_profesor', '=', 'hp.id_hrs_profesor')
             ->join('hrs_semanas as s', 's.id_semana', '=', 'rh.id_semana')
             ->leftJoin('hrs_aulas as a', 'a.id_aula', '=', 'rh.id_aula')
@@ -211,20 +275,33 @@ final class DatosAlumno
             ->where('pc.id_carrera', $this->idCarrera)
             ->distinct()
             ->orderBy('s.hora')
-            ->get(['c.id_materia', 'm.nombre as materia', 's.dia', 's.hora', 'a.nombre as aula']);
+            ->get(['c.id_materia', 'c.grupo as id_grupo', 'hp.id_hrs_profesor as id_asignacion',
+                'h.id_personal as id_docente', 'h.aprobado', 'rh.id_aula', 'm.nombre as materia', 's.dia', 's.hora', 'a.nombre as aula']);
 
         $lista = [];
         $porDia = array_fill_keys(array_slice(self::DIAS, 0, 6), 0);
         foreach ($clases as $c) {
             $dia = strtr(mb_strtoupper(trim((string) $c->dia), 'UTF-8'), ['MIERCOLES' => 'MIÉRCOLES', 'SABADO' => 'SÁBADO']);
-            $lista[] = ['dia' => $dia, 'hora' => (string) $c->hora, 'materia' => (string) $c->materia, 'aula' => $c->aula !== null ? (string) $c->aula : null];
+            $lista[] = [
+                'dia' => $dia, 'hora' => (string) $c->hora, 'materia' => (string) $c->materia, 'aula' => $c->aula,
+                'id_materia' => $c->id_materia, 'id_grupo' => $c->id_grupo, 'id_asignacion' => $c->id_asignacion,
+                'id_docente' => $c->id_docente, 'id_aula' => $c->id_aula, 'aprobado' => (string) $c->aprobado === '1',
+            ];
             $porDia[$dia] = ($porDia[$dia] ?? 0) + 1;
         }
         if (($porDia['SÁBADO'] ?? 0) === 0) {
             unset($porDia['SÁBADO']);
         }
 
-        return ['periodo' => $this->periodoHorario->periodo, 'clases' => $lista, 'por_dia' => $porDia];
+        return [
+            'estado' => 'disponible',
+            'id_periodo' => $idPeriodo,
+            'periodo' => $this->periodoHorario->periodo,
+            'inicio' => $this->periodoHorario->fecha_inicio,
+            'termino' => $this->periodoHorario->fecha_termino,
+            'clases' => $lista,
+            'por_dia' => $porDia,
+        ];
     }
 
     /** Nombre del día de hoy (zona del TESVB) con el formato de hrs_semanas.dia. */

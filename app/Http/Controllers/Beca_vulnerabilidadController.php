@@ -2,45 +2,47 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AccesoBecas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Session;
 
 class Beca_vulnerabilidadController extends Controller
 {
-    public function index(Request $request){
-        $request->validate([
-            'pregunta1' => 'required|in:1,2,3',
-        ], [
-            'pregunta1.required' => 'Selecciona una respuesta.',
-        ]);
+    public function index(Request $request, AccesoBecas $acceso)
+    {
+        $ficha = $acceso->alumno($request->user());
+        $periodo = $acceso->periodo();
+        $datos = $request->validate([
+            'pregunta1' => ['required', 'integer', 'in:1,2,3'],
+            'id_alumno' => ['prohibited'],
+            'id_usuario' => ['prohibited'],
+            'id_periodo' => ['prohibited'],
+        ], ['pregunta1.required' => 'Selecciona una respuesta.']);
+        $alumno = (int) $ficha->id_alumno;
 
-        //1 es vulnerable madre de familia
-        //2 es vulnerable con discapacidad
-        //no es vulnerable
+        DB::transaction(function () use ($acceso, $request, $alumno, $periodo, $datos) {
+            $acceso->bloquearAlumno($alumno, (int) $request->user()->getAuthIdentifier());
+            $acceso->exigirConvocatoria($periodo);
+            abort_unless($acceso->cargaAutorizada($alumno, $periodo), 409, 'Tu carga académica aún no está autorizada.');
 
-        $pregunta = $request->input('pregunta1');
+            $registros = DB::table('beca_vulnerabilidad')->where('id_alumno', $alumno)
+                ->where('id_periodo', $periodo)->limit(2)->pluck('id_estado');
+            if ($registros->isNotEmpty()) {
+                abort_unless($registros->count() === 1 && (int) $registros->first() === (int) $datos['pregunta1'], 409);
 
-        $id_periodo = Session::get('periodo_actual');
-        $fecha_hoy=date("Y-m-d ");
+                return;
+            }
+            abort_if(DB::table('beca_autorizar')->where('id_alumno', $alumno)
+                ->where('id_periodo', $periodo)->exists(), 409);
 
-        $id_usuario = Session::get('usuario_alumno');
-        $datosalumno = DB::table('gnral_alumnos')
-            ->join('gnral_carreras', 'gnral_carreras.id_carrera', '=', 'gnral_alumnos.id_carrera')
-            ->join('gnral_semestres', 'gnral_semestres.id_semestre', '=', 'gnral_alumnos.id_semestre')
-            ->select('gnral_alumnos.*', 'gnral_semestres.descripcion as semestre', 'gnral_carreras.nombre as carrera')
-            ->where('id_usuario', '=', $id_usuario)
-            ->get();
+            DB::table('beca_vulnerabilidad')->insert([
+                'id_alumno' => $alumno,
+                'id_estado' => (int) $datos['pregunta1'],
+                'id_periodo' => $periodo,
+                'fecha_registro' => $acceso->hoy(),
+            ]);
+        }, attempts: 3);
 
-
-        $id_alumno = $datosalumno[0]->id_alumno;
-
-        DB:: table('beca_vulnerabilidad')
-            ->insert(['id_alumno'=>$id_alumno,
-                'id_estado'=>$pregunta,
-                'id_periodo'=>$id_periodo,
-                'fecha_registro'=>$fecha_hoy]);
-        return back();
-
+        return redirect('/beca_estimulo');
     }
 }

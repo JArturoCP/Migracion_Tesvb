@@ -93,4 +93,26 @@ class HorarioEstudianteTest extends TestCase
         $this->assertStringContainsString('06:00-07:00', $html);
         $this->assertStringContainsString('Materias y docentes de tu horario', $html);
     }
+
+    public function test_la_agenda_reutiliza_la_carga_vigente_y_calcula_estados_fuera_de_cache(): void
+    {
+        $usuario = User::where('email', 'alumno1@horario.test')->firstOrFail();
+        $ficha = DB::table('gnral_alumnos')->where('id_usuario', $usuario->id)->first();
+        $hoy = \Carbon\CarbonImmutable::parse('2026-12-04 07:59:59', 'America/Mexico_City');
+        DB::table('gnral_periodos')->update(['fecha_inicio' => '2026-12-01', 'fecha_termino' => '2026-12-20']);
+        $this->travelTo($hoy);
+        $tablero = \App\Services\Panel\DatosAlumno::paraAlumno($ficha->id_alumno, $ficha->id_carrera, 0);
+        $horario = $tablero['horario'];
+        self::assertSame('disponible', $horario['estado']);
+        self::assertNull($tablero['periodo']);
+        self::assertNotNull($horario['periodo']);
+        self::assertSame(['08:00-09:00', '10:00-11:00', '11:00-12:00'], array_values(array_unique(array_column($horario['clases'], 'hora'))));
+        $servicio = new \App\Services\Panel\AgendaAcademica;
+        self::assertSame('Próxima clase', $servicio->paraHorario($horario)['bloques'][0]['estado']);
+        $this->travelTo($hoy->addSecond());
+        self::assertSame($horario, \App\Services\Panel\DatosAlumno::paraAlumno($ficha->id_alumno, $ficha->id_carrera, 0)['horario']);
+        self::assertSame('En curso según horario', $servicio->paraHorario($horario)['bloques'][0]['estado']);
+        $this->travelBack();
+    }
+
 }

@@ -47,6 +47,8 @@
 @source "../views/ambiental/encargado_amb/correcciones_procedimiento_doc.blade.php";
 @source "../views/ambiental/encargado_amb/historial_envio_documentacion.blade.php";
 @source "../views/ambiental/encargado_amb/procedimiento_doc.blade.php";
+@source "../views/beca_estimulo/autorizar_escolares.blade.php";
+@source "../views/beca_estimulo/autorizar_academico.blade.php";
 @source "../views/tutorias/alumnos";
 @source "../views/tutorias/actividades_alumno";
 @source "../views/tutorias/calendario_eventos";

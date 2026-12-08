@@ -17,6 +17,10 @@ Route::get('/n', 'HomeController@n');
     $docentes=\App\DocentesActividad::where ('id_personal','=',$id_personal )->get();
     return Response::json($docentes);
 });*/
+Route::get('/panel/notificaciones', 'NotificacionesEstudiantilesController')
+    ->middleware([\App\Http\Middleware\NoAlmacenarNotificaciones::class, 'auth', \App\Http\Middleware\SoloAlumnos::class])
+    ->name('panel.notificaciones');
+
 Route::middleware('auth')->group(function () {
     Route::get('/alumno/horario', 'HorarioEstudianteController@index')->name('alumno.horario');
     Route::resource('/inicio', 'HomeController2');
@@ -1248,12 +1252,12 @@ Route::middleware('auth')->group(function () {
     ///////////////////*****************************************//////////////////////////////////////////////////
 /// ///////////////////Beca de estimulo********////
     Route::resource('/beca_estimulo', 'Beca_SolicitudController')->only(['index']);
-    Route::post('/beca_estimulo/enviar_solicitud/{id_alumno}/{descuento_estimulo}/{promedio}/{id_semestre}', 'Beca_SolicitudController@enviar_estimulo');
+    Route::post('/beca_estimulo/enviar_solicitud', 'Beca_SolicitudController@enviar_estimulo');
     Route::get('/beca_estimulo/escolares/autorizar', 'Beca_SolicitudController@escolares_autorizar');
-    Route::post('/beca_estimulo/escolares/verificar_beca/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca');
-    Route::post('/beca_estimulo/escolares/verificar_beca_profesionales/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca_profesionales');
+    Route::post('/beca_estimulo/escolares/verificar_beca/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca')->whereNumber('id_autorizar')->whereIn('autorizacion', ['1', '2']);
+    Route::post('/beca_estimulo/escolares/verificar_beca_profesionales/{id_autorizar}/{autorizacion}', 'Beca_SolicitudController@verificar_beca_profesionales')->whereNumber('id_autorizar')->whereIn('autorizacion', ['1', '2']);
     Route::get('/beca_estimulo/academico/autorizar', 'Beca_SolicitudController@autorizar_academico');
-    Route::get('/beca_estimulo/academico_solicitud/{id_autorizar}', 'Beca_pdf_SolicitudBecaController@index');
+    Route::get('/beca_estimulo/academico_solicitud/{id_autorizar}', 'Beca_pdf_SolicitudBecaController@index')->whereNumber('id_autorizar');
     Route::post('/beca_estimulo/vulnerabilidad_registrar', 'Beca_vulnerabilidadController@index');
     Route::post('/beca_estimulo/escolares/auto_verificar', 'Beca_SolicitudController@auto_verificar_beca');
 ///////////////////////******computo***//////////

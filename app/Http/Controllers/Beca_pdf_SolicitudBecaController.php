@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AccesoBecas;
 use Illuminate\Http\Request;
 use Codedge\Fpdf\Fpdf\Fpdf as FPDF;
 use Illuminate\Support\Facades\DB;
@@ -64,13 +65,35 @@ class PDF_Beca_pdf_SolicitudBecaController extends FPDF
 class Beca_pdf_SolicitudBecaController extends Controller
 {
 
-    public function  index ($id_autorizar){
+    public function index(Request $request, int $id_autorizar, AccesoBecas $acceso)
+    {
+        $usuario = $request->user();
+        $alumno = null;
+        if (in_array($usuario?->tipo_usuario, [1, '1'], true)) {
+            $alumno = $acceso->alumno($usuario)->id_alumno;
+        } else {
+            $acceso->profesionales($usuario);
+        }
+
+        $periodo = $acceso->periodo();
+        $alcance = DB::table('beca_autorizar')->where('id_autorizar', $id_autorizar)
+            ->where('id_periodo', $periodo)->where('id_estado', 5);
+        if ($alumno !== null) {
+            $alcance->where('id_alumno', $alumno);
+        }
+        $solicitud = $alcance->first(['id_alumno']);
+        abort_if($solicitud === null || DB::table('beca_autorizar')->where('id_alumno', $solicitud->id_alumno)
+            ->where('id_periodo', $periodo)->count() !== 1, 404);
+
         $autorizados_profesionales=DB::selectOne('SELECT gnral_alumnos.id_alumno,gnral_alumnos.cuenta,gnral_alumnos.nombre,gnral_alumnos.apaterno,gnral_alumnos.correo_al,
 gnral_alumnos.amaterno,gnral_alumnos.curp_al,beca_descuento.descripcion descuento,beca_descuento.id_descuento,beca_autorizar.promedio,
 gnral_semestres.id_semestre,gnral_semestres.descripcion semestre,beca_autorizar.fecha,beca_autorizar.id_autorizar,gnral_carreras.id_carrera,gnral_carreras.nombre carrera
  FROM gnral_alumnos,beca_descuento,beca_autorizar,gnral_semestres,gnral_carreras WHERE gnral_alumnos.id_alumno=beca_autorizar.id_alumno
  and gnral_alumnos.id_carrera=gnral_carreras.id_carrera and beca_autorizar.id_descuento=beca_descuento.id_descuento
- and beca_autorizar.id_semestre=gnral_semestres.id_semestre and beca_autorizar.id_autorizar= ? ', [$id_autorizar]);
+ and beca_autorizar.id_semestre=gnral_semestres.id_semestre and beca_autorizar.id_autorizar= ?
+ and beca_autorizar.id_alumno = ? and beca_autorizar.id_periodo = ? and beca_autorizar.id_estado = 5',
+            [$id_autorizar, $solicitud->id_alumno, $periodo]);
+        abort_if($autorizados_profesionales === null, 404);
 
         $nombre_alumno = mb_strtoupper($autorizados_profesionales->apaterno, 'utf-8') . " " . mb_strtoupper($autorizados_profesionales->amaterno, 'utf-8') . " " . mb_strtoupper($autorizados_profesionales->nombre, 'utf-8');
         $correo=$autorizados_profesionales->correo_al;
@@ -141,8 +164,11 @@ gnral_semestres.id_semestre,gnral_semestres.descripcion semestre,beca_autorizar.
         $pdf->Cell(90,5,utf8_decode('AUTORIZÓ'),0,1,'C');
         $pdf->SetXY(110,212);
         $pdf->Cell(90,5,utf8_decode('DIRECTOR GENERAL'),0,1,'C');
-        $pdf->Output();
-        exit();
+        return response($pdf->Output('S'), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="doc.pdf"',
+            'Cache-Control' => 'private, no-store',
+        ]);
 
     }
 }

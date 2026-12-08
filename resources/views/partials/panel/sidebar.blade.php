@@ -41,6 +41,18 @@
                 <ul class="tw:mb-6 tw:flex tw:flex-col tw:gap-1" data-panel-menu>
 @if(!empty($vistaPreviaDashboard))
     @include('partials.panel.sidebar-preview')
+@elseif(Auth::guest())
+    <li>
+        <a href="{{ url('/login') }}" class="tw:menu-item {{ request()->is('login') ? 'tw:menu-item-active' : 'tw:menu-item-inactive' }}" @if(request()->is('login')) aria-current="page" @endif>Iniciar sesión</a>
+    </li>
+    <li>
+        <a href="{{ url('/register') }}" class="tw:menu-item {{ request()->is('register') ? 'tw:menu-item-active' : 'tw:menu-item-inactive' }}" @if(request()->is('register')) aria-current="page" @endif>Registrarse</a>
+    </li>
+    @hasSection('guia_registro')
+        <li>
+            <button type="button" class="tw:menu-item tw:menu-item-inactive" data-toggle="modal" data-target="#modal_guia" aria-haspopup="dialog" aria-controls="modal_guia">Guía de registro</button>
+        </li>
+    @endif
 @else
 {{-- [menu_admin L2-290] Banderas, variables y consultas: copia literal. --}}
 <?php
@@ -736,7 +748,7 @@
                     
                         <li>
                             <a href="#" @click.prevent="selected = (selected === 'm9' ? '' : 'm9')" class="tw:group tw:menu-item" :class="selected === 'm9' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m9">
-@include('partials.panel.iconos.grupo', ['clave' => 'm9'])
+@include('partials.panel.iconos.'.($palumno && $es_alumno_piase_menu && ! ($es_tutor_reprobacion_menu || $desa || $es_responsable_area_atencion_menu) ? 'bienestar' : 'grupo'), ['clave' => 'm9'])
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">PIASE</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm9'])
 </a>
@@ -1980,6 +1992,12 @@
                     <?php $tipo_p = Session::get('tipo_persona'); ?>
 
                     <?php $semestre = Session::get('semestre');?>
+                        <?php $inicioActivo = request()->is('inicio'); ?>
+                        <li><a href="{{ url('/inicio') }}" class="tw:group tw:menu-item {{ $inicioActivo ? 'tw:menu-item-active' : 'tw:menu-item-inactive' }}" aria-label="Inicio" @if($inicioActivo) aria-current="page" @endif data-panel-enlace>
+@include('partials.panel.iconos.casa', ['activo' => $inicioActivo])
+<span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Inicio</span>
+</a></li>
+
                         <li><a href="{{ route('alumno.horario') }}" class="tw:group tw:menu-item tw:menu-item-inactive" data-panel-enlace>
 @include('partials.panel.iconos.calendario')
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Mi horario</span>
@@ -1988,7 +2006,7 @@
                         <li>
 
                             <a href="#" @click.prevent="selected = (selected === 'm59' ? '' : 'm59')" class="tw:group tw:menu-item" :class="selected === 'm59' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m59">
-@include('partials.panel.iconos.graficas', ['clave' => 'm59'])
+@include('partials.panel.iconos.medalla', ['clave' => 'm59'])
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Complementarias</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm59'])
 </a>
@@ -2004,7 +2022,7 @@
 
                         <li>
                             <a href="#" @click.prevent="selected = (selected === 'm60' ? '' : 'm60')" class="tw:group tw:menu-item" :class="selected === 'm60' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m60">
-@include('partials.panel.iconos.usuario', ['clave' => 'm60'])
+@include('partials.panel.iconos.identificacion', ['clave' => 'm60'])
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Datos del estudiante</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm60'])
 </a>
@@ -2027,12 +2045,12 @@
                     </li>
 
                         <li>
-@include('partials.panel.menu_ingles')
+@include('partials.panel.menu_ingles', ['iconoIngles' => 'idiomas'])
                         </li>
 
                         <li>
                         <li><a href="{{url('/tutorias/')}}" class="tw:group tw:menu-item tw:menu-item-inactive" data-panel-enlace>
-@include('partials.panel.iconos.usuario')
+@include('partials.panel.iconos.conversacion')
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Tutorías</span>
 </a></li>
                         </li>
@@ -2047,7 +2065,7 @@
                     
                         <li>
                             <a href="{{ url('/examen_egel/dashboard') }}" class="tw:group tw:menu-item tw:menu-item-inactive" data-panel-enlace>
-@include('partials.panel.iconos.graficas')
+@include('partials.panel.iconos.documento_lapiz')
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Examen EGEL</span>
 </a>
                         </li>
@@ -2058,7 +2076,7 @@
 
                         <li>
                             <a href="#" @click.prevent="selected = (selected === 'm61' ? '' : 'm61')" class="tw:group tw:menu-item" :class="selected === 'm61' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m61">
-@include('partials.panel.iconos.graficas', ['clave' => 'm61'])
+@include('partials.panel.iconos.portapapeles_verificado', ['clave' => 'm61'])
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Evaluación docente</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm61'])
 </a>
@@ -2072,7 +2090,7 @@
                     @endif
                     
                         <li><a href="{{url('/calificaciones')}}" class="tw:group tw:menu-item tw:menu-item-inactive" data-panel-enlace>
-@include('partials.panel.iconos.tablas')
+@include('partials.panel.iconos.lista_calificaciones')
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Calificaciones</span>
 </a></li>
                         {{-- [menu_admin L1928-1937] Cambio de periodo (alumno): en el header, misma condición. --}}
@@ -2111,7 +2129,7 @@
 
                             <li>
                                 <a href="#" @click.prevent="selected = (selected === 'm64' ? '' : 'm64')" class="tw:group tw:menu-item" :class="selected === 'm64' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m64">
-@include('partials.panel.iconos.grupo', ['clave' => 'm64'])
+@include('partials.panel.iconos.maletin', ['clave' => 'm64'])
 <span class="tw:menu-item-text tw:min-w-0 tw:flex-1 tw:pe-7 tw:whitespace-normal" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Datos Residencia Profesional</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm64'])
 </a>
@@ -2169,7 +2187,7 @@
 
                             <li>
                                 <a href="#" @click.prevent="selected = (selected === 'm65' ? '' : 'm65')" class="tw:group tw:menu-item" :class="selected === 'm65' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m65">
-@include('partials.panel.iconos.grupo', ['clave' => 'm65'])
+@include('partials.panel.iconos.lista_seguimiento', ['clave' => 'm65'])
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Seguimiento Residencia</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm65'])
 </a>
@@ -2189,7 +2207,7 @@
 
                             <li style="display: none">
                                 <a href="#" @click.prevent="selected = (selected === 'm66' ? '' : 'm66')" class="tw:group tw:menu-item" :class="selected === 'm66' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m66">
-@include('partials.panel.iconos.paginas', ['clave' => 'm66'])
+@include('partials.panel.iconos.mano_corazon', ['clave' => 'm66'])
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Servicio Social</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm66'])
 </a>
@@ -2212,7 +2230,7 @@
 
                             <li>
                                 <a href="#" @click.prevent="selected = (selected === 'm67' ? '' : 'm67')" class="tw:group tw:menu-item" :class="selected === 'm67' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="m67">
-@include('partials.panel.iconos.paginas', ['clave' => 'm67'])
+@include('partials.panel.iconos.birrete', ['clave' => 'm67'])
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Titulación</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'm67'])
 </a>
@@ -2694,7 +2712,7 @@
     </div>
 </aside>
 
-@empty($vistaPreviaDashboard)
+@if(empty($vistaPreviaDashboard) && Auth::check())
 {{-- [menu_admin L2507-2531] Modal "Modificar periodo" (perfil de inglés): mismo formulario POST con CSRF y mismos
      ids (#modal_modificar_periodo, #contenedor_modificar_periodo). El original lo abría con jQuery al hacer clic
      en .periodo_ingles (GET /profesores_ingles/periodos/{id}); ahora lo hace resources/js/panel/modal_periodo_ingles.js.
@@ -2733,4 +2751,4 @@
         </div>
     </div>
 </div>
-@endempty
+@endif

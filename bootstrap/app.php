@@ -27,6 +27,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Aplica la política de caché de este endpoint también a los rechazos de autenticación.
+        $middleware->prependToPriorityList(
+            \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            \App\Http\Middleware\NoAlmacenarNotificaciones::class,
+        );
         // Los identificadores (id, id_*) de rutas y formularios deben ser enteros.
         $middleware->appendToGroup('web', \App\Http\Middleware\ValidarIdsEnteros::class);
         // Las rutas GET que modifican datos solo se atienden desde el propio sistema.

@@ -2,6 +2,11 @@
 
 namespace App\Providers;
 
+use App\Services\Panel\Notificaciones\AvisoInstitucional;
+use App\Services\Panel\Notificaciones\AvisosBecas;
+use App\Services\Panel\Notificaciones\AvisosCargaAcademica;
+use App\Services\Panel\Notificaciones\ProveedorNotificaciones;
+use App\Services\Panel\Notificaciones\ServicioNotificaciones;
 use App\View\Composers\InglesInicioComposer;
 use App\View\Composers\PanelEstudianteComposer;
 use App\View\Composers\PanelInicioComposer;
@@ -41,7 +46,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->tag([
+            AvisoInstitucional::class,
+            AvisosBecas::class,
+            AvisosCargaAcademica::class,
+        ], ProveedorNotificaciones::class);
+
+        $this->app->when(ServicioNotificaciones::class)
+            ->needs('$proveedores')->giveTagged(ProveedorNotificaciones::class);
     }
 
     /**

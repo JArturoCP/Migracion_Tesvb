@@ -1,6 +1,7 @@
 @extends('layouts.panel')
 @section('title', 'Estímulo al Desempeño escolar')
 @push('cabeza')
+    @include('beca_estimulo.partials.avisos-estilos')
     <script src="{{ asset('js/jquery.min.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/sweetalert2.min.css') }}?v=11.26.25">
     <link rel="stylesheet" href="{{ asset('css/tesvb-alertas.css') }}?v=1">
@@ -21,24 +22,22 @@
 
 @section('content')
     <div class="tw:min-w-0 tw:space-y-4">
+        @if ($errors->any())
+            <x-panel.alerta tipo="error" titulo="Revisa tu solicitud" data-aviso-beca="error">{{ $errors->first() }}</x-panel.alerta>
+        @endif
+
         <x-panel.encabezado titulo="Solicitud del Estímulo al Desempeño Escolar" />
 
         @if($alta_carga == 0)
             @if($periodo_beca == 0)
-                <x-panel.alerta tipo="advertencia">
-                    <p class="tw:font-semibold">El periodo de solicitud de Estimulo al Desempeño Escolar fue o sera del {{ $peri->fecha_inicial }} al  {{ $peri->fecha_final }} del periodo {{$peri->periodo}} </p>
-                </x-panel.alerta>
+                @include('beca_estimulo.partials.aviso-convocatoria')
             @endif
-            <x-panel.alerta tipo="advertencia">
-                <p class="tw:font-semibold">Tu carga académica aún no está autorizada.</p>
-            </x-panel.alerta>
+            <x-panel.alerta tipo="advertencia" titulo="Tu carga académica aún no está autorizada" data-aviso-beca="advertencia" />
         @else
 
             @if($estado_beca == 0)
                 @if($periodo_beca == 0)
-                    <x-panel.alerta tipo="advertencia">
-                        <p class="tw:font-semibold">El periodo de solicitud de Estimulo al Desempeño Escolar fue o sera del {{ $peri->fecha_inicial }} al  {{ $peri->fecha_final }} del periodo {{$peri->periodo}} </p>
-                    </x-panel.alerta>
+                    @include('beca_estimulo.partials.aviso-convocatoria')
                 @else
                     <x-panel.tarjeta>
                         <p class="tw:font-semibold">REQUISITOS PARA ESTUDIANTE CON UNA CONDICIÓN DE VULNERABILIDAD: <br></p>
@@ -77,19 +76,10 @@
                     @if($estado_estimulo == 1 )
 
                         @if($descuento_estimulo==4)
-                            <x-panel.alerta tipo="error">
-                                <p class="tw:font-semibold">No cumples con los requisitos.</p>
-                            </x-panel.alerta>
+                            <x-panel.alerta tipo="error" titulo="No cumples con los requisitos del estímulo" data-aviso-beca="error" />
                         @elseif($descuento_estimulo==1)
-                            <x-panel.tarjeta>
-                                <p class="tw:font-semibold">NO.CUENTA: {{$datosalumno[0]->cuenta }} <br>
-                                    NOMBRE DEL ESTUDIANTE: {{$datosalumno[0]->nombre}} {{$datosalumno[0]->apaterno}}  {{$datosalumno[0]->amaterno}}<br>
-                                    PROGRAMA DE ESTUDIOS: {{$datosalumno[0]->carrera}}<br>
-                                    CURP: {{$datosalumno[0]->curp_al}}</p>
-                            </x-panel.tarjeta>
-                            <x-panel.alerta tipo="exito">
-                                <p class="tw:font-semibold">El porcentaje del estímulo es del 100 %.</p>
-                            </x-panel.alerta>
+                            @include('beca_estimulo.partials.ficha-estudiante', ['estudiante' => $datosalumno[0], 'solicitud' => null])
+                            <x-panel.alerta titulo="Estímulo del 100 % disponible para solicitar" data-aviso-beca="info" />
                             <x-panel.select etiqueta="Elige el semestre que cursaste *" id="id_semestre" name="id_semestre">
                                 <option  disabled selected hidden>Selecciona semestre</option>
                                 @foreach($semestres as $semestre)
@@ -100,15 +90,8 @@
                             <x-panel.boton id="enviar" type="button" title="Enviar" class="tw:w-full tw:sm:w-auto">Enviar solicitud</x-panel.boton>
 
                         @elseif($descuento_estimulo==2)
-                            <x-panel.tarjeta>
-                                <p class="tw:font-semibold">NO.CUENTA: {{$datosalumno[0]->cuenta }} <br>
-                                    NOMBRE DEL ESTUDIANTE: {{$datosalumno[0]->nombre}} {{$datosalumno[0]->apaterno}}  {{$datosalumno[0]->amaterno}}<br>
-                                    PROGRAMA DE ESTUDIOS: {{$datosalumno[0]->carrera}}<br>
-                                    CURP: {{$datosalumno[0]->curp_al}}</p>
-                            </x-panel.tarjeta>
-                            <x-panel.alerta tipo="exito">
-                                <p class="tw:font-semibold">El porcentaje del estímulo es del 50 %.</p>
-                            </x-panel.alerta>
+                            @include('beca_estimulo.partials.ficha-estudiante', ['estudiante' => $datosalumno[0], 'solicitud' => null])
+                            <x-panel.alerta titulo="Estímulo del 50 % disponible para solicitar" data-aviso-beca="info" />
                             <x-panel.select etiqueta="Elige el semestre que cursaste *" id="id_semestre" name="id_semestre">
                                 <option  disabled selected hidden>Selecciona semestre</option>
                                 @foreach($semestres as $semestre)
@@ -118,15 +101,8 @@
                             </x-panel.select>
                             <x-panel.boton id="enviar" type="button" title="Enviar" class="tw:w-full tw:sm:w-auto">Enviar solicitud</x-panel.boton>
                         @elseif($descuento_estimulo==3)
-                            <x-panel.tarjeta>
-                                <p class="tw:font-semibold">NO.CUENTA: {{$datosalumno[0]->cuenta }} <br>
-                                    NOMBRE DEL ESTUDIANTE: {{$datosalumno[0]->nombre}} {{$datosalumno[0]->apaterno}}  {{$datosalumno[0]->amaterno}}<br>
-                                    PROGRAMA DE ESTUDIOS: {{$datosalumno[0]->carrera}}<br>
-                                    CURP: {{$datosalumno[0]->curp_al}}</p>
-                            </x-panel.tarjeta>
-                            <x-panel.alerta tipo="exito">
-                                <p class="tw:font-semibold">El porcentaje del estímulo es del 50 %.</p>
-                            </x-panel.alerta>
+                            @include('beca_estimulo.partials.ficha-estudiante', ['estudiante' => $datosalumno[0], 'solicitud' => null])
+                            <x-panel.alerta titulo="Estímulo del 50 % disponible para solicitar" data-aviso-beca="info" />
                             <x-panel.select etiqueta="Elige el semestre que cursaste *" id="id_semestre" name="id_semestre">
                                 <option  disabled selected hidden>Selecciona semestre</option>
                                 @foreach($semestres as $semestre)
@@ -224,61 +200,8 @@
                 @endif
 
             @else
-                <x-panel.tarjeta>
-                    <p class="tw:font-semibold">NO.CUENTA: {{$datosalumno[0]->cuenta }} <br>
-                        NOMBRE DEL ESTUDIANTE: {{$datosalumno[0]->nombre}} {{$datosalumno[0]->apaterno}}  {{$datosalumno[0]->amaterno}}<br>
-                        PROGRAMA DE ESTUDIOS: {{$datosalumno[0]->carrera}}<br>
-                        SEMESTRE: {{$registro_estado->semestre}}<br>
-                        CURP: {{$datosalumno[0]->curp_al}}</p>
-                    PROMEDIO: {{ $registro_estado->promedio }}
-                </x-panel.tarjeta>
-                @if($registro_estado->id_estado == 1 || $registro_estado->id_estado == 3)
-                    <x-panel.alerta tipo="advertencia">
-                        <p class="tw:font-semibold">
-                            Se envio correctamente tu solicitud, del
-                            @if($registro_estado->id_descuento == 1)
-                                100 %,
-                            @elseif($registro_estado->id_descuento == 2)
-                                50 %,
-                            @elseif($registro_estado->id_descuento == 3)
-                                50 %
-                            @endif
-                            a la Subdirección de Servicio Escolares.
-                            Espera la publicacion de resultados en la fechas programadas.
-                        </p>
-
-                    </x-panel.alerta>
-
-                @elseif($registro_estado->id_estado == 2)
-                    <x-panel.alerta tipo="error">
-                        <p class="tw:font-semibold">
-                            Tu solicitud fue rechazada.
-                        </p>
-
-                    </x-panel.alerta>
-
-                @elseif($registro_estado->id_estado == 4)
-                    <x-panel.alerta tipo="error">
-                        <p class="tw:font-semibold">
-                            Tu solicitud fue rechazada.
-                        </p>
-
-                    </x-panel.alerta>
-                @elseif($registro_estado->id_estado == 5)
-                    <x-panel.alerta tipo="exito">
-                        <p class="tw:font-semibold">
-                            Felicidades. Tu solicitud fue autorizada, del
-                            @if($registro_estado->id_descuento == 1)
-                                100 % DE DESCUENTO.
-                            @elseif($registro_estado->id_descuento == 2)
-                                50 % DE DESCUENTO.
-                            @elseif($registro_estado->id_descuento == 3)
-                                50 % DE DESCUENTO.
-                            @endif
-                        </p>
-
-                    </x-panel.alerta>
-                @endif
+                @include('beca_estimulo.partials.ficha-estudiante', ['estudiante' => $datosalumno[0], 'solicitud' => $registro_estado])
+                @include('beca_estimulo.partials.aviso-estado')
 
             @endif
 
@@ -291,7 +214,7 @@
                 var id_semestre = $("#id_semestre").val();
                 if(id_semestre != null) {
                     $("#enviar").attr("disabled", true);
-                    TesvbPost.ir('/beca_estimulo/enviar_solicitud/{{$datosalumno[0]->id_alumno}}/{{$descuento_estimulo}}/{{$promedio_final}}/' + id_semestre);
+                    TesvbPost.ir('/beca_estimulo/enviar_solicitud?id_semestre=' + encodeURIComponent(id_semestre));
 
                 }else{
                     swal({

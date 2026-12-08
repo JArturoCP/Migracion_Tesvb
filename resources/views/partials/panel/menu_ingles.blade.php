@@ -23,7 +23,7 @@
 ?>
                         <li>
                             <a href="#" @click.prevent="selected = (selected === 'ingles' ? '' : 'ingles')" class="tw:group tw:menu-item" :class="selected === 'ingles' ? 'tw:menu-item-active' : 'tw:menu-item-inactive'" data-panel-modulo="ingles">
-@include('partials.panel.iconos.paginas', ['clave' => 'ingles'])
+@include('partials.panel.iconos.'.($iconoIngles ?? 'paginas'), ['clave' => 'ingles'])
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Inglés</span>
 @include('partials.panel.iconos.flecha', ['clave' => 'ingles'])
 </a>
@@ -156,7 +156,7 @@
                         </li>
 @else
                         <li><a href="{{url('/ingles/')}}" class="tw:group tw:menu-item tw:menu-item-inactive" data-panel-enlace>
-@include('partials.panel.iconos.paginas')
+@include('partials.panel.iconos.'.($iconoIngles ?? 'paginas'))
 <span class="tw:menu-item-text" :class="sidebarToggle ? 'tw:xl:hidden' : ''">Inglés</span>
 </a></li>
 @endif

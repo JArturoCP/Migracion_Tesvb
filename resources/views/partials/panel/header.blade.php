@@ -41,7 +41,7 @@
                 </svg>
             </button>
 
-            @if(empty($vistaPreviaDashboard) && !empty($estudiante))
+            @if(empty($vistaPreviaDashboard) && !empty($estudiante) && (int) auth()->user()?->tipo_usuario === 1)
                 @include('partials.panel.notificaciones_estudiante')
             @endif
 
