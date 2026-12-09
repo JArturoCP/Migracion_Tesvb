@@ -124,7 +124,6 @@
                 @if(old("mode")=="create")
                     $(document.getElementById('modal-actividad-{{old("mes_modal")}}')).modal('show');
                 @elseif(old("id_actividad"))
-                    $(document.getElementById('modal-actividades-{{old("mes")}}')).modal('show');
                     $(document.getElementById('modal-edit{{old("id_actividad")}}')).modal('show');
                 @endif
             </script>
@@ -156,52 +155,13 @@
 
     <script type="text/javascript">
         console.log('Okey');
-        // Sugerencias de actividades ya capturadas en el protocolo para la descripción de cada mes
-        // (antes js/autocomplete.js, que dependía de Bootstrap 5 y no existe en el panel).
-        var datasrc = @json(collect($actividades_lista)->pluck('descripcion')->filter()->unique()->values());
-        function autocompletarActividad(campo, datos) {
-            if (!campo || campo.dataset.autocompletar) { return; }
-            campo.dataset.autocompletar = '1';
-            campo.setAttribute('autocomplete', 'off');
-            campo.parentNode.classList.add('tw:relative');
-            var lista = document.createElement('div');
-            lista.className = 'tw:absolute tw:z-50 tw:mt-1 tw:max-h-60 tw:overflow-auto tw:rounded-lg tw:border tw:border-gray-200 tw:bg-white tw:py-1 tw:shadow-theme-lg tw:dark:border-gray-800 tw:dark:bg-gray-900';
-            lista.setAttribute('role', 'listbox');
-            lista.hidden = true;
-            campo.insertAdjacentElement('afterend', lista);
-            function cerrar() { lista.hidden = true; lista.innerHTML = ''; }
-            campo.addEventListener('input', function () {
-                var q = campo.value.trim().toLowerCase();
-                cerrar();
-                if (q.length < 2) { return; }
-                datos.filter(function (d) { return d.toLowerCase().indexOf(q) > -1 && d.toLowerCase() !== q; }).slice(0, 5).forEach(function (d) {
-                    var op = document.createElement('button');
-                    op.type = 'button';
-                    op.setAttribute('role', 'option');
-                    op.className = 'tw:block tw:w-full tw:px-3 tw:py-2 tw:text-left tw:text-sm tw:text-gray-700 tw:hover:bg-gray-50 tw:dark:text-gray-300 tw:dark:hover:bg-white/5';
-                    op.textContent = d;
-                    op.addEventListener('mousedown', function (e) { e.preventDefault(); campo.value = d; cerrar(); campo.focus(); });
-                    lista.appendChild(op);
-                });
-                lista.style.left = campo.offsetLeft + 'px';
-                lista.style.top = (campo.offsetTop + campo.offsetHeight) + 'px';
-                lista.style.width = campo.offsetWidth + 'px';
-                lista.hidden = !lista.children.length;
-            });
-            campo.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrar(); } });
-            campo.addEventListener('blur', cerrar);
-        }
-        @json(collect($actividades_por_mes)->pluck('codigo')->values()).forEach(function (codigo) {
-            autocompletarActividad(document.getElementById('autocomplete' + codigo), datasrc);
-        });
         $('.eliminar-actividad').submit(function(e){
             e.preventDefault();
             Swal.fire({
                 title: '¿Esta seguro de eliminar este registro?',
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
+                peligro: true,
                 confirmButtonText: 'Eliminar',
                 cancelButtonText: 'Cancelar'
             }).then((result) => {

@@ -72,6 +72,7 @@
         </x-panel.modal-pie>
     </form>
 </x-panel.modal>
+@include('investigacion.actividades.autocompletar', ['campo' => 'autocomplete'.$mes['codigo'], 'sugerencias' => $actividades_lista ?? []])
 @once
 @push ("scripts")
     <script type="text/javascript">

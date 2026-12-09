@@ -1,93 +1,71 @@
+@php
+    // Se puede editar y eliminar mientras el protocolo está en captura (1) o con cambios solicitados (8).
+    $puedeModificar = isset($protocolo) && ($protocolo->estado == 1 || $protocolo->estado == 8);
+@endphp
+<x-panel.modal id="modal-actividades-{{ $mes['mes'] }}" titulo="Actividades de {{ $mes['mes'] }}" tamano="xl">
+    <x-panel.tabla compacta>
+        <thead>
+            <tr>
+                <th class="tw:text-center">#</th>
+                <th>Descripción</th>
+                <th class="tw:text-center">Inicio</th>
+                <th class="tw:text-center">Fin</th>
+                <th class="tw:text-right">Monto</th>
+                <th>Evidencia</th>
+                <th class="tw:text-center">Colaboración</th>
+                @if ($puedeModificar)
+                    <th class="tw:text-right">Acciones</th>
+                @endif
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($mes['actividades'] as $actividad)
+                <tr>
+                    <td class="tw:text-center">{{ $loop->iteration }}</td>
+                    <td class="tw:min-w-56">{{ $actividad->descripcion }}</td>
+                    <td class="tw:text-center tw:whitespace-nowrap">{{ $actividad->f_inicial }}</td>
+                    <td class="tw:text-center tw:whitespace-nowrap">{{ $actividad->f_final }}</td>
+                    <td class="tw:text-right tw:whitespace-nowrap">$ {{ number_format((float) $actividad->monto_solicitado) }}.00</td>
+                    <td>{{ $actividad->etiqueta }}</td>
+                    <td class="tw:text-center">
+                        <x-panel.badge :tono="$actividad->colaboracion == 1 ? 'exito' : 'gris'">{{ $actividad->colaboracion == 1 ? 'Sí' : 'No' }}</x-panel.badge>
+                    </td>
+                    @if ($puedeModificar)
+                        <td>
+                            <div class="tw:flex tw:flex-nowrap tw:justify-end tw:gap-2">
+                                <x-panel.boton variante="contorno-primario" tamano="sm"
+                                               data-cambiar-modal="#modal-edit{{ $actividad->id_actividad }}">Editar</x-panel.boton>
+                                <form action="{{ route('investigacion-g-actividad.destroy', $actividad->id_actividad) }}" method="POST" class="eliminar-actividad">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-panel.boton type="submit" variante="contorno-peligro" tamano="sm">Eliminar</x-panel.boton>
+                                </form>
+                            </div>
+                        </td>
+                    @endif
+                </tr>
+            @endforeach
+        </tbody>
+    </x-panel.tabla>
+    <x-slot:pie>
+        <x-panel.boton variante="secundario" data-dismiss="modal">Cerrar</x-panel.boton>
+    </x-slot:pie>
+</x-panel.modal>
 
-<div class="modal tw-modal-compat fade text-start" id="modal-actividades-{{$mes['mes']}}" tabindex="-1" aria-labelledby="modal-actividades-{{$mes['mes']}}" data-panel-modal hidden aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="row col-8">
-                    <h5 class="modal-title" id="exampleModalLongTitle">Actividades {{$mes['mes']}}</h5>
-                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-            </div>
-            @php
-                $statusEdit = isset($protocolo) && $protocolo->estado == 1 || $protocolo->estado == 8 ? true : false;
-            @endphp
-            <div class="modal-body px-2 mb-3">
-                <div class="col-12 mt-3">
-                    <div class="table-wrapper-scroll-y my-custom-scrollbar">
-                        <table id="table-actividades" class="table table-striped hover" style="width:100%">
-                            <thead>
-                                <tr>
-                                    <th class="text-center">#</th>
-                                    <th>Descripción</th>
-                                    <th class="text-center">Fecha de Inicio</th>
-                                    <th class="text-center">Fecha de Finalizacion</th>
-                                    <th class="text-center">Monto Solicitado</th>
-                                    <th class="text-center">Evidencia Comprobatoria</th>
-                                    <th class="text-center">Colaboración</th>
-                                  @if($statusEdit)
-                                    <th class="text-center">
-                                        {{--@if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)) --}}
-                                            Acciones</th> @endif
-                                        {{--@endif --}}
-
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                @foreach($mes['actividades'] as $actividad)
-                                    <tr>
-                                        <td class="text-center">{{ $loop->iteration}}</td>
-                                        <td>{{ $actividad->descripcion}}</td>
-                                        <td class="text-center text-primary">{{ $actividad->f_inicial}}</td>
-                                        <td class="text-center text-primary">{{ $actividad->f_final }}</td>
-                                        <td class="text-center">$ {{ $actividad->monto_solicitado }}.00</td>
-                                        <td class="text-center"> {{ $actividad->etiqueta}}</td>
-                                        <td class="text-center">{{$actividad->colaboracion==1?"Si":"No"}}</td>
-
-                                        @if($statusEdit)
-                                        <td>
-                                            <div class="m-2">
-                                                <form action="{{ route('investigacion-g-actividad.destroy', $actividad->id_actividad) }}" method="POST" class="eliminar-actividad">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger" style="padding: 0.1rem 0.5rem; font-size: 10px;" title="Eliminar"><i class="fas fa-trash-alt"></i>Eliminar</button>
-                                                </form>
-                                            </div>
-                                            @endif
-
-                                        </td>
-                                    </tr>
-                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-<div class="modal tw-modal-compat fade text-start" id="modal-actividades" tabindex="-1" aria-labelledby="modal-actividades" data-panel-modal hidden aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-            "dsf"
-        </div>
-    </div>
-</div>
-
-{{--@if($errors->any() && old("propietario_id"))
-    @push("scripts")
-        <script type="text/javascript">
-            $(document.getElementById('documento-convocatoria-{{old("propietario_id")}}')).modal('show');
-        </script>
-    @endpush
-@endif--}}
-@push('scripts')
-
-@endpush
-
+@if ($puedeModificar)
+    @foreach ($mes['actividades'] as $actividad)
+        @include('investigacion.actividades.edit')
+    @endforeach
+    @once
+        @push('scripts')
+            <script type="text/javascript">
+                // "Editar" cierra la lista del mes y abre el modal de edición de esa actividad.
+                $(document).on('click', '[data-cambiar-modal]', function () {
+                    var destino = $(this).attr('data-cambiar-modal');
+                    $(this).closest('[data-panel-modal]').modal('hide');
+                    $(destino).modal('show');
+                });
+            </script>
+        @endpush
+    @endonce
+@endif
